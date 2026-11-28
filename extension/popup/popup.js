@@ -282,6 +282,7 @@ $("tagInput").addEventListener("focusout", () => setTimeout(() => {
 }, 0));
 
 $("tagInput").addEventListener("keydown", (e) => {
+  if ($("tagInput").readOnly) return; // view mode: Backspace must not remove tags
   const open = !suggestEl.hidden;
   if (open && (e.key === "Tab" && !e.shiftKey || e.key === "ArrowDown")) {
     e.preventDefault();

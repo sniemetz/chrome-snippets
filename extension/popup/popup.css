@@ -74,7 +74,8 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 #editor input[readonly], #editor textarea[readonly] { background: var(--panel); color: var(--muted); }
 .right.tinted { background: var(--sel); }
 .right.tinted .chip { border: 1px solid var(--border); }
-.right:not(.editing) .chip button, .right:not(.editing) #tagInput { display: none; }
+.right:not(.editing) .chip button { display: none; }
+.right:not(.editing) #tagInput::placeholder { color: transparent; }
 .right:not(.editing) .chips { background: var(--panel); }
 .foot { display: flex; align-items: center; justify-content: space-between; }
 
