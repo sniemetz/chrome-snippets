@@ -106,3 +106,19 @@ test("popup.html keeps English fallback text next to every data-i18n attribute",
     if (/data-i18n-aria-label=/.test(attrs)) assert.match(attrs, /\saria-label="[^"]+"/);
   }
 });
+
+// No English UI literals in code that must go through t(). Extend FILES as more files are converted.
+const LITERAL_FILES = ["popup/popup.js", "popup/data-menu.js", "popup/tags-panel.js", "popup/sync-panel.js", "popup/copy.js"];
+const LITERAL_PATTERNS = [
+  /textContent\s*[:=]\s*[`"][A-Za-z]/, /showStatus\(\s*[`"]/, /askConfirm\(\s*[`"]/, /showNotice\(\s*[`"]/,
+  /\bbtn\(\s*[`"]/, /placeholder\s*[:=]\s*[`"]/, /\.title\s*=\s*[`"]/, /ariaLabel\s*:\s*[`"]/, /new Option\(\s*[`"]/,
+];
+test("converted files contain no hard-coded English UI strings", () => {
+  const offenders = [];
+  for (const f of LITERAL_FILES) {
+    readFileSync(new URL(f, extRoot), "utf8").split("\n").forEach((line, i) => {
+      if (LITERAL_PATTERNS.some((re) => re.test(line))) offenders.push(`${f}:${i + 1}: ${line.trim()}`);
+    });
+  }
+  assert.deepEqual(offenders, []);
+});

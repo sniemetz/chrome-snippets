@@ -1,5 +1,7 @@
 import { StoreError } from "../lib/store.js";
 import { tagCounts } from "../lib/tags.js";
+import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
+import { t } from "../lib/i18n.js";
 
 // Tag manager: lists every tag with its snippet count; Rename and Delete apply to all snippets.
 // Reads and writes metadata only (no snippet content).
@@ -10,7 +12,6 @@ export function mountTagsPanel(root, store, { onChanged }) {
     return e;
   };
   const btn = (label, onclick, props = {}) => el("button", { type: "button", textContent: label, onclick, ...props });
-  const plural = (n) => `${n} snippet${n === 1 ? "" : "s"}`;
 
   async function changed() {
     await onChanged();
@@ -20,35 +21,35 @@ export function mountTagsPanel(root, store, { onChanged }) {
   function renameRow(li, { tag, count }) {
     const input = el("input", { type: "text", value: tag });
     const err = el("div", { className: "err", hidden: true });
-    const save = btn("Save", async () => {
+    const save = btn(t("btnSave"), async () => {
       try {
         await store.renameTag(tag, input.value);
         await changed();
       } catch (e) {
         if (!(e instanceof StoreError)) throw e;
-        err.textContent = e.code === "TAG_REQUIRED" ? "Tag name is required" : e.code;
+        err.textContent = STORE_ERROR_KEYS[e.code] ? t(STORE_ERROR_KEYS[e.code]) : e.code;
         err.hidden = false;
       }
     });
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") save.click(); if (e.key === "Escape") render(); });
-    li.replaceChildren(input, save, btn("Cancel", render, { className: "cancel" }), err);
+    li.replaceChildren(input, save, btn(t("btnCancel"), render, { className: "cancel" }), err);
     input.focus();
     input.select();
   }
 
   function deleteRow(li, { tag, count }) {
     li.replaceChildren(
-      el("span", { className: "tname", textContent: `Delete "${tag}" from ${plural(count)}?` }),
-      btn("Cancel", render, { className: "cancel" }),
-      btn("Delete", async () => { await store.deleteTag(tag); await changed(); }),
+      el("span", { className: "tname", textContent: t("tagDeleteConfirm", [tag]) }),
+      btn(t("btnCancel"), render, { className: "cancel" }),
+      btn(t("btnDelete"), async () => { await store.deleteTag(tag); await changed(); }),
     );
   }
 
   async function render() {
     const rows = tagCounts(await store.listMeta());
-    root.replaceChildren(el("h2", { textContent: "Tags" }));
+    root.replaceChildren(el("h2", { textContent: t("tagsTitle") }));
     if (!rows.length) {
-      root.append(el("p", { className: "placeholder", textContent: "No tags yet. Add tags when editing a snippet." }));
+      root.append(el("p", { className: "placeholder", textContent: t("tagsEmpty") }));
       return;
     }
     const ul = el("ul", { className: "taglist" });
@@ -56,8 +57,8 @@ export function mountTagsPanel(root, store, { onChanged }) {
       const li = el("li");
       li.append(
         el("span", { className: "tname", textContent: `${row.tag} (${row.count})` }),
-        btn("Rename", () => renameRow(li, row)),
-        btn("Delete", () => deleteRow(li, row)),
+        btn(t("btnRename"), () => renameRow(li, row)),
+        btn(t("btnDelete"), () => deleteRow(li, row)),
       );
       ul.append(li);
     }

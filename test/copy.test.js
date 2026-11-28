@@ -4,7 +4,8 @@ import { copyWithFeedback, copyTextWithFeedback } from "../extension/popup/copy.
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const label = (text) => ({ textContent: text, dataset: {} });
-const T = { flashMs: 30, closeDelayMs: 10 };
+import { makeT } from "./helpers/i18n.js";
+const T = { flashMs: 30, closeDelayMs: 10, t: makeT("en") };
 
 function env({ writeFails = false } = {}) {
   const log = [];

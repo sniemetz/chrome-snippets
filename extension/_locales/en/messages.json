@@ -440,5 +440,147 @@
         "example": "8"
       }
     }
+  },
+  "copied": {
+    "message": "Copied!",
+    "description": "Brief feedback on a copy button after the text was copied."
+  },
+  "copyFailed": {
+    "message": "Copy failed",
+    "description": "Brief feedback on a copy button when copying failed."
+  },
+  "btnCopyRow": {
+    "message": "Copy",
+    "description": "Small button on each snippet in the list that copies its content."
+  },
+  "removeTagLabel": {
+    "message": "Remove tag $TAG$",
+    "description": "Accessible label of the x button on a tag chip.",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Unsaved changes.",
+    "description": "Prompt shown before leaving an edited snippet."
+  },
+  "btnKeepEditing": {
+    "message": "Keep editing",
+    "description": "Prompt button: stay in the editor."
+  },
+  "btnDiscard": {
+    "message": "Discard",
+    "description": "Prompt button: throw away the edits and continue."
+  },
+  "btnSaveAnyway": {
+    "message": "Save anyway",
+    "description": "Prompt button: save a large snippet despite the warning."
+  },
+  "largeWarning": {
+    "message": "This snippet is large. Large snippets slow search, sync and pasting. Size: $KB$ kB",
+    "description": "Warning before saving a large snippet. KB is the size in kilobytes.",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Saved automatically: $NAME$",
+    "description": "Status after a new draft was saved automatically; NAME is the snippet name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Saved",
+    "description": "Status after saving a snippet."
+  },
+  "saveFailed": {
+    "message": "Save failed: $DETAIL$",
+    "description": "Error status when saving failed. DETAIL is a technical message in English.",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Name is required",
+    "description": "Inline error under the name field."
+  },
+  "errContentRequired": {
+    "message": "Content is required",
+    "description": "Inline error under the content field."
+  },
+  "errDuplicateName": {
+    "message": "A snippet with this name exists",
+    "description": "Inline error under the name field when the name is taken."
+  },
+  "errNotFound": {
+    "message": "Snippet no longer exists",
+    "description": "Inline error when the snippet was deleted meanwhile."
+  },
+  "errTagRequired": {
+    "message": "Tag name is required",
+    "description": "Inline error in the tag manager when the new tag name is empty."
+  },
+  "btnReallyDelete": {
+    "message": "Really?",
+    "description": "Delete button label after the first click; asks for confirmation."
+  },
+  "titleAddSnippet": {
+    "message": "Add snippet",
+    "description": "Header title while adding selected page text as a snippet."
+  },
+  "selectedDiscarded": {
+    "message": "Selected text discarded",
+    "description": "Status when text selected on a page was dropped instead of added."
+  },
+  "unsavedAddSelected": {
+    "message": "Unsaved changes. Add selected text?",
+    "description": "Prompt when new text from a page arrives while the editor has unsaved changes."
+  },
+  "selectedKept": {
+    "message": "Selected text kept: save or discard to add it",
+    "description": "Status after choosing to keep editing; the selected text waits."
+  },
+  "noticeChanged": {
+    "message": "Changed on another device. Save will overwrite it.",
+    "description": "Notice in the editor when the snippet was changed by sync while being edited."
+  },
+  "noticeDeleted": {
+    "message": "Deleted on another device. Save will re-create it.",
+    "description": "Notice in the editor when the snippet was deleted by sync while being edited."
+  },
+  "tagDeleteConfirm": {
+    "message": "Delete tag \"$TAG$\" from all snippets?",
+    "description": "Confirmation in the tag manager before removing a tag from every snippet.",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tags",
+    "description": "Heading of the tag manager."
+  },
+  "tagsEmpty": {
+    "message": "No tags yet. Add tags when editing a snippet.",
+    "description": "Tag manager text when there are no tags."
+  },
+  "btnRename": {
+    "message": "Rename",
+    "description": "Tag manager button that renames a tag."
   }
 }

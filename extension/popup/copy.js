@@ -1,4 +1,5 @@
 // Copy helpers with temporary visible feedback in a label element.
+import { t as defaultT } from "../lib/i18n.js";
 const timers = new WeakMap();
 
 function flash(el, message, ms) {
@@ -16,14 +17,14 @@ function flash(el, message, ms) {
 
 // Copies `text`, shows "Copied!" (or "Copy failed") in labelEl. With closeAfter the window
 // closes shortly after a successful write (never before it finished).
-export async function copyTextWithFeedback(text, labelEl, { closeAfter = false, flashMs = 1000, closeDelayMs = 600 } = {}) {
+export async function copyTextWithFeedback(text, labelEl, { closeAfter = false, flashMs = 1000, closeDelayMs = 600, t = defaultT } = {}) {
   let ok = true;
   try {
     await navigator.clipboard.writeText(text);
   } catch {
     ok = false;
   }
-  flash(labelEl, ok ? "Copied!" : "Copy failed", flashMs);
+  flash(labelEl, ok ? t("copied") : t("copyFailed"), flashMs);
   if (ok && closeAfter) setTimeout(() => window.close(), closeDelayMs);
 }
 
@@ -36,7 +37,7 @@ export async function copyWithFeedback(store, id, labelEl, opts = {}) {
     snippet = undefined;
   }
   if (!snippet) {
-    flash(labelEl, "Copy failed", opts.flashMs ?? 1000);
+    flash(labelEl, (opts.t ?? defaultT)("copyFailed"), opts.flashMs ?? 1000);
     return;
   }
   await copyTextWithFeedback(snippet.content, labelEl, opts);
