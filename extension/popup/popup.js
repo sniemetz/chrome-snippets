@@ -158,17 +158,13 @@ function startEditing({ focus = true } = {}) {
   applyEditorUi();
   if (focus) $("content").focus();
 }
-// Back to view mode with the loaded values (Cancel / Discard of an existing snippet).
-function leaveEditing() {
-  cancelConfirm();
-  $("name").value = baseline.name;
-  $("content").value = baseline.content;
-  tags = [...baseline.tags];
-  $("tagInput").value = "";
-  for (const id of ["nameErr", "contentErr"]) $(id).hidden = true;
-  closeSuggest();
-  editing = false;
-  renderChips();
+// Back to view mode (Cancel / Discard of an existing snippet). Re-reads the snippet, so notices, the
+// deleted-elsewhere flag and values changed on another device are all current again.
+async function leaveEditing() {
+  const s = await store.get(selectedId);
+  if (s) { setEditor("edit", s); return; }
+  await reload();
+  setEditor("none", null);
 }
 function cancelEditing() {
   if (mode === "new") guardUnsaved(() => { dropQueued(); endAddMode(); setEditor("none", null); });
