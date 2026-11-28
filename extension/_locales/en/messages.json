@@ -1,0 +1,7 @@
+{
+  "extName": { "message": "ChromeSnippets", "description": "Extension name shown in Chrome and the Web Store. Keep as a product name." },
+  "extDescription": { "message": "Save text snippets with tags, search them, and paste them into any editable field.", "description": "Extension description on chrome://extensions and in the install prompt." },
+  "actionTitle": { "message": "Snippets", "description": "Tooltip of the toolbar icon." },
+  "cmdOpenSnippets": { "message": "Open Snippets", "description": "Description of the keyboard shortcut that opens the snippet list." },
+  "cmdOpenPalette": { "message": "Open paste palette", "description": "Description of the keyboard shortcut that opens the search palette on a web page." }
+}

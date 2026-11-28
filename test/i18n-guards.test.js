@@ -1,0 +1,97 @@
+// Guards for localization: keys used in code exist, locales stay in parity, placeholders match.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { LOCALES, listLocaleDirs, loadMessages } from "./helpers/i18n.js";
+
+const extRoot = new URL("../extension/", import.meta.url);
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === "_locales") continue;
+    const u = new URL(name + (statSync(new URL(name, dir)).isDirectory() ? "/" : ""), dir);
+    if (name.endsWith("/")) continue;
+    if (statSync(u).isDirectory()) walk(u, out);
+    else if (/\.(js|html|json)$/.test(name)) out.push(u);
+  }
+  return out;
+}
+
+// Static key references: t("k"), k("k"), data-i18n*="k", __MSG_k__. lib/i18n.js itself is excluded.
+const PATTERNS = [
+  /(?<![\w.])t\(\s*"([A-Za-z0-9_]+)"/g,
+  /(?<![\w.])k\(\s*"([A-Za-z0-9_]+)"/g,
+  /data-i18n(?:-placeholder|-title|-aria-label)?="([A-Za-z0-9_]+)"/g,
+  /__MSG_([A-Za-z0-9_]+)__/g,
+];
+function usedKeys() {
+  const used = new Set();
+  for (const u of walk(extRoot)) {
+    if (u.pathname.endsWith("/lib/i18n.js")) continue;
+    const text = readFileSync(u, "utf8");
+    for (const re of PATTERNS) for (const m of text.matchAll(re)) used.add(m[1]);
+  }
+  return used;
+}
+const tokens = (msg) => [...msg.message.matchAll(/\$([A-Za-z0-9_@]+)\$/g)].map((m) => m[1].toLowerCase()).sort();
+
+test("locale folders are all allowed names and en exists", () => {
+  const dirs = listLocaleDirs();
+  assert.ok(dirs.includes("en"));
+  for (const d of dirs) assert.ok(LOCALES.includes(d), `unexpected locale folder ${d}`);
+});
+
+test("manifest has default_locale en", () => {
+  assert.equal(JSON.parse(readFileSync(new URL("manifest.json", extRoot), "utf8")).default_locale, "en");
+});
+
+test("every key used in code exists in en", () => {
+  const en = loadMessages("en");
+  const missing = [...usedKeys()].filter((key) => !en[key]);
+  assert.deepEqual(missing, []);
+});
+
+test("no unused keys in en", () => {
+  const used = usedKeys();
+  const unused = Object.keys(loadMessages("en")).filter((key) => !used.has(key));
+  assert.deepEqual(unused, []);
+});
+
+test("every en message has a description and every placeholder an example", () => {
+  for (const [key, m] of Object.entries(loadMessages("en"))) {
+    assert.ok(m.message && m.description, `${key}: message and description required`);
+    for (const [n, p] of Object.entries(m.placeholders ?? {})) assert.ok(p.content && p.example, `${key}.${n}: content and example required`);
+  }
+});
+
+test("every placeholder token in en's message is defined", () => {
+  for (const [key, m] of Object.entries(loadMessages("en"))) {
+    const defined = Object.keys(m.placeholders ?? {}).map((n) => n.toLowerCase());
+    for (const tok of tokens(m)) assert.ok(defined.includes(tok), `${key}: $${tok}$ is not defined`);
+  }
+});
+
+test("locales present have exactly en's keys and placeholders", () => {
+  const en = loadMessages("en");
+  for (const lang of listLocaleDirs().filter((l) => l !== "en")) {
+    const loc = loadMessages(lang);
+    assert.deepEqual(Object.keys(loc).sort(), Object.keys(en).sort(), `${lang}: key set differs from en`);
+    for (const key of Object.keys(en)) {
+      assert.deepEqual(tokens(loc[key]), tokens(en[key]), `${lang}.${key}: placeholders differ`);
+      assert.deepEqual(Object.keys(loc[key].placeholders ?? {}).map((n) => n.toLowerCase()).sort(),
+        Object.keys(en[key].placeholders ?? {}).map((n) => n.toLowerCase()).sort(), `${lang}.${key}: placeholder names differ`);
+    }
+  }
+});
+
+test("length report (warning only)", () => {
+  const en = loadMessages("en");
+  for (const lang of listLocaleDirs().filter((l) => l !== "en")) {
+    const loc = loadMessages(lang);
+    for (const [key, m] of Object.entries(en)) {
+      if (m.message.length < 4 || !loc[key]) continue;
+      const ratio = loc[key].message.length / m.message.length;
+      if (ratio > 1.5) console.warn(`LENGTH ${lang} ${key} ${ratio.toFixed(2)}`);
+    }
+  }
+});
