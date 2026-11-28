@@ -6,9 +6,9 @@ test("no snippet open: read-only, no buttons, no tint", () => {
   assert.deepEqual(editorUi({ mode: "none", editing: false, dirty: false }),
     { readonly: true, buttons: "none", saveDisabled: true, tint: false });
 });
-test("existing snippet in view mode: read-only with Edit, no tint", () => {
+test("existing snippet in view mode: read-only with Edit, tinted (selected)", () => {
   assert.deepEqual(editorUi({ mode: "edit", editing: false, dirty: false }),
-    { readonly: true, buttons: "edit", saveDisabled: true, tint: false });
+    { readonly: true, buttons: "edit", saveDisabled: true, tint: true });
 });
 test("editing, clean: Cancel + Save, Save disabled, tinted", () => {
   assert.deepEqual(editorUi({ mode: "edit", editing: true, dirty: false }),

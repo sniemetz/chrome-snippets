@@ -66,14 +66,14 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 
 .contentbox { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
 .contenthead { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 11px; }
-.contenthead a { color: var(--accent); }
+.copypill { margin-right: auto; font-size: 11px; padding: 1px 8px; min-width: 52px; }
 .saverow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; }
 .saverow button[hidden], .promptrow[hidden] { display: none; }
 .promptrow { display: flex; align-items: center; gap: 8px; flex: 1; }
 .promptrow span { margin-right: auto; }
 #editor input[readonly], #editor textarea[readonly] { background: var(--panel); color: var(--muted); }
-.right.editing { background: var(--sel); }
-.right.editing .chip { border: 1px solid var(--border); }
+.right.tinted { background: var(--sel); }
+.right.tinted .chip { border: 1px solid var(--border); }
 .right:not(.editing) .chip button, .right:not(.editing) #tagInput { display: none; }
 .right:not(.editing) .chips { background: var(--panel); }
 .foot { display: flex; align-items: center; justify-content: space-between; }

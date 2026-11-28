@@ -4,7 +4,7 @@ Date: 2026-11-28. Size: small change. Status: awaiting approval.
 
 ## Intent
 - Stop accidental edits: an existing snippet opens read-only; editing is a deliberate act.
-- Make "this is unsaved" visible: tinted right pane while editing.
+- Make the open snippet obvious: tinted right pane whenever a snippet is selected or a new one is open (revised 2026-11-28; editing is shown by unmuted fields and Cancel/Save).
 - Keep all prompts about the snippet next to the snippet.
 
 ## Goals / non-goals
@@ -28,7 +28,8 @@ Date: 2026-11-28. Size: small change. Status: awaiting approval.
   - Large-size warning [Cancel] [Save anyway]
   - Keep editing / Cancel restores the buttons. Footer no longer shows editor prompts. The footer confirm row (`footConfirm`) is removed if nothing else uses it.
   - If a prompt is triggered while the editor is hidden (Tags/Sync panel), it needs no slot: `guardUnsaved` only fires when dirty, i.e. the editor is visible.
-- Tint: `.right` gets the `--sel` background whenever `editing` is true (new or edit); removed on Save, Cancel, Discard, and when the editor closes. Chips get a border/different shade so they stay visible on the tint.
+- Tint (revised 2026-11-28): `.right` gets the `--sel` background whenever a snippet is selected or a new one is open (view and editing); off for the empty pane and the Tags/Sync panels. Chips get a border so they stay visible on it.
+- Copy content (revised 2026-11-28): a pill button (like the list Copy button) at the left end of the Save row; Edit / Cancel + Save stay on the right. Hidden while a prompt is shown. Replaces the link above the textarea.
 - Cancel vs Discard: Cancel leaves editing, stays on the snippet. Discard abandons the edits and proceeds to the action that triggered the prompt.
 - `guardUnsaved` / `isDirty` unchanged: view mode is never dirty, so no prompt there.
 - External change (`storage.onChanged`):

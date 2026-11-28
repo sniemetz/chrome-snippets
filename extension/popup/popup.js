@@ -146,7 +146,9 @@ function applyEditorUi() {
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   $("tagInput").readOnly = ui.readonly;
-  document.querySelector(".right").classList.toggle("editing", ui.tint);
+  document.querySelector(".right").classList.toggle("tinted", ui.tint);
+  document.querySelector(".right").classList.toggle("editing", !ui.readonly);
+  $("copyBtn").hidden = promptShown;
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
   $("saveBtn").hidden = promptShown || ui.buttons !== "cancel-save";
@@ -338,10 +340,10 @@ async function showAutosaveNotice() {
     showStatus(`Saved automatically: ${autosaved}`);
   } catch { /* no notice */ }
 }
-$("copyLink").addEventListener("click", (e) => {
+$("copyBtn").addEventListener("click", (e) => {
   e.preventDefault();
   const text = $("content").value;
-  if (text) copyTextWithFeedback(text, $("copyLink"));
+  if (text) copyTextWithFeedback(text, $("copyBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 

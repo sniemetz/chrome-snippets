@@ -7,7 +7,7 @@ export function editorUi({ mode, editing, dirty, deletedExternally = false }) {
     readonly: !isEditing,
     buttons: isEditing ? "cancel-save" : "edit",
     saveDisabled: !dirty && !deletedExternally,
-    tint: isEditing,
+    tint: true, // any open snippet (selected or new) tints the pane
   };
 }
 
