@@ -109,6 +109,18 @@ Window view layout:
 - Incognito: off until the user enables it. Note in README.
 - Min Chrome: 102 (`chrome.storage.session`).
 
+## 8a. Localization (2026-11-28)
+
+Details: `docs/superpowers/specs/2026-11-28-i18n-design.md`; language status: `docs/translations.md`.
+
+- `chrome.i18n` with `extension/_locales/<lang>/messages.json`; `default_locale` is `en`. The UI follows the browser language; no in-extension picker. Locales: en, de, ja, ro, es, fr, pt_BR, fi, it, nl, hu.
+- Only German is reviewed; the rest are machine-drafted (see `docs/translations.md`).
+- `lib/` returns codes, never display text; the UI layer translates with `t(key, substitutions)` (`lib/i18n.js`). Static HTML text uses `data-i18n*` attributes. Text stored in `chrome.storage` is a code, not text.
+- No counts inside sentences: numbers are shown as `label: number` or in a separate element.
+- Context menus are rebuilt on install and browser start; the paste palette receives its strings at injection (`options.strings`).
+- `npm test` guards: keys used exist in `en`, no unused keys, strict key and placeholder parity across locales, no hard-coded English UI strings in converted files, a length report for long translated labels.
+- CSV round trip for translators: `node scripts/l10n-export.js` (writes `docs/l10n/translations.csv`) and `node scripts/l10n-import.js <file.csv>`.
+
 ## 9. Open points for the plan
 
 - ~~Storage shape~~: decided, plain array.
