@@ -4,6 +4,7 @@ import { freeName } from "../lib/name-clash.js";
 import { formsEqual } from "../lib/dirty.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
+import { editorUi, escapeAction } from "../lib/editor-ui.js";
 import { viewFromSearch } from "../lib/view.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback } from "./copy.js";
@@ -26,6 +27,8 @@ let tags = [];
 let baseline = { name: "", content: "", tags: [] };
 let loadedMeta = null; // { modified, created } of the snippet as the editor loaded it
 let deletedExternally = false;
+let editing = false; // existing snippets open read-only; "new" is always editing
+let promptShown = false; // an in-pane prompt replaces the editor buttons
 let selfWriting = false; // true while this page writes, so its own storage events are not "other device" changes
 let debounce;
 
@@ -40,15 +43,19 @@ function showStatus(text, isError = false) {
   statusTimer = setTimeout(() => (el.hidden = true), 4000);
 }
 function cancelConfirm() {
-  $("footConfirm").hidden = true;
+  promptShown = false;
+  $("promptRow").hidden = true;
+  applyEditorUi();
 }
 function askConfirm(text, noLabel, yesLabel, onYes, onNo) {
   $("confirmYes").classList.toggle("cancel", yesLabel === "Discard"); // Discard stays plain
   $("confirmText").textContent = text;
   $("confirmNo").textContent = noLabel;
   $("confirmYes").textContent = yesLabel;
-  $("footConfirm").hidden = false;
-  const done = () => { $("footConfirm").hidden = true; };
+  promptShown = true;
+  applyEditorUi();
+  $("promptRow").hidden = false;
+  const done = () => cancelConfirm();
   $("confirmNo").onclick = () => { done(); onNo?.(); };
   $("confirmYes").onclick = () => { done(); onYes(); };
 }
@@ -134,15 +141,47 @@ function readForm() {
 function isDirty() {
   return mode !== "none" && !formsEqual(readForm(), baseline);
 }
-function updateSaveState() {
-  $("saveBtn").disabled = !isDirty() && !deletedExternally;
+function applyEditorUi() {
+  const ui = editorUi({ mode, editing, dirty: isDirty(), deletedExternally });
+  $("name").readOnly = ui.readonly;
+  $("content").readOnly = ui.readonly;
+  $("tagInput").readOnly = ui.readonly;
+  document.querySelector(".right").classList.toggle("editing", ui.tint);
+  $("editBtn").hidden = promptShown || ui.buttons !== "edit";
+  $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
+  $("saveBtn").hidden = promptShown || ui.buttons !== "cancel-save";
+  $("saveBtn").disabled = ui.saveDisabled;
+}
+const updateSaveState = applyEditorUi;
+function startEditing({ focus = true } = {}) {
+  editing = true;
+  applyEditorUi();
+  if (focus) $("content").focus();
+}
+// Back to view mode with the loaded values (Cancel / Discard of an existing snippet).
+function leaveEditing() {
+  cancelConfirm();
+  $("name").value = baseline.name;
+  $("content").value = baseline.content;
+  tags = [...baseline.tags];
+  $("tagInput").value = "";
+  for (const id of ["nameErr", "contentErr"]) $(id).hidden = true;
+  closeSuggest();
+  editing = false;
+  renderChips();
+}
+function cancelEditing() {
+  if (mode === "new") guardUnsaved(() => { dropQueued(); endAddMode(); setEditor("none", null); });
+  else if (mode === "edit" && editing) guardUnsaved(leaveEditing);
 }
 function showNotice(text) {
   $("editorNotice").textContent = text;
   $("editorNotice").hidden = false;
 }
-function setEditor(m, snippet, { content = "" } = {}) {
-  cancelConfirm();
+function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {}) {
+  promptShown = false;
+  $("promptRow").hidden = true;
+  editing = ed;
   setDeleteArmed(false);
   $("tagsPanel").hidden = true;
   $("syncPanel").hidden = true;
@@ -162,7 +201,6 @@ function setEditor(m, snippet, { content = "" } = {}) {
   for (const id of ["nameErr", "contentErr"]) $(id).hidden = true;
   baseline = { name: $("name").value, content: $("content").value, tags: [...tags] };
   if (m === "new" && content) baseline = { name: "", content: "", tags: [] }; // prefilled content counts as unsaved
-  $("saveBtn").classList.add("primary");
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
   markSelected();
@@ -312,6 +350,8 @@ $("copyLink").addEventListener("click", (e) => {
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 
 $("saveBtn").onclick = () => doSave(false);
+$("editBtn").onclick = () => startEditing();
+$("cancelBtn").onclick = () => cancelEditing();
 
 // Re-creates a snippet that another device deleted (same id and created), after the usual checks.
 async function recreate(f) {
@@ -386,7 +426,12 @@ $("deleteBtn").onclick = async () => {
   setEditor("none", null);
 };
 document.addEventListener("click", (e) => { if (deleteArmed && e.target !== $("deleteBtn") && e.target !== $("newBtn")) setDeleteArmed(false); }, true);
-document.addEventListener("keydown", (e) => { if (deleteArmed && e.key === "Escape") setDeleteArmed(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const act = escapeAction({ deleteArmed, promptShown, editing: editing || mode === "new" });
+  if (act === "disarm-delete") setDeleteArmed(false);
+  else if (act === "cancel-edit") cancelEditing();
+});
 $("editor").addEventListener("input", () => setDeleteArmed(false));
 // ---------- "Add as snippet" ----------
 function endAddMode() {
@@ -437,14 +482,14 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   const kind = classifyExternalChange(loadedMeta, current, isDirty());
   if (kind === "refresh") {
     const s = await store.get(selectedId);
-    if (s) setEditor("edit", s);
+    if (s) setEditor("edit", s, { editing });
   } else if (kind === "notice-changed") {
     loadedMeta = { ...loadedMeta, modified: current.modified };
     showNotice("Changed on another device. Save will overwrite it.");
   } else if (kind === "notice-deleted") {
     deletedExternally = true;
     showNotice("Deleted on another device. Save will re-create it.");
-    updateSaveState();
+    startEditing({ focus: false }); // Save (re-create) must be reachable
   }
 });
 let tagsPanel = null;

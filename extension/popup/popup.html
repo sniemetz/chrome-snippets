@@ -42,17 +42,21 @@
       </div>
       <div id="contentErr" class="err" hidden></div>
       <div id="editorNotice" class="notice" role="status" hidden></div>
-      <div class="saverow"><button id="saveBtn" type="button" disabled>Save</button></div>
+      <div class="saverow">
+        <button id="editBtn" type="button">Edit</button>
+        <button id="cancelBtn" class="cancel" type="button" hidden>Cancel</button>
+        <button id="saveBtn" type="button" disabled hidden>Save</button>
+        <div id="promptRow" class="promptrow" hidden>
+          <span id="confirmText"></span>
+          <button id="confirmNo" class="cancel" type="button"></button>
+          <button id="confirmYes" type="button"></button>
+        </div>
+      </div>
     </form>
   </section>
 </main>
 <footer class="foot">
   <div class="row"><div id="dataMount"></div><button id="tagsBtn" type="button">Tags</button><button id="syncBtn" type="button">Sync</button><button id="openMgrBtn" type="button">Open manager</button></div>
-  <div id="footConfirm" class="row confirm" hidden>
-    <span id="confirmText"></span>
-    <button id="confirmNo" class="cancel" type="button"></button>
-    <button id="confirmYes" type="button"></button>
-  </div>
 </footer>
 <script type="module" src="popup.js"></script>
 </body>

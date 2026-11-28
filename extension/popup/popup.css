@@ -58,7 +58,6 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 .err { color: var(--err); font-size: 11px; }
 .foot { flex: none; height: 40px; padding: 6px 10px; }
 .row { display: flex; gap: 8px; align-items: center; height: 100%; }
-.row.confirm span { margin-right: auto; }
 .row[hidden] { display: none; }
 .menu { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; white-space: nowrap; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; flex-direction: column; z-index: 10; }
 .menu button { border: 0; border-radius: 0; text-align: left; }
@@ -68,9 +67,16 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 .contentbox { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
 .contenthead { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 11px; }
 .contenthead a { color: var(--accent); }
-.saverow { display: flex; justify-content: flex-end; flex: none; }
+.saverow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; }
+.saverow button[hidden], .promptrow[hidden] { display: none; }
+.promptrow { display: flex; align-items: center; gap: 8px; flex: 1; }
+.promptrow span { margin-right: auto; }
+#editor input[readonly], #editor textarea[readonly] { background: var(--panel); color: var(--muted); }
+.right.editing { background: var(--sel); }
+.right.editing .chip { border: 1px solid var(--border); }
+.right:not(.editing) .chip button, .right:not(.editing) #tagInput { display: none; }
+.right:not(.editing) .chips { background: var(--panel); }
 .foot { display: flex; align-items: center; justify-content: space-between; }
-.row.confirm { margin-left: auto; }
 
 /* Toolbar popup (no ?view=window): same list + editor, but no Data/Tags/Close; "Open manager" instead. */
 body[data-view="toolbar"] #closeBtn,
