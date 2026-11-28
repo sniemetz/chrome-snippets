@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Salve trechos de texto com tags, pesquise-os e cole-os em qualquer campo editável."
+  },
+  "actionTitle": {
+    "message": "Trechos"
+  },
+  "cmdOpenSnippets": {
+    "message": "Abrir trechos"
+  },
+  "cmdOpenPalette": {
+    "message": "Abrir paleta de colagem"
+  },
+  "appTitle": {
+    "message": "Trechos"
+  },
+  "searchPlaceholder": {
+    "message": "Pesquisar"
+  },
+  "tagFilterLabel": {
+    "message": "Filtrar por tag"
+  },
+  "tagFilterAll": {
+    "message": "Todas as tags"
+  },
+  "btnClose": {
+    "message": "Fechar"
+  },
+  "btnNew": {
+    "message": "Novo"
+  },
+  "btnDelete": {
+    "message": "Excluir"
+  },
+  "selectPrompt": {
+    "message": "Selecione um trecho ou clique em Novo"
+  },
+  "labelName": {
+    "message": "Nome"
+  },
+  "labelTags": {
+    "message": "Tags"
+  },
+  "tagInputPlaceholder": {
+    "message": "Adicione uma tag e pressione Enter"
+  },
+  "labelContent": {
+    "message": "Conteúdo"
+  },
+  "btnCopyContent": {
+    "message": "Copiar conteúdo"
+  },
+  "copyContentTip": {
+    "message": "Copiar o conteúdo para a área de transferência"
+  },
+  "btnEdit": {
+    "message": "Editar"
+  },
+  "btnCancel": {
+    "message": "Cancelar"
+  },
+  "btnSave": {
+    "message": "Salvar"
+  },
+  "btnTags": {
+    "message": "Tags"
+  },
+  "btnSync": {
+    "message": "Sincronizar"
+  },
+  "btnOpenManager": {
+    "message": "Abrir gerenciador"
+  },
+  "syncSigninNeeded": {
+    "message": "Entre novamente no Dropbox"
+  },
+  "btnSignIn": {
+    "message": "Entrar"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "conectado"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Desvincular o Dropbox? Os trechos e os arquivos do Dropbox permanecem como estão. Trechos excluídos de um dos lados desde a última sincronização voltam se você vincular novamente."
+  },
+  "syncFailed": {
+    "message": "Falha na sincronização"
+  },
+  "syncWaitingDecision": {
+    "message": "Sincronização parada: aguardando sua decisão"
+  },
+  "syncNever": {
+    "message": "Ainda não sincronizado"
+  },
+  "syncLastTime": {
+    "message": "Última sincronização: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Trechos: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Arquivos que não puderam ser sincronizados (nova tentativa em breve): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Adicionados do Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Enviados ao Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Renomeados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Trechos em conflito: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Estes trechos foram excluídos de um lado ou editados nos dois. Escolha qual lado vence. O restante é mesclado."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Sincronizar agora"
+  },
+  "btnSyncing": {
+    "message": "Sincronizando..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Cole primeiro o código do Dropbox."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Falha ao entrar no Dropbox: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "Não foi possível iniciar o login no Dropbox"
+  },
+  "syncSigninFailed": {
+    "message": "Falha ao entrar no Dropbox"
+  },
+  "syncCodePlaceholder": {
+    "message": "Cole o código do Dropbox"
+  },
+  "syncCodeLabel": {
+    "message": "Código do Dropbox"
+  },
+  "btnConnect": {
+    "message": "Conectar"
+  },
+  "syncStopped": {
+    "message": "A sincronização está parada até você decidir."
+  },
+  "btnDecide": {
+    "message": "Decidir..."
+  },
+  "btnDropboxWins": {
+    "message": "O Dropbox vence"
+  },
+  "btnDeviceWins": {
+    "message": "Este dispositivo vence"
+  },
+  "syncTitle": {
+    "message": "Sincronização"
+  },
+  "syncIntro": {
+    "message": "Sincronize seus trechos entre dispositivos com o Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Permita o acesso na página do Dropbox, copie o código exibido e cole aqui."
+  },
+  "btnSignInDropbox": {
+    "message": "Entrar no Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Primeira sincronização"
+  },
+  "syncCheckEvery": {
+    "message": "Verificar a cada:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Verificar a cada"
+  },
+  "btnUnlink": {
+    "message": "Desvincular"
+  },
+  "importBadJson": {
+    "message": "O arquivo não é um JSON válido"
+  },
+  "importBadVersion": {
+    "message": "Versão de arquivo não suportada"
+  },
+  "importNoList": {
+    "message": "O arquivo não contém uma lista de trechos"
+  },
+  "importEntryNotObject": {
+    "message": "Entrada $NUMBER$: não é um objeto",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Entrada $NUMBER$: nome ausente",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Entrada $NUMBER$: conteúdo ausente",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Entrada $NUMBER$: as tags devem ser uma lista de textos",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Dados"
+  },
+  "menuExport": {
+    "message": "Exportar"
+  },
+  "menuImport": {
+    "message": "Importar"
+  },
+  "menuRestore": {
+    "message": "Restaurar"
+  },
+  "exportDone": {
+    "message": "Trechos exportados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Importação concluída. Adicionados: $ADDED$, ignorados (o nome já existe): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Substituir todos os trechos pelo conteúdo deste arquivo? Trechos agora: $CURRENT$, no arquivo: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Substituir"
+  },
+  "restoreDone": {
+    "message": "Trechos restaurados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copiado!"
+  },
+  "copyFailed": {
+    "message": "Falha ao copiar"
+  },
+  "btnCopyRow": {
+    "message": "Copiar"
+  },
+  "removeTagLabel": {
+    "message": "Remover a tag $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Alterações não salvas."
+  },
+  "btnKeepEditing": {
+    "message": "Continuar editando"
+  },
+  "btnDiscard": {
+    "message": "Descartar"
+  },
+  "btnSaveAnyway": {
+    "message": "Salvar mesmo assim"
+  },
+  "largeWarning": {
+    "message": "Este trecho é grande. Trechos grandes deixam a pesquisa, a sincronização e a colagem mais lentas. Tamanho: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Salvo automaticamente: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "saveFailed": {
+    "message": "Falha ao salvar: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "O nome é obrigatório"
+  },
+  "errContentRequired": {
+    "message": "O conteúdo é obrigatório"
+  },
+  "errDuplicateName": {
+    "message": "Já existe um trecho com este nome"
+  },
+  "errNotFound": {
+    "message": "O trecho não existe mais"
+  },
+  "errTagRequired": {
+    "message": "O nome da tag é obrigatório"
+  },
+  "btnReallyDelete": {
+    "message": "Tem certeza?"
+  },
+  "titleAddSnippet": {
+    "message": "Adicionar trecho"
+  },
+  "selectedDiscarded": {
+    "message": "Texto selecionado descartado"
+  },
+  "unsavedAddSelected": {
+    "message": "Alterações não salvas. Adicionar o texto selecionado?"
+  },
+  "selectedKept": {
+    "message": "Texto selecionado mantido: salve ou descarte para adicioná-lo"
+  },
+  "noticeChanged": {
+    "message": "Alterado em outro dispositivo. Salvar vai sobrescrevê-lo."
+  },
+  "noticeDeleted": {
+    "message": "Excluído em outro dispositivo. Salvar vai recriá-lo."
+  },
+  "tagDeleteConfirm": {
+    "message": "Excluir a tag “$TAG$” de todos os trechos?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tags"
+  },
+  "tagsEmpty": {
+    "message": "Ainda não há tags. Adicione tags ao editar um trecho."
+  },
+  "btnRename": {
+    "message": "Renomear"
+  },
+  "menuPaste": {
+    "message": "Colar trecho"
+  },
+  "menuAllowSite": {
+    "message": "Permitir o Snippets neste site"
+  },
+  "menuAddSnippet": {
+    "message": "Adicionar como trecho"
+  },
+  "menuOpenSnippets": {
+    "message": "Abrir trechos"
+  },
+  "paletteSearch": {
+    "message": "Pesquisar trechos"
+  },
+  "paletteNoMatches": {
+    "message": "Nenhum resultado"
+  },
+  "paletteNoSnippets": {
+    "message": "Ainda não há trechos"
+  },
+  "paletteCopied": {
+    "message": "Copiado. Pressione Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Trecho não encontrado"
+  },
+  "paletteUnavailable": {
+    "message": "Trecho indisponível"
+  },
+  "badgeCannotAllow": {
+    "message": "Não é possível permitir o Snippets nesta página"
+  },
+  "badgeAllowed": {
+    "message": "Snippets permitido em $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Permissão não concedida"
+  },
+  "badgePermissionFailed": {
+    "message": "Falha na solicitação de permissão"
+  }
+}

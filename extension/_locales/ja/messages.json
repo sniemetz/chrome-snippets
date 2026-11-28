@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "テキストスニペットをタグ付きで保存し、検索して、編集可能な任意のフィールドに貼り付けられます。"
+  },
+  "actionTitle": {
+    "message": "スニペット"
+  },
+  "cmdOpenSnippets": {
+    "message": "スニペットを開く"
+  },
+  "cmdOpenPalette": {
+    "message": "貼り付けパレットを開く"
+  },
+  "appTitle": {
+    "message": "スニペット"
+  },
+  "searchPlaceholder": {
+    "message": "検索"
+  },
+  "tagFilterLabel": {
+    "message": "タグで絞り込み"
+  },
+  "tagFilterAll": {
+    "message": "すべてのタグ"
+  },
+  "btnClose": {
+    "message": "閉じる"
+  },
+  "btnNew": {
+    "message": "新規"
+  },
+  "btnDelete": {
+    "message": "削除"
+  },
+  "selectPrompt": {
+    "message": "スニペットを選択するか、「新規」をクリックしてください"
+  },
+  "labelName": {
+    "message": "名前"
+  },
+  "labelTags": {
+    "message": "タグ"
+  },
+  "tagInputPlaceholder": {
+    "message": "タグを追加（Enterキーで確定）"
+  },
+  "labelContent": {
+    "message": "内容"
+  },
+  "btnCopyContent": {
+    "message": "内容をコピー"
+  },
+  "copyContentTip": {
+    "message": "内容をクリップボードにコピー"
+  },
+  "btnEdit": {
+    "message": "編集"
+  },
+  "btnCancel": {
+    "message": "キャンセル"
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnTags": {
+    "message": "タグ"
+  },
+  "btnSync": {
+    "message": "同期"
+  },
+  "btnOpenManager": {
+    "message": "管理画面を開く"
+  },
+  "syncSigninNeeded": {
+    "message": "Dropboxに再度サインインしてください"
+  },
+  "btnSignIn": {
+    "message": "サインイン"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "接続済み"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Dropboxとの連携を解除しますか？ スニペットとDropboxのファイルはそのまま残ります。前回の同期以降にどちらか一方で削除されたスニペットは、再度連携すると元に戻ります。"
+  },
+  "syncFailed": {
+    "message": "同期に失敗しました"
+  },
+  "syncWaitingDecision": {
+    "message": "同期を停止中：選択をお待ちしています"
+  },
+  "syncNever": {
+    "message": "まだ同期していません"
+  },
+  "syncLastTime": {
+    "message": "最終同期: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "スニペット: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "同期できなかったファイル（再試行します）: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Dropboxから追加: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Dropboxへアップロード: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "名前を変更: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "競合しているスニペット: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "これらのスニペットは、一方で削除されたか、両方で編集されました。どちらを優先するか選んでください。それ以外は統合されます。"
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$分",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$時間",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "今すぐ同期"
+  },
+  "btnSyncing": {
+    "message": "同期中..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "先にDropboxのコードを貼り付けてください。"
+  },
+  "syncSigninFailedDetail": {
+    "message": "Dropboxへのサインインに失敗しました: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "Dropboxのサインインを開始できませんでした"
+  },
+  "syncSigninFailed": {
+    "message": "Dropboxへのサインインに失敗しました"
+  },
+  "syncCodePlaceholder": {
+    "message": "Dropboxのコードを貼り付け"
+  },
+  "syncCodeLabel": {
+    "message": "Dropboxのコード"
+  },
+  "btnConnect": {
+    "message": "接続"
+  },
+  "syncStopped": {
+    "message": "選択するまで同期は停止しています。"
+  },
+  "btnDecide": {
+    "message": "選択する..."
+  },
+  "btnDropboxWins": {
+    "message": "Dropboxを優先"
+  },
+  "btnDeviceWins": {
+    "message": "このデバイスを優先"
+  },
+  "syncTitle": {
+    "message": "同期"
+  },
+  "syncIntro": {
+    "message": "Dropboxを使って、デバイス間でスニペットを同期します。"
+  },
+  "syncCodeHelp": {
+    "message": "Dropboxのページでアクセスを許可し、表示されたコードをコピーして、ここに貼り付けてください。"
+  },
+  "btnSignInDropbox": {
+    "message": "Dropboxにサインイン..."
+  },
+  "syncFirstTitle": {
+    "message": "初回の同期"
+  },
+  "syncCheckEvery": {
+    "message": "確認間隔:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "確認間隔"
+  },
+  "btnUnlink": {
+    "message": "連携を解除"
+  },
+  "importBadJson": {
+    "message": "ファイルが有効なJSONではありません"
+  },
+  "importBadVersion": {
+    "message": "サポートされていないファイルバージョンです"
+  },
+  "importNoList": {
+    "message": "ファイルにスニペットの一覧がありません"
+  },
+  "importEntryNotObject": {
+    "message": "$NUMBER$件目: オブジェクトではありません",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "$NUMBER$件目: 名前がありません",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "$NUMBER$件目: 内容がありません",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "$NUMBER$件目: タグはテキストのリストである必要があります",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "データ"
+  },
+  "menuExport": {
+    "message": "エクスポート"
+  },
+  "menuImport": {
+    "message": "インポート"
+  },
+  "menuRestore": {
+    "message": "復元"
+  },
+  "exportDone": {
+    "message": "エクスポートしたスニペット: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "インポート完了。追加: $ADDED$、スキップ（同名あり）: $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "すべてのスニペットをこのファイルの内容に置き換えますか？ 現在のスニペット: $CURRENT$、ファイル内: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "置き換える"
+  },
+  "restoreDone": {
+    "message": "復元したスニペット: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "copyFailed": {
+    "message": "コピーに失敗しました"
+  },
+  "btnCopyRow": {
+    "message": "コピー"
+  },
+  "removeTagLabel": {
+    "message": "タグ「$TAG$」を削除",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "保存されていない変更があります。"
+  },
+  "btnKeepEditing": {
+    "message": "編集を続ける"
+  },
+  "btnDiscard": {
+    "message": "破棄"
+  },
+  "btnSaveAnyway": {
+    "message": "そのまま保存"
+  },
+  "largeWarning": {
+    "message": "このスニペットは大きいため、検索・同期・貼り付けが遅くなる可能性があります。サイズ: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "自動保存しました: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "saveFailed": {
+    "message": "保存に失敗しました: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "名前は必須です"
+  },
+  "errContentRequired": {
+    "message": "内容は必須です"
+  },
+  "errDuplicateName": {
+    "message": "この名前のスニペットは既にあります"
+  },
+  "errNotFound": {
+    "message": "スニペットは存在しません"
+  },
+  "errTagRequired": {
+    "message": "タグ名は必須です"
+  },
+  "btnReallyDelete": {
+    "message": "本当に削除？"
+  },
+  "titleAddSnippet": {
+    "message": "スニペットを追加"
+  },
+  "selectedDiscarded": {
+    "message": "選択したテキストを破棄しました"
+  },
+  "unsavedAddSelected": {
+    "message": "保存されていない変更があります。選択したテキストを追加しますか？"
+  },
+  "selectedKept": {
+    "message": "選択したテキストは保持されています：保存または破棄すると追加できます"
+  },
+  "noticeChanged": {
+    "message": "別のデバイスで変更されました。保存すると上書きされます。"
+  },
+  "noticeDeleted": {
+    "message": "別のデバイスで削除されました。保存すると再作成されます。"
+  },
+  "tagDeleteConfirm": {
+    "message": "タグ「$TAG$」をすべてのスニペットから削除しますか？",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "タグ"
+  },
+  "tagsEmpty": {
+    "message": "タグはまだありません。スニペットの編集時にタグを追加してください。"
+  },
+  "btnRename": {
+    "message": "名前を変更"
+  },
+  "menuPaste": {
+    "message": "スニペットを貼り付け"
+  },
+  "menuAllowSite": {
+    "message": "このサイトでスニペットを許可"
+  },
+  "menuAddSnippet": {
+    "message": "スニペットとして追加"
+  },
+  "menuOpenSnippets": {
+    "message": "スニペットを開く"
+  },
+  "paletteSearch": {
+    "message": "スニペットを検索"
+  },
+  "paletteNoMatches": {
+    "message": "一致なし"
+  },
+  "paletteNoSnippets": {
+    "message": "スニペットはまだありません"
+  },
+  "paletteCopied": {
+    "message": "コピーしました。Ctrl+Vを押してください"
+  },
+  "paletteNotFound": {
+    "message": "スニペットが見つかりません"
+  },
+  "paletteUnavailable": {
+    "message": "スニペットを利用できません"
+  },
+  "badgeCannotAllow": {
+    "message": "このページではスニペットを許可できません"
+  },
+  "badgeAllowed": {
+    "message": "$SITE$でスニペットを許可しました",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "権限が許可されませんでした"
+  },
+  "badgePermissionFailed": {
+    "message": "権限のリクエストに失敗しました"
+  }
+}

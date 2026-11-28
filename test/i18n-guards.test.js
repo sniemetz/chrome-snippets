@@ -89,9 +89,10 @@ test("length report (warning only)", () => {
   for (const lang of listLocaleDirs().filter((l) => l !== "en")) {
     const loc = loadMessages(lang);
     for (const [key, m] of Object.entries(en)) {
-      if (m.message.length < 4 || !loc[key]) continue;
+      // Only short UI labels matter for overflow: long sentences wrap.
+      if (m.message.length < 4 || m.message.length > 40 || !loc[key]) continue;
       const ratio = loc[key].message.length / m.message.length;
-      if (ratio > 1.5) console.warn(`LENGTH ${lang} ${key} ${ratio.toFixed(2)}`);
+      if (ratio > 1.5 && loc[key].message.length >= 16) console.warn(`LENGTH ${lang} ${key} ${loc[key].message.length}/${m.message.length} ${loc[key].message}`);
     }
   }
 });
@@ -121,4 +122,9 @@ test("converted files contain no hard-coded English UI strings", () => {
     });
   }
   assert.deepEqual(offenders, []);
+});
+
+test("all 11 locales are present in _locales/", () => {
+  const missing = LOCALES.filter((l) => !listLocaleDirs().includes(l));
+  assert.deepEqual(missing, []);
 });

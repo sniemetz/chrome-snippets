@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Textbausteine mit Tags speichern, durchsuchen und in jedes bearbeitbare Feld einfügen."
+  },
+  "actionTitle": {
+    "message": "Snippets"
+  },
+  "cmdOpenSnippets": {
+    "message": "Snippets öffnen"
+  },
+  "cmdOpenPalette": {
+    "message": "Einfüge-Palette öffnen"
+  },
+  "appTitle": {
+    "message": "Snippets"
+  },
+  "searchPlaceholder": {
+    "message": "Suchen"
+  },
+  "tagFilterLabel": {
+    "message": "Nach Tag filtern"
+  },
+  "tagFilterAll": {
+    "message": "Alle Tags"
+  },
+  "btnClose": {
+    "message": "Schließen"
+  },
+  "btnNew": {
+    "message": "Neu"
+  },
+  "btnDelete": {
+    "message": "Löschen"
+  },
+  "selectPrompt": {
+    "message": "Snippet auswählen oder auf Neu klicken"
+  },
+  "labelName": {
+    "message": "Name"
+  },
+  "labelTags": {
+    "message": "Tags"
+  },
+  "tagInputPlaceholder": {
+    "message": "Tag hinzufügen, Eingabe drücken"
+  },
+  "labelContent": {
+    "message": "Inhalt"
+  },
+  "btnCopyContent": {
+    "message": "Inhalt kopieren"
+  },
+  "copyContentTip": {
+    "message": "Inhalt in die Zwischenablage kopieren"
+  },
+  "btnEdit": {
+    "message": "Bearbeiten"
+  },
+  "btnCancel": {
+    "message": "Abbrechen"
+  },
+  "btnSave": {
+    "message": "Speichern"
+  },
+  "btnTags": {
+    "message": "Tags"
+  },
+  "btnSync": {
+    "message": "Sync"
+  },
+  "btnOpenManager": {
+    "message": "Verwaltung öffnen"
+  },
+  "syncSigninNeeded": {
+    "message": "Bei Dropbox erneut anmelden"
+  },
+  "btnSignIn": {
+    "message": "Anmelden"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "verbunden"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Dropbox trennen? Snippets und Dropbox-Dateien bleiben unverändert. Snippets, die seit der letzten Synchronisierung auf einer Seite gelöscht wurden, kommen zurück, wenn du erneut verbindest."
+  },
+  "syncFailed": {
+    "message": "Synchronisierung fehlgeschlagen"
+  },
+  "syncWaitingDecision": {
+    "message": "Synchronisierung angehalten: wartet auf deine Entscheidung"
+  },
+  "syncNever": {
+    "message": "Noch nicht synchronisiert"
+  },
+  "syncLastTime": {
+    "message": "Zuletzt synchronisiert: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Dateien, die nicht synchronisiert werden konnten (neuer Versuch folgt): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Aus Dropbox hinzugefügt: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Zu Dropbox hochgeladen: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Umbenannt: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Snippets mit Konflikt: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Diese Snippets wurden auf einer Seite gelöscht oder auf beiden Seiten bearbeitet. Wähle, welche Seite gewinnt. Alles andere wird zusammengeführt."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ Min.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ Std.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Jetzt synchronisieren"
+  },
+  "btnSyncing": {
+    "message": "Synchronisiere..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Füge zuerst den Code von Dropbox ein."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Dropbox-Anmeldung fehlgeschlagen: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "Die Dropbox-Anmeldung konnte nicht gestartet werden"
+  },
+  "syncSigninFailed": {
+    "message": "Dropbox-Anmeldung fehlgeschlagen"
+  },
+  "syncCodePlaceholder": {
+    "message": "Code von Dropbox einfügen"
+  },
+  "syncCodeLabel": {
+    "message": "Dropbox-Code"
+  },
+  "btnConnect": {
+    "message": "Verbinden"
+  },
+  "syncStopped": {
+    "message": "Die Synchronisierung ist angehalten, bis du entscheidest."
+  },
+  "btnDecide": {
+    "message": "Entscheiden..."
+  },
+  "btnDropboxWins": {
+    "message": "Dropbox gewinnt"
+  },
+  "btnDeviceWins": {
+    "message": "Dieses Gerät gewinnt"
+  },
+  "syncTitle": {
+    "message": "Sync"
+  },
+  "syncIntro": {
+    "message": "Synchronisiere deine Snippets mit Dropbox zwischen deinen Geräten."
+  },
+  "syncCodeHelp": {
+    "message": "Erlaube den Zugriff auf der Dropbox-Seite, kopiere den angezeigten Code und füge ihn hier ein."
+  },
+  "btnSignInDropbox": {
+    "message": "Bei Dropbox anmelden..."
+  },
+  "syncFirstTitle": {
+    "message": "Erste Synchronisierung"
+  },
+  "syncCheckEvery": {
+    "message": "Prüfen alle:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Prüfen alle"
+  },
+  "btnUnlink": {
+    "message": "Trennen"
+  },
+  "importBadJson": {
+    "message": "Die Datei ist kein gültiges JSON"
+  },
+  "importBadVersion": {
+    "message": "Nicht unterstützte Dateiversion"
+  },
+  "importNoList": {
+    "message": "Die Datei enthält keine Snippet-Liste"
+  },
+  "importEntryNotObject": {
+    "message": "Eintrag $NUMBER$: kein Objekt",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Eintrag $NUMBER$: Name fehlt",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Eintrag $NUMBER$: Inhalt fehlt",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Eintrag $NUMBER$: Tags müssen eine Textliste sein",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Daten"
+  },
+  "menuExport": {
+    "message": "Exportieren"
+  },
+  "menuImport": {
+    "message": "Importieren"
+  },
+  "menuRestore": {
+    "message": "Wiederherstellen"
+  },
+  "exportDone": {
+    "message": "Exportierte Snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Import beendet. Hinzugefügt: $ADDED$, übersprungen (Name existiert): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Alle Snippets durch den Inhalt dieser Datei ersetzen? Snippets jetzt: $CURRENT$, in der Datei: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Ersetzen"
+  },
+  "restoreDone": {
+    "message": "Wiederhergestellte Snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Kopiert!"
+  },
+  "copyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "btnCopyRow": {
+    "message": "Kopieren"
+  },
+  "removeTagLabel": {
+    "message": "Tag $TAG$ entfernen",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Ungespeicherte Änderungen."
+  },
+  "btnKeepEditing": {
+    "message": "Weiter bearbeiten"
+  },
+  "btnDiscard": {
+    "message": "Verwerfen"
+  },
+  "btnSaveAnyway": {
+    "message": "Trotzdem speichern"
+  },
+  "largeWarning": {
+    "message": "Dieses Snippet ist groß. Große Snippets verlangsamen Suche, Synchronisierung und Einfügen. Größe: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Automatisch gespeichert: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "saveFailed": {
+    "message": "Speichern fehlgeschlagen: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Name ist erforderlich"
+  },
+  "errContentRequired": {
+    "message": "Inhalt ist erforderlich"
+  },
+  "errDuplicateName": {
+    "message": "Ein Snippet mit diesem Namen existiert bereits"
+  },
+  "errNotFound": {
+    "message": "Das Snippet existiert nicht mehr"
+  },
+  "errTagRequired": {
+    "message": "Tag-Name ist erforderlich"
+  },
+  "btnReallyDelete": {
+    "message": "Wirklich?"
+  },
+  "titleAddSnippet": {
+    "message": "Snippet hinzufügen"
+  },
+  "selectedDiscarded": {
+    "message": "Markierter Text verworfen"
+  },
+  "unsavedAddSelected": {
+    "message": "Ungespeicherte Änderungen. Markierten Text hinzufügen?"
+  },
+  "selectedKept": {
+    "message": "Markierter Text bleibt erhalten: speichern oder verwerfen, um ihn hinzuzufügen"
+  },
+  "noticeChanged": {
+    "message": "Auf einem anderen Gerät geändert. Speichern überschreibt die Änderung."
+  },
+  "noticeDeleted": {
+    "message": "Auf einem anderen Gerät gelöscht. Speichern erstellt es neu."
+  },
+  "tagDeleteConfirm": {
+    "message": "Tag „$TAG$“ aus allen Snippets entfernen?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tags"
+  },
+  "tagsEmpty": {
+    "message": "Noch keine Tags. Füge Tags beim Bearbeiten eines Snippets hinzu."
+  },
+  "btnRename": {
+    "message": "Umbenennen"
+  },
+  "menuPaste": {
+    "message": "Snippet einfügen"
+  },
+  "menuAllowSite": {
+    "message": "Snippets auf dieser Website erlauben"
+  },
+  "menuAddSnippet": {
+    "message": "Als Snippet hinzufügen"
+  },
+  "menuOpenSnippets": {
+    "message": "Snippets öffnen"
+  },
+  "paletteSearch": {
+    "message": "Snippets suchen"
+  },
+  "paletteNoMatches": {
+    "message": "Keine Treffer"
+  },
+  "paletteNoSnippets": {
+    "message": "Noch keine Snippets"
+  },
+  "paletteCopied": {
+    "message": "Kopiert. Strg+V drücken"
+  },
+  "paletteNotFound": {
+    "message": "Snippet nicht gefunden"
+  },
+  "paletteUnavailable": {
+    "message": "Snippet nicht verfügbar"
+  },
+  "badgeCannotAllow": {
+    "message": "Snippets können auf dieser Seite nicht erlaubt werden"
+  },
+  "badgeAllowed": {
+    "message": "Snippets erlaubt auf $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Berechtigung nicht erteilt"
+  },
+  "badgePermissionFailed": {
+    "message": "Berechtigungsanfrage fehlgeschlagen"
+  }
+}

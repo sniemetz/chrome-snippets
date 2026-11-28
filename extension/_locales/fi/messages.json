@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Tallenna tekstinpätkiä tunnisteilla, hae niitä ja liitä ne mihin tahansa muokattavaan kenttään."
+  },
+  "actionTitle": {
+    "message": "Pätkät"
+  },
+  "cmdOpenSnippets": {
+    "message": "Avaa pätkät"
+  },
+  "cmdOpenPalette": {
+    "message": "Avaa liittopaletti"
+  },
+  "appTitle": {
+    "message": "Pätkät"
+  },
+  "searchPlaceholder": {
+    "message": "Hae"
+  },
+  "tagFilterLabel": {
+    "message": "Suodata tunnisteella"
+  },
+  "tagFilterAll": {
+    "message": "Kaikki tunnisteet"
+  },
+  "btnClose": {
+    "message": "Sulje"
+  },
+  "btnNew": {
+    "message": "Uusi"
+  },
+  "btnDelete": {
+    "message": "Poista"
+  },
+  "selectPrompt": {
+    "message": "Valitse pätkä tai napsauta Uusi"
+  },
+  "labelName": {
+    "message": "Nimi"
+  },
+  "labelTags": {
+    "message": "Tunnisteet"
+  },
+  "tagInputPlaceholder": {
+    "message": "Lisää tunniste ja paina Enter"
+  },
+  "labelContent": {
+    "message": "Sisältö"
+  },
+  "btnCopyContent": {
+    "message": "Kopioi sisältö"
+  },
+  "copyContentTip": {
+    "message": "Kopioi sisältö leikepöydälle"
+  },
+  "btnEdit": {
+    "message": "Muokkaa"
+  },
+  "btnCancel": {
+    "message": "Peruuta"
+  },
+  "btnSave": {
+    "message": "Tallenna"
+  },
+  "btnTags": {
+    "message": "Tunnisteet"
+  },
+  "btnSync": {
+    "message": "Synkronointi"
+  },
+  "btnOpenManager": {
+    "message": "Avaa hallinta"
+  },
+  "syncSigninNeeded": {
+    "message": "Kirjaudu uudelleen Dropboxiin"
+  },
+  "btnSignIn": {
+    "message": "Kirjaudu"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "yhdistetty"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Poistetaanko Dropbox-yhteys? Pätkät ja Dropbox-tiedostot säilyvät ennallaan. Viimeisen synkronoinnin jälkeen jommallakummalla puolella poistetut pätkät palaavat, jos yhdistät uudelleen."
+  },
+  "syncFailed": {
+    "message": "Synkronointi epäonnistui"
+  },
+  "syncWaitingDecision": {
+    "message": "Synkronointi pysäytetty: odottaa päätöstäsi"
+  },
+  "syncNever": {
+    "message": "Ei vielä synkronoitu"
+  },
+  "syncLastTime": {
+    "message": "Viimeksi synkronoitu: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Pätkät: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Tiedostot, joita ei voitu synkronoida (yritetään uudelleen): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Lisätty Dropboxista: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Lähetetty Dropboxiin: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Nimetty uudelleen: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Ristiriitaiset pätkät: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Nämä pätkät on poistettu toisella puolella tai muokattu molemmilla. Valitse, kumpi puoli voittaa. Kaikki muu yhdistetään."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Synkronoi nyt"
+  },
+  "btnSyncing": {
+    "message": "Synkronoidaan..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Liitä ensin Dropboxin koodi."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Dropbox-kirjautuminen epäonnistui: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "Dropbox-kirjautumista ei voitu aloittaa"
+  },
+  "syncSigninFailed": {
+    "message": "Dropbox-kirjautuminen epäonnistui"
+  },
+  "syncCodePlaceholder": {
+    "message": "Liitä Dropboxin koodi"
+  },
+  "syncCodeLabel": {
+    "message": "Dropbox-koodi"
+  },
+  "btnConnect": {
+    "message": "Yhdistä"
+  },
+  "syncStopped": {
+    "message": "Synkronointi on pysäytetty, kunnes päätät."
+  },
+  "btnDecide": {
+    "message": "Päätä..."
+  },
+  "btnDropboxWins": {
+    "message": "Dropbox voittaa"
+  },
+  "btnDeviceWins": {
+    "message": "Tämä laite voittaa"
+  },
+  "syncTitle": {
+    "message": "Synkronointi"
+  },
+  "syncIntro": {
+    "message": "Synkronoi pätkäsi laitteiden välillä Dropboxin avulla."
+  },
+  "syncCodeHelp": {
+    "message": "Salli pääsy Dropbox-sivulla, kopioi näkyvä koodi ja liitä se tähän."
+  },
+  "btnSignInDropbox": {
+    "message": "Kirjaudu Dropboxiin..."
+  },
+  "syncFirstTitle": {
+    "message": "Ensimmäinen synkronointi"
+  },
+  "syncCheckEvery": {
+    "message": "Tarkista väli:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Tarkistusväli"
+  },
+  "btnUnlink": {
+    "message": "Poista yhteys"
+  },
+  "importBadJson": {
+    "message": "Tiedosto ei ole kelvollista JSONia"
+  },
+  "importBadVersion": {
+    "message": "Tiedoston versiota ei tueta"
+  },
+  "importNoList": {
+    "message": "Tiedostossa ei ole pätkälistaa"
+  },
+  "importEntryNotObject": {
+    "message": "Merkintä $NUMBER$: ei ole objekti",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Merkintä $NUMBER$: nimi puuttuu",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Merkintä $NUMBER$: sisältö puuttuu",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Merkintä $NUMBER$: tunnisteiden on oltava tekstilista",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Tiedot"
+  },
+  "menuExport": {
+    "message": "Vie"
+  },
+  "menuImport": {
+    "message": "Tuo"
+  },
+  "menuRestore": {
+    "message": "Palauta"
+  },
+  "exportDone": {
+    "message": "Viedyt pätkät: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Tuonti valmis. Lisätty: $ADDED$, ohitettu (nimi on jo olemassa): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Korvataanko kaikki pätkät tämän tiedoston sisällöllä? Pätkiä nyt: $CURRENT$, tiedostossa: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Korvaa"
+  },
+  "restoreDone": {
+    "message": "Palautetut pätkät: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Kopioitu!"
+  },
+  "copyFailed": {
+    "message": "Kopiointi epäonnistui"
+  },
+  "btnCopyRow": {
+    "message": "Kopioi"
+  },
+  "removeTagLabel": {
+    "message": "Poista tunniste $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Tallentamattomia muutoksia."
+  },
+  "btnKeepEditing": {
+    "message": "Jatka muokkausta"
+  },
+  "btnDiscard": {
+    "message": "Hylkää"
+  },
+  "btnSaveAnyway": {
+    "message": "Tallenna silti"
+  },
+  "largeWarning": {
+    "message": "Tämä pätkä on suuri. Suuret pätkät hidastavat hakua, synkronointia ja liittämistä. Koko: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Tallennettu automaattisesti: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Tallennettu"
+  },
+  "saveFailed": {
+    "message": "Tallennus epäonnistui: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Nimi vaaditaan"
+  },
+  "errContentRequired": {
+    "message": "Sisältö vaaditaan"
+  },
+  "errDuplicateName": {
+    "message": "Tämänniminen pätkä on jo olemassa"
+  },
+  "errNotFound": {
+    "message": "Pätkää ei enää ole"
+  },
+  "errTagRequired": {
+    "message": "Tunnisteen nimi vaaditaan"
+  },
+  "btnReallyDelete": {
+    "message": "Varmasti?"
+  },
+  "titleAddSnippet": {
+    "message": "Lisää pätkä"
+  },
+  "selectedDiscarded": {
+    "message": "Valittu teksti hylätty"
+  },
+  "unsavedAddSelected": {
+    "message": "Tallentamattomia muutoksia. Lisätäänkö valittu teksti?"
+  },
+  "selectedKept": {
+    "message": "Valittu teksti säilytetty: tallenna tai hylkää lisätäksesi sen"
+  },
+  "noticeChanged": {
+    "message": "Muutettu toisella laitteella. Tallennus korvaa muutoksen."
+  },
+  "noticeDeleted": {
+    "message": "Poistettu toisella laitteella. Tallennus luo sen uudelleen."
+  },
+  "tagDeleteConfirm": {
+    "message": "Poistetaanko tunniste ”$TAG$” kaikista pätkistä?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tunnisteet"
+  },
+  "tagsEmpty": {
+    "message": "Ei vielä tunnisteita. Lisää tunnisteita pätkää muokatessasi."
+  },
+  "btnRename": {
+    "message": "Nimeä uudelleen"
+  },
+  "menuPaste": {
+    "message": "Liitä pätkä"
+  },
+  "menuAllowSite": {
+    "message": "Salli Snippets tällä sivustolla"
+  },
+  "menuAddSnippet": {
+    "message": "Lisää pätkäksi"
+  },
+  "menuOpenSnippets": {
+    "message": "Avaa pätkät"
+  },
+  "paletteSearch": {
+    "message": "Hae pätkiä"
+  },
+  "paletteNoMatches": {
+    "message": "Ei osumia"
+  },
+  "paletteNoSnippets": {
+    "message": "Ei vielä pätkiä"
+  },
+  "paletteCopied": {
+    "message": "Kopioitu. Paina Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Pätkää ei löytynyt"
+  },
+  "paletteUnavailable": {
+    "message": "Pätkä ei ole käytettävissä"
+  },
+  "badgeCannotAllow": {
+    "message": "Snippetsiä ei voi sallia tällä sivulla"
+  },
+  "badgeAllowed": {
+    "message": "Snippets sallittu: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Lupaa ei myönnetty"
+  },
+  "badgePermissionFailed": {
+    "message": "Luvan pyyntö epäonnistui"
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Guarda fragmentos de texto con etiquetas, búscalos y pégalos en cualquier campo editable."
+  },
+  "actionTitle": {
+    "message": "Fragmentos"
+  },
+  "cmdOpenSnippets": {
+    "message": "Abrir fragmentos"
+  },
+  "cmdOpenPalette": {
+    "message": "Abrir paleta de pegado"
+  },
+  "appTitle": {
+    "message": "Fragmentos"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar"
+  },
+  "tagFilterLabel": {
+    "message": "Filtrar por etiqueta"
+  },
+  "tagFilterAll": {
+    "message": "Todas las etiquetas"
+  },
+  "btnClose": {
+    "message": "Cerrar"
+  },
+  "btnNew": {
+    "message": "Nuevo"
+  },
+  "btnDelete": {
+    "message": "Eliminar"
+  },
+  "selectPrompt": {
+    "message": "Selecciona un fragmento o haz clic en Nuevo"
+  },
+  "labelName": {
+    "message": "Nombre"
+  },
+  "labelTags": {
+    "message": "Etiquetas"
+  },
+  "tagInputPlaceholder": {
+    "message": "Añade una etiqueta y pulsa Intro"
+  },
+  "labelContent": {
+    "message": "Contenido"
+  },
+  "btnCopyContent": {
+    "message": "Copiar contenido"
+  },
+  "copyContentTip": {
+    "message": "Copiar el contenido al portapapeles"
+  },
+  "btnEdit": {
+    "message": "Editar"
+  },
+  "btnCancel": {
+    "message": "Cancelar"
+  },
+  "btnSave": {
+    "message": "Guardar"
+  },
+  "btnTags": {
+    "message": "Etiquetas"
+  },
+  "btnSync": {
+    "message": "Sincronizar"
+  },
+  "btnOpenManager": {
+    "message": "Abrir gestor"
+  },
+  "syncSigninNeeded": {
+    "message": "Inicia sesión de nuevo en Dropbox"
+  },
+  "btnSignIn": {
+    "message": "Iniciar sesión"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "conectado"
+  },
+  "syncUnlinkConfirm": {
+    "message": "¿Desvincular Dropbox? Los fragmentos y los archivos de Dropbox se quedan como están. Los fragmentos eliminados en uno de los lados desde la última sincronización volverán si vuelves a vincular."
+  },
+  "syncFailed": {
+    "message": "La sincronización ha fallado"
+  },
+  "syncWaitingDecision": {
+    "message": "Sincronización detenida: esperando tu decisión"
+  },
+  "syncNever": {
+    "message": "Aún sin sincronizar"
+  },
+  "syncLastTime": {
+    "message": "Última sincronización: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Fragmentos: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Archivos que no se pudieron sincronizar (se reintentará): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Añadidos desde Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Enviados a Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Renombrados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Fragmentos en conflicto: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Estos fragmentos se eliminaron en un lado o se editaron en ambos. Elige qué lado gana. Todo lo demás se combina."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Sincronizar ahora"
+  },
+  "btnSyncing": {
+    "message": "Sincronizando..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Pega primero el código de Dropbox."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Error al iniciar sesión en Dropbox: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "No se pudo iniciar el inicio de sesión en Dropbox"
+  },
+  "syncSigninFailed": {
+    "message": "Error al iniciar sesión en Dropbox"
+  },
+  "syncCodePlaceholder": {
+    "message": "Pega el código de Dropbox"
+  },
+  "syncCodeLabel": {
+    "message": "Código de Dropbox"
+  },
+  "btnConnect": {
+    "message": "Conectar"
+  },
+  "syncStopped": {
+    "message": "La sincronización está detenida hasta que decidas."
+  },
+  "btnDecide": {
+    "message": "Decidir..."
+  },
+  "btnDropboxWins": {
+    "message": "Gana Dropbox"
+  },
+  "btnDeviceWins": {
+    "message": "Gana este dispositivo"
+  },
+  "syncTitle": {
+    "message": "Sincronización"
+  },
+  "syncIntro": {
+    "message": "Sincroniza tus fragmentos entre dispositivos con Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Permite el acceso en la página de Dropbox, copia el código que muestra y pégalo aquí."
+  },
+  "btnSignInDropbox": {
+    "message": "Iniciar sesión en Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Primera sincronización"
+  },
+  "syncCheckEvery": {
+    "message": "Comprobar cada:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Comprobar cada"
+  },
+  "btnUnlink": {
+    "message": "Desvincular"
+  },
+  "importBadJson": {
+    "message": "El archivo no es un JSON válido"
+  },
+  "importBadVersion": {
+    "message": "Versión de archivo no admitida"
+  },
+  "importNoList": {
+    "message": "El archivo no contiene una lista de fragmentos"
+  },
+  "importEntryNotObject": {
+    "message": "Entrada $NUMBER$: no es un objeto",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Entrada $NUMBER$: falta el nombre",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Entrada $NUMBER$: falta el contenido",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Entrada $NUMBER$: las etiquetas deben ser una lista de textos",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Datos"
+  },
+  "menuExport": {
+    "message": "Exportar"
+  },
+  "menuImport": {
+    "message": "Importar"
+  },
+  "menuRestore": {
+    "message": "Restaurar"
+  },
+  "exportDone": {
+    "message": "Fragmentos exportados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Importación terminada. Añadidos: $ADDED$, omitidos (el nombre ya existe): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "¿Reemplazar todos los fragmentos por el contenido de este archivo? Fragmentos ahora: $CURRENT$, en el archivo: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Reemplazar"
+  },
+  "restoreDone": {
+    "message": "Fragmentos restaurados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "¡Copiado!"
+  },
+  "copyFailed": {
+    "message": "Error al copiar"
+  },
+  "btnCopyRow": {
+    "message": "Copiar"
+  },
+  "removeTagLabel": {
+    "message": "Quitar la etiqueta $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Cambios sin guardar."
+  },
+  "btnKeepEditing": {
+    "message": "Seguir editando"
+  },
+  "btnDiscard": {
+    "message": "Descartar"
+  },
+  "btnSaveAnyway": {
+    "message": "Guardar de todos modos"
+  },
+  "largeWarning": {
+    "message": "Este fragmento es grande. Los fragmentos grandes ralentizan la búsqueda, la sincronización y el pegado. Tamaño: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Guardado automáticamente: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "saveFailed": {
+    "message": "Error al guardar: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "El nombre es obligatorio"
+  },
+  "errContentRequired": {
+    "message": "El contenido es obligatorio"
+  },
+  "errDuplicateName": {
+    "message": "Ya existe un fragmento con este nombre"
+  },
+  "errNotFound": {
+    "message": "El fragmento ya no existe"
+  },
+  "errTagRequired": {
+    "message": "El nombre de la etiqueta es obligatorio"
+  },
+  "btnReallyDelete": {
+    "message": "¿Seguro?"
+  },
+  "titleAddSnippet": {
+    "message": "Añadir fragmento"
+  },
+  "selectedDiscarded": {
+    "message": "Texto seleccionado descartado"
+  },
+  "unsavedAddSelected": {
+    "message": "Cambios sin guardar. ¿Añadir el texto seleccionado?"
+  },
+  "selectedKept": {
+    "message": "Texto seleccionado conservado: guarda o descarta para añadirlo"
+  },
+  "noticeChanged": {
+    "message": "Modificado en otro dispositivo. Al guardar se sobrescribirá."
+  },
+  "noticeDeleted": {
+    "message": "Eliminado en otro dispositivo. Al guardar se volverá a crear."
+  },
+  "tagDeleteConfirm": {
+    "message": "¿Eliminar la etiqueta «$TAG$» de todos los fragmentos?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Etiquetas"
+  },
+  "tagsEmpty": {
+    "message": "Aún no hay etiquetas. Añade etiquetas al editar un fragmento."
+  },
+  "btnRename": {
+    "message": "Renombrar"
+  },
+  "menuPaste": {
+    "message": "Pegar fragmento"
+  },
+  "menuAllowSite": {
+    "message": "Permitir Snippets en este sitio"
+  },
+  "menuAddSnippet": {
+    "message": "Añadir como fragmento"
+  },
+  "menuOpenSnippets": {
+    "message": "Abrir fragmentos"
+  },
+  "paletteSearch": {
+    "message": "Buscar fragmentos"
+  },
+  "paletteNoMatches": {
+    "message": "Sin resultados"
+  },
+  "paletteNoSnippets": {
+    "message": "Aún no hay fragmentos"
+  },
+  "paletteCopied": {
+    "message": "Copiado. Pulsa Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Fragmento no encontrado"
+  },
+  "paletteUnavailable": {
+    "message": "Fragmento no disponible"
+  },
+  "badgeCannotAllow": {
+    "message": "No se puede permitir Snippets en esta página"
+  },
+  "badgeAllowed": {
+    "message": "Snippets permitido en $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Permiso no concedido"
+  },
+  "badgePermissionFailed": {
+    "message": "Error en la solicitud de permiso"
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Enregistrez des extraits de texte avec des étiquettes, recherchez-les et collez-les dans n'importe quel champ modifiable."
+  },
+  "actionTitle": {
+    "message": "Extraits"
+  },
+  "cmdOpenSnippets": {
+    "message": "Ouvrir les extraits"
+  },
+  "cmdOpenPalette": {
+    "message": "Ouvrir la palette de collage"
+  },
+  "appTitle": {
+    "message": "Extraits"
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher"
+  },
+  "tagFilterLabel": {
+    "message": "Filtrer par étiquette"
+  },
+  "tagFilterAll": {
+    "message": "Toutes les étiquettes"
+  },
+  "btnClose": {
+    "message": "Fermer"
+  },
+  "btnNew": {
+    "message": "Nouveau"
+  },
+  "btnDelete": {
+    "message": "Supprimer"
+  },
+  "selectPrompt": {
+    "message": "Sélectionnez un extrait ou cliquez sur Nouveau"
+  },
+  "labelName": {
+    "message": "Nom"
+  },
+  "labelTags": {
+    "message": "Étiquettes"
+  },
+  "tagInputPlaceholder": {
+    "message": "Ajouter une étiquette, appuyer sur Entrée"
+  },
+  "labelContent": {
+    "message": "Contenu"
+  },
+  "btnCopyContent": {
+    "message": "Copier le contenu"
+  },
+  "copyContentTip": {
+    "message": "Copier le contenu dans le presse-papiers"
+  },
+  "btnEdit": {
+    "message": "Modifier"
+  },
+  "btnCancel": {
+    "message": "Annuler"
+  },
+  "btnSave": {
+    "message": "Enregistrer"
+  },
+  "btnTags": {
+    "message": "Étiquettes"
+  },
+  "btnSync": {
+    "message": "Synchro"
+  },
+  "btnOpenManager": {
+    "message": "Ouvrir le gestionnaire"
+  },
+  "syncSigninNeeded": {
+    "message": "Reconnectez-vous à Dropbox"
+  },
+  "btnSignIn": {
+    "message": "Se connecter"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox : $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "connecté"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Dissocier Dropbox ? Les extraits et les fichiers Dropbox restent tels quels. Les extraits supprimés d'un côté depuis la dernière synchronisation reviennent si vous associez à nouveau."
+  },
+  "syncFailed": {
+    "message": "Échec de la synchronisation"
+  },
+  "syncWaitingDecision": {
+    "message": "Synchronisation arrêtée : en attente de votre décision"
+  },
+  "syncNever": {
+    "message": "Pas encore synchronisé"
+  },
+  "syncLastTime": {
+    "message": "Dernière synchronisation : $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Extraits : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Fichiers non synchronisés (nouvel essai prévu) : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Ajoutés depuis Dropbox : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Envoyés vers Dropbox : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Renommés : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Extraits en conflit : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Ces extraits ont été supprimés d'un côté ou modifiés des deux côtés. Choisissez quel côté l'emporte. Tout le reste est fusionné."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Synchroniser maintenant"
+  },
+  "btnSyncing": {
+    "message": "Synchronisation..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Collez d'abord le code de Dropbox."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Échec de la connexion à Dropbox : $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "Impossible de démarrer la connexion à Dropbox"
+  },
+  "syncSigninFailed": {
+    "message": "Échec de la connexion à Dropbox"
+  },
+  "syncCodePlaceholder": {
+    "message": "Collez le code de Dropbox"
+  },
+  "syncCodeLabel": {
+    "message": "Code Dropbox"
+  },
+  "btnConnect": {
+    "message": "Connecter"
+  },
+  "syncStopped": {
+    "message": "La synchronisation est arrêtée jusqu'à votre décision."
+  },
+  "btnDecide": {
+    "message": "Décider..."
+  },
+  "btnDropboxWins": {
+    "message": "Dropbox l'emporte"
+  },
+  "btnDeviceWins": {
+    "message": "Cet appareil l'emporte"
+  },
+  "syncTitle": {
+    "message": "Synchronisation"
+  },
+  "syncIntro": {
+    "message": "Synchronisez vos extraits entre vos appareils avec Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Autorisez l'accès sur la page Dropbox, copiez le code affiché et collez-le ici."
+  },
+  "btnSignInDropbox": {
+    "message": "Se connecter à Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Première synchronisation"
+  },
+  "syncCheckEvery": {
+    "message": "Vérifier toutes les :"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Vérifier toutes les"
+  },
+  "btnUnlink": {
+    "message": "Dissocier"
+  },
+  "importBadJson": {
+    "message": "Le fichier n'est pas un JSON valide"
+  },
+  "importBadVersion": {
+    "message": "Version de fichier non prise en charge"
+  },
+  "importNoList": {
+    "message": "Le fichier ne contient pas de liste d'extraits"
+  },
+  "importEntryNotObject": {
+    "message": "Entrée $NUMBER$ : n'est pas un objet",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Entrée $NUMBER$ : nom manquant",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Entrée $NUMBER$ : contenu manquant",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Entrée $NUMBER$ : les étiquettes doivent être une liste de textes",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Données"
+  },
+  "menuExport": {
+    "message": "Exporter"
+  },
+  "menuImport": {
+    "message": "Importer"
+  },
+  "menuRestore": {
+    "message": "Restaurer"
+  },
+  "exportDone": {
+    "message": "Extraits exportés : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Import terminé. Ajoutés : $ADDED$, ignorés (nom existant) : $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Remplacer tous les extraits par le contenu de ce fichier ? Extraits actuellement : $CURRENT$, dans le fichier : $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Remplacer"
+  },
+  "restoreDone": {
+    "message": "Extraits restaurés : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copié !"
+  },
+  "copyFailed": {
+    "message": "Échec de la copie"
+  },
+  "btnCopyRow": {
+    "message": "Copier"
+  },
+  "removeTagLabel": {
+    "message": "Retirer l'étiquette $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Modifications non enregistrées."
+  },
+  "btnKeepEditing": {
+    "message": "Continuer la modification"
+  },
+  "btnDiscard": {
+    "message": "Abandonner"
+  },
+  "btnSaveAnyway": {
+    "message": "Enregistrer quand même"
+  },
+  "largeWarning": {
+    "message": "Cet extrait est volumineux. Les extraits volumineux ralentissent la recherche, la synchronisation et le collage. Taille : $KB$ ko",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Enregistré automatiquement : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "saveFailed": {
+    "message": "Échec de l'enregistrement : $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Le nom est obligatoire"
+  },
+  "errContentRequired": {
+    "message": "Le contenu est obligatoire"
+  },
+  "errDuplicateName": {
+    "message": "Un extrait portant ce nom existe déjà"
+  },
+  "errNotFound": {
+    "message": "L'extrait n'existe plus"
+  },
+  "errTagRequired": {
+    "message": "Le nom de l'étiquette est obligatoire"
+  },
+  "btnReallyDelete": {
+    "message": "Sûr ?"
+  },
+  "titleAddSnippet": {
+    "message": "Ajouter un extrait"
+  },
+  "selectedDiscarded": {
+    "message": "Texte sélectionné abandonné"
+  },
+  "unsavedAddSelected": {
+    "message": "Modifications non enregistrées. Ajouter le texte sélectionné ?"
+  },
+  "selectedKept": {
+    "message": "Texte sélectionné conservé : enregistrez ou abandonnez pour l'ajouter"
+  },
+  "noticeChanged": {
+    "message": "Modifié sur un autre appareil. L'enregistrement l'écrasera."
+  },
+  "noticeDeleted": {
+    "message": "Supprimé sur un autre appareil. L'enregistrement le recréera."
+  },
+  "tagDeleteConfirm": {
+    "message": "Supprimer l'étiquette « $TAG$ » de tous les extraits ?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Étiquettes"
+  },
+  "tagsEmpty": {
+    "message": "Aucune étiquette pour l'instant. Ajoutez des étiquettes en modifiant un extrait."
+  },
+  "btnRename": {
+    "message": "Renommer"
+  },
+  "menuPaste": {
+    "message": "Coller l'extrait"
+  },
+  "menuAllowSite": {
+    "message": "Autoriser Snippets sur ce site"
+  },
+  "menuAddSnippet": {
+    "message": "Ajouter comme extrait"
+  },
+  "menuOpenSnippets": {
+    "message": "Ouvrir les extraits"
+  },
+  "paletteSearch": {
+    "message": "Rechercher des extraits"
+  },
+  "paletteNoMatches": {
+    "message": "Aucun résultat"
+  },
+  "paletteNoSnippets": {
+    "message": "Aucun extrait pour l'instant"
+  },
+  "paletteCopied": {
+    "message": "Copié. Appuyez sur Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Extrait introuvable"
+  },
+  "paletteUnavailable": {
+    "message": "Extrait indisponible"
+  },
+  "badgeCannotAllow": {
+    "message": "Snippets ne peut pas être autorisé sur cette page"
+  },
+  "badgeAllowed": {
+    "message": "Snippets autorisé sur $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Autorisation non accordée"
+  },
+  "badgePermissionFailed": {
+    "message": "Échec de la demande d'autorisation"
+  }
+}

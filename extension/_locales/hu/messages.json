@@ -1,0 +1,526 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Szövegrészleteket menthetsz címkékkel, kereshetsz közöttük, és bármely szerkeszthető mezőbe beillesztheted őket."
+  },
+  "actionTitle": {
+    "message": "Részletek"
+  },
+  "cmdOpenSnippets": {
+    "message": "Részletek megnyitása"
+  },
+  "cmdOpenPalette": {
+    "message": "Beillesztő paletta megnyitása"
+  },
+  "appTitle": {
+    "message": "Részletek"
+  },
+  "searchPlaceholder": {
+    "message": "Keresés"
+  },
+  "tagFilterLabel": {
+    "message": "Szűrés címke szerint"
+  },
+  "tagFilterAll": {
+    "message": "Minden címke"
+  },
+  "btnClose": {
+    "message": "Bezárás"
+  },
+  "btnNew": {
+    "message": "Új"
+  },
+  "btnDelete": {
+    "message": "Törlés"
+  },
+  "selectPrompt": {
+    "message": "Válassz egy részletet, vagy kattints az Új gombra"
+  },
+  "labelName": {
+    "message": "Név"
+  },
+  "labelTags": {
+    "message": "Címkék"
+  },
+  "tagInputPlaceholder": {
+    "message": "Címke hozzáadása, Enter megnyomásával"
+  },
+  "labelContent": {
+    "message": "Tartalom"
+  },
+  "btnCopyContent": {
+    "message": "Tartalom másolása"
+  },
+  "copyContentTip": {
+    "message": "Tartalom másolása a vágólapra"
+  },
+  "btnEdit": {
+    "message": "Szerkesztés"
+  },
+  "btnCancel": {
+    "message": "Mégse"
+  },
+  "btnSave": {
+    "message": "Mentés"
+  },
+  "btnTags": {
+    "message": "Címkék"
+  },
+  "btnSync": {
+    "message": "Szinkron"
+  },
+  "btnOpenManager": {
+    "message": "Kezelő megnyitása"
+  },
+  "syncSigninNeeded": {
+    "message": "Jelentkezz be újra a Dropboxba"
+  },
+  "btnSignIn": {
+    "message": "Bejelentkezés"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "csatlakoztatva"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Leválasztod a Dropboxot? A részletek és a Dropbox-fájlok változatlanok maradnak. Az utolsó szinkronizálás óta valamelyik oldalon törölt részletek visszatérnek, ha újra összekapcsolod."
+  },
+  "syncFailed": {
+    "message": "A szinkronizálás sikertelen"
+  },
+  "syncWaitingDecision": {
+    "message": "A szinkronizálás leállt: a döntésedre vár"
+  },
+  "syncNever": {
+    "message": "Még nincs szinkronizálva"
+  },
+  "syncLastTime": {
+    "message": "Utolsó szinkronizálás: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Részletek: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Nem szinkronizálható fájlok (újrapróbálkozás következik): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Dropboxból hozzáadva: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Dropboxba feltöltve: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Átnevezve: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Ütköző részletek: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Ezeket a részleteket az egyik oldalon törölték, vagy mindkét oldalon szerkesztették. Válaszd ki, melyik oldal nyer. Minden más egyesül."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ perc",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ óra",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Szinkronizálás most"
+  },
+  "btnSyncing": {
+    "message": "Szinkronizálás..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Először illeszd be a Dropbox kódját."
+  },
+  "syncSigninFailedDetail": {
+    "message": "A Dropbox-bejelentkezés sikertelen: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncStartFailed": {
+    "message": "A Dropbox-bejelentkezést nem sikerült elindítani"
+  },
+  "syncSigninFailed": {
+    "message": "A Dropbox-bejelentkezés sikertelen"
+  },
+  "syncCodePlaceholder": {
+    "message": "Illeszd be a Dropbox kódját"
+  },
+  "syncCodeLabel": {
+    "message": "Dropbox-kód"
+  },
+  "btnConnect": {
+    "message": "Csatlakozás"
+  },
+  "syncStopped": {
+    "message": "A szinkronizálás leállt, amíg nem döntesz."
+  },
+  "btnDecide": {
+    "message": "Döntés..."
+  },
+  "btnDropboxWins": {
+    "message": "A Dropbox nyer"
+  },
+  "btnDeviceWins": {
+    "message": "Ez az eszköz nyer"
+  },
+  "syncTitle": {
+    "message": "Szinkronizálás"
+  },
+  "syncIntro": {
+    "message": "Szinkronizáld a részleteidet az eszközeid között a Dropbox segítségével."
+  },
+  "syncCodeHelp": {
+    "message": "Engedélyezd a hozzáférést a Dropbox oldalán, másold ki a megjelenő kódot, és illeszd be ide."
+  },
+  "btnSignInDropbox": {
+    "message": "Bejelentkezés a Dropboxba..."
+  },
+  "syncFirstTitle": {
+    "message": "Első szinkronizálás"
+  },
+  "syncCheckEvery": {
+    "message": "Ellenőrzés gyakorisága:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Ellenőrzés gyakorisága"
+  },
+  "btnUnlink": {
+    "message": "Leválasztás"
+  },
+  "importBadJson": {
+    "message": "A fájl nem érvényes JSON"
+  },
+  "importBadVersion": {
+    "message": "Nem támogatott fájlverzió"
+  },
+  "importNoList": {
+    "message": "A fájl nem tartalmaz részletlistát"
+  },
+  "importEntryNotObject": {
+    "message": "$NUMBER$. bejegyzés: nem objektum",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "$NUMBER$. bejegyzés: hiányzik a név",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "$NUMBER$. bejegyzés: hiányzik a tartalom",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "$NUMBER$. bejegyzés: a címkéknek szöveglistának kell lenniük",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Adatok"
+  },
+  "menuExport": {
+    "message": "Exportálás"
+  },
+  "menuImport": {
+    "message": "Importálás"
+  },
+  "menuRestore": {
+    "message": "Visszaállítás"
+  },
+  "exportDone": {
+    "message": "Exportált részletek: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Az importálás kész. Hozzáadva: $ADDED$, kihagyva (a név már létezik): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Lecseréled az összes részletet a fájl tartalmára? Jelenlegi részletek: $CURRENT$, a fájlban: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Csere"
+  },
+  "restoreDone": {
+    "message": "Visszaállított részletek: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Másolva!"
+  },
+  "copyFailed": {
+    "message": "A másolás sikertelen"
+  },
+  "btnCopyRow": {
+    "message": "Másolás"
+  },
+  "removeTagLabel": {
+    "message": "$TAG$ címke eltávolítása",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Nem mentett módosítások."
+  },
+  "btnKeepEditing": {
+    "message": "Szerkesztés folytatása"
+  },
+  "btnDiscard": {
+    "message": "Elvetés"
+  },
+  "btnSaveAnyway": {
+    "message": "Mentés mindenképp"
+  },
+  "largeWarning": {
+    "message": "Ez a részlet nagy. A nagy részletek lassítják a keresést, a szinkronizálást és a beillesztést. Méret: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Automatikusan mentve: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Mentve"
+  },
+  "saveFailed": {
+    "message": "A mentés sikertelen: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "A név megadása kötelező"
+  },
+  "errContentRequired": {
+    "message": "A tartalom megadása kötelező"
+  },
+  "errDuplicateName": {
+    "message": "Már létezik ilyen nevű részlet"
+  },
+  "errNotFound": {
+    "message": "A részlet már nem létezik"
+  },
+  "errTagRequired": {
+    "message": "A címke nevének megadása kötelező"
+  },
+  "btnReallyDelete": {
+    "message": "Biztosan?"
+  },
+  "titleAddSnippet": {
+    "message": "Részlet hozzáadása"
+  },
+  "selectedDiscarded": {
+    "message": "A kijelölt szöveg elvetve"
+  },
+  "unsavedAddSelected": {
+    "message": "Nem mentett módosítások. Hozzáadod a kijelölt szöveget?"
+  },
+  "selectedKept": {
+    "message": "A kijelölt szöveg megőrizve: mentsd vagy vesd el a hozzáadásához"
+  },
+  "noticeChanged": {
+    "message": "Másik eszközön módosították. A mentés felülírja."
+  },
+  "noticeDeleted": {
+    "message": "Másik eszközön törölték. A mentés újra létrehozza."
+  },
+  "tagDeleteConfirm": {
+    "message": "Törlöd a(z) „$TAG$” címkét az összes részletből?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Címkék"
+  },
+  "tagsEmpty": {
+    "message": "Még nincsenek címkék. Címkéket a részlet szerkesztésekor adhatsz hozzá."
+  },
+  "btnRename": {
+    "message": "Átnevezés"
+  },
+  "menuPaste": {
+    "message": "Részlet beillesztése"
+  },
+  "menuAllowSite": {
+    "message": "Snippets engedélyezése ezen az oldalon"
+  },
+  "menuAddSnippet": {
+    "message": "Hozzáadás részletként"
+  },
+  "menuOpenSnippets": {
+    "message": "Részletek megnyitása"
+  },
+  "paletteSearch": {
+    "message": "Részletek keresése"
+  },
+  "paletteNoMatches": {
+    "message": "Nincs találat"
+  },
+  "paletteNoSnippets": {
+    "message": "Még nincsenek részletek"
+  },
+  "paletteCopied": {
+    "message": "Másolva. Nyomd meg a Ctrl+V-t"
+  },
+  "paletteNotFound": {
+    "message": "A részlet nem található"
+  },
+  "paletteUnavailable": {
+    "message": "A részlet nem érhető el"
+  },
+  "badgeCannotAllow": {
+    "message": "A Snippets nem engedélyezhető ezen az oldalon"
+  },
+  "badgeAllowed": {
+    "message": "Snippets engedélyezve: $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Az engedély nincs megadva"
+  },
+  "badgePermissionFailed": {
+    "message": "Az engedélykérés sikertelen"
+  }
+}
