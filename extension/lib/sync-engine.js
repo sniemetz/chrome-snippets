@@ -11,18 +11,18 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
   const counts = emptyCounts();
   const st = await state.get();
   const synced = { ...(firstLink ? {} : st.synced) };
-  const pausedMsg = folder.pausedMessage ?? "Folder access must be re-allowed";
   const isAuthLost = (err) => err?.name === "DropboxAuthError"; // matched by name: the engine stays adapter-agnostic
 
   if ((await folder.permission()) !== "granted") {
-    await state.set({ status: "paused", message: pausedMsg });
+    await state.set({ status: "paused", code: "SIGNIN_NEEDED", message: "" });
     return { status: "paused", counts, summary: null };
   }
 
   let summary = null;
   let status = "ok";
   let done = 0;
-  let message = "";
+  let message = ""; // developer detail of an error (English); the UI shows the localized `code`
+  let code = "";
   try {
     const listing = await folder.list();
     const fileMod = new Map(listing.map((f) => [f.id, f.fileModified]));
@@ -35,7 +35,7 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
 
     if (plan.guard.tripped && !resolve) {
       const { conflicts, threshold, reason } = plan.guard;
-      await state.set({ status: "needs-decision", message: "", decision: { conflicts, threshold, reason } });
+      await state.set({ status: "needs-decision", code: "", message: "", decision: { conflicts, threshold, reason } });
       return { status: "needs-decision", counts, summary: null };
     }
 
@@ -112,7 +112,7 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
     }
 
     for (const a of plan.actions) {
-      if ((await folder.permission()) !== "granted") { status = "paused"; message = pausedMsg; break; }
+      if ((await folder.permission()) !== "granted") { status = "paused"; code = "SIGNIN_NEEDED"; break; }
       try {
         let type = a.type;
         if (plan.guard.tripped) {
@@ -128,7 +128,7 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
         done++;
       } catch (err) {
         // One bad file never stops the run, but a lost permission does (it also explains a failed write).
-        if (isAuthLost(err) || (await folder.permission()) !== "granted") { status = "paused"; message = pausedMsg; break; }
+        if (isAuthLost(err) || (await folder.permission()) !== "granted") { status = "paused"; code = "SIGNIN_NEEDED"; break; }
         if (!(err instanceof FolderReadError)) console.warn("Sync: skipped", a.id, err);
         counts.skipped++;
       }
@@ -136,16 +136,16 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
     }
 
     if (firstLink && status === "ok") {
-      summary = `${counts.pulled} added from Dropbox, ${counts.pushed} pushed` + (counts.renamed ? `, ${counts.renamed} renamed` : "");
+      summary = { pulled: counts.pulled, pushed: counts.pushed, renamed: counts.renamed };
     }
-    if (status === "ok" && counts.skipped) message = `${counts.skipped} files could not be synced, will retry`;
+    if (status === "ok" && counts.skipped) code = "FILES_SKIPPED";
   } catch (err) {
-    if (isAuthLost(err)) { status = "paused"; message = pausedMsg; }
-    else { status = "error"; message = String(err?.message ?? err); }
+    if (isAuthLost(err)) { status = "paused"; code = "SIGNIN_NEEDED"; }
+    else { status = "error"; code = "SYNC_FAILED"; message = String(err?.message ?? err); }
   }
 
   await state.set({
-    status, message, synced, decision: null, lastSync: status === "ok" ? now() : st.lastSync,
+    status, code, message, skipped: counts.skipped, synced, decision: null, lastSync: status === "ok" ? now() : st.lastSync,
     ...(firstLink && status === "ok" ? { summary } : {}),
   });
   return { status, counts, summary };

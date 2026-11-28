@@ -1,11 +1,12 @@
-import { exportJson, exportFilename, parseFile, mergeAdditive, restoreList, statusLine } from "../lib/importExport.js";
+import { exportJson, exportFilename, parseFile, mergeAdditive, restoreList, importErrorMessage } from "../lib/importExport.js";
+import { t } from "../lib/i18n.js";
 
 const opts = () => ({ now: Date.now, uuid: () => crypto.randomUUID() });
 
 export function mountDataMenu(root, store, { onStatus }) {
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.textContent = "Data";
+  btn.textContent = t("btnData");
   const menu = document.createElement("div");
   menu.className = "menu";
   menu.hidden = true;
@@ -26,9 +27,9 @@ export function mountDataMenu(root, store, { onStatus }) {
   };
   const showItems = () => {
     menu.replaceChildren(
-      item("Export", doExport),
-      item("Import", () => pick("import")),
-      item("Restore", () => pick("restore")),
+      item(t("menuExport"), doExport),
+      item(t("menuImport"), () => pick("import")),
+      item(t("menuRestore"), () => pick("restore")),
     );
   };
   btn.onclick = (e) => {
@@ -49,7 +50,7 @@ export function mountDataMenu(root, store, { onStatus }) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    onStatus(`Exported ${list.length} snippets`);
+    onStatus(t("exportDone", [String(list.length)]));
   }
 
   function pick(kind) {
@@ -63,24 +64,24 @@ export function mountDataMenu(root, store, { onStatus }) {
     const f = file.files[0];
     if (!f) return;
     const parsed = parseFile(await f.text());
-    if (!parsed.ok) { close(); onStatus(parsed.error, true); return; }
+    if (!parsed.ok) { close(); onStatus(importErrorMessage(parsed, t), true); return; }
     if (purpose === "import") {
       close();
       const existing = await store.listMeta(); // names and tags only: no content is read
       const r = mergeAdditive(existing, parsed.snippets, opts());
       await store.addMany(r.snippets.slice(existing.length));
-      onStatus(statusLine(r.added, r.skipped));
+      onStatus(t("importDone", [String(r.added), String(r.skipped)]));
     } else {
       const current = (await store.listMeta()).length;
       const text = document.createElement("div");
-      text.textContent = `Replace ${current} snippets with ${parsed.snippets.length} from file?`;
+      text.textContent = t("restoreConfirm", [String(current), String(parsed.snippets.length)]);
       const row = document.createElement("div");
       row.append(
-        item("Cancel", close),
-        item("Replace", async () => {
+        item(t("btnCancel"), close),
+        item(t("btnReplace"), async () => {
           close();
           await store.replaceAll(restoreList(parsed.snippets, opts()));
-          onStatus(`Restored ${parsed.snippets.length} snippets`);
+          onStatus(t("restoreDone", [String(parsed.snippets.length)]));
         }),
       );
       menu.replaceChildren(text, row);

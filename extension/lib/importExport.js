@@ -1,4 +1,5 @@
 import { normalizeTags, allTags } from "./tags.js";
+import { k } from "./i18n.js";
 
 // Ids from files become sync file names (<id>.json): only canonical UUIDs are trusted.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -21,17 +22,17 @@ export function parseFile(text) {
   try {
     obj = JSON.parse(text);
   } catch {
-    return { ok: false, error: "File is not valid JSON" };
+    return { ok: false, error: "BAD_JSON" };
   }
-  if (!obj || obj.version !== 1) return { ok: false, error: "Unsupported file version" };
-  if (!Array.isArray(obj.snippets)) return { ok: false, error: "File has no snippet list" };
+  if (!obj || obj.version !== 1) return { ok: false, error: "BAD_VERSION" };
+  if (!Array.isArray(obj.snippets)) return { ok: false, error: "NO_SNIPPET_LIST" };
   const snippets = [];
   for (const [i, e] of obj.snippets.entries()) {
-    const bad = (why) => ({ ok: false, error: `Entry ${i + 1}: ${why}` });
-    if (!e || typeof e !== "object") return bad("not an object");
-    if (typeof e.name !== "string" || !e.name.trim()) return bad("name missing");
-    if (typeof e.content !== "string" || !e.content) return bad("content missing");
-    if (!Array.isArray(e.tags) || e.tags.some((t) => typeof t !== "string")) return bad("tags must be a list of text");
+    const bad = (reason) => ({ ok: false, error: "BAD_ENTRY", entry: i + 1, reason });
+    if (!e || typeof e !== "object") return bad("NOT_OBJECT");
+    if (typeof e.name !== "string" || !e.name.trim()) return bad("NAME_MISSING");
+    if (typeof e.content !== "string" || !e.content) return bad("CONTENT_MISSING");
+    if (!Array.isArray(e.tags) || e.tags.some((t) => typeof t !== "string")) return bad("TAGS_INVALID");
     snippets.push({
       ...(validId(e.id) ? { id: e.id } : {}),
       name: e.name.trim(),
@@ -97,4 +98,14 @@ export function restoreList(incoming, opts) {
   return out;
 }
 
-export const statusLine = (added, skipped) => `${added} added, ${skipped} skipped`;
+
+// Text for a parseFile failure (codes -> localized message). The entry number is a substitution.
+const IMPORT_ERRORS = { BAD_JSON: k("importBadJson"), BAD_VERSION: k("importBadVersion"), NO_SNIPPET_LIST: k("importNoList") };
+const ENTRY_ERRORS = {
+  NOT_OBJECT: k("importEntryNotObject"), NAME_MISSING: k("importEntryNameMissing"),
+  CONTENT_MISSING: k("importEntryContentMissing"), TAGS_INVALID: k("importEntryTagsInvalid"),
+};
+export function importErrorMessage(res, t) {
+  if (res.error === "BAD_ENTRY") return t(ENTRY_ERRORS[res.reason] ?? k("importBadJson"), [String(res.entry)]);
+  return t(IMPORT_ERRORS[res.error] ?? k("importBadJson"));
+}

@@ -1,14 +1,11 @@
 // Persisted sync state under chrome.storage.local key "sync".
 const KEY = "sync";
 
-export const INTERVALS = [
-  { min: 15, label: "15 min" }, { min: 30, label: "30 min" }, { min: 60, label: "1 h" },
-  { min: 120, label: "2 h" }, { min: 360, label: "6 h" }, { min: 720, label: "12 h" },
-];
+export const INTERVALS = [{ min: 15 }, { min: 30 }, { min: 60 }, { min: 120 }, { min: 360 }, { min: 720 }];
 
 export const defaultState = () => ({
   linked: false, intervalMin: 15, status: "ok", lastSync: null,
-  message: "", summary: null, decision: null, synced: {},
+  message: "", code: "", skipped: 0, summary: null, decision: null, synced: {},
   backend: "dropbox", account: "", syncing: false,
 });
 

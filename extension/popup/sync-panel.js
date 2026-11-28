@@ -1,6 +1,7 @@
 import { besidePosition } from "../lib/position.js";
 import { INTERVALS, createSyncState, needsAttention } from "../lib/sync-state.js";
-import { syncBusy, syncButtonView, unlinkDisabled, pausedView, pausedStatusText, linkedView, unlinkText, signinInGate, codeCheck, codeApplies } from "../lib/sync-view.js";
+import { syncBusy, syncButtonView, unlinkDisabled, pausedView, linkedView, unlinkText, signinInGate, codeCheck, codeApplies, statusText, snippetCountText, skippedText, summaryLines, conflictView, intervalLabel } from "../lib/sync-view.js";
+import { t } from "../lib/i18n.js";
 
 // Sync panel (manager window). Reads the persisted sync state and re-renders when it changes.
 // send(msg): runtime message to the service worker.
@@ -58,11 +59,11 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     render();
     try {
       const res = await send({ type: "sync-dropbox-begin", mode: type });
-      if (!res || res.ok === false || !res.url) { onStatus(res?.error || "Could not start the Dropbox sign-in", true); return; }
+      if (!res || res.ok === false || !res.url) { onStatus(res?.error ? t("syncSigninFailedDetail", [res.error]) : t("syncStartFailed"), true); return; }
       await openAuthWindow(res.url);
       codeEntry = type; codeValue = ""; focusCode = true;
     } catch (err) {
-      onStatus(`Dropbox sign-in failed: ${err?.message ?? err}`, true);
+      onStatus(t("syncSigninFailedDetail", [String(err?.message ?? err)]), true);
     } finally {
       signingIn = false;
       render();
@@ -73,7 +74,7 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
   async function connectDropbox() {
     if (signingIn || !codeEntry) return;
     const chk = codeCheck(codeValue);
-    if (chk.error) { onStatus(chk.error, true); return; }
+    if (chk.errorKey) { onStatus(t(chk.errorKey), true); return; }
     const type = codeEntry === "signin" ? "sync-signin-dropbox" : "sync-link-dropbox";
     signingIn = true;
     render();
@@ -82,14 +83,14 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
       if (res && res.ok === false) {
         // Dropbox answered: the verifier is spent, start again. No answer (retry): keep the field, press Connect again.
         if (!res.retry) { codeEntry = null; closeAuthWindow(); }
-        onStatus(res.error || "Dropbox sign-in failed", true);
+        onStatus(res.error ? t("syncSigninFailedDetail", [res.error]) : t("syncSigninFailed"), true);
         return;
       }
       codeEntry = null; codeValue = "";
       closeAuthWindow();
       decisionDismissed = false;
     } catch (err) {
-      onStatus(`Dropbox sign-in failed: ${err?.message ?? err}`, true); // field stays: the verifier may still be pending
+      onStatus(t("syncSigninFailedDetail", [String(err?.message ?? err)]), true); // field stays: the verifier may still be pending
     } finally {
       signingIn = false;
       render();
@@ -105,13 +106,13 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
 
   // The verifier is spent once Dropbox answered, so after a failure the user starts again (codeEntry reset above).
   function codeRow() {
-    const input = el("input", { type: "text", placeholder: "Paste the code from Dropbox", ariaLabel: "Dropbox code", value: codeValue, disabled: signingIn, autocomplete: "off", spellcheck: false });
+    const input = el("input", { type: "text", placeholder: t("syncCodePlaceholder"), ariaLabel: t("syncCodeLabel"), value: codeValue, disabled: signingIn, autocomplete: "off", spellcheck: false });
     input.oninput = () => { codeValue = input.value; };
     input.onkeydown = (e) => { if (e.key === "Enter") connectDropbox(); };
     if (focusCode) { focusCode = false; setTimeout(() => input.focus(), 0); }
     input.className = "codeinput";
     return el("div", { className: "coderow" }, input,
-      row(btn("Connect", connectDropbox, { className: "primary", disabled: signingIn }), btn("Cancel", cancelCode, { className: "cancel", disabled: signingIn })));
+      row(btn(t("btnConnect"), connectDropbox, { className: "primary", disabled: signingIn }), btn(t("btnCancel"), cancelCode, { className: "cancel", disabled: signingIn })));
   }
 
   async function syncNow() {
@@ -121,33 +122,25 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     try { await send({ type: "sync-now" }); } catch { /* state shows the outcome */ } finally { syncClicked = false; render(); }
   }
 
-  function statusText(st) {
-    if (st.status === "error") return st.message || "Sync failed";
-    if (st.status === "needs-decision") return "Sync stopped: waiting for your decision";
-    if (st.status === "paused") return pausedStatusText(st);
-    if (!st.lastSync) return "Not synced yet";
-    const time = new Date(st.lastSync).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    return `Synced ${time} - ${Object.keys(st.synced).length} snippets`;
-  }
-
   function banners(st, withCancel) {
     if (st.status === "paused") {
-      const pv = pausedView(st);
+      const pv = pausedView(st, t);
       const inCode = codeEntry === "signin";
       root.append(row(el("span", { className: "err", textContent: pv.text }), ...(inCode ? [] : [btn(pv.actionLabel, () => beginDropbox("signin"), { className: "primary", disabled: signingIn })])));
       if (inCode) root.append(codeRow());
     }
     if (st.status === "needs-decision" && withCancel && decisionDismissed) {
-      root.append(row(el("span", { className: "err", textContent: "Sync is stopped until you decide." }), btn("Decide...", () => { decisionDismissed = false; render(); })));
+      root.append(row(el("span", { className: "err", textContent: t("syncStopped") }), btn(t("btnDecide"), () => { decisionDismissed = false; render(); })));
     }
     if (st.status === "needs-decision" && st.decision && !(withCancel && decisionDismissed)) {
-      const n = st.decision.conflicts;
+      const cv = conflictView(st.decision.conflicts, t);
       root.append(
-        el("p", { className: "err", textContent: `${n} snippet${n === 1 ? "" : "s"} conflict (deleted on one side or edited on both). Choose which side wins for these. Everything else is merged.` }),
+        el("p", { className: "err", textContent: cv.count }),
+        el("p", { className: "err", textContent: cv.help }),
         row(
-          btn("Dropbox wins", () => send({ type: "sync-decide", choice: "folder" })),
-          btn("This device wins", () => send({ type: "sync-decide", choice: "local" })),
-          ...(withCancel ? [btn("Cancel", () => { send({ type: "sync-decide", choice: "cancel" }); decisionDismissed = true; render(); }, { className: "cancel" })] : []),
+          btn(t("btnDropboxWins"), () => send({ type: "sync-decide", choice: "folder" })),
+          btn(t("btnDeviceWins"), () => send({ type: "sync-decide", choice: "local" })),
+          ...(withCancel ? [btn(t("btnCancel"), () => { send({ type: "sync-decide", choice: "cancel" }); decisionDismissed = true; render(); }, { className: "cancel" })] : []),
         ),
       );
     }
@@ -172,38 +165,42 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     const st = await state.get();
     if (compact && !needsAttention(st)) { onResolved?.(); return; }
     if (!compact) await syncCodeEntry(st);
-    root.replaceChildren(el("h2", { textContent: "Sync" }));
+    root.replaceChildren(el("h2", { textContent: t("syncTitle") }));
     if (compact) { banners(st, false); return; }
     if (!st.linked) {
       root.append(
-        el("p", { className: "placeholder", textContent: "Sync your snippets between devices with Dropbox." }),
+        el("p", { className: "placeholder", textContent: t("syncIntro") }),
         codeEntry === "link"
-          ? el("div", {}, el("p", { className: "muted", textContent: "Allow access on the Dropbox page, copy the code it shows, and paste it here." }), codeRow())
-          : row(btn("Sign in to Dropbox...", () => beginDropbox("link"), { className: "primary", disabled: signingIn })),
+          ? el("div", {}, el("p", { className: "muted", textContent: t("syncCodeHelp") }), codeRow())
+          : row(btn(t("btnSignInDropbox"), () => beginDropbox("link"), { className: "primary", disabled: signingIn })),
       );
       return;
     }
     banners(st, true);
-    const lv = linkedView(st);
+    const lv = linkedView(st, t);
     root.append(row(el("span", { textContent: lv.label })));
     const busy = syncBusy(st, syncClicked);
-    const sv = syncButtonView(busy);
+    const sv = syncButtonView(busy, t);
     const syncBtn = btn(sv.label, syncNow, { disabled: sv.disabled, ariaBusy: String(busy) });
     if (sv.spinner) syncBtn.prepend(el("span", { className: "spinner", ariaHidden: "true" }));
-    root.append(row(el("span", { textContent: statusText(st) }), syncBtn));
-    if (st.message && st.status !== "error" && st.status !== "paused") root.append(el("p", { className: "muted", textContent: st.message }));
-    if (st.summary) root.append(el("p", { className: "muted", textContent: `First sync: ${st.summary}` }));
-    const sel = el("select", { ariaLabel: "Check every" });
-    for (const i of INTERVALS) sel.append(new Option(i.label, String(i.min), false, i.min === st.intervalMin));
+    root.append(row(el("span", { textContent: statusText(st, t) }), syncBtn));
+    if (st.status === "ok" || st.status === "error") root.append(el("p", { className: "muted", textContent: snippetCountText(st, t) }));
+    const skipped = skippedText(st, t);
+    if (skipped) root.append(el("p", { className: "muted", textContent: skipped }));
+    if (st.status === "error" && st.message) root.append(el("p", { className: "muted", textContent: st.message })); // developer detail, English
+    const first = summaryLines(st, t);
+    if (first.length) root.append(el("p", { className: "muted", textContent: t("syncFirstTitle") }), ...first.map((line) => el("p", { className: "muted", textContent: line })));
+    const sel = el("select", { ariaLabel: t("syncCheckEveryLabel") });
+    for (const i of INTERVALS) sel.append(new Option(intervalLabel(i.min, t), String(i.min), false, i.min === st.intervalMin));
     sel.onchange = () => send({ type: "sync-set-interval", min: Number(sel.value) });
-    root.append(row(el("label", {}, "Check every: ", sel)));
+    root.append(row(el("label", {}, t("syncCheckEvery"), " ", sel)));
     if (confirmUnlink) {
       root.append(
-        el("p", { className: "err", textContent: unlinkText(st) }),
-        row(btn("Cancel", () => { confirmUnlink = false; render(); }, { className: "cancel" }), btn("Unlink", async () => { confirmUnlink = false; await send({ type: "sync-unlink" }); }, { className: "cancel", disabled: unlinkDisabled(busy) })),
+        el("p", { className: "err", textContent: unlinkText(t) }),
+        row(btn(t("btnCancel"), () => { confirmUnlink = false; render(); }, { className: "cancel" }), btn(t("btnUnlink"), async () => { confirmUnlink = false; await send({ type: "sync-unlink" }); }, { className: "cancel", disabled: unlinkDisabled(busy) })),
       );
     } else {
-      root.append(row(btn("Unlink", () => { confirmUnlink = true; render(); }, { className: "cancel", disabled: unlinkDisabled(busy) })));
+      root.append(row(btn(t("btnUnlink"), () => { confirmUnlink = true; render(); }, { className: "cancel", disabled: unlinkDisabled(busy) })));
     }
   }
 

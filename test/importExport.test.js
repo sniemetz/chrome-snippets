@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  exportJson, exportFilename, parseFile, mergeAdditive, statusLine, restoreList,
+  exportJson, exportFilename, parseFile, mergeAdditive, restoreList,
 } from "../extension/lib/importExport.js";
 
 let n = 0;
@@ -73,7 +73,6 @@ test("mergeAdditive fills zero times with now", () => {
   const r = mergeAdditive([], [{ name: "a", content: "x", tags: [], created: 0, modified: 0 }], opts);
   assert.equal(r.snippets[0].created, 5000);
 });
-test("statusLine", () => assert.equal(statusLine(1, 3), "1 added, 3 skipped"));
 test("restoreList assigns ids, dedupes names first-wins, unifies tag spelling", () => {
   const r = restoreList([sn("a", "1", ["Work"]), sn("A", "2"), sn("b", "3", ["work"])], opts);
   assert.deepEqual(r.map((x) => x.name), ["a", "b"]);
@@ -88,4 +87,26 @@ test("parseFile/restoreList/mergeAdditive ignore ids that are not UUIDs (they be
   assert.deepEqual(out.map((s) => s.id), ["fresh", "fresh"]);
   const m = mergeAdditive([], [{ ...sn("c"), id: "../x" }], { now: () => 5000, uuid: () => "fresh2" });
   assert.equal(m.snippets[0].id, "fresh2");
+});
+
+test("parseFile returns codes, not display text", () => {
+  assert.deepEqual(parseFile("not json"), { ok: false, error: "BAD_JSON" });
+  assert.deepEqual(parseFile('{"version":2,"snippets":[]}'), { ok: false, error: "BAD_VERSION" });
+  assert.deepEqual(parseFile('{"version":1}'), { ok: false, error: "NO_SNIPPET_LIST" });
+  assert.deepEqual(parseFile('{"version":1,"snippets":[1]}'), { ok: false, error: "BAD_ENTRY", entry: 1, reason: "NOT_OBJECT" });
+  assert.deepEqual(parseFile('{"version":1,"snippets":[{"name":"a","content":"x","tags":[]},{"name":" ","content":"x","tags":[]}]}'),
+    { ok: false, error: "BAD_ENTRY", entry: 2, reason: "NAME_MISSING" });
+  assert.equal(parseFile('{"version":1,"snippets":[{"name":"a","tags":[]}]}').reason, "CONTENT_MISSING");
+  assert.equal(parseFile('{"version":1,"snippets":[{"name":"a","content":"x","tags":"x"}]}').reason, "TAGS_INVALID");
+});
+
+import { importErrorMessage } from "../extension/lib/importExport.js";
+import { makeT } from "./helpers/i18n.js";
+test("importErrorMessage turns codes into localized text; the entry number is a substitution", () => {
+  const t = makeT("en");
+  assert.equal(importErrorMessage({ ok: false, error: "BAD_JSON" }, t), "File is not valid JSON");
+  assert.equal(importErrorMessage({ ok: false, error: "BAD_VERSION" }, t), "Unsupported file version");
+  assert.equal(importErrorMessage({ ok: false, error: "NO_SNIPPET_LIST" }, t), "File has no snippet list");
+  assert.equal(importErrorMessage({ ok: false, error: "BAD_ENTRY", entry: 4, reason: "NAME_MISSING" }, t), "Entry 4: name missing");
+  assert.equal(importErrorMessage({ ok: false, error: "BAD_ENTRY", entry: 2, reason: "TAGS_INVALID" }, t), "Entry 2: tags must be a list of text");
 });

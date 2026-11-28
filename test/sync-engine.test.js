@@ -13,7 +13,7 @@ test("first link merges: local-only pushed, folder-only pulled, summary counts c
   const r = await run(c, { firstLink: true });
   assert.equal(r.status, "ok");
   assert.deepEqual(r.counts, { pushed: 2, pulled: 1, deletedLocal: 0, deletedFiles: 0, renamed: 0, skipped: 0 });
-  assert.equal(r.summary, "1 added from Dropbox, 2 pushed");
+  assert.deepEqual(r.summary, { pulled: 1, pushed: 2, renamed: 0 });
   assert.deepEqual(await ids(c.store), ["f1", "l1", "l2"]);
   assert.deepEqual([...c.folder.files.keys()].sort(), ["f1", "l1", "l2"]);
   const st = await c.state.get();
@@ -32,7 +32,7 @@ test("first link, same name different content: larger id (pulled side) renamed o
   const c = await setup({ local: [sn("a1", { name: "Sig", content: "x" })], files: [sn("b2", { name: "Sig", content: "y" })] });
   const r = await run(c, { firstLink: true });
   assert.equal(r.counts.renamed, 1);
-  assert.equal(r.summary, "1 added from Dropbox, 1 pushed, 1 renamed");
+  assert.deepEqual(r.summary, { pulled: 1, pushed: 1, renamed: 1 });
   const all = await c.store.list();
   assert.equal(all.find((s) => s.id === "b2").name, "Sig (2)");
   assert.equal(all.find((s) => s.id === "a1").name, "Sig");
@@ -127,7 +127,7 @@ test("an unreadable file is skipped, counted, kept in synced and retried; its lo
   assert.equal(r.counts.deletedLocal, 0);
   assert.ok(await c.store.get("a"));
   assert.deepEqual((await c.state.get()).synced.a, before);
-  assert.match((await c.state.get()).message, /2 files could not be synced/);
+  { const st = await c.state.get(); assert.equal(st.code, "FILES_SKIPPED"); assert.equal(st.skipped, 2); }
   c.folder.files.get("a").unreadable = false;
   c.folder.files.get("x").unreadable = false;
   const r2 = await run(c);
@@ -252,7 +252,7 @@ test("a file that cannot be written is skipped and counted; the run continues", 
   assert.equal(r.counts.skipped, 1);
   assert.equal(r.counts.pushed, 2);
   assert.deepEqual(Object.keys((await c.state.get()).synced).sort(), ["a", "c"]);
-  assert.match((await c.state.get()).message, /1 files could not be synced/);
+  { const st = await c.state.get(); assert.equal(st.code, "FILES_SKIPPED"); assert.equal(st.skipped, 1); }
 });
 
 test("permission lost during the last write: the run pauses instead of reporting ok", async () => {
@@ -282,41 +282,33 @@ test("engine syncs against the Dropbox adapter", async () => {
 
 const authErr = () => Object.assign(new Error("invalid_grant"), { name: "DropboxAuthError" });
 
-test("paused message comes from the adapter when permission is not granted", async () => {
+test("lost permission pauses with code SIGNIN_NEEDED", async () => {
   const c = await setup({ local: [sn("a")] });
-  c.folder.pausedMessage = "Sign in to Dropbox again";
   c.folder.perm = "denied";
   const r = await run(c);
   assert.equal(r.status, "paused");
-  assert.equal((await c.state.get()).message, "Sign in to Dropbox again");
+  const st = await c.state.get();
+  assert.equal(st.code, "SIGNIN_NEEDED");
+  assert.equal(st.message, "");
 });
 
-test("folder without pausedMessage keeps the default paused message", async () => {
+test("DropboxAuthError from list(): paused with code SIGNIN_NEEDED, not error", async () => {
   const c = await setup({ local: [sn("a")] });
-  c.folder.perm = "denied";
-  await run(c);
-  assert.equal((await c.state.get()).message, "Folder access must be re-allowed");
-});
-
-test("DropboxAuthError from list(): paused with the adapter message, not error", async () => {
-  const c = await setup({ local: [sn("a")] });
-  c.folder.pausedMessage = "Sign in to Dropbox again";
   c.folder.list = async () => { throw authErr(); };
   const r = await run(c);
   assert.equal(r.status, "paused");
   const st = await c.state.get();
   assert.equal(st.status, "paused");
-  assert.equal(st.message, "Sign in to Dropbox again");
+  assert.equal(st.code, "SIGNIN_NEEDED");
 });
 
 test("DropboxAuthError from a per-file read stops the run as paused", async () => {
   const c = await setup({ files: [sn("f1"), sn("f2"), sn("f3")] });
-  c.folder.pausedMessage = "Sign in to Dropbox again";
   c.folder.read = async (id) => { c.folder.calls.read.push(id); throw authErr(); };
   const r = await run(c, { firstLink: true });
   assert.equal(r.status, "paused");
   assert.equal(c.folder.calls.read.length, 1);
-  assert.equal((await c.state.get()).message, "Sign in to Dropbox again");
+  assert.equal((await c.state.get()).code, "SIGNIN_NEEDED");
 });
 
 test("an ordinary error from one file is skipped, not paused", async () => {
@@ -339,6 +331,6 @@ test("a token Dropbox keeps rejecting pauses the run after the first failing cal
   assert.equal(r.status, "paused");
   const st = await c.state.get();
   assert.equal(st.status, "paused");
-  assert.equal(st.message, "Sign in to Dropbox again");
+  assert.equal(st.code, "SIGNIN_NEEDED");
   assert.equal(dbx.calls.length, 2); // list_folder + its one retry, then the run stops
 });

@@ -96,7 +96,7 @@ async function doSync(opts) {
       await runSync({ store, folder: dropboxAdapter(), state: syncState, ...opts });
     } catch (err) {
       console.warn("Sync failed:", err);
-      await syncState.set({ status: "error", message: String(err?.message ?? err) });
+      await syncState.set({ status: "error", code: "SYNC_FAILED", message: String(err?.message ?? err) });
     }
     await syncState.set({ syncing: false });
     await syncBadge();
@@ -182,7 +182,7 @@ async function handleSyncMessage(msg) {
         } catch (err) {
           // Link not made: drop the tokens just stored. An existing Dropbox link is paused, not kept on unverified tokens.
           await dropboxAuth().clear();
-          if (priorDropbox) await syncState.set({ status: "paused", message: dropboxAdapter().pausedMessage });
+          if (priorDropbox) await syncState.set({ status: "paused", code: "SIGNIN_NEEDED", message: "" });
           return { ok: false, error: String(err?.message ?? err) };
         }
       });
@@ -200,13 +200,13 @@ async function handleSyncMessage(msg) {
         try { account = await dropboxAdapter().accountName(); } catch { /* treated as unverified */ }
         if (account === null || account !== st.account) {
           await dropboxAuth().clear();
-          await syncState.set({ status: "paused", message: dropboxAdapter().pausedMessage });
+          await syncState.set({ status: "paused", code: "SIGNIN_NEEDED", message: "" });
           await syncBadge();
           return { ok: false, error: account === null
             ? "Could not verify the Dropbox account. Try again, or unlink first."
             : "Signed in as a different Dropbox account. Unlink first to switch accounts." };
         }
-        await syncState.set({ status: "ok", message: "" });
+        await syncState.set({ status: "ok", code: "", message: "" });
         await syncBadge();
         enqueue();
         return { ok: true };
