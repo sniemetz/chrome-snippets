@@ -44,6 +44,19 @@ export const conflictView = (n, t) => ({ count: t("syncConflictCount", [String(n
 // "15 min", "1 h": a number plus a short unit (no plural forms needed).
 export const intervalLabel = (min, t) => (min < 60 ? t("intervalMinutes", [String(min)]) : t("intervalHours", [String(min / 60)]));
 
+// Error text for a failed sign-in/link answer from the service worker ({ ok:false, code?, error? }).
+// Known codes are localized; any other error keeps its (English) detail; without one the fallback key is used.
+const SIGNIN_ERRORS = {
+  NOT_LINKED: k("syncErrNotLinked"),
+  ACCOUNT_UNVERIFIED: k("syncErrAccountUnverified"),
+  ACCOUNT_MISMATCH: k("syncErrAccountMismatch"),
+};
+export function signinErrorText(res, fallbackKey, t) {
+  if (res?.code && SIGNIN_ERRORS[res.code]) return t(SIGNIN_ERRORS[res.code]);
+  if (res?.error) return t("syncSigninFailedDetail", [res.error]);
+  return t(fallbackKey);
+}
+
 // Paused Dropbox sign-in needs a text field that must survive the toolbar popup closing (opening the Dropbox
 // tab closes it), so the compact toolbar gate opens the manager window instead of signing in itself.
 export const signinInGate = (compact) => (compact ? "open-manager" : "inline");

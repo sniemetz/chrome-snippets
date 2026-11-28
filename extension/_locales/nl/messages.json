@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Toestemmingsverzoek mislukt"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox is niet gekoppeld. Meld je aan via het synchronisatiepaneel."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Het Dropbox-account kon niet worden geverifieerd. Probeer het opnieuw of ontkoppel eerst."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Aangemeld met een ander Dropbox-account. Ontkoppel eerst om van account te wisselen."
   }
 }

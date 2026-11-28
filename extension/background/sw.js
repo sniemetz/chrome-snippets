@@ -184,7 +184,7 @@ async function handleSyncMessage(msg) {
     case "sync-signin-dropbox":
       return exclusive(async () => {
         const st = await syncState.get();
-        if (!(st.linked && st.backend === "dropbox")) return { ok: false, error: "Not linked to Dropbox" };
+        if (!(st.linked && st.backend === "dropbox")) return { ok: false, code: "NOT_LINKED", error: "Not linked to Dropbox" };
         try {
           await dropboxSignIn(msg.code);
         } catch (err) {
@@ -197,9 +197,9 @@ async function handleSyncMessage(msg) {
           await dropboxAuth().clear();
           await syncState.set({ status: "paused", code: "SIGNIN_NEEDED", message: "" });
           await syncBadge();
-          return { ok: false, error: account === null
-            ? "Could not verify the Dropbox account. Try again, or unlink first."
-            : "Signed in as a different Dropbox account. Unlink first to switch accounts." };
+          return account === null
+            ? { ok: false, code: "ACCOUNT_UNVERIFIED", error: "Could not verify the Dropbox account. Try again, or unlink first." }
+            : { ok: false, code: "ACCOUNT_MISMATCH", error: "Signed in as a different Dropbox account. Unlink first to switch accounts." };
         }
         await syncState.set({ status: "ok", code: "", message: "" });
         await syncBadge();

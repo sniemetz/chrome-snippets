@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Richiesta di autorizzazione non riuscita"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox non è collegato. Accedi dal pannello di sincronizzazione."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Impossibile verificare l'account Dropbox. Riprova o scollega prima."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Hai effettuato l'accesso con un altro account Dropbox. Scollega prima per cambiare account."
   }
 }

@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Az engedélykérés sikertelen"
+  },
+  "syncErrNotLinked": {
+    "message": "A Dropbox nincs csatlakoztatva. Jelentkezz be a szinkronizálási panelről."
+  },
+  "syncErrAccountUnverified": {
+    "message": "A Dropbox-fiókot nem sikerült ellenőrizni. Próbáld újra, vagy előbb válaszd le."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Másik Dropbox-fiókkal jelentkeztél be. Fiókváltáshoz előbb válaszd le a jelenlegit."
   }
 }

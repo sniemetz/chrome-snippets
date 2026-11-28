@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Cererea de permisiune a eșuat"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox nu este conectat. Autentifică-te din panoul de sincronizare."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Contul Dropbox nu a putut fi verificat. Încearcă din nou sau deconectează mai întâi."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Te-ai autentificat cu alt cont Dropbox. Deconectează mai întâi pentru a schimba contul."
   }
 }

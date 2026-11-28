@@ -644,5 +644,17 @@
   "badgePermissionFailed": {
     "message": "Permission request failed",
     "description": "Toolbar tooltip when the site access request failed."
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox is not linked. Sign in from the sync panel.",
+    "description": "Error when a sign-in answer arrives but Dropbox is not linked."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Could not verify the Dropbox account. Try again, or unlink first.",
+    "description": "Error when the Dropbox account behind a new sign-in could not be checked."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Signed in as a different Dropbox account. Unlink first to switch accounts.",
+    "description": "Error when the user signed in with another Dropbox account than the linked one."
   }
 }

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createMenus, paletteStrings } from "../extension/lib/menus.js";
+import { readFileSync } from "node:fs";
 import { makeT } from "./helpers/i18n.js";
 
 test("createMenus clears old menus first, then creates the four with translated titles", async () => {
@@ -15,7 +16,9 @@ test("createMenus clears old menus first, then creates the four with translated 
     ["create", "add", "Add as snippet"], ["create", "open", "Open Snippets"],
   ]);
 });
-test("paletteStrings has every text the overlay reads", () => {
-  assert.deepEqual(Object.keys(paletteStrings(makeT("en"))).sort(),
-    ["copiedPaste", "copyFailed", "noMatches", "noSnippets", "notFound", "searchPlaceholder", "unavailable"]);
+test("paletteStrings has exactly the texts overlay.js reads (S.<name>)", () => {
+  const src = readFileSync(new URL("../extension/lib/overlay.js", import.meta.url), "utf8");
+  const used = [...new Set([...src.matchAll(/\bS\.([A-Za-z]+)/g)].map((m) => m[1]))].sort();
+  assert.ok(used.length >= 7);
+  assert.deepEqual(Object.keys(paletteStrings(makeT("en"))).sort(), used);
 });

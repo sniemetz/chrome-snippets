@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "権限のリクエストに失敗しました"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropboxは連携されていません。同期パネルからサインインしてください。"
+  },
+  "syncErrAccountUnverified": {
+    "message": "Dropboxアカウントを確認できませんでした。もう一度試すか、先に連携を解除してください。"
+  },
+  "syncErrAccountMismatch": {
+    "message": "別のDropboxアカウントでサインインしました。アカウントを切り替えるには、先に連携を解除してください。"
   }
 }

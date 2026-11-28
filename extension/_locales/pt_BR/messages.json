@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Falha na solicitação de permissão"
+  },
+  "syncErrNotLinked": {
+    "message": "O Dropbox não está vinculado. Entre pelo painel de sincronização."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Não foi possível verificar a conta do Dropbox. Tente novamente ou desvincule primeiro."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Você entrou com outra conta do Dropbox. Desvincule primeiro para trocar de conta."
   }
 }

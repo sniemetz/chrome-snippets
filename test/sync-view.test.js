@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pausedView, pausedStatusText, linkedView, unlinkText, statusText, snippetCountText, skippedText, summaryLines,
-  conflictView, intervalLabel,
+  conflictView, intervalLabel, signinErrorText,
 } from "../extension/lib/sync-view.js";
 import { makeT } from "./helpers/i18n.js";
 
@@ -85,4 +85,12 @@ test("button and unlink states follow busy", () => {
   assert.deepEqual(syncButtonView(true, t), { label: "Syncing...", disabled: true, spinner: true });
   assert.equal(unlinkDisabled(true), true);
   assert.equal(unlinkDisabled(false), false);
+});
+
+test("signinErrorText: known codes are localized, other errors keep their detail, no error uses the fallback", () => {
+  assert.equal(signinErrorText({ ok: false, code: "NOT_LINKED", error: "Not linked to Dropbox" }, "syncSigninFailed", t), "Dropbox is not linked. Sign in from the sync panel.");
+  assert.equal(signinErrorText({ ok: false, code: "ACCOUNT_MISMATCH", error: "x" }, "syncSigninFailed", t), "Signed in as a different Dropbox account. Unlink first to switch accounts.");
+  assert.equal(signinErrorText({ ok: false, code: "ACCOUNT_UNVERIFIED", error: "x" }, "syncSigninFailed", t), "Could not verify the Dropbox account. Try again, or unlink first.");
+  assert.equal(signinErrorText({ ok: false, error: "HTTP 400" }, "syncSigninFailed", t), "Dropbox sign-in failed: HTTP 400");
+  assert.equal(signinErrorText({ ok: false }, "syncStartFailed", t), "Could not start the Dropbox sign-in");
 });

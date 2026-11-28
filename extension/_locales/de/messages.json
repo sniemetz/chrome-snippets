@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Berechtigungsanfrage fehlgeschlagen"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox ist nicht verbunden. Melde dich im Sync-Bereich an."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Das Dropbox-Konto konnte nicht überprüft werden. Versuche es erneut oder trenne zuerst die Verbindung."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Mit einem anderen Dropbox-Konto angemeldet. Trenne zuerst die Verbindung, um das Konto zu wechseln."
   }
 }

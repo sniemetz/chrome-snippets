@@ -522,5 +522,14 @@
   },
   "badgePermissionFailed": {
     "message": "Luvan pyyntö epäonnistui"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox ei ole yhdistetty. Kirjaudu synkronointipaneelista."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Dropbox-tiliä ei voitu vahvistaa. Yritä uudelleen tai poista yhteys ensin."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Kirjauduit toisella Dropbox-tilillä. Poista yhteys ensin vaihtaaksesi tiliä."
   }
 }

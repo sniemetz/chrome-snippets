@@ -1,7 +1,7 @@
 import { besidePosition } from "../lib/position.js";
 import { INTERVALS, createSyncState, needsAttention } from "../lib/sync-state.js";
-import { syncBusy, syncButtonView, unlinkDisabled, pausedView, linkedView, unlinkText, signinInGate, codeCheck, codeApplies, statusText, snippetCountText, skippedText, summaryLines, conflictView, intervalLabel } from "../lib/sync-view.js";
-import { t } from "../lib/i18n.js";
+import { signinErrorText, syncBusy, syncButtonView, unlinkDisabled, pausedView, linkedView, unlinkText, signinInGate, codeCheck, codeApplies, statusText, snippetCountText, skippedText, summaryLines, conflictView, intervalLabel } from "../lib/sync-view.js";
+import { t, k } from "../lib/i18n.js";
 
 // Sync panel (manager window). Reads the persisted sync state and re-renders when it changes.
 // send(msg): runtime message to the service worker.
@@ -59,7 +59,7 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     render();
     try {
       const res = await send({ type: "sync-dropbox-begin", mode: type });
-      if (!res || res.ok === false || !res.url) { onStatus(res?.error ? t("syncSigninFailedDetail", [res.error]) : t("syncStartFailed"), true); return; }
+      if (!res || res.ok === false || !res.url) { onStatus(signinErrorText(res, k("syncStartFailed"), t), true); return; }
       await openAuthWindow(res.url);
       codeEntry = type; codeValue = ""; focusCode = true;
     } catch (err) {
@@ -83,7 +83,7 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
       if (res && res.ok === false) {
         // Dropbox answered: the verifier is spent, start again. No answer (retry): keep the field, press Connect again.
         if (!res.retry) { codeEntry = null; closeAuthWindow(); }
-        onStatus(res.error ? t("syncSigninFailedDetail", [res.error]) : t("syncSigninFailed"), true);
+        onStatus(signinErrorText(res, k("syncSigninFailed"), t), true);
         return;
       }
       codeEntry = null; codeValue = "";
