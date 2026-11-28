@@ -1,7 +1,102 @@
 {
-  "extName": { "message": "ChromeSnippets", "description": "Extension name shown in Chrome and the Web Store. Keep as a product name." },
-  "extDescription": { "message": "Save text snippets with tags, search them, and paste them into any editable field.", "description": "Extension description on chrome://extensions and in the install prompt." },
-  "actionTitle": { "message": "Snippets", "description": "Tooltip of the toolbar icon." },
-  "cmdOpenSnippets": { "message": "Open Snippets", "description": "Description of the keyboard shortcut that opens the snippet list." },
-  "cmdOpenPalette": { "message": "Open paste palette", "description": "Description of the keyboard shortcut that opens the search palette on a web page." }
+  "extName": {
+    "message": "ChromeSnippets",
+    "description": "Extension name shown in Chrome and the Web Store. Keep as a product name."
+  },
+  "extDescription": {
+    "message": "Save text snippets with tags, search them, and paste them into any editable field.",
+    "description": "Extension description on chrome://extensions and in the install prompt."
+  },
+  "actionTitle": {
+    "message": "Snippets",
+    "description": "Tooltip of the toolbar icon."
+  },
+  "cmdOpenSnippets": {
+    "message": "Open Snippets",
+    "description": "Description of the keyboard shortcut that opens the snippet list."
+  },
+  "cmdOpenPalette": {
+    "message": "Open paste palette",
+    "description": "Description of the keyboard shortcut that opens the search palette on a web page."
+  },
+  "appTitle": {
+    "message": "Snippets",
+    "description": "Title of the snippet window and the header of the manager."
+  },
+  "searchPlaceholder": {
+    "message": "Search",
+    "description": "Placeholder of the search box above the snippet list."
+  },
+  "tagFilterLabel": {
+    "message": "Filter by tag",
+    "description": "Accessible label of the tag filter dropdown."
+  },
+  "tagFilterAll": {
+    "message": "All tags",
+    "description": "First entry of the tag filter dropdown: show snippets with any tag."
+  },
+  "btnClose": {
+    "message": "Close",
+    "description": "Button that closes the manager window."
+  },
+  "btnNew": {
+    "message": "New",
+    "description": "Button under the snippet list that starts a new snippet."
+  },
+  "btnDelete": {
+    "message": "Delete",
+    "description": "Button under the snippet list that deletes the selected snippet."
+  },
+  "selectPrompt": {
+    "message": "Select a snippet or click New",
+    "description": "Text shown in the empty right pane."
+  },
+  "labelName": {
+    "message": "Name",
+    "description": "Label of the snippet name field."
+  },
+  "labelTags": {
+    "message": "Tags",
+    "description": "Label of the tag field of a snippet."
+  },
+  "tagInputPlaceholder": {
+    "message": "Add tag, press Enter",
+    "description": "Placeholder of the field where a tag is typed."
+  },
+  "labelContent": {
+    "message": "Content",
+    "description": "Label of the snippet text area."
+  },
+  "btnCopyContent": {
+    "message": "Copy content",
+    "description": "Small button that copies the snippet text to the clipboard."
+  },
+  "copyContentTip": {
+    "message": "Copy content to the clipboard",
+    "description": "Tooltip of the Copy content button."
+  },
+  "btnEdit": {
+    "message": "Edit",
+    "description": "Button that makes the open snippet editable."
+  },
+  "btnCancel": {
+    "message": "Cancel",
+    "description": "Button that leaves editing without saving."
+  },
+  "btnSave": {
+    "message": "Save",
+    "description": "Button that saves the open snippet."
+  },
+  "btnTags": {
+    "message": "Tags",
+    "description": "Footer button that opens the tag manager."
+  },
+  "btnSync": {
+    "message": "Sync",
+    "description": "Footer button that opens the sync panel."
+  },
+  "btnOpenManager": {
+    "message": "Open manager",
+    "description": "Toolbar popup button that opens the larger manager window."
+  }
 }

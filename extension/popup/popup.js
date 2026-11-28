@@ -5,6 +5,7 @@ import { formsEqual } from "../lib/dirty.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction } from "../lib/editor-ui.js";
+import { t, applyI18n } from "../lib/i18n.js";
 import { viewFromSearch } from "../lib/view.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback } from "./copy.js";
@@ -534,6 +535,7 @@ async function mountSyncGate() {
 }
 
 // ---------- boot ----------
+applyI18n(document, t); // static text from data-i18n attributes
 await reload();
 await showAutosaveNotice();
 setEditor("none", null); // both views edit; the list holds metadata only, content loads per snippet

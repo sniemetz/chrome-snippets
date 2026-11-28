@@ -95,3 +95,14 @@ test("length report (warning only)", () => {
     }
   }
 });
+
+test("popup.html keeps English fallback text next to every data-i18n attribute", () => {
+  const html = readFileSync(new URL("popup/popup.html", extRoot), "utf8");
+  for (const el of html.matchAll(/<(\w+)([^>]*\sdata-i18n[^>]*)>([^<]*)/g)) {
+    const [, tag, attrs, inner] = el;
+    if (/\sdata-i18n="/.test(attrs)) assert.ok(inner.trim(), `<${tag}> with data-i18n has no fallback text`);
+    if (/data-i18n-placeholder=/.test(attrs)) assert.match(attrs, /\splaceholder="[^"]+"/);
+    if (/data-i18n-title=/.test(attrs)) assert.match(attrs, /\stitle="[^"]+"/);
+    if (/data-i18n-aria-label=/.test(attrs)) assert.match(attrs, /\saria-label="[^"]+"/);
+  }
+});
