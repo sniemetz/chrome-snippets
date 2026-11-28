@@ -1,5 +1,7 @@
 import { createStore } from "../lib/store.js";
 import { openPalette } from "../lib/overlay.js";
+import { t } from "../lib/i18n.js";
+import { createMenus, paletteStrings } from "../lib/menus.js";
 import { handleMessage } from "../lib/messages.js";
 import { originPattern, isPermissionError } from "../lib/paste-target.js";
 import { centeredPosition } from "../lib/position.js";
@@ -17,17 +19,10 @@ const MANAGER_URL = "popup/popup.html?view=window";
 // Outer window size = 600 x 445 content plus window chrome (adjust after manual check).
 const WIN = { width: 616, height: 490 };
 
+// Menu titles follow the browser language: build them on install/update and on every browser start.
 chrome.runtime.onInstalled.addListener(() => {
   ensureAlarm();
-  chrome.contextMenus.removeAll(() => {
-    // Not offered on chrome://, extension pages etc. (injection is impossible there; "Open Snippets" still shows).
-    const web = ["http://*/*", "https://*/*", "file:///*"];
-    chrome.contextMenus.create({ id: "paste", title: "Paste snippet", contexts: ["editable"], documentUrlPatterns: web });
-    // Only inside nested iframes: the top page is already covered by activeTab.
-    chrome.contextMenus.create({ id: "allow", title: "Allow Snippets on this site", contexts: ["frame"], documentUrlPatterns: web });
-    chrome.contextMenus.create({ id: "add", title: "Add as snippet", contexts: ["selection"] });
-    chrome.contextMenus.create({ id: "open", title: "Open Snippets", contexts: ["all"] });
-  });
+  createMenus(chrome.contextMenus, t);
 });
 
 // Short visible feedback on the toolbar icon (no popup is open when a menu item is clicked).
@@ -36,7 +31,7 @@ function flashBadge(text, title) {
   chrome.action.setBadgeBackgroundColor({ color: text === "OK" ? "#166534" : "#b91c1c" });
   if (title) chrome.action.setTitle({ title });
   setTimeout(() => {
-    chrome.action.setTitle({ title: "Snippets" });
+    chrome.action.setTitle({ title: t("actionTitle") });
     syncBadge();
   }, 3000);
 }
@@ -235,7 +230,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 chrome.alarms.onAlarm.addListener((alarm) => { if (alarm.name === SYNC_ALARM) enqueue(); });
 chrome.idle.onStateChanged.addListener((state) => { if (state === "active") enqueue(); });
-chrome.runtime.onStartup.addListener(async () => { await ensureAlarm(); await syncBadge(); enqueue(); });
+chrome.runtime.onStartup.addListener(async () => { createMenus(chrome.contextMenus, t); await ensureAlarm(); await syncBadge(); enqueue(); });
 // A worker killed mid-run leaves syncing=true; a fresh worker has nothing running, queued first.
 exclusive(async () => {
   const st = await syncState.get();
@@ -247,8 +242,9 @@ ensureAlarm();
 // page) is refused without host permission: fall back to the top page in copy-only mode.
 async function injectPalette(tabId, frameId) {
   const metas = await store.listMeta();
+  const strings = paletteStrings(t);
   const inject = (id, options) =>
-    chrome.scripting.executeScript({ target: { tabId, frameIds: [id] }, func: openPalette, args: [metas, options] });
+    chrome.scripting.executeScript({ target: { tabId, frameIds: [id] }, func: openPalette, args: [metas, { ...options, strings }] });
   try {
     await inject(frameId, {});
     return;
@@ -271,15 +267,15 @@ async function injectPalette(tabId, frameId) {
 async function allowSite(info) {
   const pattern = originPattern(info.frameUrl || info.pageUrl);
   if (!pattern) {
-    flashBadge("!", "Snippets cannot be allowed on this page");
+    flashBadge("!", t("badgeCannotAllow"));
     return;
   }
   try {
     const granted = await chrome.permissions.request({ origins: [pattern] });
-    flashBadge(granted ? "OK" : "!", granted ? `Snippets allowed on ${pattern}` : "Permission not granted");
+    flashBadge(granted ? "OK" : "!", granted ? t("badgeAllowed", [pattern]) : t("badgeNotGranted"));
   } catch (err) {
     console.warn("Permission request failed:", err?.message ?? err);
-    flashBadge("!", "Permission request failed");
+    flashBadge("!", t("badgePermissionFailed"));
   }
 }
 

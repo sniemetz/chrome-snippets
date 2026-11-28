@@ -1,10 +1,12 @@
 // Injected into pages with scripting.executeScript({ func: openPalette, args: [metas] }).
 // MUST stay self-contained: no imports, no references to module scope.
+// `options.strings` = the localized texts (the injector builds them with t()); this function cannot import anything.
 // `metas` = [{ id, name, tags, preview }]. Content is never sent to the page up front:
 // searching asks the service worker ("snippet-search"), picking fetches one body ("snippet-content").
 export function openPalette(metas, options) {
   // copyOnly: used when the page's frame refused injection; picking copies instead of inserting.
   const copyOnly = !!(options && options.copyOnly);
+  const S = (options && options.strings) || {};
   const HOST_ID = "__chrome_snippets_palette__";
   if (document.getElementById(HOST_ID)) return;
 
@@ -58,7 +60,7 @@ export function openPalette(metas, options) {
         ok = false;
       }
     }
-    toast(ok ? "Copied. Press Ctrl+V" : "Copy failed");
+    toast(ok ? S.copiedPaste : S.copyFailed);
     // The palette held focus; give it back so Ctrl+V lands in the field (or iframe) the user was in.
     if (target && target.isConnected && target.focus) target.focus();
   }
@@ -114,7 +116,7 @@ export function openPalette(metas, options) {
   panel.className = "p";
   const input = document.createElement("input");
   input.type = "search";
-  input.placeholder = "Search snippets";
+  input.placeholder = S.searchPlaceholder;
   const ul = document.createElement("ul");
   panel.append(input, ul);
   bd.append(panel);
@@ -129,7 +131,7 @@ export function openPalette(metas, options) {
     if (!shown.length) {
       const e = document.createElement("li");
       e.className = "e";
-      e.textContent = input.value ? "No matches" : "No snippets yet";
+      e.textContent = input.value ? S.noMatches : S.noSnippets;
       ul.append(e);
       return;
     }
@@ -173,9 +175,9 @@ export function openPalette(metas, options) {
     chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
       (res) => {
         if (res && typeof res.content === "string") insert(res.content);
-        else toast("Snippet not found");
+        else toast(S.notFound);
       },
-      () => toast("Snippet unavailable"),
+      () => toast(S.unavailable),
     );
   }
 

@@ -582,5 +582,67 @@
   "btnRename": {
     "message": "Rename",
     "description": "Tag manager button that renames a tag."
+  },
+  "menuPaste": {
+    "message": "Paste snippet",
+    "description": "Context menu item on editable fields: opens the paste palette."
+  },
+  "menuAllowSite": {
+    "message": "Allow Snippets on this site",
+    "description": "Context menu item inside a frame: grants the extension access to that site."
+  },
+  "menuAddSnippet": {
+    "message": "Add as snippet",
+    "description": "Context menu item on selected text: saves the selection as a new snippet."
+  },
+  "menuOpenSnippets": {
+    "message": "Open Snippets",
+    "description": "Context menu item that opens the snippet manager."
+  },
+  "paletteSearch": {
+    "message": "Search snippets",
+    "description": "Placeholder of the search field in the paste palette on a web page."
+  },
+  "paletteNoMatches": {
+    "message": "No matches",
+    "description": "Paste palette text when the search finds nothing."
+  },
+  "paletteNoSnippets": {
+    "message": "No snippets yet",
+    "description": "Paste palette text when there are no snippets."
+  },
+  "paletteCopied": {
+    "message": "Copied. Press Ctrl+V",
+    "description": "Toast on a web page after the snippet was copied because it could not be inserted."
+  },
+  "paletteNotFound": {
+    "message": "Snippet not found",
+    "description": "Toast on a web page when the chosen snippet no longer exists."
+  },
+  "paletteUnavailable": {
+    "message": "Snippet unavailable",
+    "description": "Toast on a web page when the snippet could not be loaded."
+  },
+  "badgeCannotAllow": {
+    "message": "Snippets cannot be allowed on this page",
+    "description": "Toolbar tooltip for a few seconds when site access cannot be requested for this page."
+  },
+  "badgeAllowed": {
+    "message": "Snippets allowed on $SITE$",
+    "description": "Toolbar tooltip after access was granted; SITE is a web address pattern.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Permission not granted",
+    "description": "Toolbar tooltip after the user declined the site access request."
+  },
+  "badgePermissionFailed": {
+    "message": "Permission request failed",
+    "description": "Toolbar tooltip when the site access request failed."
   }
 }
