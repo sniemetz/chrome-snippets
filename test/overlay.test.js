@@ -62,7 +62,12 @@ function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY
   };
   return { doc, created, messages, copied, execCalls, restore };
 }
-const run = (fn, ...a) => new Function("return " + fn.toString())()(...a); // detached: no module scope
+const STRINGS = {
+  searchPlaceholder: "Search snippets", noMatches: "No matches", noSnippets: "No snippets yet",
+  copiedPaste: "Copied. Press Ctrl+V", copyFailed: "Copy failed", notFound: "Snippet not found", unavailable: "Snippet unavailable",
+};
+// detached: no module scope. The injector passes the localized strings in options.strings.
+const run = (fn, metas, options = {}) => new Function("return " + fn.toString())()(metas, { strings: STRINGS, ...options });
 const meta = (id, name) => ({ id, name, tags: [], preview: `${name} preview` });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const inputEl = (e) => e.created.find((x) => x.tagName === "INPUT");
@@ -160,5 +165,16 @@ test("after copying (copyOnly), focus returns to the field/iframe so Ctrl+V land
     await wait(50);
     assert.deepEqual(e.copied, ["BODY"]);
     assert.ok(focused > before, "target.focus() must be called after the copy");
+  } finally { e.restore(); }
+});
+
+test("all palette text comes from options.strings", () => {
+  const e = env();
+  try {
+    const strings = Object.fromEntries(Object.keys(STRINGS).map((k) => [k, `S_${k}`]));
+    run(openPalette, [], { strings });
+    assert.equal(inputEl(e).placeholder, "S_searchPlaceholder");
+    const empty = e.created.find((x) => x.className === "e");
+    assert.equal(empty.textContent, "S_noSnippets");
   } finally { e.restore(); }
 });

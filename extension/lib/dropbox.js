@@ -65,8 +65,6 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
   };
 
   return {
-    pausedMessage: "Sign in to Dropbox again",
-
     // Local check only: no network.
     async permission() { return (await auth.hasLink()) ? "granted" : "denied"; },
 

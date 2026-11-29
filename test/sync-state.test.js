@@ -6,7 +6,7 @@ import { memArea } from "./helpers/mem-area.js";
 test("defaults when empty", async () => {
   assert.deepEqual(await createSyncState(memArea()).get(), defaultState());
   assert.deepEqual(defaultState(), { linked: false, intervalMin: 15, status: "ok", lastSync: null,
-    message: "", summary: null, decision: null, synced: {}, backend: "dropbox", account: "", syncing: false });
+    message: "", code: "", skipped: 0, summary: null, decision: null, synced: {}, backend: "dropbox", account: "", syncing: false });
 });
 test("defaultState has backend dropbox and empty account", () => {
   assert.equal(defaultState().backend, "dropbox");
@@ -26,7 +26,7 @@ test("clear resets to defaults", async () => {
   assert.deepEqual(await st.get(), defaultState());
 });
 test("INTERVALS exact", () => {
-  assert.deepEqual(INTERVALS.map((i) => [i.min, i.label]), [[15, "15 min"], [30, "30 min"], [60, "1 h"], [120, "2 h"], [360, "6 h"], [720, "12 h"]]);
+  assert.deepEqual(INTERVALS.map((i) => i.min), [15, 30, 60, 120, 360, 720]);
 });
 test("unknown stored intervalMin falls back to 15", async () => {
   const area = memArea();

@@ -61,6 +61,12 @@ Not needed for normal use: the extension ships with a public app key (`extension
 - The same snippet edited on two devices: the newest edit wins.
 - A `!` on the toolbar icon means sync needs you: **Sign in** (access lost) or a conflict decision.
 
+## Languages
+
+The interface follows the browser's language: English, German, Japanese, Romanian, Spanish, French, Brazilian Portuguese, Finnish, Italian, Dutch and Hungarian. Other languages show English. Only German is reviewed by a person; the other translations are machine-drafted and may contain mistakes. See `docs/translations.md` for the status of each language and how to fix a string (edit `extension/_locales/<lang>/messages.json`, or use `node scripts/l10n-export.js` and `node scripts/l10n-import.js <file.csv>` to edit all languages in a spreadsheet).
+
+All translations in one editable file: [docs/l10n/translations.csv](docs/l10n/translations.csv).
+
 ## Keyboard shortcuts
 
 No default keys. Bind them at `chrome://extensions/shortcuts`:

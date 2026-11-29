@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Snippets</title>
+<title data-i18n="appTitle">Snippets</title>
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
 <header class="bar">
-  <h1 id="title">Snippets</h1>
-  <input id="search" type="search" placeholder="Search" autocomplete="off">
-  <select id="tagFilter" aria-label="Filter by tag"><option value="">All tags</option></select>
-  <button id="closeBtn" class="cancel" type="button">Close</button>
+  <h1 id="title" data-i18n="appTitle">Snippets</h1>
+  <input id="search" type="search" placeholder="Search" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+  <select id="tagFilter" aria-label="Filter by tag" data-i18n-aria-label="tagFilterLabel"><option value="" data-i18n="tagFilterAll">All tags</option></select>
+  <button id="closeBtn" class="cancel" type="button" data-i18n="btnClose">Close</button>
 </header>
 <div id="status" class="status" role="status" hidden></div>
 <div id="syncGate" class="gate" hidden></div>
@@ -18,34 +18,34 @@
   <aside class="left wrap">
     <ul id="list" class="list"></ul>
     <div class="btnrow">
-      <button id="newBtn" type="button">New</button>
-      <button id="deleteBtn" type="button" disabled>Delete</button>
+      <button id="newBtn" type="button" data-i18n="btnNew">New</button>
+      <button id="deleteBtn" type="button" disabled data-i18n="btnDelete">Delete</button>
     </div>
   </aside>
   <section class="right wrap">
-    <p id="placeholder" class="placeholder">Select a snippet or click New</p>
+    <p id="placeholder" class="placeholder" data-i18n="selectPrompt">Select a snippet or click New</p>
     <div id="tagsPanel" class="tagspanel" hidden></div>
     <div id="syncPanel" class="tagspanel" hidden></div>
     <form id="editor" hidden autocomplete="off">
-      <label>Name <input id="name" type="text"></label>
+      <label><span data-i18n="labelName">Name</span> <input id="name" type="text"></label>
       <div id="nameErr" class="err" hidden></div>
-      <label>Tags
-        <div id="chips" class="chips"><input id="tagInput" type="text" placeholder="Add tag, press Enter" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tagSuggest"></div>
+      <label><span data-i18n="labelTags">Tags</span>
+        <div id="chips" class="chips"><input id="tagInput" type="text" placeholder="Add tag, press Enter" data-i18n-placeholder="tagInputPlaceholder" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tagSuggest"></div>
       </label>
       <ul id="tagSuggest" class="suggest" role="listbox" hidden></ul>
       <div class="grow contentbox">
         <div class="contenthead">
-          <label for="content">Content</label>
+          <label for="content" data-i18n="labelContent">Content</label>
         </div>
         <textarea id="content"></textarea>
       </div>
       <div id="contentErr" class="err" hidden></div>
       <div id="editorNotice" class="notice" role="status" hidden></div>
       <div class="saverow">
-        <button id="copyBtn" class="cancel copypill" type="button" title="Copy content to the clipboard">Copy content</button>
-        <button id="editBtn" type="button">Edit</button>
-        <button id="cancelBtn" class="cancel" type="button" hidden>Cancel</button>
-        <button id="saveBtn" type="button" disabled hidden>Save</button>
+        <button id="copyBtn" class="cancel copypill" type="button" title="Copy content to the clipboard" data-i18n-title="copyContentTip" data-i18n="btnCopyContent">Copy content</button>
+        <button id="editBtn" type="button" data-i18n="btnEdit">Edit</button>
+        <button id="cancelBtn" class="cancel" type="button" hidden data-i18n="btnCancel">Cancel</button>
+        <button id="saveBtn" type="button" disabled hidden data-i18n="btnSave">Save</button>
         <div id="promptRow" class="promptrow" hidden>
           <span id="confirmText"></span>
           <button id="confirmNo" class="cancel" type="button"></button>
@@ -56,7 +56,7 @@
   </section>
 </main>
 <footer class="foot">
-  <div class="row"><div id="dataMount"></div><button id="tagsBtn" type="button">Tags</button><button id="syncBtn" type="button">Sync</button><button id="openMgrBtn" type="button">Open manager</button></div>
+  <div class="row"><div id="dataMount"></div><button id="tagsBtn" type="button" data-i18n="btnTags">Tags</button><button id="syncBtn" type="button" data-i18n="btnSync">Sync</button><button id="openMgrBtn" type="button" data-i18n="btnOpenManager">Open manager</button></div>
 </footer>
 <script type="module" src="popup.js"></script>
 </body>

@@ -1,0 +1,656 @@
+{
+  "extName": {
+    "message": "ChromeSnippets",
+    "description": "Extension name shown in Chrome and the Web Store. Keep as a product name."
+  },
+  "extDescription": {
+    "message": "Save text snippets with tags, search them, and paste them into any editable field.",
+    "description": "Extension description on chrome://extensions and in the install prompt."
+  },
+  "actionTitle": {
+    "message": "Snippets",
+    "description": "Tooltip of the toolbar icon."
+  },
+  "cmdOpenSnippets": {
+    "message": "Open Snippets",
+    "description": "Description of the keyboard shortcut that opens the snippet list."
+  },
+  "cmdOpenPalette": {
+    "message": "Open paste palette",
+    "description": "Description of the keyboard shortcut that opens the search palette on a web page."
+  },
+  "appTitle": {
+    "message": "Snippets",
+    "description": "Title of the snippet window and the header of the manager."
+  },
+  "searchPlaceholder": {
+    "message": "Search",
+    "description": "Placeholder of the search box above the snippet list."
+  },
+  "tagFilterLabel": {
+    "message": "Filter by tag",
+    "description": "Accessible label of the tag filter dropdown."
+  },
+  "tagFilterAll": {
+    "message": "All tags",
+    "description": "First entry of the tag filter dropdown: show snippets with any tag."
+  },
+  "btnClose": {
+    "message": "Close",
+    "description": "Button that closes the manager window."
+  },
+  "btnNew": {
+    "message": "New",
+    "description": "Button under the snippet list that starts a new snippet."
+  },
+  "btnDelete": {
+    "message": "Delete",
+    "description": "Button under the snippet list that deletes the selected snippet."
+  },
+  "selectPrompt": {
+    "message": "Select a snippet or click New",
+    "description": "Text shown in the empty right pane."
+  },
+  "labelName": {
+    "message": "Name",
+    "description": "Label of the snippet name field."
+  },
+  "labelTags": {
+    "message": "Tags",
+    "description": "Label of the tag field of a snippet."
+  },
+  "tagInputPlaceholder": {
+    "message": "Add tag, press Enter",
+    "description": "Placeholder of the field where a tag is typed."
+  },
+  "labelContent": {
+    "message": "Content",
+    "description": "Label of the snippet text area."
+  },
+  "btnCopyContent": {
+    "message": "Copy content",
+    "description": "Small button that copies the snippet text to the clipboard."
+  },
+  "copyContentTip": {
+    "message": "Copy content to the clipboard",
+    "description": "Tooltip of the Copy content button."
+  },
+  "btnEdit": {
+    "message": "Edit",
+    "description": "Button that makes the open snippet editable."
+  },
+  "btnCancel": {
+    "message": "Cancel",
+    "description": "Button that leaves editing without saving."
+  },
+  "btnSave": {
+    "message": "Save",
+    "description": "Button that saves the open snippet."
+  },
+  "btnTags": {
+    "message": "Tags",
+    "description": "Footer button that opens the tag manager."
+  },
+  "btnSync": {
+    "message": "Sync",
+    "description": "Footer button that opens the sync panel."
+  },
+  "btnOpenManager": {
+    "message": "Open manager",
+    "description": "Toolbar popup button that opens the larger manager window."
+  },
+  "syncSigninNeeded": {
+    "message": "Sign in to Dropbox again",
+    "description": "Sync is paused because the Dropbox sign-in expired or was revoked. Shown as banner and status."
+  },
+  "btnSignIn": {
+    "message": "Sign in",
+    "description": "Button that starts signing in to Dropbox again."
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "description": "Header of the linked sync panel; shows the connected Dropbox account.",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "connected",
+    "description": "Shown instead of the account name when Dropbox is linked but the account name is unknown. Lowercase word."
+  },
+  "syncUnlinkConfirm": {
+    "message": "Unlink Dropbox? Snippets and Dropbox files stay as they are. Snippets deleted on either side since the last sync come back if you link again.",
+    "description": "Confirmation shown before unlinking Dropbox."
+  },
+  "syncFailed": {
+    "message": "Sync failed",
+    "description": "Status line when the last sync ended with an error."
+  },
+  "syncWaitingDecision": {
+    "message": "Sync stopped: decision needed",
+    "description": "Status line when sync waits for the user to resolve conflicts."
+  },
+  "syncNever": {
+    "message": "Not synced yet",
+    "description": "Status line before the first sync."
+  },
+  "syncLastTime": {
+    "message": "Last synced: $TIME$",
+    "description": "Status line with the time of the last successful sync.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Snippets: $COUNT$",
+    "description": "Label followed by the number of synced snippets.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Files that could not be synced (will retry): $COUNT$",
+    "description": "Label followed by the number of files skipped in the last sync.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Added from Dropbox: $COUNT$",
+    "description": "First sync result: number of snippets copied from Dropbox to this device.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Pushed to Dropbox: $COUNT$",
+    "description": "First sync result: number of snippets uploaded to Dropbox.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Renamed: $COUNT$",
+    "description": "First sync result: number of snippets renamed because of a name clash.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Snippets in conflict: $COUNT$",
+    "description": "Label followed by the number of conflicting snippets.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "These snippets were deleted on one side or edited on both. Choose which side wins for them. Everything else is merged.",
+    "description": "Explains the conflict decision. No numbers."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "description": "Entry of the sync interval dropdown, minutes.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "description": "Entry of the sync interval dropdown, hours.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Sync now",
+    "description": "Button that starts a sync immediately."
+  },
+  "btnSyncing": {
+    "message": "Syncing...",
+    "description": "Label of the Sync now button while a sync runs."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Paste the code from Dropbox first.",
+    "description": "Error shown when Connect is pressed with an empty code field."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Dropbox sign-in failed: $DETAIL$",
+    "description": "Error status when signing in to Dropbox failed. DETAIL is a technical message in English.",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncSigninFailed": {
+    "message": "Dropbox sign-in failed",
+    "description": "Error status when signing in to Dropbox failed and no detail is available."
+  },
+  "syncCodePlaceholder": {
+    "message": "Paste the code from Dropbox",
+    "description": "Placeholder of the field where the Dropbox authorization code is pasted."
+  },
+  "syncCodeLabel": {
+    "message": "Dropbox code",
+    "description": "Accessible label of the Dropbox authorization code field."
+  },
+  "btnConnect": {
+    "message": "Connect",
+    "description": "Button that finishes linking Dropbox with the pasted code."
+  },
+  "syncStopped": {
+    "message": "Sync stopped.",
+    "description": "Banner shown when sync waits for a conflict decision that was dismissed."
+  },
+  "btnDecide": {
+    "message": "Decide...",
+    "description": "Button that reopens the conflict decision."
+  },
+  "btnDropboxWins": {
+    "message": "Dropbox wins",
+    "description": "Conflict decision: keep the Dropbox version of conflicting snippets."
+  },
+  "btnDeviceWins": {
+    "message": "This device wins",
+    "description": "Conflict decision: keep the version on this device for conflicting snippets."
+  },
+  "syncTitle": {
+    "message": "Sync",
+    "description": "Heading of the sync panel."
+  },
+  "syncIntro": {
+    "message": "Sync your snippets between devices with Dropbox.",
+    "description": "Intro text of the sync panel when Dropbox is not linked."
+  },
+  "syncCodeHelp": {
+    "message": "Allow access on the Dropbox page, copy the code it shows, and paste it here.",
+    "description": "Instruction shown next to the Dropbox code field."
+  },
+  "btnSignInDropbox": {
+    "message": "Sign in to Dropbox...",
+    "description": "Button that opens the Dropbox authorization page."
+  },
+  "syncFirstTitle": {
+    "message": "First sync",
+    "description": "Heading above the results of the first sync."
+  },
+  "syncCheckEvery": {
+    "message": "Check every:",
+    "description": "Label of the sync interval dropdown, ends with a colon."
+  },
+  "syncCheckEveryLabel": {
+    "message": "Check every",
+    "description": "Accessible label of the sync interval dropdown."
+  },
+  "btnUnlink": {
+    "message": "Unlink",
+    "description": "Button that unlinks Dropbox."
+  },
+  "importBadJson": {
+    "message": "File is not valid JSON",
+    "description": "Import error: the chosen file is not valid JSON."
+  },
+  "importBadVersion": {
+    "message": "Unsupported file version",
+    "description": "Import error: the file was made by an incompatible version."
+  },
+  "importNoList": {
+    "message": "File has no snippet list",
+    "description": "Import error: the file contains no list of snippets."
+  },
+  "importEntryNotObject": {
+    "message": "Entry $NUMBER$: not an object",
+    "description": "Import error: entry NUMBER in the file is not a valid object.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Entry $NUMBER$: name missing",
+    "description": "Import error: entry NUMBER has no name.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Entry $NUMBER$: content missing",
+    "description": "Import error: entry NUMBER has no content.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Entry $NUMBER$: tags must be a list of text",
+    "description": "Import error: the tags of entry NUMBER are not a list of text.",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Data",
+    "description": "Footer button that opens the Data menu (export, import, restore)."
+  },
+  "menuExport": {
+    "message": "Export",
+    "description": "Data menu item: save all snippets to a file."
+  },
+  "menuImport": {
+    "message": "Import",
+    "description": "Data menu item: add snippets from a file."
+  },
+  "menuRestore": {
+    "message": "Restore",
+    "description": "Data menu item: replace all snippets with the contents of a file."
+  },
+  "exportDone": {
+    "message": "Exported snippets: $COUNT$",
+    "description": "Status after export; the number of exported snippets.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Import finished. Added: $ADDED$, skipped (name exists): $SKIPPED$",
+    "description": "Status after import with the number of added and skipped snippets.",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Replace all snippets with the contents of this file? Snippets now: $CURRENT$, in file: $FILE$",
+    "description": "Confirmation before restoring from a file; shows both counts.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Replace",
+    "description": "Button that confirms replacing all snippets from a file."
+  },
+  "restoreDone": {
+    "message": "Restored snippets: $COUNT$",
+    "description": "Status after restore; the number of restored snippets.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copied!",
+    "description": "Brief feedback on a copy button after the text was copied."
+  },
+  "copyFailed": {
+    "message": "Copy failed",
+    "description": "Brief feedback on a copy button when copying failed."
+  },
+  "btnCopyRow": {
+    "message": "Copy",
+    "description": "Small button on each snippet in the list that copies its content."
+  },
+  "removeTagLabel": {
+    "message": "Remove tag $TAG$",
+    "description": "Accessible label of the x button on a tag chip.",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Unsaved changes.",
+    "description": "Prompt shown before leaving an edited snippet."
+  },
+  "btnKeepEditing": {
+    "message": "Keep editing",
+    "description": "Prompt button: stay in the editor."
+  },
+  "btnDiscard": {
+    "message": "Discard",
+    "description": "Prompt button: throw away the edits and continue."
+  },
+  "btnSaveAnyway": {
+    "message": "Save anyway",
+    "description": "Prompt button: save a large snippet despite the warning."
+  },
+  "largeWarning": {
+    "message": "This snippet is large. Large snippets slow search, sync and pasting. Size: $KB$ kB",
+    "description": "Warning before saving a large snippet. KB is the size in kilobytes.",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Saved automatically: $NAME$",
+    "description": "Status after a new draft was saved automatically; NAME is the snippet name.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Saved",
+    "description": "Status after saving a snippet."
+  },
+  "saveFailed": {
+    "message": "Save failed: $DETAIL$",
+    "description": "Error status when saving failed. DETAIL is a technical message in English.",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Name is required",
+    "description": "Inline error under the name field."
+  },
+  "errContentRequired": {
+    "message": "Content is required",
+    "description": "Inline error under the content field."
+  },
+  "errDuplicateName": {
+    "message": "A snippet with this name exists",
+    "description": "Inline error under the name field when the name is taken."
+  },
+  "errNotFound": {
+    "message": "Snippet no longer exists",
+    "description": "Inline error when the snippet was deleted meanwhile."
+  },
+  "errTagRequired": {
+    "message": "Tag name is required",
+    "description": "Inline error in the tag manager when the new tag name is empty."
+  },
+  "btnReallyDelete": {
+    "message": "Really?",
+    "description": "Delete button label after the first click; asks for confirmation."
+  },
+  "titleAddSnippet": {
+    "message": "Add snippet",
+    "description": "Header title while adding selected page text as a snippet."
+  },
+  "selectedDiscarded": {
+    "message": "Selected text discarded",
+    "description": "Status when text selected on a page was dropped instead of added."
+  },
+  "unsavedAddSelected": {
+    "message": "Unsaved changes. Add selected text?",
+    "description": "Prompt when new text from a page arrives while the editor has unsaved changes."
+  },
+  "selectedKept": {
+    "message": "Selected text kept: save or discard to add it",
+    "description": "Status after choosing to keep editing; the selected text waits."
+  },
+  "noticeChanged": {
+    "message": "Changed on another device. Save will overwrite it.",
+    "description": "Notice in the editor when the snippet was changed by sync while being edited."
+  },
+  "noticeDeleted": {
+    "message": "Deleted on another device. Save will re-create it.",
+    "description": "Notice in the editor when the snippet was deleted by sync while being edited."
+  },
+  "tagDeleteConfirm": {
+    "message": "Delete tag \"$TAG$\" from all snippets?",
+    "description": "Confirmation in the tag manager before removing a tag from every snippet.",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tags",
+    "description": "Heading of the tag manager."
+  },
+  "tagsEmpty": {
+    "message": "No tags yet. Add tags when editing a snippet.",
+    "description": "Tag manager text when there are no tags."
+  },
+  "btnRename": {
+    "message": "Rename",
+    "description": "Tag manager button that renames a tag."
+  },
+  "menuPaste": {
+    "message": "Paste snippet",
+    "description": "Context menu item on editable fields: opens the paste palette."
+  },
+  "menuAllowSite": {
+    "message": "Allow Snippets on this site",
+    "description": "Context menu item inside a frame: grants the extension access to that site."
+  },
+  "menuAddSnippet": {
+    "message": "Add as snippet",
+    "description": "Context menu item on selected text: saves the selection as a new snippet."
+  },
+  "menuOpenSnippets": {
+    "message": "Open Snippets",
+    "description": "Context menu item that opens the snippet manager."
+  },
+  "paletteSearch": {
+    "message": "Search snippets",
+    "description": "Placeholder of the search field in the paste palette on a web page."
+  },
+  "paletteNoMatches": {
+    "message": "No matches",
+    "description": "Paste palette text when the search finds nothing."
+  },
+  "paletteNoSnippets": {
+    "message": "No snippets yet",
+    "description": "Paste palette text when there are no snippets."
+  },
+  "paletteCopied": {
+    "message": "Copied. Press Ctrl+V",
+    "description": "Toast on a web page after the snippet was copied because it could not be inserted."
+  },
+  "paletteNotFound": {
+    "message": "Snippet not found",
+    "description": "Toast on a web page when the chosen snippet no longer exists."
+  },
+  "paletteUnavailable": {
+    "message": "Snippet unavailable",
+    "description": "Toast on a web page when the snippet could not be loaded."
+  },
+  "badgeCannotAllow": {
+    "message": "Snippets cannot be allowed on this page",
+    "description": "Toolbar tooltip for a few seconds when site access cannot be requested for this page."
+  },
+  "badgeAllowed": {
+    "message": "Snippets allowed on $SITE$",
+    "description": "Toolbar tooltip after access was granted; SITE is a web address pattern.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Permission not granted",
+    "description": "Toolbar tooltip after the user declined the site access request."
+  },
+  "badgePermissionFailed": {
+    "message": "Permission request failed",
+    "description": "Toolbar tooltip when the site access request failed."
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox is not linked. Sign in from the sync panel.",
+    "description": "Error when a sign-in answer arrives but Dropbox is not linked."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Could not verify the Dropbox account. Try again, or unlink first.",
+    "description": "Error when the Dropbox account behind a new sign-in could not be checked."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Signed in as a different Dropbox account. Unlink first to switch accounts.",
+    "description": "Error when the user signed in with another Dropbox account than the linked one."
+  }
+}

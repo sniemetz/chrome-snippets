@@ -27,7 +27,6 @@ function setup(opts) {
   return { dbx, auth, sleeps, dropbox: createDropbox({ fetch: dbx.fetch, auth, sleep }) };
 }
 
-test("pausedMessage", () => assert.equal(setup().dropbox.pausedMessage, "Sign in to Dropbox again"));
 
 test("list pages through has_more and ignores non-<uuid>.json names and folders", async () => {
   const { dbx, dropbox } = setup({ pageSize: 2 });

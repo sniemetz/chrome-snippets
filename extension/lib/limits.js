@@ -8,5 +8,5 @@ export function contentBytes(text) {
 export function largeWarning(content) {
   const bytes = contentBytes(content);
   if (bytes <= LARGE_SNIPPET_BYTES) return null;
-  return `This snippet is large (${Math.round(bytes / 1000)} kB). Large snippets slow search, sync and pasting.`;
+  return { kb: Math.round(bytes / 1000) }; // the UI builds the localized warning from the size
 }

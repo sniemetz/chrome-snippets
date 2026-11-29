@@ -1,0 +1,532 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Salvează fragmente de text cu etichete, caută-le și lipește-le în orice câmp editabil."
+  },
+  "actionTitle": {
+    "message": "Fragmente"
+  },
+  "cmdOpenSnippets": {
+    "message": "Deschide fragmentele"
+  },
+  "cmdOpenPalette": {
+    "message": "Deschide paleta de lipire"
+  },
+  "appTitle": {
+    "message": "Fragmente"
+  },
+  "searchPlaceholder": {
+    "message": "Caută"
+  },
+  "tagFilterLabel": {
+    "message": "Filtrează după etichetă"
+  },
+  "tagFilterAll": {
+    "message": "Toate"
+  },
+  "btnClose": {
+    "message": "Închide"
+  },
+  "btnNew": {
+    "message": "Nou"
+  },
+  "btnDelete": {
+    "message": "Șterge"
+  },
+  "selectPrompt": {
+    "message": "Alege un fragment sau Nou"
+  },
+  "labelName": {
+    "message": "Nume"
+  },
+  "labelTags": {
+    "message": "Etichete"
+  },
+  "tagInputPlaceholder": {
+    "message": "Etichetă nouă (Enter)"
+  },
+  "labelContent": {
+    "message": "Conținut"
+  },
+  "btnCopyContent": {
+    "message": "Copiază conținut"
+  },
+  "copyContentTip": {
+    "message": "Copiază conținutul în clipboard"
+  },
+  "btnEdit": {
+    "message": "Editează"
+  },
+  "btnCancel": {
+    "message": "Anulează"
+  },
+  "btnSave": {
+    "message": "Salvează"
+  },
+  "btnTags": {
+    "message": "Etichete"
+  },
+  "btnSync": {
+    "message": "Sincronizare"
+  },
+  "btnOpenManager": {
+    "message": "Manager"
+  },
+  "syncSigninNeeded": {
+    "message": "Reautentificare Dropbox"
+  },
+  "btnSignIn": {
+    "message": "Autentificare"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "conectat"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Deconectezi Dropbox? Fragmentele și fișierele din Dropbox rămân neschimbate. Fragmentele șterse pe una dintre părți de la ultima sincronizare reapar dacă te conectezi din nou."
+  },
+  "syncFailed": {
+    "message": "Sincronizarea a eșuat"
+  },
+  "syncWaitingDecision": {
+    "message": "Sincronizare oprită: decizie necesară"
+  },
+  "syncNever": {
+    "message": "Încă nesincronizat"
+  },
+  "syncLastTime": {
+    "message": "Ultima sincronizare: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Fragmente: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Fișiere nesincronizate (se reîncearcă): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Adăugate din Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Trimise în Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Redenumite: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Fragmente în conflict: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Aceste fragmente au fost șterse pe o parte sau editate pe ambele. Alege care parte câștigă. Restul se îmbină."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Sincronizează"
+  },
+  "btnSyncing": {
+    "message": "Sincronizare..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Lipește mai întâi codul."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Autentificarea în Dropbox a eșuat: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncSigninFailed": {
+    "message": "Autentificare Dropbox eșuată"
+  },
+  "syncCodePlaceholder": {
+    "message": "Lipește codul"
+  },
+  "syncCodeLabel": {
+    "message": "Cod Dropbox"
+  },
+  "btnConnect": {
+    "message": "Conectează"
+  },
+  "syncStopped": {
+    "message": "Sincronizare oprită."
+  },
+  "btnDecide": {
+    "message": "Decide..."
+  },
+  "btnDropboxWins": {
+    "message": "Câștigă Dropbox"
+  },
+  "btnDeviceWins": {
+    "message": "Câștigă dispozitivul"
+  },
+  "syncTitle": {
+    "message": "Sincronizare"
+  },
+  "syncIntro": {
+    "message": "Sincronizează-ți fragmentele între dispozitive cu Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Permite accesul pe pagina Dropbox, copiază codul afișat și lipește-l aici."
+  },
+  "btnSignInDropbox": {
+    "message": "Autentifică-te în Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Prima sincronizare"
+  },
+  "syncCheckEvery": {
+    "message": "Interval:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Interval"
+  },
+  "btnUnlink": {
+    "message": "Deconectează"
+  },
+  "importBadJson": {
+    "message": "JSON nevalid"
+  },
+  "importBadVersion": {
+    "message": "Versiune neacceptată"
+  },
+  "importNoList": {
+    "message": "Fără listă de fragmente în fișier"
+  },
+  "importEntryNotObject": {
+    "message": "Intrarea $NUMBER$: nu este un obiect",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Intrarea $NUMBER$: lipsește numele",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Intrarea $NUMBER$: lipsește conținutul",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Intrarea $NUMBER$: etichetele trebuie să fie o listă de texte",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Date"
+  },
+  "menuExport": {
+    "message": "Exportă"
+  },
+  "menuImport": {
+    "message": "Importă"
+  },
+  "menuRestore": {
+    "message": "Restaurează"
+  },
+  "exportDone": {
+    "message": "Fragmente exportate: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Import terminat. Adăugate: $ADDED$, omise (numele există): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Înlocuiești toate fragmentele cu conținutul acestui fișier? Fragmente acum: $CURRENT$, în fișier: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Înlocuiește"
+  },
+  "restoreDone": {
+    "message": "Fragmente restaurate: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copiat!"
+  },
+  "copyFailed": {
+    "message": "Copierea a eșuat"
+  },
+  "btnCopyRow": {
+    "message": "Copiază"
+  },
+  "removeTagLabel": {
+    "message": "Elimină eticheta $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Modificări nesalvate."
+  },
+  "btnKeepEditing": {
+    "message": "Continuă"
+  },
+  "btnDiscard": {
+    "message": "Renunță"
+  },
+  "btnSaveAnyway": {
+    "message": "Salvează oricum"
+  },
+  "largeWarning": {
+    "message": "Acest fragment este mare. Fragmentele mari încetinesc căutarea, sincronizarea și lipirea. Dimensiune: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Salvat automat: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Salvat"
+  },
+  "saveFailed": {
+    "message": "Salvarea a eșuat: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Nume obligatoriu"
+  },
+  "errContentRequired": {
+    "message": "Conținut obligatoriu"
+  },
+  "errDuplicateName": {
+    "message": "Numele există deja"
+  },
+  "errNotFound": {
+    "message": "Fragmentul nu mai există"
+  },
+  "errTagRequired": {
+    "message": "Nume de etichetă obligatoriu"
+  },
+  "btnReallyDelete": {
+    "message": "Sigur?"
+  },
+  "titleAddSnippet": {
+    "message": "Adaugă fragment"
+  },
+  "selectedDiscarded": {
+    "message": "Text selectat eliminat"
+  },
+  "unsavedAddSelected": {
+    "message": "Modificări nesalvate. Adaugi selecția?"
+  },
+  "selectedKept": {
+    "message": "Text păstrat: salvează sau renunță pentru a-l adăuga"
+  },
+  "noticeChanged": {
+    "message": "Modificat pe alt dispozitiv. Salvarea îl suprascrie."
+  },
+  "noticeDeleted": {
+    "message": "Șters în altă parte. Salvarea îl recreează."
+  },
+  "tagDeleteConfirm": {
+    "message": "Ștergi eticheta „$TAG$” din toate fragmentele?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Etichete"
+  },
+  "tagsEmpty": {
+    "message": "Fără etichete. Adaugă-le la editarea unui fragment."
+  },
+  "btnRename": {
+    "message": "Redenumește"
+  },
+  "menuPaste": {
+    "message": "Lipește fragment"
+  },
+  "menuAllowSite": {
+    "message": "Permite Snippets aici"
+  },
+  "menuAddSnippet": {
+    "message": "Adaugă ca fragment"
+  },
+  "menuOpenSnippets": {
+    "message": "Deschide fragmentele"
+  },
+  "paletteSearch": {
+    "message": "Caută fragmente"
+  },
+  "paletteNoMatches": {
+    "message": "Nicio potrivire"
+  },
+  "paletteNoSnippets": {
+    "message": "Niciun fragment"
+  },
+  "paletteCopied": {
+    "message": "Copiat. Apasă Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Fragment negăsit"
+  },
+  "paletteUnavailable": {
+    "message": "Fragment indisponibil"
+  },
+  "badgeCannotAllow": {
+    "message": "Imposibil de permis pe această pagină"
+  },
+  "badgeAllowed": {
+    "message": "Snippets permis pe $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Permisiunea nu a fost acordată"
+  },
+  "badgePermissionFailed": {
+    "message": "Cererea de permisiune a eșuat"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox nu este conectat. Autentifică-te din panoul de sincronizare."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Contul Dropbox nu a putut fi verificat. Încearcă din nou sau deconectează mai întâi."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Te-ai autentificat cu alt cont Dropbox. Deconectează mai întâi pentru a schimba contul."
+  }
+}

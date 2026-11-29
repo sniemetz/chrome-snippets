@@ -5,6 +5,8 @@ import { formsEqual } from "../lib/dirty.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction } from "../lib/editor-ui.js";
+import { t, applyI18n } from "../lib/i18n.js";
+import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback } from "./copy.js";
@@ -48,7 +50,7 @@ function cancelConfirm() {
   applyEditorUi();
 }
 function askConfirm(text, noLabel, yesLabel, onYes, onNo) {
-  $("confirmYes").classList.toggle("cancel", yesLabel === "Discard"); // Discard stays plain
+  $("confirmYes").classList.toggle("cancel", yesLabel === t("btnDiscard")); // Discard stays plain
   $("confirmText").textContent = text;
   $("confirmNo").textContent = noLabel;
   $("confirmYes").textContent = yesLabel;
@@ -82,8 +84,8 @@ async function renderList() {
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "copybtn";
-    copy.textContent = "Copy";
-    copy.title = "Copy content to the clipboard";
+    copy.textContent = t("btnCopyRow");
+    copy.title = t("copyContentTip");
     li.append(txt, copy);
     ul.append(li);
   }
@@ -96,7 +98,7 @@ function renderTagFilter() {
   const sel = $("tagFilter");
   const cur = sel.value;
   const list = allTags(metas);
-  sel.replaceChildren(new Option("All tags", ""), ...list.map((t) => new Option(t, t)));
+  sel.replaceChildren(new Option(t("tagFilterAll"), ""), ...list.map((tag) => new Option(tag, tag)));
   sel.value = list.includes(cur) ? cur : "";
 }
 async function reload() {
@@ -109,15 +111,15 @@ async function reload() {
 function renderChips() {
   for (const c of document.querySelectorAll(".chip")) c.remove();
   const input = $("tagInput");
-  for (const t of tags) {
+  for (const tag of tags) {
     const chip = document.createElement("span");
     chip.className = "chip";
-    chip.append(t);
+    chip.append(tag);
     const x = document.createElement("button");
     x.type = "button";
     x.textContent = "×";
-    x.setAttribute("aria-label", `Remove tag ${t}`);
-    x.onclick = () => { tags = tags.filter((y) => y !== t); renderChips(); };
+    x.setAttribute("aria-label", t("removeTagLabel", [tag]));
+    x.onclick = () => { tags = tags.filter((y) => y !== tag); renderChips(); };
     chip.append(x);
     input.before(chip);
   }
@@ -205,7 +207,7 @@ function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {})
 }
 function guardUnsaved(proceed) {
   if (!isDirty()) return proceed();
-  askConfirm("Unsaved changes.", "Keep editing", "Discard", proceed);
+  askConfirm(t("unsavedChanges"), t("btnKeepEditing"), t("btnDiscard"), proceed);
 }
 
 // ---------- actions ----------
@@ -244,9 +246,9 @@ function openSuggest() {
   const input = $("tagInput");
   const hits = suggestTags(allTags(metas), tags, input.value);
   if (!hits.length) { closeSuggest(); return; }
-  suggestEl.replaceChildren(...hits.map((t) => {
+  suggestEl.replaceChildren(...hits.map((hit) => {
     const li = document.createElement("li");
-    li.textContent = t;
+    li.textContent = hit;
     li.tabIndex = -1;
     li.setAttribute("role", "option");
     return li;
@@ -302,7 +304,7 @@ $("name").addEventListener("input", () => {
   if (mode !== "new") return;
   const n = $("name").value.trim().toLowerCase();
   const taken = n && metas.some((m) => m.name.toLowerCase() === n);
-  $("nameErr").textContent = "A snippet with this name exists";
+  $("nameErr").textContent = t(STORE_ERROR_KEYS.DUPLICATE_NAME);
   $("nameErr").hidden = !taken;
 });
 
@@ -323,7 +325,7 @@ async function autosaveDraft() {
     await reload();
     endAddMode();
     setEditor("edit", res.snippet);
-    showStatus(`Saved automatically: ${res.snippet.name}`);
+    showStatus(t("savedAuto", [res.snippet.name]));
   } catch (err) {
     console.warn("Autosave failed:", err?.message ?? err);
   } finally {
@@ -338,7 +340,7 @@ async function showAutosaveNotice() {
     const { autosaved } = await chrome.storage.session.get("autosaved");
     if (!autosaved) return;
     await chrome.storage.session.remove("autosaved");
-    showStatus(`Saved automatically: ${autosaved}`);
+    showStatus(t("savedAuto", [autosaved]));
   } catch { /* no notice */ }
 }
 $("copyBtn").addEventListener("click", (e) => {
@@ -370,7 +372,7 @@ async function doSave(confirmedLarge) {
   try {
     const f = readForm();
     const warn = confirmedLarge ? null : largeWarning(f.content);
-    if (warn) { askConfirm(warn, "Cancel", "Save anyway", () => doSave(true)); return; }
+    if (warn) { askConfirm(t("largeWarning", [String(warn.kb)]), t("btnCancel"), t("btnSaveAnyway"), () => doSave(true)); return; }
     let saved;
     if (mode === "edit") {
       try {
@@ -383,20 +385,14 @@ async function doSave(confirmedLarge) {
       saved = await store.add(f);
     }
     await reload();
-    showStatus("Saved");
+    showStatus(t("saved"));
     if (queued !== null) { startAdd(); return; }
     endAddMode();
     setEditor("edit", saved);
   } catch (err) {
-    if (!(err instanceof StoreError)) { showStatus(`Save failed: ${err?.message ?? err}`, true); return; }
-    const msgs = {
-      NAME_REQUIRED: ["nameErr", "Name is required"],
-      DUPLICATE_NAME: ["nameErr", "A snippet with this name exists"],
-      CONTENT_REQUIRED: ["contentErr", "Content is required"],
-      NOT_FOUND: ["nameErr", "Snippet no longer exists"],
-    };
-    const [id, text] = msgs[err.code] ?? ["nameErr", err.code];
-    $(id).textContent = text;
+    if (!(err instanceof StoreError)) { showStatus(t("saveFailed", [String(err?.message ?? err)]), true); return; }
+    const id = err.code === "CONTENT_REQUIRED" ? "contentErr" : "nameErr";
+    $(id).textContent = STORE_ERROR_KEYS[err.code] ? t(STORE_ERROR_KEYS[err.code]) : err.code;
     $(id).hidden = false;
   } finally {
     selfWriting = false;
@@ -406,9 +402,9 @@ async function doSave(confirmedLarge) {
 let deleteArmed = false;
 function setDeleteArmed(on) {
   deleteArmed = on;
-  $("newBtn").textContent = on ? "Cancel" : "New";
+  $("newBtn").textContent = on ? t("btnCancel") : t("btnNew");
   $("newBtn").classList.toggle("cancel", on);
-  $("deleteBtn").textContent = on ? "Really?" : "Delete";
+  $("deleteBtn").textContent = on ? t("btnReallyDelete") : t("btnDelete");
 }
 $("deleteBtn").onclick = async () => {
   if (!deleteArmed) { setDeleteArmed(true); return; }
@@ -435,19 +431,19 @@ $("editor").addEventListener("input", () => setDeleteArmed(false));
 // ---------- "Add as snippet" ----------
 function endAddMode() {
   addMode = false;
-  $("title").textContent = "Snippets";
-  $("closeBtn").textContent = "Close";
+  $("title").textContent = t("appTitle");
+  $("closeBtn").textContent = t("btnClose");
 }
 function dropQueued() {
-  if (queued !== null) showStatus("Selected text discarded", true);
+  if (queued !== null) showStatus(t("selectedDiscarded"), true);
   queued = null;
 }
 function startAdd() {
   const content = queued ?? "";
   queued = null;
   addMode = true;
-  $("title").textContent = "Add snippet";
-  $("closeBtn").textContent = "Cancel";
+  $("title").textContent = t("titleAddSnippet");
+  $("closeBtn").textContent = t("btnCancel");
   setEditor("new", null, { content });
   $("name").focus();
 }
@@ -457,8 +453,8 @@ async function applyPendingNew() {
   await chrome.storage.session.remove("pendingNew");
   queued = pendingNew.content ?? "";
   if (!isDirty()) { startAdd(); return; }
-  askConfirm("Unsaved changes. Add selected text?", "Keep editing", "Discard", startAdd,
-    () => showStatus("Selected text kept: save or discard to add it"));
+  askConfirm(t("unsavedAddSelected"), t("btnKeepEditing"), t("btnDiscard"), startAdd,
+    () => showStatus(t("selectedKept")));
 }
 if (view === "window") {
   chrome.storage.session.onChanged.addListener((c) => {
@@ -484,10 +480,10 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     if (s) setEditor("edit", s, { editing });
   } else if (kind === "notice-changed") {
     loadedMeta = { ...loadedMeta, modified: current.modified };
-    showNotice("Changed on another device. Save will overwrite it.");
+    showNotice(t("noticeChanged"));
   } else if (kind === "notice-deleted") {
     deletedExternally = true;
-    showNotice("Deleted on another device. Save will re-create it.");
+    showNotice(t("noticeDeleted"));
     startEditing({ focus: false }); // Save (re-create) must be reachable
   }
 });
@@ -534,6 +530,7 @@ async function mountSyncGate() {
 }
 
 // ---------- boot ----------
+applyI18n(document, t); // static text from data-i18n attributes
 await reload();
 await showAutosaveNotice();
 setEditor("none", null); // both views edit; the list holds metadata only, content loads per snippet

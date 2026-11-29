@@ -1,0 +1,532 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Salva frammenti di testo con tag, cercali e incollali in qualsiasi campo modificabile."
+  },
+  "actionTitle": {
+    "message": "Frammenti"
+  },
+  "cmdOpenSnippets": {
+    "message": "Apri i frammenti"
+  },
+  "cmdOpenPalette": {
+    "message": "Apri la tavolozza di incolla"
+  },
+  "appTitle": {
+    "message": "Frammenti"
+  },
+  "searchPlaceholder": {
+    "message": "Cerca"
+  },
+  "tagFilterLabel": {
+    "message": "Filtra per tag"
+  },
+  "tagFilterAll": {
+    "message": "Tutti i tag"
+  },
+  "btnClose": {
+    "message": "Chiudi"
+  },
+  "btnNew": {
+    "message": "Nuovo"
+  },
+  "btnDelete": {
+    "message": "Elimina"
+  },
+  "selectPrompt": {
+    "message": "Scegli un frammento o Nuovo"
+  },
+  "labelName": {
+    "message": "Nome"
+  },
+  "labelTags": {
+    "message": "Tag"
+  },
+  "tagInputPlaceholder": {
+    "message": "Aggiungi tag (Invio)"
+  },
+  "labelContent": {
+    "message": "Contenuto"
+  },
+  "btnCopyContent": {
+    "message": "Copia contenuto"
+  },
+  "copyContentTip": {
+    "message": "Copia il contenuto negli appunti"
+  },
+  "btnEdit": {
+    "message": "Modifica"
+  },
+  "btnCancel": {
+    "message": "Annulla"
+  },
+  "btnSave": {
+    "message": "Salva"
+  },
+  "btnTags": {
+    "message": "Tag"
+  },
+  "btnSync": {
+    "message": "Sincronizza"
+  },
+  "btnOpenManager": {
+    "message": "Gestione"
+  },
+  "syncSigninNeeded": {
+    "message": "Riaccedi a Dropbox"
+  },
+  "btnSignIn": {
+    "message": "Accedi"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "connesso"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Scollegare Dropbox? I frammenti e i file di Dropbox restano come sono. I frammenti eliminati da un lato dopo l'ultima sincronizzazione tornano se colleghi di nuovo."
+  },
+  "syncFailed": {
+    "message": "Sincronizzazione fallita"
+  },
+  "syncWaitingDecision": {
+    "message": "Sincronizzazione sospesa: serve una decisione"
+  },
+  "syncNever": {
+    "message": "Mai sincronizzato"
+  },
+  "syncLastTime": {
+    "message": "Ultima sincronizzazione: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Frammenti: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "File non sincronizzati (nuovo tentativo): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Aggiunti da Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Inviati a Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Rinominati: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Frammenti in conflitto: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Questi frammenti sono stati eliminati su un lato o modificati su entrambi. Scegli quale lato prevale. Il resto viene unito."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ h",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Sincronizza ora"
+  },
+  "btnSyncing": {
+    "message": "Sincronizza..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Incolla prima il codice."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Accesso a Dropbox non riuscito: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncSigninFailed": {
+    "message": "Accesso a Dropbox fallito"
+  },
+  "syncCodePlaceholder": {
+    "message": "Incolla il codice"
+  },
+  "syncCodeLabel": {
+    "message": "Codice Dropbox"
+  },
+  "btnConnect": {
+    "message": "Collega"
+  },
+  "syncStopped": {
+    "message": "Sincronizzazione sospesa."
+  },
+  "btnDecide": {
+    "message": "Decidi..."
+  },
+  "btnDropboxWins": {
+    "message": "Prevale Dropbox"
+  },
+  "btnDeviceWins": {
+    "message": "Prevale il dispositivo"
+  },
+  "syncTitle": {
+    "message": "Sincronizza"
+  },
+  "syncIntro": {
+    "message": "Sincronizza i tuoi frammenti tra i dispositivi con Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Consenti l'accesso nella pagina di Dropbox, copia il codice mostrato e incollalo qui."
+  },
+  "btnSignInDropbox": {
+    "message": "Accedi a Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Prima sincronizzazione"
+  },
+  "syncCheckEvery": {
+    "message": "Controlla ogni:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Controlla ogni"
+  },
+  "btnUnlink": {
+    "message": "Scollega"
+  },
+  "importBadJson": {
+    "message": "JSON non valido"
+  },
+  "importBadVersion": {
+    "message": "Versione non supportata"
+  },
+  "importNoList": {
+    "message": "Nessun elenco di frammenti nel file"
+  },
+  "importEntryNotObject": {
+    "message": "Voce $NUMBER$: non è un oggetto",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Voce $NUMBER$: nome mancante",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Voce $NUMBER$: contenuto mancante",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Voce $NUMBER$: i tag devono essere un elenco di testi",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Dati"
+  },
+  "menuExport": {
+    "message": "Esporta"
+  },
+  "menuImport": {
+    "message": "Importa"
+  },
+  "menuRestore": {
+    "message": "Ripristina"
+  },
+  "exportDone": {
+    "message": "Frammenti esportati: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Importazione terminata. Aggiunti: $ADDED$, saltati (nome già presente): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Sostituire tutti i frammenti con il contenuto di questo file? Frammenti ora: $CURRENT$, nel file: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Sostituisci"
+  },
+  "restoreDone": {
+    "message": "Frammenti ripristinati: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copiato!"
+  },
+  "copyFailed": {
+    "message": "Copia non riuscita"
+  },
+  "btnCopyRow": {
+    "message": "Copia"
+  },
+  "removeTagLabel": {
+    "message": "Rimuovi il tag $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Modifiche non salvate."
+  },
+  "btnKeepEditing": {
+    "message": "Continua"
+  },
+  "btnDiscard": {
+    "message": "Scarta"
+  },
+  "btnSaveAnyway": {
+    "message": "Salva comunque"
+  },
+  "largeWarning": {
+    "message": "Questo frammento è grande. I frammenti grandi rallentano ricerca, sincronizzazione e incolla. Dimensione: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Salvato automaticamente: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Salvato"
+  },
+  "saveFailed": {
+    "message": "Salvataggio non riuscito: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Nome obbligatorio"
+  },
+  "errContentRequired": {
+    "message": "Contenuto obbligatorio"
+  },
+  "errDuplicateName": {
+    "message": "Nome già in uso"
+  },
+  "errNotFound": {
+    "message": "Il frammento non esiste più"
+  },
+  "errTagRequired": {
+    "message": "Nome del tag obbligatorio"
+  },
+  "btnReallyDelete": {
+    "message": "Sicuro?"
+  },
+  "titleAddSnippet": {
+    "message": "Aggiungi frammento"
+  },
+  "selectedDiscarded": {
+    "message": "Testo selezionato scartato"
+  },
+  "unsavedAddSelected": {
+    "message": "Modifiche non salvate. Aggiungere la selezione?"
+  },
+  "selectedKept": {
+    "message": "Testo conservato: salva o scarta per aggiungerlo"
+  },
+  "noticeChanged": {
+    "message": "Modificato altrove. Salvando lo sovrascrivi."
+  },
+  "noticeDeleted": {
+    "message": "Eliminato altrove. Salvando viene ricreato."
+  },
+  "tagDeleteConfirm": {
+    "message": "Eliminare il tag «$TAG$» da tutti i frammenti?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tag"
+  },
+  "tagsEmpty": {
+    "message": "Nessun tag. Aggiungili modificando un frammento."
+  },
+  "btnRename": {
+    "message": "Rinomina"
+  },
+  "menuPaste": {
+    "message": "Incolla frammento"
+  },
+  "menuAllowSite": {
+    "message": "Consenti Snippets qui"
+  },
+  "menuAddSnippet": {
+    "message": "Aggiungi come frammento"
+  },
+  "menuOpenSnippets": {
+    "message": "Apri i frammenti"
+  },
+  "paletteSearch": {
+    "message": "Cerca frammenti"
+  },
+  "paletteNoMatches": {
+    "message": "Nessun risultato"
+  },
+  "paletteNoSnippets": {
+    "message": "Nessun frammento"
+  },
+  "paletteCopied": {
+    "message": "Copiato. Premi Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Frammento non trovato"
+  },
+  "paletteUnavailable": {
+    "message": "Frammento non disponibile"
+  },
+  "badgeCannotAllow": {
+    "message": "Non consentito su questa pagina"
+  },
+  "badgeAllowed": {
+    "message": "Snippets consentito su $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Autorizzazione non concessa"
+  },
+  "badgePermissionFailed": {
+    "message": "Richiesta di autorizzazione non riuscita"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox non è collegato. Accedi dal pannello di sincronizzazione."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Impossibile verificare l'account Dropbox. Riprova o scollega prima."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Hai effettuato l'accesso con un altro account Dropbox. Scollega prima per cambiare account."
+  }
+}

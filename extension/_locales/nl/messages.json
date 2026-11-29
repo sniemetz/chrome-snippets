@@ -1,0 +1,532 @@
+{
+  "extName": {
+    "message": "ChromeSnippets"
+  },
+  "extDescription": {
+    "message": "Sla tekstfragmenten op met tags, zoek ze en plak ze in elk bewerkbaar veld."
+  },
+  "actionTitle": {
+    "message": "Snippets"
+  },
+  "cmdOpenSnippets": {
+    "message": "Snippets openen"
+  },
+  "cmdOpenPalette": {
+    "message": "Plakpalet openen"
+  },
+  "appTitle": {
+    "message": "Snippets"
+  },
+  "searchPlaceholder": {
+    "message": "Zoeken"
+  },
+  "tagFilterLabel": {
+    "message": "Filteren op tag"
+  },
+  "tagFilterAll": {
+    "message": "Alle tags"
+  },
+  "btnClose": {
+    "message": "Sluiten"
+  },
+  "btnNew": {
+    "message": "Nieuw"
+  },
+  "btnDelete": {
+    "message": "Verwijderen"
+  },
+  "selectPrompt": {
+    "message": "Selecteer een snippet of klik op Nieuw"
+  },
+  "labelName": {
+    "message": "Naam"
+  },
+  "labelTags": {
+    "message": "Tags"
+  },
+  "tagInputPlaceholder": {
+    "message": "Tag toevoegen (Enter)"
+  },
+  "labelContent": {
+    "message": "Inhoud"
+  },
+  "btnCopyContent": {
+    "message": "Inhoud kopiëren"
+  },
+  "copyContentTip": {
+    "message": "Inhoud naar het klembord kopiëren"
+  },
+  "btnEdit": {
+    "message": "Bewerken"
+  },
+  "btnCancel": {
+    "message": "Annuleren"
+  },
+  "btnSave": {
+    "message": "Opslaan"
+  },
+  "btnTags": {
+    "message": "Tags"
+  },
+  "btnSync": {
+    "message": "Sync"
+  },
+  "btnOpenManager": {
+    "message": "Beheer"
+  },
+  "syncSigninNeeded": {
+    "message": "Dropbox: opnieuw aanmelden"
+  },
+  "btnSignIn": {
+    "message": "Aanmelden"
+  },
+  "syncLinkedAccount": {
+    "message": "Dropbox: $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "syncConnected": {
+    "message": "verbonden"
+  },
+  "syncUnlinkConfirm": {
+    "message": "Dropbox ontkoppelen? Snippets en Dropbox-bestanden blijven zoals ze zijn. Snippets die sinds de laatste synchronisatie aan één kant zijn verwijderd, komen terug als je opnieuw koppelt."
+  },
+  "syncFailed": {
+    "message": "Sync mislukt"
+  },
+  "syncWaitingDecision": {
+    "message": "Synchronisatie gestopt: beslissing nodig"
+  },
+  "syncNever": {
+    "message": "Nooit gesynchroniseerd"
+  },
+  "syncLastTime": {
+    "message": "Laatst gesynchroniseerd: $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "14:05"
+      }
+    }
+  },
+  "syncSnippetCount": {
+    "message": "Snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "syncFilesSkipped": {
+    "message": "Niet-gesynchroniseerde bestanden (nieuwe poging): $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "syncFirstPulled": {
+    "message": "Toegevoegd vanuit Dropbox: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncFirstPushed": {
+    "message": "Naar Dropbox geüpload: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "syncFirstRenamed": {
+    "message": "Hernoemd: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "syncConflictCount": {
+    "message": "Snippets met conflict: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "syncConflictHelp": {
+    "message": "Deze snippets zijn aan één kant verwijderd of aan beide kanten bewerkt. Kies welke kant wint. Al het andere wordt samengevoegd."
+  },
+  "intervalMinutes": {
+    "message": "$COUNT$ min",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "intervalHours": {
+    "message": "$COUNT$ u",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "btnSyncNow": {
+    "message": "Synchroniseren"
+  },
+  "btnSyncing": {
+    "message": "Synchroniseren..."
+  },
+  "syncPasteCodeFirst": {
+    "message": "Plak eerst de code."
+  },
+  "syncSigninFailedDetail": {
+    "message": "Aanmelden bij Dropbox mislukt: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Dropbox request failed (400)"
+      }
+    }
+  },
+  "syncSigninFailed": {
+    "message": "Dropbox-aanmelding mislukt"
+  },
+  "syncCodePlaceholder": {
+    "message": "Plak de code"
+  },
+  "syncCodeLabel": {
+    "message": "Dropbox-code"
+  },
+  "btnConnect": {
+    "message": "Verbinden"
+  },
+  "syncStopped": {
+    "message": "Synchronisatie gestopt."
+  },
+  "btnDecide": {
+    "message": "Beslissen..."
+  },
+  "btnDropboxWins": {
+    "message": "Dropbox wint"
+  },
+  "btnDeviceWins": {
+    "message": "Dit apparaat wint"
+  },
+  "syncTitle": {
+    "message": "Sync"
+  },
+  "syncIntro": {
+    "message": "Synchroniseer je snippets tussen apparaten met Dropbox."
+  },
+  "syncCodeHelp": {
+    "message": "Geef toegang op de Dropbox-pagina, kopieer de getoonde code en plak die hier."
+  },
+  "btnSignInDropbox": {
+    "message": "Aanmelden bij Dropbox..."
+  },
+  "syncFirstTitle": {
+    "message": "Eerste sync"
+  },
+  "syncCheckEvery": {
+    "message": "Interval:"
+  },
+  "syncCheckEveryLabel": {
+    "message": "Interval"
+  },
+  "btnUnlink": {
+    "message": "Ontkoppelen"
+  },
+  "importBadJson": {
+    "message": "Ongeldige JSON"
+  },
+  "importBadVersion": {
+    "message": "Versie niet ondersteund"
+  },
+  "importNoList": {
+    "message": "Geen snippetlijst in bestand"
+  },
+  "importEntryNotObject": {
+    "message": "Item $NUMBER$: is geen object",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryNameMissing": {
+    "message": "Item $NUMBER$: naam ontbreekt",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryContentMissing": {
+    "message": "Item $NUMBER$: inhoud ontbreekt",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "importEntryTagsInvalid": {
+    "message": "Item $NUMBER$: tags moeten een lijst met teksten zijn",
+    "placeholders": {
+      "number": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
+  },
+  "btnData": {
+    "message": "Data"
+  },
+  "menuExport": {
+    "message": "Exporteren"
+  },
+  "menuImport": {
+    "message": "Importeren"
+  },
+  "menuRestore": {
+    "message": "Herstellen"
+  },
+  "exportDone": {
+    "message": "Geëxporteerde snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "importDone": {
+    "message": "Import voltooid. Toegevoegd: $ADDED$, overgeslagen (naam bestaat al): $SKIPPED$",
+    "placeholders": {
+      "added": {
+        "content": "$1",
+        "example": "3"
+      },
+      "skipped": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "restoreConfirm": {
+    "message": "Alle snippets vervangen door de inhoud van dit bestand? Snippets nu: $CURRENT$, in bestand: $FILE$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "12"
+      },
+      "file": {
+        "content": "$2",
+        "example": "8"
+      }
+    }
+  },
+  "btnReplace": {
+    "message": "Vervangen"
+  },
+  "restoreDone": {
+    "message": "Herstelde snippets: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "8"
+      }
+    }
+  },
+  "copied": {
+    "message": "Gekopieerd!"
+  },
+  "copyFailed": {
+    "message": "Kopiëren mislukt"
+  },
+  "btnCopyRow": {
+    "message": "Kopiëren"
+  },
+  "removeTagLabel": {
+    "message": "Tag $TAG$ verwijderen",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "unsavedChanges": {
+    "message": "Niet-opgeslagen wijzigingen."
+  },
+  "btnKeepEditing": {
+    "message": "Doorgaan"
+  },
+  "btnDiscard": {
+    "message": "Negeren"
+  },
+  "btnSaveAnyway": {
+    "message": "Toch opslaan"
+  },
+  "largeWarning": {
+    "message": "Deze snippet is groot. Grote snippets vertragen zoeken, synchroniseren en plakken. Grootte: $KB$ kB",
+    "placeholders": {
+      "kb": {
+        "content": "$1",
+        "example": "120"
+      }
+    }
+  },
+  "savedAuto": {
+    "message": "Automatisch opgeslagen: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Email signature"
+      }
+    }
+  },
+  "saved": {
+    "message": "Opgeslagen"
+  },
+  "saveFailed": {
+    "message": "Opslaan mislukt: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "QUOTA_BYTES exceeded"
+      }
+    }
+  },
+  "errNameRequired": {
+    "message": "Naam is verplicht"
+  },
+  "errContentRequired": {
+    "message": "Inhoud is verplicht"
+  },
+  "errDuplicateName": {
+    "message": "Naam al in gebruik"
+  },
+  "errNotFound": {
+    "message": "De snippet bestaat niet meer"
+  },
+  "errTagRequired": {
+    "message": "Tagnaam is verplicht"
+  },
+  "btnReallyDelete": {
+    "message": "Zeker?"
+  },
+  "titleAddSnippet": {
+    "message": "Snippet toevoegen"
+  },
+  "selectedDiscarded": {
+    "message": "Geselecteerde tekst genegeerd"
+  },
+  "unsavedAddSelected": {
+    "message": "Niet-opgeslagen wijzigingen. Selectie toevoegen?"
+  },
+  "selectedKept": {
+    "message": "Tekst bewaard: sla op of negeer om toe te voegen"
+  },
+  "noticeChanged": {
+    "message": "Elders gewijzigd. Opslaan overschrijft dit."
+  },
+  "noticeDeleted": {
+    "message": "Elders verwijderd. Opslaan maakt opnieuw aan."
+  },
+  "tagDeleteConfirm": {
+    "message": "Tag ‘$TAG$’ uit alle snippets verwijderen?",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "work"
+      }
+    }
+  },
+  "tagsTitle": {
+    "message": "Tags"
+  },
+  "tagsEmpty": {
+    "message": "Geen tags. Voeg ze toe bij het bewerken."
+  },
+  "btnRename": {
+    "message": "Hernoemen"
+  },
+  "menuPaste": {
+    "message": "Snippet plakken"
+  },
+  "menuAllowSite": {
+    "message": "Snippets hier toestaan"
+  },
+  "menuAddSnippet": {
+    "message": "Toevoegen als snippet"
+  },
+  "menuOpenSnippets": {
+    "message": "Snippets openen"
+  },
+  "paletteSearch": {
+    "message": "Snippets zoeken"
+  },
+  "paletteNoMatches": {
+    "message": "Geen resultaten"
+  },
+  "paletteNoSnippets": {
+    "message": "Nog geen snippets"
+  },
+  "paletteCopied": {
+    "message": "Gekopieerd. Druk op Ctrl+V"
+  },
+  "paletteNotFound": {
+    "message": "Snippet niet gevonden"
+  },
+  "paletteUnavailable": {
+    "message": "Snippet niet beschikbaar"
+  },
+  "badgeCannotAllow": {
+    "message": "Niet toe te staan op deze pagina"
+  },
+  "badgeAllowed": {
+    "message": "Snippets toegestaan op $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "https://example.com/*"
+      }
+    }
+  },
+  "badgeNotGranted": {
+    "message": "Toestemming niet verleend"
+  },
+  "badgePermissionFailed": {
+    "message": "Toestemmingsverzoek mislukt"
+  },
+  "syncErrNotLinked": {
+    "message": "Dropbox is niet gekoppeld. Meld je aan via het synchronisatiepaneel."
+  },
+  "syncErrAccountUnverified": {
+    "message": "Het Dropbox-account kon niet worden geverifieerd. Probeer het opnieuw of ontkoppel eerst."
+  },
+  "syncErrAccountMismatch": {
+    "message": "Aangemeld met een ander Dropbox-account. Ontkoppel eerst om van account te wisselen."
+  }
+}
