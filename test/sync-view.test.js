@@ -26,7 +26,7 @@ test("statusText: error and legacy error text both show the generic localized te
   assert.equal(statusText({ status: "error", message: "legacy" }, t), "Sync failed");
 });
 test("statusText: decision, paused, never, last sync", () => {
-  assert.equal(statusText({ status: "needs-decision" }, t), "Sync stopped: waiting for your decision");
+  assert.equal(statusText({ status: "needs-decision" }, t), "Sync stopped: decision needed");
   assert.equal(statusText({ status: "paused" }, t), "Sign in to Dropbox again");
   assert.equal(statusText({ status: "ok", lastSync: null }, t), "Not synced yet");
   assert.equal(statusText({ status: "ok", lastSync: 1000 }, t, () => "12:00"), "Last synced: 12:00");
@@ -92,5 +92,5 @@ test("signinErrorText: known codes are localized, other errors keep their detail
   assert.equal(signinErrorText({ ok: false, code: "ACCOUNT_MISMATCH", error: "x" }, "syncSigninFailed", t), "Signed in as a different Dropbox account. Unlink first to switch accounts.");
   assert.equal(signinErrorText({ ok: false, code: "ACCOUNT_UNVERIFIED", error: "x" }, "syncSigninFailed", t), "Could not verify the Dropbox account. Try again, or unlink first.");
   assert.equal(signinErrorText({ ok: false, error: "HTTP 400" }, "syncSigninFailed", t), "Dropbox sign-in failed: HTTP 400");
-  assert.equal(signinErrorText({ ok: false }, "syncStartFailed", t), "Could not start the Dropbox sign-in");
+  assert.equal(signinErrorText({ ok: false }, "syncSigninFailed", t), "Dropbox sign-in failed");
 });

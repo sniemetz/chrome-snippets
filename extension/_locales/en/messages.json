@@ -130,7 +130,7 @@
     "description": "Status line when the last sync ended with an error."
   },
   "syncWaitingDecision": {
-    "message": "Sync stopped: waiting for your decision",
+    "message": "Sync stopped: decision needed",
     "description": "Status line when sync waits for the user to resolve conflicts."
   },
   "syncNever": {
@@ -253,10 +253,6 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Could not start the Dropbox sign-in",
-    "description": "Error status when the Dropbox sign-in page could not be prepared."
-  },
   "syncSigninFailed": {
     "message": "Dropbox sign-in failed",
     "description": "Error status when signing in to Dropbox failed and no detail is available."
@@ -274,7 +270,7 @@
     "description": "Button that finishes linking Dropbox with the pasted code."
   },
   "syncStopped": {
-    "message": "Sync is stopped until you decide.",
+    "message": "Sync stopped.",
     "description": "Banner shown when sync waits for a conflict decision that was dismissed."
   },
   "btnDecide": {

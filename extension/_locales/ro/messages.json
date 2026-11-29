@@ -24,7 +24,7 @@
     "message": "Filtrează după etichetă"
   },
   "tagFilterAll": {
-    "message": "Toate etichetele"
+    "message": "Toate"
   },
   "btnClose": {
     "message": "Închide"
@@ -36,7 +36,7 @@
     "message": "Șterge"
   },
   "selectPrompt": {
-    "message": "Selectează un fragment sau fă clic pe Nou"
+    "message": "Alege un fragment sau Nou"
   },
   "labelName": {
     "message": "Nume"
@@ -45,13 +45,13 @@
     "message": "Etichete"
   },
   "tagInputPlaceholder": {
-    "message": "Adaugă o etichetă, apasă Enter"
+    "message": "Etichetă nouă (Enter)"
   },
   "labelContent": {
     "message": "Conținut"
   },
   "btnCopyContent": {
-    "message": "Copiază conținutul"
+    "message": "Copiază conținut"
   },
   "copyContentTip": {
     "message": "Copiază conținutul în clipboard"
@@ -72,10 +72,10 @@
     "message": "Sincronizare"
   },
   "btnOpenManager": {
-    "message": "Deschide managerul"
+    "message": "Manager"
   },
   "syncSigninNeeded": {
-    "message": "Autentifică-te din nou în Dropbox"
+    "message": "Reautentificare Dropbox"
   },
   "btnSignIn": {
     "message": "Autentificare"
@@ -99,7 +99,7 @@
     "message": "Sincronizarea a eșuat"
   },
   "syncWaitingDecision": {
-    "message": "Sincronizare oprită: se așteaptă decizia ta"
+    "message": "Sincronizare oprită: decizie necesară"
   },
   "syncNever": {
     "message": "Încă nesincronizat"
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Fișiere care nu au putut fi sincronizate (se reîncearcă): $COUNT$",
+    "message": "Fișiere nesincronizate (se reîncearcă): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Sincronizează acum"
+    "message": "Sincronizează"
   },
   "btnSyncing": {
-    "message": "Se sincronizează..."
+    "message": "Sincronizare..."
   },
   "syncPasteCodeFirst": {
-    "message": "Lipește mai întâi codul de la Dropbox."
+    "message": "Lipește mai întâi codul."
   },
   "syncSigninFailedDetail": {
     "message": "Autentificarea în Dropbox a eșuat: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Autentificarea în Dropbox nu a putut fi pornită"
-  },
   "syncSigninFailed": {
-    "message": "Autentificarea în Dropbox a eșuat"
+    "message": "Autentificare Dropbox eșuată"
   },
   "syncCodePlaceholder": {
-    "message": "Lipește codul de la Dropbox"
+    "message": "Lipește codul"
   },
   "syncCodeLabel": {
     "message": "Cod Dropbox"
@@ -222,7 +219,7 @@
     "message": "Conectează"
   },
   "syncStopped": {
-    "message": "Sincronizarea este oprită până decizi."
+    "message": "Sincronizare oprită."
   },
   "btnDecide": {
     "message": "Decide..."
@@ -231,7 +228,7 @@
     "message": "Câștigă Dropbox"
   },
   "btnDeviceWins": {
-    "message": "Câștigă acest dispozitiv"
+    "message": "Câștigă dispozitivul"
   },
   "syncTitle": {
     "message": "Sincronizare"
@@ -249,22 +246,22 @@
     "message": "Prima sincronizare"
   },
   "syncCheckEvery": {
-    "message": "Verifică la fiecare:"
+    "message": "Interval:"
   },
   "syncCheckEveryLabel": {
-    "message": "Verifică la fiecare"
+    "message": "Interval"
   },
   "btnUnlink": {
     "message": "Deconectează"
   },
   "importBadJson": {
-    "message": "Fișierul nu este JSON valid"
+    "message": "JSON nevalid"
   },
   "importBadVersion": {
-    "message": "Versiune de fișier neacceptată"
+    "message": "Versiune neacceptată"
   },
   "importNoList": {
-    "message": "Fișierul nu conține o listă de fragmente"
+    "message": "Fără listă de fragmente în fișier"
   },
   "importEntryNotObject": {
     "message": "Intrarea $NUMBER$: nu este un obiect",
@@ -383,7 +380,7 @@
     "message": "Modificări nesalvate."
   },
   "btnKeepEditing": {
-    "message": "Continuă editarea"
+    "message": "Continuă"
   },
   "btnDiscard": {
     "message": "Renunță"
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "Numele este obligatoriu"
+    "message": "Nume obligatoriu"
   },
   "errContentRequired": {
-    "message": "Conținutul este obligatoriu"
+    "message": "Conținut obligatoriu"
   },
   "errDuplicateName": {
-    "message": "Există deja un fragment cu acest nume"
+    "message": "Numele există deja"
   },
   "errNotFound": {
     "message": "Fragmentul nu mai există"
   },
   "errTagRequired": {
-    "message": "Numele etichetei este obligatoriu"
+    "message": "Nume de etichetă obligatoriu"
   },
   "btnReallyDelete": {
     "message": "Sigur?"
@@ -443,19 +440,19 @@
     "message": "Adaugă fragment"
   },
   "selectedDiscarded": {
-    "message": "Textul selectat a fost eliminat"
+    "message": "Text selectat eliminat"
   },
   "unsavedAddSelected": {
-    "message": "Modificări nesalvate. Adaugi textul selectat?"
+    "message": "Modificări nesalvate. Adaugi selecția?"
   },
   "selectedKept": {
-    "message": "Textul selectat a fost păstrat: salvează sau renunță pentru a-l adăuga"
+    "message": "Text păstrat: salvează sau renunță pentru a-l adăuga"
   },
   "noticeChanged": {
-    "message": "Modificat pe alt dispozitiv. Salvarea îl va suprascrie."
+    "message": "Modificat pe alt dispozitiv. Salvarea îl suprascrie."
   },
   "noticeDeleted": {
-    "message": "Șters pe alt dispozitiv. Salvarea îl va recrea."
+    "message": "Șters în altă parte. Salvarea îl recreează."
   },
   "tagDeleteConfirm": {
     "message": "Ștergi eticheta „$TAG$” din toate fragmentele?",
@@ -470,7 +467,7 @@
     "message": "Etichete"
   },
   "tagsEmpty": {
-    "message": "Nu există încă etichete. Adaugă etichete când editezi un fragment."
+    "message": "Fără etichete. Adaugă-le la editarea unui fragment."
   },
   "btnRename": {
     "message": "Redenumește"
@@ -479,7 +476,7 @@
     "message": "Lipește fragment"
   },
   "menuAllowSite": {
-    "message": "Permite Snippets pe acest site"
+    "message": "Permite Snippets aici"
   },
   "menuAddSnippet": {
     "message": "Adaugă ca fragment"
@@ -494,19 +491,19 @@
     "message": "Nicio potrivire"
   },
   "paletteNoSnippets": {
-    "message": "Încă nu există fragmente"
+    "message": "Niciun fragment"
   },
   "paletteCopied": {
     "message": "Copiat. Apasă Ctrl+V"
   },
   "paletteNotFound": {
-    "message": "Fragmentul nu a fost găsit"
+    "message": "Fragment negăsit"
   },
   "paletteUnavailable": {
-    "message": "Fragmentul nu este disponibil"
+    "message": "Fragment indisponibil"
   },
   "badgeCannotAllow": {
-    "message": "Snippets nu poate fi permis pe această pagină"
+    "message": "Imposibil de permis pe această pagină"
   },
   "badgeAllowed": {
     "message": "Snippets permis pe $SITE$",

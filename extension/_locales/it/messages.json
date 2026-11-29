@@ -36,7 +36,7 @@
     "message": "Elimina"
   },
   "selectPrompt": {
-    "message": "Seleziona un frammento o fai clic su Nuovo"
+    "message": "Scegli un frammento o Nuovo"
   },
   "labelName": {
     "message": "Nome"
@@ -45,7 +45,7 @@
     "message": "Tag"
   },
   "tagInputPlaceholder": {
-    "message": "Aggiungi un tag e premi Invio"
+    "message": "Aggiungi tag (Invio)"
   },
   "labelContent": {
     "message": "Contenuto"
@@ -72,10 +72,10 @@
     "message": "Sincronizza"
   },
   "btnOpenManager": {
-    "message": "Apri gestione"
+    "message": "Gestione"
   },
   "syncSigninNeeded": {
-    "message": "Accedi di nuovo a Dropbox"
+    "message": "Riaccedi a Dropbox"
   },
   "btnSignIn": {
     "message": "Accedi"
@@ -96,13 +96,13 @@
     "message": "Scollegare Dropbox? I frammenti e i file di Dropbox restano come sono. I frammenti eliminati da un lato dopo l'ultima sincronizzazione tornano se colleghi di nuovo."
   },
   "syncFailed": {
-    "message": "Sincronizzazione non riuscita"
+    "message": "Sincronizzazione fallita"
   },
   "syncWaitingDecision": {
-    "message": "Sincronizzazione sospesa: in attesa della tua decisione"
+    "message": "Sincronizzazione sospesa: serve una decisione"
   },
   "syncNever": {
-    "message": "Non ancora sincronizzato"
+    "message": "Mai sincronizzato"
   },
   "syncLastTime": {
     "message": "Ultima sincronizzazione: $TIME$",
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "File non sincronizzati (nuovo tentativo in programma): $COUNT$",
+    "message": "File non sincronizzati (nuovo tentativo): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -192,10 +192,10 @@
     "message": "Sincronizza ora"
   },
   "btnSyncing": {
-    "message": "Sincronizzazione..."
+    "message": "Sincronizza..."
   },
   "syncPasteCodeFirst": {
-    "message": "Incolla prima il codice di Dropbox."
+    "message": "Incolla prima il codice."
   },
   "syncSigninFailedDetail": {
     "message": "Accesso a Dropbox non riuscito: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Impossibile avviare l'accesso a Dropbox"
-  },
   "syncSigninFailed": {
-    "message": "Accesso a Dropbox non riuscito"
+    "message": "Accesso a Dropbox fallito"
   },
   "syncCodePlaceholder": {
-    "message": "Incolla il codice di Dropbox"
+    "message": "Incolla il codice"
   },
   "syncCodeLabel": {
     "message": "Codice Dropbox"
@@ -222,7 +219,7 @@
     "message": "Collega"
   },
   "syncStopped": {
-    "message": "La sincronizzazione è sospesa finché non decidi."
+    "message": "Sincronizzazione sospesa."
   },
   "btnDecide": {
     "message": "Decidi..."
@@ -231,10 +228,10 @@
     "message": "Prevale Dropbox"
   },
   "btnDeviceWins": {
-    "message": "Prevale questo dispositivo"
+    "message": "Prevale il dispositivo"
   },
   "syncTitle": {
-    "message": "Sincronizzazione"
+    "message": "Sincronizza"
   },
   "syncIntro": {
     "message": "Sincronizza i tuoi frammenti tra i dispositivi con Dropbox."
@@ -258,13 +255,13 @@
     "message": "Scollega"
   },
   "importBadJson": {
-    "message": "Il file non è un JSON valido"
+    "message": "JSON non valido"
   },
   "importBadVersion": {
-    "message": "Versione del file non supportata"
+    "message": "Versione non supportata"
   },
   "importNoList": {
-    "message": "Il file non contiene un elenco di frammenti"
+    "message": "Nessun elenco di frammenti nel file"
   },
   "importEntryNotObject": {
     "message": "Voce $NUMBER$: non è un oggetto",
@@ -383,7 +380,7 @@
     "message": "Modifiche non salvate."
   },
   "btnKeepEditing": {
-    "message": "Continua a modificare"
+    "message": "Continua"
   },
   "btnDiscard": {
     "message": "Scarta"
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "Il nome è obbligatorio"
+    "message": "Nome obbligatorio"
   },
   "errContentRequired": {
-    "message": "Il contenuto è obbligatorio"
+    "message": "Contenuto obbligatorio"
   },
   "errDuplicateName": {
-    "message": "Esiste già un frammento con questo nome"
+    "message": "Nome già in uso"
   },
   "errNotFound": {
     "message": "Il frammento non esiste più"
   },
   "errTagRequired": {
-    "message": "Il nome del tag è obbligatorio"
+    "message": "Nome del tag obbligatorio"
   },
   "btnReallyDelete": {
     "message": "Sicuro?"
@@ -446,16 +443,16 @@
     "message": "Testo selezionato scartato"
   },
   "unsavedAddSelected": {
-    "message": "Modifiche non salvate. Aggiungere il testo selezionato?"
+    "message": "Modifiche non salvate. Aggiungere la selezione?"
   },
   "selectedKept": {
-    "message": "Testo selezionato conservato: salva o scarta per aggiungerlo"
+    "message": "Testo conservato: salva o scarta per aggiungerlo"
   },
   "noticeChanged": {
-    "message": "Modificato su un altro dispositivo. Salvando lo sovrascriverai."
+    "message": "Modificato altrove. Salvando lo sovrascrivi."
   },
   "noticeDeleted": {
-    "message": "Eliminato su un altro dispositivo. Salvando verrà ricreato."
+    "message": "Eliminato altrove. Salvando viene ricreato."
   },
   "tagDeleteConfirm": {
     "message": "Eliminare il tag «$TAG$» da tutti i frammenti?",
@@ -470,7 +467,7 @@
     "message": "Tag"
   },
   "tagsEmpty": {
-    "message": "Ancora nessun tag. Aggiungi tag quando modifichi un frammento."
+    "message": "Nessun tag. Aggiungili modificando un frammento."
   },
   "btnRename": {
     "message": "Rinomina"
@@ -479,7 +476,7 @@
     "message": "Incolla frammento"
   },
   "menuAllowSite": {
-    "message": "Consenti Snippets su questo sito"
+    "message": "Consenti Snippets qui"
   },
   "menuAddSnippet": {
     "message": "Aggiungi come frammento"
@@ -494,7 +491,7 @@
     "message": "Nessun risultato"
   },
   "paletteNoSnippets": {
-    "message": "Ancora nessun frammento"
+    "message": "Nessun frammento"
   },
   "paletteCopied": {
     "message": "Copiato. Premi Ctrl+V"
@@ -506,7 +503,7 @@
     "message": "Frammento non disponibile"
   },
   "badgeCannotAllow": {
-    "message": "Non è possibile consentire Snippets su questa pagina"
+    "message": "Non consentito su questa pagina"
   },
   "badgeAllowed": {
     "message": "Snippets consentito su $SITE$",

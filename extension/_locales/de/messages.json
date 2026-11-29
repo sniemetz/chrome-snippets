@@ -36,7 +36,7 @@
     "message": "Löschen"
   },
   "selectPrompt": {
-    "message": "Snippet auswählen oder auf Neu klicken"
+    "message": "Snippet wählen oder Neu klicken"
   },
   "labelName": {
     "message": "Name"
@@ -45,7 +45,7 @@
     "message": "Tags"
   },
   "tagInputPlaceholder": {
-    "message": "Tag hinzufügen, Eingabe drücken"
+    "message": "Tag hinzufügen (Eingabe)"
   },
   "labelContent": {
     "message": "Inhalt"
@@ -72,10 +72,10 @@
     "message": "Sync"
   },
   "btnOpenManager": {
-    "message": "Verwaltung öffnen"
+    "message": "Verwaltung"
   },
   "syncSigninNeeded": {
-    "message": "Bei Dropbox erneut anmelden"
+    "message": "Dropbox: erneut anmelden"
   },
   "btnSignIn": {
     "message": "Anmelden"
@@ -96,16 +96,16 @@
     "message": "Dropbox trennen? Snippets und Dropbox-Dateien bleiben unverändert. Snippets, die seit der letzten Synchronisierung auf einer Seite gelöscht wurden, kommen zurück, wenn du erneut verbindest."
   },
   "syncFailed": {
-    "message": "Synchronisierung fehlgeschlagen"
+    "message": "Synchronisierungsfehler"
   },
   "syncWaitingDecision": {
-    "message": "Synchronisierung angehalten: wartet auf deine Entscheidung"
+    "message": "Sync angehalten: Entscheidung nötig"
   },
   "syncNever": {
-    "message": "Noch nicht synchronisiert"
+    "message": "Nie synchronisiert"
   },
   "syncLastTime": {
-    "message": "Zuletzt synchronisiert: $TIME$",
+    "message": "Letzte Sync: $TIME$",
     "placeholders": {
       "time": {
         "content": "$1",
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Dateien, die nicht synchronisiert werden konnten (neuer Versuch folgt): $COUNT$",
+    "message": "Nicht synchronisierte Dateien (Wiederholung folgt): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -141,7 +141,7 @@
     }
   },
   "syncFirstPushed": {
-    "message": "Zu Dropbox hochgeladen: $COUNT$",
+    "message": "Hochgeladen: $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Jetzt synchronisieren"
+    "message": "Synchronisieren"
   },
   "btnSyncing": {
     "message": "Synchronisiere..."
   },
   "syncPasteCodeFirst": {
-    "message": "Füge zuerst den Code von Dropbox ein."
+    "message": "Füge zuerst den Code ein."
   },
   "syncSigninFailedDetail": {
     "message": "Dropbox-Anmeldung fehlgeschlagen: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Die Dropbox-Anmeldung konnte nicht gestartet werden"
-  },
   "syncSigninFailed": {
-    "message": "Dropbox-Anmeldung fehlgeschlagen"
+    "message": "Dropbox-Anmeldefehler"
   },
   "syncCodePlaceholder": {
-    "message": "Code von Dropbox einfügen"
+    "message": "Code einfügen"
   },
   "syncCodeLabel": {
     "message": "Dropbox-Code"
@@ -222,7 +219,7 @@
     "message": "Verbinden"
   },
   "syncStopped": {
-    "message": "Die Synchronisierung ist angehalten, bis du entscheidest."
+    "message": "Sync angehalten."
   },
   "btnDecide": {
     "message": "Entscheiden..."
@@ -231,7 +228,7 @@
     "message": "Dropbox gewinnt"
   },
   "btnDeviceWins": {
-    "message": "Dieses Gerät gewinnt"
+    "message": "Gerät gewinnt"
   },
   "syncTitle": {
     "message": "Sync"
@@ -246,7 +243,7 @@
     "message": "Bei Dropbox anmelden..."
   },
   "syncFirstTitle": {
-    "message": "Erste Synchronisierung"
+    "message": "Erste Sync"
   },
   "syncCheckEvery": {
     "message": "Prüfen alle:"
@@ -258,13 +255,13 @@
     "message": "Trennen"
   },
   "importBadJson": {
-    "message": "Die Datei ist kein gültiges JSON"
+    "message": "Kein gültiges JSON"
   },
   "importBadVersion": {
     "message": "Nicht unterstützte Dateiversion"
   },
   "importNoList": {
-    "message": "Die Datei enthält keine Snippet-Liste"
+    "message": "Keine Snippet-Liste in Datei"
   },
   "importEntryNotObject": {
     "message": "Eintrag $NUMBER$: kein Objekt",
@@ -365,7 +362,7 @@
     "message": "Kopiert!"
   },
   "copyFailed": {
-    "message": "Kopieren fehlgeschlagen"
+    "message": "Kopierfehler"
   },
   "btnCopyRow": {
     "message": "Kopieren"
@@ -383,7 +380,7 @@
     "message": "Ungespeicherte Änderungen."
   },
   "btnKeepEditing": {
-    "message": "Weiter bearbeiten"
+    "message": "Bearbeiten"
   },
   "btnDiscard": {
     "message": "Verwerfen"
@@ -413,7 +410,7 @@
     "message": "Gespeichert"
   },
   "saveFailed": {
-    "message": "Speichern fehlgeschlagen: $DETAIL$",
+    "message": "Speicherfehler: $DETAIL$",
     "placeholders": {
       "detail": {
         "content": "$1",
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "Name ist erforderlich"
+    "message": "Name erforderlich"
   },
   "errContentRequired": {
-    "message": "Inhalt ist erforderlich"
+    "message": "Inhalt erforderlich"
   },
   "errDuplicateName": {
-    "message": "Ein Snippet mit diesem Namen existiert bereits"
+    "message": "Name existiert bereits"
   },
   "errNotFound": {
-    "message": "Das Snippet existiert nicht mehr"
+    "message": "Snippet nicht mehr vorhanden"
   },
   "errTagRequired": {
-    "message": "Tag-Name ist erforderlich"
+    "message": "Tag-Name erforderlich"
   },
   "btnReallyDelete": {
     "message": "Wirklich?"
@@ -446,16 +443,16 @@
     "message": "Markierter Text verworfen"
   },
   "unsavedAddSelected": {
-    "message": "Ungespeicherte Änderungen. Markierten Text hinzufügen?"
+    "message": "Ungespeicherte Änderungen. Auswahl hinzufügen?"
   },
   "selectedKept": {
-    "message": "Markierter Text bleibt erhalten: speichern oder verwerfen, um ihn hinzuzufügen"
+    "message": "Markierter Text bleibt: speichern oder verwerfen"
   },
   "noticeChanged": {
-    "message": "Auf einem anderen Gerät geändert. Speichern überschreibt die Änderung."
+    "message": "Auf anderem Gerät geändert. Speichern überschreibt."
   },
   "noticeDeleted": {
-    "message": "Auf einem anderen Gerät gelöscht. Speichern erstellt es neu."
+    "message": "Auf anderem Gerät gelöscht. Speichern erstellt neu."
   },
   "tagDeleteConfirm": {
     "message": "Tag „$TAG$“ aus allen Snippets entfernen?",
@@ -470,7 +467,7 @@
     "message": "Tags"
   },
   "tagsEmpty": {
-    "message": "Noch keine Tags. Füge Tags beim Bearbeiten eines Snippets hinzu."
+    "message": "Noch keine Tags. Beim Bearbeiten hinzufügen."
   },
   "btnRename": {
     "message": "Umbenennen"
@@ -479,7 +476,7 @@
     "message": "Snippet einfügen"
   },
   "menuAllowSite": {
-    "message": "Snippets auf dieser Website erlauben"
+    "message": "Snippets hier erlauben"
   },
   "menuAddSnippet": {
     "message": "Als Snippet hinzufügen"
@@ -497,7 +494,7 @@
     "message": "Noch keine Snippets"
   },
   "paletteCopied": {
-    "message": "Kopiert. Strg+V drücken"
+    "message": "Kopiert. Strg+V"
   },
   "paletteNotFound": {
     "message": "Snippet nicht gefunden"
@@ -506,7 +503,7 @@
     "message": "Snippet nicht verfügbar"
   },
   "badgeCannotAllow": {
-    "message": "Snippets können auf dieser Seite nicht erlaubt werden"
+    "message": "Snippets auf dieser Seite nicht möglich"
   },
   "badgeAllowed": {
     "message": "Snippets erlaubt auf $SITE$",

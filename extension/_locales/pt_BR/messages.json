@@ -24,7 +24,7 @@
     "message": "Filtrar por tag"
   },
   "tagFilterAll": {
-    "message": "Todas as tags"
+    "message": "Todas"
   },
   "btnClose": {
     "message": "Fechar"
@@ -36,7 +36,7 @@
     "message": "Excluir"
   },
   "selectPrompt": {
-    "message": "Selecione um trecho ou clique em Novo"
+    "message": "Selecione um trecho ou Novo"
   },
   "labelName": {
     "message": "Nome"
@@ -45,7 +45,7 @@
     "message": "Tags"
   },
   "tagInputPlaceholder": {
-    "message": "Adicione uma tag e pressione Enter"
+    "message": "Adicionar tag (Enter)"
   },
   "labelContent": {
     "message": "Conteúdo"
@@ -72,7 +72,7 @@
     "message": "Sincronizar"
   },
   "btnOpenManager": {
-    "message": "Abrir gerenciador"
+    "message": "Gerenciador"
   },
   "syncSigninNeeded": {
     "message": "Entre novamente no Dropbox"
@@ -99,7 +99,7 @@
     "message": "Falha na sincronização"
   },
   "syncWaitingDecision": {
-    "message": "Sincronização parada: aguardando sua decisão"
+    "message": "Sincronização parada: decisão necessária"
   },
   "syncNever": {
     "message": "Ainda não sincronizado"
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Arquivos que não puderam ser sincronizados (nova tentativa em breve): $COUNT$",
+    "message": "Arquivos não sincronizados (nova tentativa): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Sincronizar agora"
+    "message": "Sincronizar"
   },
   "btnSyncing": {
     "message": "Sincronizando..."
   },
   "syncPasteCodeFirst": {
-    "message": "Cole primeiro o código do Dropbox."
+    "message": "Cole primeiro o código."
   },
   "syncSigninFailedDetail": {
     "message": "Falha ao entrar no Dropbox: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Não foi possível iniciar o login no Dropbox"
-  },
   "syncSigninFailed": {
     "message": "Falha ao entrar no Dropbox"
   },
   "syncCodePlaceholder": {
-    "message": "Cole o código do Dropbox"
+    "message": "Cole o código"
   },
   "syncCodeLabel": {
     "message": "Código do Dropbox"
@@ -222,7 +219,7 @@
     "message": "Conectar"
   },
   "syncStopped": {
-    "message": "A sincronização está parada até você decidir."
+    "message": "Sincronização parada."
   },
   "btnDecide": {
     "message": "Decidir..."
@@ -249,22 +246,22 @@
     "message": "Primeira sincronização"
   },
   "syncCheckEvery": {
-    "message": "Verificar a cada:"
+    "message": "Intervalo:"
   },
   "syncCheckEveryLabel": {
-    "message": "Verificar a cada"
+    "message": "Intervalo"
   },
   "btnUnlink": {
     "message": "Desvincular"
   },
   "importBadJson": {
-    "message": "O arquivo não é um JSON válido"
+    "message": "JSON inválido"
   },
   "importBadVersion": {
-    "message": "Versão de arquivo não suportada"
+    "message": "Versão não suportada"
   },
   "importNoList": {
-    "message": "O arquivo não contém uma lista de trechos"
+    "message": "Nenhuma lista de trechos no arquivo"
   },
   "importEntryNotObject": {
     "message": "Entrada $NUMBER$: não é um objeto",
@@ -383,7 +380,7 @@
     "message": "Alterações não salvas."
   },
   "btnKeepEditing": {
-    "message": "Continuar editando"
+    "message": "Continuar"
   },
   "btnDiscard": {
     "message": "Descartar"
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "O nome é obrigatório"
+    "message": "Nome obrigatório"
   },
   "errContentRequired": {
-    "message": "O conteúdo é obrigatório"
+    "message": "Conteúdo obrigatório"
   },
   "errDuplicateName": {
-    "message": "Já existe um trecho com este nome"
+    "message": "Nome já em uso"
   },
   "errNotFound": {
     "message": "O trecho não existe mais"
   },
   "errTagRequired": {
-    "message": "O nome da tag é obrigatório"
+    "message": "Nome da tag obrigatório"
   },
   "btnReallyDelete": {
     "message": "Tem certeza?"
@@ -446,16 +443,16 @@
     "message": "Texto selecionado descartado"
   },
   "unsavedAddSelected": {
-    "message": "Alterações não salvas. Adicionar o texto selecionado?"
+    "message": "Alterações não salvas. Adicionar seleção?"
   },
   "selectedKept": {
-    "message": "Texto selecionado mantido: salve ou descarte para adicioná-lo"
+    "message": "Texto mantido: salve ou descarte para adicioná-lo"
   },
   "noticeChanged": {
-    "message": "Alterado em outro dispositivo. Salvar vai sobrescrevê-lo."
+    "message": "Alterado em outro dispositivo. Salvar sobrescreve."
   },
   "noticeDeleted": {
-    "message": "Excluído em outro dispositivo. Salvar vai recriá-lo."
+    "message": "Excluído em outro dispositivo. Salvar recria."
   },
   "tagDeleteConfirm": {
     "message": "Excluir a tag “$TAG$” de todos os trechos?",
@@ -470,7 +467,7 @@
     "message": "Tags"
   },
   "tagsEmpty": {
-    "message": "Ainda não há tags. Adicione tags ao editar um trecho."
+    "message": "Sem tags. Adicione-as ao editar um trecho."
   },
   "btnRename": {
     "message": "Renomear"
@@ -479,7 +476,7 @@
     "message": "Colar trecho"
   },
   "menuAllowSite": {
-    "message": "Permitir o Snippets neste site"
+    "message": "Permitir Snippets aqui"
   },
   "menuAddSnippet": {
     "message": "Adicionar como trecho"
@@ -494,7 +491,7 @@
     "message": "Nenhum resultado"
   },
   "paletteNoSnippets": {
-    "message": "Ainda não há trechos"
+    "message": "Nenhum trecho"
   },
   "paletteCopied": {
     "message": "Copiado. Pressione Ctrl+V"
@@ -506,7 +503,7 @@
     "message": "Trecho indisponível"
   },
   "badgeCannotAllow": {
-    "message": "Não é possível permitir o Snippets nesta página"
+    "message": "Impossível permitir nesta página"
   },
   "badgeAllowed": {
     "message": "Snippets permitido em $SITE$",

@@ -24,7 +24,7 @@
     "message": "Filtrar por etiqueta"
   },
   "tagFilterAll": {
-    "message": "Todas las etiquetas"
+    "message": "Todas"
   },
   "btnClose": {
     "message": "Cerrar"
@@ -36,7 +36,7 @@
     "message": "Eliminar"
   },
   "selectPrompt": {
-    "message": "Selecciona un fragmento o haz clic en Nuevo"
+    "message": "Elige un fragmento o pulsa Nuevo"
   },
   "labelName": {
     "message": "Nombre"
@@ -45,7 +45,7 @@
     "message": "Etiquetas"
   },
   "tagInputPlaceholder": {
-    "message": "Añade una etiqueta y pulsa Intro"
+    "message": "Añadir etiqueta (Intro)"
   },
   "labelContent": {
     "message": "Contenido"
@@ -72,10 +72,10 @@
     "message": "Sincronizar"
   },
   "btnOpenManager": {
-    "message": "Abrir gestor"
+    "message": "Gestor"
   },
   "syncSigninNeeded": {
-    "message": "Inicia sesión de nuevo en Dropbox"
+    "message": "Reconectar con Dropbox"
   },
   "btnSignIn": {
     "message": "Iniciar sesión"
@@ -96,10 +96,10 @@
     "message": "¿Desvincular Dropbox? Los fragmentos y los archivos de Dropbox se quedan como están. Los fragmentos eliminados en uno de los lados desde la última sincronización volverán si vuelves a vincular."
   },
   "syncFailed": {
-    "message": "La sincronización ha fallado"
+    "message": "Error de sincronización"
   },
   "syncWaitingDecision": {
-    "message": "Sincronización detenida: esperando tu decisión"
+    "message": "Sincronización detenida: decisión pendiente"
   },
   "syncNever": {
     "message": "Aún sin sincronizar"
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Sincronizar ahora"
+    "message": "Sincronizar"
   },
   "btnSyncing": {
     "message": "Sincronizando..."
   },
   "syncPasteCodeFirst": {
-    "message": "Pega primero el código de Dropbox."
+    "message": "Pega primero el código."
   },
   "syncSigninFailedDetail": {
     "message": "Error al iniciar sesión en Dropbox: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "No se pudo iniciar el inicio de sesión en Dropbox"
-  },
   "syncSigninFailed": {
-    "message": "Error al iniciar sesión en Dropbox"
+    "message": "Error de acceso a Dropbox"
   },
   "syncCodePlaceholder": {
-    "message": "Pega el código de Dropbox"
+    "message": "Pega el código"
   },
   "syncCodeLabel": {
     "message": "Código de Dropbox"
@@ -222,7 +219,7 @@
     "message": "Conectar"
   },
   "syncStopped": {
-    "message": "La sincronización está detenida hasta que decidas."
+    "message": "Sincronización detenida."
   },
   "btnDecide": {
     "message": "Decidir..."
@@ -258,13 +255,13 @@
     "message": "Desvincular"
   },
   "importBadJson": {
-    "message": "El archivo no es un JSON válido"
+    "message": "JSON no válido"
   },
   "importBadVersion": {
-    "message": "Versión de archivo no admitida"
+    "message": "Versión no admitida"
   },
   "importNoList": {
-    "message": "El archivo no contiene una lista de fragmentos"
+    "message": "Sin lista de fragmentos en el archivo"
   },
   "importEntryNotObject": {
     "message": "Entrada $NUMBER$: no es un objeto",
@@ -389,7 +386,7 @@
     "message": "Descartar"
   },
   "btnSaveAnyway": {
-    "message": "Guardar de todos modos"
+    "message": "Guardar igualmente"
   },
   "largeWarning": {
     "message": "Este fragmento es grande. Los fragmentos grandes ralentizan la búsqueda, la sincronización y el pegado. Tamaño: $KB$ kB",
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "El nombre es obligatorio"
+    "message": "Nombre obligatorio"
   },
   "errContentRequired": {
-    "message": "El contenido es obligatorio"
+    "message": "Contenido obligatorio"
   },
   "errDuplicateName": {
-    "message": "Ya existe un fragmento con este nombre"
+    "message": "Nombre ya en uso"
   },
   "errNotFound": {
     "message": "El fragmento ya no existe"
   },
   "errTagRequired": {
-    "message": "El nombre de la etiqueta es obligatorio"
+    "message": "Nombre de etiqueta obligatorio"
   },
   "btnReallyDelete": {
     "message": "¿Seguro?"
@@ -446,16 +443,16 @@
     "message": "Texto seleccionado descartado"
   },
   "unsavedAddSelected": {
-    "message": "Cambios sin guardar. ¿Añadir el texto seleccionado?"
+    "message": "Cambios sin guardar. ¿Añadir la selección?"
   },
   "selectedKept": {
-    "message": "Texto seleccionado conservado: guarda o descarta para añadirlo"
+    "message": "Texto conservado: guarda o descarta para añadirlo"
   },
   "noticeChanged": {
-    "message": "Modificado en otro dispositivo. Al guardar se sobrescribirá."
+    "message": "Modificado en otro dispositivo. Guardar lo sobrescribe."
   },
   "noticeDeleted": {
-    "message": "Eliminado en otro dispositivo. Al guardar se volverá a crear."
+    "message": "Eliminado en otro dispositivo. Guardar lo recrea."
   },
   "tagDeleteConfirm": {
     "message": "¿Eliminar la etiqueta «$TAG$» de todos los fragmentos?",
@@ -470,7 +467,7 @@
     "message": "Etiquetas"
   },
   "tagsEmpty": {
-    "message": "Aún no hay etiquetas. Añade etiquetas al editar un fragmento."
+    "message": "Sin etiquetas. Añádelas al editar un fragmento."
   },
   "btnRename": {
     "message": "Renombrar"
@@ -479,7 +476,7 @@
     "message": "Pegar fragmento"
   },
   "menuAllowSite": {
-    "message": "Permitir Snippets en este sitio"
+    "message": "Permitir Snippets aquí"
   },
   "menuAddSnippet": {
     "message": "Añadir como fragmento"
@@ -494,7 +491,7 @@
     "message": "Sin resultados"
   },
   "paletteNoSnippets": {
-    "message": "Aún no hay fragmentos"
+    "message": "Sin fragmentos"
   },
   "paletteCopied": {
     "message": "Copiado. Pulsa Ctrl+V"
@@ -506,7 +503,7 @@
     "message": "Fragmento no disponible"
   },
   "badgeCannotAllow": {
-    "message": "No se puede permitir Snippets en esta página"
+    "message": "No se puede permitir en esta página"
   },
   "badgeAllowed": {
     "message": "Snippets permitido en $SITE$",

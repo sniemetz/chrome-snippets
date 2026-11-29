@@ -59,7 +59,7 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     render();
     try {
       const res = await send({ type: "sync-dropbox-begin", mode: type });
-      if (!res || res.ok === false || !res.url) { onStatus(signinErrorText(res, k("syncStartFailed"), t), true); return; }
+      if (!res || res.ok === false || !res.url) { onStatus(signinErrorText(res, k("syncSigninFailed"), t), true); return; }
       await openAuthWindow(res.url);
       codeEntry = type; codeValue = ""; focusCode = true;
     } catch (err) {

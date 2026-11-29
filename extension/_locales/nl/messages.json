@@ -45,7 +45,7 @@
     "message": "Tags"
   },
   "tagInputPlaceholder": {
-    "message": "Voeg een tag toe en druk op Enter"
+    "message": "Tag toevoegen (Enter)"
   },
   "labelContent": {
     "message": "Inhoud"
@@ -69,13 +69,13 @@
     "message": "Tags"
   },
   "btnSync": {
-    "message": "Synchroniseren"
+    "message": "Sync"
   },
   "btnOpenManager": {
-    "message": "Beheer openen"
+    "message": "Beheer"
   },
   "syncSigninNeeded": {
-    "message": "Meld je opnieuw aan bij Dropbox"
+    "message": "Dropbox: opnieuw aanmelden"
   },
   "btnSignIn": {
     "message": "Aanmelden"
@@ -96,13 +96,13 @@
     "message": "Dropbox ontkoppelen? Snippets en Dropbox-bestanden blijven zoals ze zijn. Snippets die sinds de laatste synchronisatie aan één kant zijn verwijderd, komen terug als je opnieuw koppelt."
   },
   "syncFailed": {
-    "message": "Synchronisatie mislukt"
+    "message": "Sync mislukt"
   },
   "syncWaitingDecision": {
-    "message": "Synchronisatie gestopt: wacht op jouw beslissing"
+    "message": "Synchronisatie gestopt: beslissing nodig"
   },
   "syncNever": {
-    "message": "Nog niet gesynchroniseerd"
+    "message": "Nooit gesynchroniseerd"
   },
   "syncLastTime": {
     "message": "Laatst gesynchroniseerd: $TIME$",
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Bestanden die niet gesynchroniseerd konden worden (nieuwe poging volgt): $COUNT$",
+    "message": "Niet-gesynchroniseerde bestanden (nieuwe poging): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Nu synchroniseren"
+    "message": "Synchroniseren"
   },
   "btnSyncing": {
     "message": "Synchroniseren..."
   },
   "syncPasteCodeFirst": {
-    "message": "Plak eerst de code van Dropbox."
+    "message": "Plak eerst de code."
   },
   "syncSigninFailedDetail": {
     "message": "Aanmelden bij Dropbox mislukt: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Aanmelden bij Dropbox kon niet worden gestart"
-  },
   "syncSigninFailed": {
-    "message": "Aanmelden bij Dropbox mislukt"
+    "message": "Dropbox-aanmelding mislukt"
   },
   "syncCodePlaceholder": {
-    "message": "Plak de code van Dropbox"
+    "message": "Plak de code"
   },
   "syncCodeLabel": {
     "message": "Dropbox-code"
@@ -222,7 +219,7 @@
     "message": "Verbinden"
   },
   "syncStopped": {
-    "message": "Synchronisatie is gestopt totdat je beslist."
+    "message": "Synchronisatie gestopt."
   },
   "btnDecide": {
     "message": "Beslissen..."
@@ -234,7 +231,7 @@
     "message": "Dit apparaat wint"
   },
   "syncTitle": {
-    "message": "Synchronisatie"
+    "message": "Sync"
   },
   "syncIntro": {
     "message": "Synchroniseer je snippets tussen apparaten met Dropbox."
@@ -246,25 +243,25 @@
     "message": "Aanmelden bij Dropbox..."
   },
   "syncFirstTitle": {
-    "message": "Eerste synchronisatie"
+    "message": "Eerste sync"
   },
   "syncCheckEvery": {
-    "message": "Controleer elke:"
+    "message": "Interval:"
   },
   "syncCheckEveryLabel": {
-    "message": "Controleer elke"
+    "message": "Interval"
   },
   "btnUnlink": {
     "message": "Ontkoppelen"
   },
   "importBadJson": {
-    "message": "Het bestand is geen geldige JSON"
+    "message": "Ongeldige JSON"
   },
   "importBadVersion": {
-    "message": "Niet-ondersteunde bestandsversie"
+    "message": "Versie niet ondersteund"
   },
   "importNoList": {
-    "message": "Het bestand bevat geen lijst met snippets"
+    "message": "Geen snippetlijst in bestand"
   },
   "importEntryNotObject": {
     "message": "Item $NUMBER$: is geen object",
@@ -303,7 +300,7 @@
     }
   },
   "btnData": {
-    "message": "Gegevens"
+    "message": "Data"
   },
   "menuExport": {
     "message": "Exporteren"
@@ -383,7 +380,7 @@
     "message": "Niet-opgeslagen wijzigingen."
   },
   "btnKeepEditing": {
-    "message": "Verder bewerken"
+    "message": "Doorgaan"
   },
   "btnDiscard": {
     "message": "Negeren"
@@ -428,7 +425,7 @@
     "message": "Inhoud is verplicht"
   },
   "errDuplicateName": {
-    "message": "Er bestaat al een snippet met deze naam"
+    "message": "Naam al in gebruik"
   },
   "errNotFound": {
     "message": "De snippet bestaat niet meer"
@@ -446,16 +443,16 @@
     "message": "Geselecteerde tekst genegeerd"
   },
   "unsavedAddSelected": {
-    "message": "Niet-opgeslagen wijzigingen. Geselecteerde tekst toevoegen?"
+    "message": "Niet-opgeslagen wijzigingen. Selectie toevoegen?"
   },
   "selectedKept": {
-    "message": "Geselecteerde tekst bewaard: sla op of negeer om die toe te voegen"
+    "message": "Tekst bewaard: sla op of negeer om toe te voegen"
   },
   "noticeChanged": {
-    "message": "Op een ander apparaat gewijzigd. Opslaan overschrijft die wijziging."
+    "message": "Elders gewijzigd. Opslaan overschrijft dit."
   },
   "noticeDeleted": {
-    "message": "Op een ander apparaat verwijderd. Opslaan maakt de snippet opnieuw aan."
+    "message": "Elders verwijderd. Opslaan maakt opnieuw aan."
   },
   "tagDeleteConfirm": {
     "message": "Tag ‘$TAG$’ uit alle snippets verwijderen?",
@@ -470,7 +467,7 @@
     "message": "Tags"
   },
   "tagsEmpty": {
-    "message": "Nog geen tags. Voeg tags toe terwijl je een snippet bewerkt."
+    "message": "Geen tags. Voeg ze toe bij het bewerken."
   },
   "btnRename": {
     "message": "Hernoemen"
@@ -479,7 +476,7 @@
     "message": "Snippet plakken"
   },
   "menuAllowSite": {
-    "message": "Snippets toestaan op deze site"
+    "message": "Snippets hier toestaan"
   },
   "menuAddSnippet": {
     "message": "Toevoegen als snippet"
@@ -506,7 +503,7 @@
     "message": "Snippet niet beschikbaar"
   },
   "badgeCannotAllow": {
-    "message": "Snippets kan op deze pagina niet worden toegestaan"
+    "message": "Niet toe te staan op deze pagina"
   },
   "badgeAllowed": {
     "message": "Snippets toegestaan op $SITE$",

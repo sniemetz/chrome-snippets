@@ -36,7 +36,7 @@
     "message": "Törlés"
   },
   "selectPrompt": {
-    "message": "Válassz egy részletet, vagy kattints az Új gombra"
+    "message": "Válassz részletet, vagy kattints az Újra"
   },
   "labelName": {
     "message": "Név"
@@ -45,7 +45,7 @@
     "message": "Címkék"
   },
   "tagInputPlaceholder": {
-    "message": "Címke hozzáadása, Enter megnyomásával"
+    "message": "Címke hozzáadása (Enter)"
   },
   "labelContent": {
     "message": "Tartalom"
@@ -72,10 +72,10 @@
     "message": "Szinkron"
   },
   "btnOpenManager": {
-    "message": "Kezelő megnyitása"
+    "message": "Kezelő"
   },
   "syncSigninNeeded": {
-    "message": "Jelentkezz be újra a Dropboxba"
+    "message": "Dropbox: új bejelentkezés"
   },
   "btnSignIn": {
     "message": "Bejelentkezés"
@@ -96,13 +96,13 @@
     "message": "Leválasztod a Dropboxot? A részletek és a Dropbox-fájlok változatlanok maradnak. Az utolsó szinkronizálás óta valamelyik oldalon törölt részletek visszatérnek, ha újra összekapcsolod."
   },
   "syncFailed": {
-    "message": "A szinkronizálás sikertelen"
+    "message": "Szinkron sikertelen"
   },
   "syncWaitingDecision": {
-    "message": "A szinkronizálás leállt: a döntésedre vár"
+    "message": "Szinkron leállt: döntés kell"
   },
   "syncNever": {
-    "message": "Még nincs szinkronizálva"
+    "message": "Még nem szinkronizált"
   },
   "syncLastTime": {
     "message": "Utolsó szinkronizálás: $TIME$",
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Nem szinkronizálható fájlok (újrapróbálkozás következik): $COUNT$",
+    "message": "Nem szinkronizált fájlok (újrapróba): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Szinkronizálás most"
+    "message": "Szinkronizálás"
   },
   "btnSyncing": {
     "message": "Szinkronizálás..."
   },
   "syncPasteCodeFirst": {
-    "message": "Először illeszd be a Dropbox kódját."
+    "message": "Először illeszd be a kódot."
   },
   "syncSigninFailedDetail": {
     "message": "A Dropbox-bejelentkezés sikertelen: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "A Dropbox-bejelentkezést nem sikerült elindítani"
-  },
   "syncSigninFailed": {
-    "message": "A Dropbox-bejelentkezés sikertelen"
+    "message": "Dropbox-bejelentkezés sikertelen"
   },
   "syncCodePlaceholder": {
-    "message": "Illeszd be a Dropbox kódját"
+    "message": "Illeszd be a kódot"
   },
   "syncCodeLabel": {
     "message": "Dropbox-kód"
@@ -222,7 +219,7 @@
     "message": "Csatlakozás"
   },
   "syncStopped": {
-    "message": "A szinkronizálás leállt, amíg nem döntesz."
+    "message": "Szinkron leállt."
   },
   "btnDecide": {
     "message": "Döntés..."
@@ -234,7 +231,7 @@
     "message": "Ez az eszköz nyer"
   },
   "syncTitle": {
-    "message": "Szinkronizálás"
+    "message": "Szinkron"
   },
   "syncIntro": {
     "message": "Szinkronizáld a részleteidet az eszközeid között a Dropbox segítségével."
@@ -246,25 +243,25 @@
     "message": "Bejelentkezés a Dropboxba..."
   },
   "syncFirstTitle": {
-    "message": "Első szinkronizálás"
+    "message": "Első szinkron"
   },
   "syncCheckEvery": {
-    "message": "Ellenőrzés gyakorisága:"
+    "message": "Időköz:"
   },
   "syncCheckEveryLabel": {
-    "message": "Ellenőrzés gyakorisága"
+    "message": "Időköz"
   },
   "btnUnlink": {
     "message": "Leválasztás"
   },
   "importBadJson": {
-    "message": "A fájl nem érvényes JSON"
+    "message": "Érvénytelen JSON"
   },
   "importBadVersion": {
-    "message": "Nem támogatott fájlverzió"
+    "message": "Nem támogatott verzió"
   },
   "importNoList": {
-    "message": "A fájl nem tartalmaz részletlistát"
+    "message": "Nincs részletlista a fájlban"
   },
   "importEntryNotObject": {
     "message": "$NUMBER$. bejegyzés: nem objektum",
@@ -383,13 +380,13 @@
     "message": "Nem mentett módosítások."
   },
   "btnKeepEditing": {
-    "message": "Szerkesztés folytatása"
+    "message": "Folytatás"
   },
   "btnDiscard": {
     "message": "Elvetés"
   },
   "btnSaveAnyway": {
-    "message": "Mentés mindenképp"
+    "message": "Mentés így is"
   },
   "largeWarning": {
     "message": "Ez a részlet nagy. A nagy részletek lassítják a keresést, a szinkronizálást és a beillesztést. Méret: $KB$ kB",
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "A név megadása kötelező"
+    "message": "Név kötelező"
   },
   "errContentRequired": {
-    "message": "A tartalom megadása kötelező"
+    "message": "Tartalom kötelező"
   },
   "errDuplicateName": {
-    "message": "Már létezik ilyen nevű részlet"
+    "message": "A név már foglalt"
   },
   "errNotFound": {
     "message": "A részlet már nem létezik"
   },
   "errTagRequired": {
-    "message": "A címke nevének megadása kötelező"
+    "message": "Címkenév kötelező"
   },
   "btnReallyDelete": {
     "message": "Biztosan?"
@@ -446,16 +443,16 @@
     "message": "A kijelölt szöveg elvetve"
   },
   "unsavedAddSelected": {
-    "message": "Nem mentett módosítások. Hozzáadod a kijelölt szöveget?"
+    "message": "Nem mentett módosítások. Hozzáadod a kijelölést?"
   },
   "selectedKept": {
-    "message": "A kijelölt szöveg megőrizve: mentsd vagy vesd el a hozzáadásához"
+    "message": "Szöveg megőrizve: mentsd vagy vesd el a hozzáadáshoz"
   },
   "noticeChanged": {
-    "message": "Másik eszközön módosították. A mentés felülírja."
+    "message": "Máshol módosították. A mentés felülírja."
   },
   "noticeDeleted": {
-    "message": "Másik eszközön törölték. A mentés újra létrehozza."
+    "message": "Máshol törölték. A mentés újra létrehozza."
   },
   "tagDeleteConfirm": {
     "message": "Törlöd a(z) „$TAG$” címkét az összes részletből?",
@@ -470,7 +467,7 @@
     "message": "Címkék"
   },
   "tagsEmpty": {
-    "message": "Még nincsenek címkék. Címkéket a részlet szerkesztésekor adhatsz hozzá."
+    "message": "Nincs címke. Szerkesztéskor adhatsz hozzá."
   },
   "btnRename": {
     "message": "Átnevezés"
@@ -479,7 +476,7 @@
     "message": "Részlet beillesztése"
   },
   "menuAllowSite": {
-    "message": "Snippets engedélyezése ezen az oldalon"
+    "message": "Snippets engedélyezése itt"
   },
   "menuAddSnippet": {
     "message": "Hozzáadás részletként"
@@ -494,7 +491,7 @@
     "message": "Nincs találat"
   },
   "paletteNoSnippets": {
-    "message": "Még nincsenek részletek"
+    "message": "Nincs részlet"
   },
   "paletteCopied": {
     "message": "Másolva. Nyomd meg a Ctrl+V-t"
@@ -506,7 +503,7 @@
     "message": "A részlet nem érhető el"
   },
   "badgeCannotAllow": {
-    "message": "A Snippets nem engedélyezhető ezen az oldalon"
+    "message": "Itt nem engedélyezhető"
   },
   "badgeAllowed": {
     "message": "Snippets engedélyezve: $SITE$",

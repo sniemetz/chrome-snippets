@@ -24,7 +24,7 @@
     "message": "Suodata tunnisteella"
   },
   "tagFilterAll": {
-    "message": "Kaikki tunnisteet"
+    "message": "Kaikki"
   },
   "btnClose": {
     "message": "Sulje"
@@ -45,7 +45,7 @@
     "message": "Tunnisteet"
   },
   "tagInputPlaceholder": {
-    "message": "Lisää tunniste ja paina Enter"
+    "message": "Lisää tunniste (Enter)"
   },
   "labelContent": {
     "message": "Sisältö"
@@ -72,7 +72,7 @@
     "message": "Synkronointi"
   },
   "btnOpenManager": {
-    "message": "Avaa hallinta"
+    "message": "Hallinta"
   },
   "syncSigninNeeded": {
     "message": "Kirjaudu uudelleen Dropboxiin"
@@ -99,7 +99,7 @@
     "message": "Synkronointi epäonnistui"
   },
   "syncWaitingDecision": {
-    "message": "Synkronointi pysäytetty: odottaa päätöstäsi"
+    "message": "Synkronointi pysäytetty: päätös tarvitaan"
   },
   "syncNever": {
     "message": "Ei vielä synkronoitu"
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Tiedostot, joita ei voitu synkronoida (yritetään uudelleen): $COUNT$",
+    "message": "Synkronoimattomat tiedostot (yritetään uudelleen): $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -195,7 +195,7 @@
     "message": "Synkronoidaan..."
   },
   "syncPasteCodeFirst": {
-    "message": "Liitä ensin Dropboxin koodi."
+    "message": "Liitä ensin koodi."
   },
   "syncSigninFailedDetail": {
     "message": "Dropbox-kirjautuminen epäonnistui: $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Dropbox-kirjautumista ei voitu aloittaa"
-  },
   "syncSigninFailed": {
     "message": "Dropbox-kirjautuminen epäonnistui"
   },
   "syncCodePlaceholder": {
-    "message": "Liitä Dropboxin koodi"
+    "message": "Liitä koodi"
   },
   "syncCodeLabel": {
     "message": "Dropbox-koodi"
@@ -222,7 +219,7 @@
     "message": "Yhdistä"
   },
   "syncStopped": {
-    "message": "Synkronointi on pysäytetty, kunnes päätät."
+    "message": "Synkronointi pysäytetty."
   },
   "btnDecide": {
     "message": "Päätä..."
@@ -258,10 +255,10 @@
     "message": "Poista yhteys"
   },
   "importBadJson": {
-    "message": "Tiedosto ei ole kelvollista JSONia"
+    "message": "JSON ei kelpaa"
   },
   "importBadVersion": {
-    "message": "Tiedoston versiota ei tueta"
+    "message": "Versiota ei tueta"
   },
   "importNoList": {
     "message": "Tiedostossa ei ole pätkälistaa"
@@ -383,7 +380,7 @@
     "message": "Tallentamattomia muutoksia."
   },
   "btnKeepEditing": {
-    "message": "Jatka muokkausta"
+    "message": "Jatka"
   },
   "btnDiscard": {
     "message": "Hylkää"
@@ -428,7 +425,7 @@
     "message": "Sisältö vaaditaan"
   },
   "errDuplicateName": {
-    "message": "Tämänniminen pätkä on jo olemassa"
+    "message": "Nimi on jo käytössä"
   },
   "errNotFound": {
     "message": "Pätkää ei enää ole"
@@ -446,16 +443,16 @@
     "message": "Valittu teksti hylätty"
   },
   "unsavedAddSelected": {
-    "message": "Tallentamattomia muutoksia. Lisätäänkö valittu teksti?"
+    "message": "Tallentamattomia muutoksia. Lisätäänkö valinta?"
   },
   "selectedKept": {
-    "message": "Valittu teksti säilytetty: tallenna tai hylkää lisätäksesi sen"
+    "message": "Teksti säilytetty: tallenna tai hylkää lisätäksesi"
   },
   "noticeChanged": {
-    "message": "Muutettu toisella laitteella. Tallennus korvaa muutoksen."
+    "message": "Muutettu toisella laitteella. Tallennus korvaa sen."
   },
   "noticeDeleted": {
-    "message": "Poistettu toisella laitteella. Tallennus luo sen uudelleen."
+    "message": "Poistettu toisella laitteella. Tallennus luo uudelleen."
   },
   "tagDeleteConfirm": {
     "message": "Poistetaanko tunniste ”$TAG$” kaikista pätkistä?",
@@ -470,16 +467,16 @@
     "message": "Tunnisteet"
   },
   "tagsEmpty": {
-    "message": "Ei vielä tunnisteita. Lisää tunnisteita pätkää muokatessasi."
+    "message": "Ei tunnisteita. Lisää niitä muokatessasi."
   },
   "btnRename": {
-    "message": "Nimeä uudelleen"
+    "message": "Nimeä"
   },
   "menuPaste": {
     "message": "Liitä pätkä"
   },
   "menuAllowSite": {
-    "message": "Salli Snippets tällä sivustolla"
+    "message": "Salli Snippets täällä"
   },
   "menuAddSnippet": {
     "message": "Lisää pätkäksi"
@@ -506,7 +503,7 @@
     "message": "Pätkä ei ole käytettävissä"
   },
   "badgeCannotAllow": {
-    "message": "Snippetsiä ei voi sallia tällä sivulla"
+    "message": "Sallinta ei onnistu tällä sivulla"
   },
   "badgeAllowed": {
     "message": "Snippets sallittu: $SITE$",

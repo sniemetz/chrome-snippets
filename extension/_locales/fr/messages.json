@@ -3,7 +3,7 @@
     "message": "ChromeSnippets"
   },
   "extDescription": {
-    "message": "Enregistrez des extraits de texte avec des étiquettes, recherchez-les et collez-les dans n'importe quel champ modifiable."
+    "message": "Enregistrez des extraits de texte avec des tags, recherchez-les et collez-les dans n'importe quel champ modifiable."
   },
   "actionTitle": {
     "message": "Extraits"
@@ -21,10 +21,10 @@
     "message": "Rechercher"
   },
   "tagFilterLabel": {
-    "message": "Filtrer par étiquette"
+    "message": "Filtrer par tag"
   },
   "tagFilterAll": {
-    "message": "Toutes les étiquettes"
+    "message": "Tous"
   },
   "btnClose": {
     "message": "Fermer"
@@ -36,22 +36,22 @@
     "message": "Supprimer"
   },
   "selectPrompt": {
-    "message": "Sélectionnez un extrait ou cliquez sur Nouveau"
+    "message": "Sélectionner un extrait ou Nouveau"
   },
   "labelName": {
     "message": "Nom"
   },
   "labelTags": {
-    "message": "Étiquettes"
+    "message": "Tags"
   },
   "tagInputPlaceholder": {
-    "message": "Ajouter une étiquette, appuyer sur Entrée"
+    "message": "Ajouter un tag (Entrée)"
   },
   "labelContent": {
     "message": "Contenu"
   },
   "btnCopyContent": {
-    "message": "Copier le contenu"
+    "message": "Copier contenu"
   },
   "copyContentTip": {
     "message": "Copier le contenu dans le presse-papiers"
@@ -66,16 +66,16 @@
     "message": "Enregistrer"
   },
   "btnTags": {
-    "message": "Étiquettes"
+    "message": "Tags"
   },
   "btnSync": {
     "message": "Synchro"
   },
   "btnOpenManager": {
-    "message": "Ouvrir le gestionnaire"
+    "message": "Gestionnaire"
   },
   "syncSigninNeeded": {
-    "message": "Reconnectez-vous à Dropbox"
+    "message": "Reconnexion Dropbox"
   },
   "btnSignIn": {
     "message": "Se connecter"
@@ -96,16 +96,16 @@
     "message": "Dissocier Dropbox ? Les extraits et les fichiers Dropbox restent tels quels. Les extraits supprimés d'un côté depuis la dernière synchronisation reviennent si vous associez à nouveau."
   },
   "syncFailed": {
-    "message": "Échec de la synchronisation"
+    "message": "Échec synchro"
   },
   "syncWaitingDecision": {
-    "message": "Synchronisation arrêtée : en attente de votre décision"
+    "message": "Synchro arrêtée : décision requise"
   },
   "syncNever": {
-    "message": "Pas encore synchronisé"
+    "message": "Jamais synchronisé"
   },
   "syncLastTime": {
-    "message": "Dernière synchronisation : $TIME$",
+    "message": "Dernière synchro : $TIME$",
     "placeholders": {
       "time": {
         "content": "$1",
@@ -123,7 +123,7 @@
     }
   },
   "syncFilesSkipped": {
-    "message": "Fichiers non synchronisés (nouvel essai prévu) : $COUNT$",
+    "message": "Fichiers non synchronisés (nouvel essai) : $COUNT$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -189,13 +189,13 @@
     }
   },
   "btnSyncNow": {
-    "message": "Synchroniser maintenant"
+    "message": "Synchroniser"
   },
   "btnSyncing": {
-    "message": "Synchronisation..."
+    "message": "Synchro..."
   },
   "syncPasteCodeFirst": {
-    "message": "Collez d'abord le code de Dropbox."
+    "message": "Collez d'abord le code."
   },
   "syncSigninFailedDetail": {
     "message": "Échec de la connexion à Dropbox : $DETAIL$",
@@ -206,14 +206,11 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Impossible de démarrer la connexion à Dropbox"
-  },
   "syncSigninFailed": {
-    "message": "Échec de la connexion à Dropbox"
+    "message": "Échec connexion Dropbox"
   },
   "syncCodePlaceholder": {
-    "message": "Collez le code de Dropbox"
+    "message": "Coller code Dropbox"
   },
   "syncCodeLabel": {
     "message": "Code Dropbox"
@@ -222,19 +219,19 @@
     "message": "Connecter"
   },
   "syncStopped": {
-    "message": "La synchronisation est arrêtée jusqu'à votre décision."
+    "message": "Synchro arrêtée."
   },
   "btnDecide": {
     "message": "Décider..."
   },
   "btnDropboxWins": {
-    "message": "Dropbox l'emporte"
+    "message": "Dropbox gagne"
   },
   "btnDeviceWins": {
-    "message": "Cet appareil l'emporte"
+    "message": "Cet appareil gagne"
   },
   "syncTitle": {
-    "message": "Synchronisation"
+    "message": "Synchro"
   },
   "syncIntro": {
     "message": "Synchronisez vos extraits entre vos appareils avec Dropbox."
@@ -246,25 +243,25 @@
     "message": "Se connecter à Dropbox..."
   },
   "syncFirstTitle": {
-    "message": "Première synchronisation"
+    "message": "Première synchro"
   },
   "syncCheckEvery": {
-    "message": "Vérifier toutes les :"
+    "message": "Intervalle :"
   },
   "syncCheckEveryLabel": {
-    "message": "Vérifier toutes les"
+    "message": "Intervalle"
   },
   "btnUnlink": {
     "message": "Dissocier"
   },
   "importBadJson": {
-    "message": "Le fichier n'est pas un JSON valide"
+    "message": "JSON non valide"
   },
   "importBadVersion": {
-    "message": "Version de fichier non prise en charge"
+    "message": "Version non prise en charge"
   },
   "importNoList": {
-    "message": "Le fichier ne contient pas de liste d'extraits"
+    "message": "Aucune liste d'extraits dans le fichier"
   },
   "importEntryNotObject": {
     "message": "Entrée $NUMBER$ : n'est pas un objet",
@@ -294,7 +291,7 @@
     }
   },
   "importEntryTagsInvalid": {
-    "message": "Entrée $NUMBER$ : les étiquettes doivent être une liste de textes",
+    "message": "Entrée $NUMBER$ : les tags doivent être une liste de textes",
     "placeholders": {
       "number": {
         "content": "$1",
@@ -371,7 +368,7 @@
     "message": "Copier"
   },
   "removeTagLabel": {
-    "message": "Retirer l'étiquette $TAG$",
+    "message": "Retirer le tag $TAG$",
     "placeholders": {
       "tag": {
         "content": "$1",
@@ -383,7 +380,7 @@
     "message": "Modifications non enregistrées."
   },
   "btnKeepEditing": {
-    "message": "Continuer la modification"
+    "message": "Continuer"
   },
   "btnDiscard": {
     "message": "Abandonner"
@@ -422,19 +419,19 @@
     }
   },
   "errNameRequired": {
-    "message": "Le nom est obligatoire"
+    "message": "Nom obligatoire"
   },
   "errContentRequired": {
-    "message": "Le contenu est obligatoire"
+    "message": "Contenu obligatoire"
   },
   "errDuplicateName": {
-    "message": "Un extrait portant ce nom existe déjà"
+    "message": "Nom déjà utilisé"
   },
   "errNotFound": {
     "message": "L'extrait n'existe plus"
   },
   "errTagRequired": {
-    "message": "Le nom de l'étiquette est obligatoire"
+    "message": "Nom de tag obligatoire"
   },
   "btnReallyDelete": {
     "message": "Sûr ?"
@@ -446,19 +443,19 @@
     "message": "Texte sélectionné abandonné"
   },
   "unsavedAddSelected": {
-    "message": "Modifications non enregistrées. Ajouter le texte sélectionné ?"
+    "message": "Modifications non enregistrées. Ajouter la sélection ?"
   },
   "selectedKept": {
-    "message": "Texte sélectionné conservé : enregistrez ou abandonnez pour l'ajouter"
+    "message": "Texte conservé : enregistrez ou abandonnez pour l'ajouter"
   },
   "noticeChanged": {
-    "message": "Modifié sur un autre appareil. L'enregistrement l'écrasera."
+    "message": "Modifié ailleurs. L'enregistrement l'écrasera."
   },
   "noticeDeleted": {
-    "message": "Supprimé sur un autre appareil. L'enregistrement le recréera."
+    "message": "Supprimé ailleurs. L'enregistrement le recréera."
   },
   "tagDeleteConfirm": {
-    "message": "Supprimer l'étiquette « $TAG$ » de tous les extraits ?",
+    "message": "Supprimer le tag « $TAG$ » de tous les extraits ?",
     "placeholders": {
       "tag": {
         "content": "$1",
@@ -467,10 +464,10 @@
     }
   },
   "tagsTitle": {
-    "message": "Étiquettes"
+    "message": "Tags"
   },
   "tagsEmpty": {
-    "message": "Aucune étiquette pour l'instant. Ajoutez des étiquettes en modifiant un extrait."
+    "message": "Aucun tag. Ajoutez-en en modifiant un extrait."
   },
   "btnRename": {
     "message": "Renommer"
@@ -479,7 +476,7 @@
     "message": "Coller l'extrait"
   },
   "menuAllowSite": {
-    "message": "Autoriser Snippets sur ce site"
+    "message": "Autoriser Snippets ici"
   },
   "menuAddSnippet": {
     "message": "Ajouter comme extrait"
@@ -494,10 +491,10 @@
     "message": "Aucun résultat"
   },
   "paletteNoSnippets": {
-    "message": "Aucun extrait pour l'instant"
+    "message": "Aucun extrait"
   },
   "paletteCopied": {
-    "message": "Copié. Appuyez sur Ctrl+V"
+    "message": "Copié. Ctrl+V"
   },
   "paletteNotFound": {
     "message": "Extrait introuvable"
@@ -506,7 +503,7 @@
     "message": "Extrait indisponible"
   },
   "badgeCannotAllow": {
-    "message": "Snippets ne peut pas être autorisé sur cette page"
+    "message": "Autorisation impossible sur cette page"
   },
   "badgeAllowed": {
     "message": "Snippets autorisé sur $SITE$",

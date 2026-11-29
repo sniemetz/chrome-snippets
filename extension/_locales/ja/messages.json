@@ -99,7 +99,7 @@
     "message": "同期に失敗しました"
   },
   "syncWaitingDecision": {
-    "message": "同期を停止中：選択をお待ちしています"
+    "message": "同期を停止中：選択が必要です"
   },
   "syncNever": {
     "message": "まだ同期していません"
@@ -206,9 +206,6 @@
       }
     }
   },
-  "syncStartFailed": {
-    "message": "Dropboxのサインインを開始できませんでした"
-  },
   "syncSigninFailed": {
     "message": "Dropboxへのサインインに失敗しました"
   },
@@ -222,7 +219,7 @@
     "message": "接続"
   },
   "syncStopped": {
-    "message": "選択するまで同期は停止しています。"
+    "message": "同期を停止しました。"
   },
   "btnDecide": {
     "message": "選択する..."
