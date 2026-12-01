@@ -1,14 +1,11 @@
 # ChromeSnippets
 
-Chrome extension (Manifest V3). Save, search, and paste text snippets.
-
+Chrome extension (Manifest V3). Save, search, and paste text snippets. Sync across devices via dropbox connection.
+- [`https://chromewebstore.google.com/detail/chromesnippets/djnmbdagifoojbpaojnlchcfbdbclakn`](On Chrome Webstore) 
 - License: MIT (`LICENSE`)
 - Privacy policy: [`docs/privacy-policy.md`](docs/privacy-policy.md) (no tracking; data stays on your device unless you turn on sync)
-- Spec: `docs/spec.md`
-- Plan: `docs/superpowers/plans/2026-11-16-snippet-saver-v1.md`
-- Mockups: `docs/mockup/`
 
-## Install (load unpacked)
+## Install from here (load unpacked)
 
 1. Open `chrome://extensions`.
 2. Turn on Developer mode.
@@ -30,11 +27,11 @@ Chrome extension (Manifest V3). Save, search, and paste text snippets.
 
 ## Sync between devices
 
-Sync uses **Dropbox** (sign-in, nothing to install). Turn it on in manager > **Sync**. Design: `docs/superpowers/specs/2026-11-21-cloud-sync-design.md`.
+Sync uses **Dropbox** (sign-in, nothing to install). Turn it on in manager > **Sync**.
 
 - Sign-in (nothing to configure): manager > **Sync** > **Sign in to Dropbox...**, a small Dropbox window opens next to the manager: allow access, copy the code it shows, paste it into the field in the Sync panel, click **Connect**. No redirect URI; PKCE with an embedded public app key. If the manager closes meanwhile, reopen manager > Sync: the paste field comes back (the pending sign-in is kept for 15 min, then start again). In the toolbar popup, the paused "Sign in" button opens the manager directly on Sync for the paste step. A network error keeps the field: press **Connect** again.
 - Scopes: `files.content.read`, `files.content.write`, `files.metadata.read`, `account_info.read`.
-- Storage: Dropbox app folder only (`Apps/<your app>/`), one `/<uuid>.json` per snippet (plain text, not encrypted).
+- Storage: Dropbox app folder only (`Apps/ChromeSnippets/`), one `/<uuid>.json` per snippet (plain text, not encrypted).
 - Tokens: `chrome.storage.local` key `dropboxAuth`. Sync keeps running after Chrome restarts, no prompt.
 - Schedule, merge, conflict and guard rules: see below.
 - Access revoked or token invalid: banner "Sign in to Dropbox again" with a **Sign in** button.
@@ -45,12 +42,10 @@ Sync uses **Dropbox** (sign-in, nothing to install). Turn it on in manager > **S
 
 ### Developer setup (own Dropbox app only)
 
-Not needed for normal use: the extension ships with a public app key (`extension/lib/dropbox-config.js`). To use your own app:
+Not needed for normal use: the extension ships with a public app key. To use your own app:
 
 1. At dropbox.com/developers/apps: **Create app** > Scoped access > **App folder**. Enable the 4 scopes above and click **Submit** BEFORE the first sign-in (changing scopes later invalidates tokens). Keep **Allow public clients (PKCE)** enabled. Add NO redirect URI.
 2. Put the **App key** into `DROPBOX_APP_KEY` in `extension/lib/dropbox-config.js` (public client id, no secret) and reload the extension.
-
-- Manual checklist: `docs/superpowers/plans/2026-11-21-dropbox-sync-manual-checklist.md`.
 
 ### How sync behaves
 
@@ -63,9 +58,9 @@ Not needed for normal use: the extension ships with a public app key (`extension
 
 ## Languages
 
-The interface follows the browser's language: English, German, Japanese, Romanian, Spanish, French, Brazilian Portuguese, Finnish, Italian, Dutch and Hungarian. Other languages show English. Only German is reviewed by a person; the other translations are machine-drafted and may contain mistakes. See `docs/translations.md` for the status of each language and how to fix a string (edit `extension/_locales/<lang>/messages.json`, or use `node scripts/l10n-export.js` and `node scripts/l10n-import.js <file.csv>` to edit all languages in a spreadsheet).
+The interface follows the browser's language: English, German, Japanese, Romanian, Spanish, French, Brazilian Portuguese, Finnish, Italian, Dutch and Hungarian. Other languages show English. The  translations are machine-drafted and may contain mistakes. See `docs/translations.md` for the status of each language and how to fix a string (edit `extension/_locales/<lang>/messages.json`, or use `node scripts/l10n-export.js` and `node scripts/l10n-import.js <file.csv>` to edit all languages in a spreadsheet).
 
-All translations in one editable file: [docs/l10n/translations.csv](docs/l10n/translations.csv).
+All translations in one editable file: [docs/l10n/translations.csv](docs/l10n/translations.csv). Send your updates via pull request or ticket.
 
 ## Keyboard shortcuts
 
@@ -82,7 +77,6 @@ No default keys. Bind them at `chrome://extensions/shortcuts`:
 - Incognito: off until you enable it for this extension on `chrome://extensions`.
 - The palette cannot open on restricted pages (`chrome://`, Chrome Web Store): **Paste snippet** opens the manager window instead, where you can copy a snippet. Extension context menus do not appear in the Chrome location bar or in DevTools panels; use the toolbar popup there (click a snippet, then Ctrl+V).
 - After you change files in `extension/background/` or `extension/lib/`, reload the extension on `chrome://extensions`.
-- Icons are placeholders: `node scripts/make-icons.js`.
 
 ## Tests
 
