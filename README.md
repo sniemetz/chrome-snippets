@@ -14,7 +14,7 @@ Chrome extension (Manifest V3). Save, search, and paste text snippets. Sync acro
 
 ## Use
 
-- Toolbar icon: popup with the list and the editor (same 600 x 445 layout as the window). Each row has a **Copy** button: it copies the content, shows "Copied!" and closes the popup. Click the rest of the row to edit. The popup has no Data or Tags buttons: **Open manager** opens the full window (centered on your browser window). A toolbar popup closes when it loses focus, so unsaved edits there are lost.
+- Toolbar icon: popup with the list and the editor (same 600 x 445 layout as the window's default size). Each row has a **Copy** button: it copies the content, shows "Copied!" and closes the popup. Click the rest of the row to edit. The popup has no Data or Tags buttons: **Open manager** opens the full window (centered on your browser window). A toolbar popup closes when it loses focus, so unsaved edits there are lost.
 - Manager window (right-click > **Open Snippets**, or "Open manager"): same list with a **Copy** button per row (copies and shows "Copied!"). **Copy content** copies the text in the editor. **Save** is enabled only after a change.
 - **Data** menu (bottom left): Export, Import (adds, skips existing names), Restore (replaces all). **Tags**: rename or delete a tag across all snippets.
 - Right-click in an editable field: **Paste snippet** (opens the palette).
@@ -72,8 +72,9 @@ No default keys. Bind them at `chrome://extensions/shortcuts`:
 
 ## Notes
 
+- 1.2.0: the manager window can be resized (the panels grow with it) and its list shows each snippet's tags instead of a content preview. Hover a row to see the full name and tags.
 - Minimum Chrome: 102 (Manifest V3, `chrome.storage.session`).
-- Large libraries: the list and the palette only load names, tags and a 60-char preview. Full content is read to edit, paste or search a snippet. Export reads everything.
+- Large libraries: the list and the palette only load names, tags and a 60-char preview (the palette shows the preview, the manager list shows tags). Full content is read to edit, paste or search a snippet. Export reads everything.
 - Snippet size: no hard limit. Saving a snippet above 20 kB asks "Save anyway?" (large snippets slow search, sync and pasting). Import accepts any size.
 - Incognito: off until you enable it for this extension on `chrome://extensions`.
 - The palette cannot open on restricted pages (`chrome://`, Chrome Web Store): **Paste snippet** opens the manager window instead, where you can copy a snippet. Extension context menus do not appear in the Chrome location bar or in DevTools panels; use the toolbar popup there (click a snippet, then Ctrl+V).

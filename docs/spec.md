@@ -37,7 +37,7 @@ Chrome extension (Manifest V3). Save text snippets with name and tags. Search th
 | 5 | Manager surface | `chrome.windows.create({type: "popup"})`, about 600 x 445 px, same HTML page as the toolbar popup but a different view (`?view=window`; see 5.1). Selection passed via `storage.session` (`pendingNew`). Toolbar icon uses `default_popup` (list + editor view, no Data/Tags). |
 | 6 | Name rules | Name required. Unique, case-insensitive. Inline error on duplicate, no overwrite. Content required. No max length; saving above 20 kB asks for confirmation ("Save anyway"), never blocks. |
 | 7 | Search | Case-insensitive substring on name, content, tags. 200 ms debounce. No minimum length. Tag dropdown filter in manager combines with search (AND). |
-| 8 | List | Alphabetical by name, case-insensitive. Row = name + first 60 chars of content, newlines as spaces. Palette uses the same order. |
+| 8 | List | Alphabetical by name, case-insensitive. Manager row = name + tags (wrapping, max 2 lines; no tags = name only); hover shows `Full name (tag A, tag B)`. Palette rows = name + first 60 chars of content, newlines as spaces (the `preview` in `meta`). Same order in both. (Manager rows changed 2026-12-03, 1.2.0.) |
 | 9 | Export/import | JSON: `{ "version": 1, "snippets": [{ "name", "content", "tags", "created", "modified" }] }`. File `snippets-YYYY-MM-DD.json`. |
 | 10 | Import | Additive. Skip names that exist (case-insensitive). Status line: "N added, M skipped". |
 | 11 | Restore | Validate file first. Invalid file changes nothing. Inline confirm: "Replace X snippets with Y from file?" (Cancel, Replace). Then wipe and add. |
@@ -63,12 +63,12 @@ Optional (opt-in per site, `optional_host_permissions`: `https://*/*`, `http://*
 
 ### 5.1 Manager (mockup `snippets_main.png`, with deltas; reworked 2026-11-17)
 Two views of the same page (`popup/popup.html`):
-- **Window view** (`?view=window`, opened by "Open Snippets", "Add as snippet" and the toolbar popup's "Open manager" button), fixed 600 x 445 px content. Layout never moves.
+- **Window view** (`?view=window`, opened by "Open Snippets", "Add as snippet" and the toolbar popup's "Open manager" button), opens at 600 x 445 px content and can be resized (1.2.0): the panels grow with the window, the list panel is 40% wide, and below 600 x 445 the page scrolls (no API sets a window minimum). The toolbar popup stays 600 x 445.
 - **Toolbar popup** (no parameter, 600 x 445 px): the same list and editor as the window (updated 2026-11-18; the content of one snippet is loaded on select, never the library). No Data or Tags buttons and no Close; an "Open manager" button replaces them, because a toolbar popup closes on focus loss (file picker, click outside) and would drop unsaved edits during Import/Restore. The window opens centered on the last focused browser window (a service worker cannot read the mouse position). The row Copy button copies and closes the popup.
 
 Window view layout:
 - Top bar: title, search box, tag filter dropdown, Close.
-- Left wrapper: snippet list (name + preview) with New and Delete under it. Each row has a small Copy button (both views): it copies the content and shows "Copied!" on the button (the toolbar popup then closes); a click on the rest of the row selects the snippet.
+- Left wrapper: snippet list (name + tags) with New and Delete under it. Each row has a small Copy button (both views): it copies the content and shows "Copied!" on the button (the toolbar popup then closes); a click on the rest of the row selects the snippet.
 - Right wrapper (same border/radius/padding as the left): Name, tag chips, "Content" label, text area, and under it the button row: "Copy content" pill (copies the text area's current text, same "Copied!" feedback) on the left, Edit or Cancel + Save on the right.
 - Save is disabled until name, tags or content differ from what was loaded (New mode: enabled once anything is typed; prefilled "Add as snippet" is enabled).
 - Footer (below the wrappers): Data menu (opens upward) and Tags buttons on the left. No `confirm()` dialog. Editor prompts (unsaved changes, large-size "Save anyway", "Add selected text?") replace the Save row in the right wrapper; the Delete confirmation stays in place on the New/Delete buttons.
