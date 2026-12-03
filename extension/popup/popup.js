@@ -4,7 +4,7 @@ import { freeName } from "../lib/name-clash.js";
 import { formsEqual } from "../lib/dirty.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
-import { editorUi, escapeAction } from "../lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtonVisible } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
@@ -156,7 +156,7 @@ function applyEditorUi() {
   $("tagInput").readOnly = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
-  $("copyBtn").hidden = promptShown;
+  $("copyBtn").hidden = !copyButtonVisible(ui, promptShown);
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
   $("saveBtn").hidden = promptShown || ui.buttons !== "cancel-save";

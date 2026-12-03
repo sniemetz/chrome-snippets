@@ -11,6 +11,11 @@ export function editorUi({ mode, editing, dirty, deletedExternally = false }) {
   };
 }
 
+// "Copy content" is a view-mode action; while editing, the text field's own select-and-copy does the job.
+export function copyButtonVisible(ui, promptShown) {
+  return ui.buttons === "edit" && !promptShown;
+}
+
 // What Esc does at document level. Tag suggestions handle their own Esc first (they stop propagation).
 export function escapeAction({ deleteArmed = false, promptShown = false, editing = false }) {
   if (deleteArmed) return "disarm-delete";
