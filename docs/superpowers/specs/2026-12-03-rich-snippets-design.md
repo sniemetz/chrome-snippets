@@ -72,15 +72,30 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - O2: Palette scope: keep the shortcut working on any page, with best-effort insert or copy fallback. Option: no special handling for Docs body or Word online; those users use the toolbar popup.
 - O3: Rich "Add as snippet (HTML)" from a page selection (via `executeScript` and `getSelection`): parked.
 - O4: Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
-- O5: Existing 1.1.0 repo manifest; confirm 1.2.0 / 1.3 / 1.4 numbering when tagging.
+- O5: ~~numbering~~ settled: 1.2.0 shipped (P1); P2 = 1.3, P3 = 1.4.
+- O6: How the HTML flavour reaches a `contenteditable` (spike 2): (a) sanitize in the injected function, then `insertHTML` (needs an allow-list sanitizer; `Element.setHTML` exists in Chrome 158 but strips `style` and is missing in Chrome 102); (b) never `insertHTML`: write the clipboard and have the user press Ctrl+V (Chrome sanitizes on native paste; also the only route for Docs/Word); (c) both: `insertHTML` only for content that passes a strict allow-list, else (b). Decide before the P2 plan.
+- O7: Paste-capture cleanup: strip the inlined computed styles of copies from web pages, or store as is (GIGO)? The size warning (20 kB) trips early either way.
 
-## P2 verification spikes (before the plan)
-1. Does Ctrl+Shift+V fire `paste` without `text/html`? (decides paste-capture rule)
-2. Does `insertHTML` into a page `contenteditable` strip scripts and event handlers?
-3. Is `activeTab` still valid for a clipboard write after the modal is used?
-4. Target matrix, manual: Gmail compose, Docs title, Docs body, Word online, Outlook web, Slack, Notion, a plain `input`/`textarea`. Record insert vs fallback for HTML and raw.
-5. Does Chrome's `text/html` include `StartFragment`/`EndFragment` markers on Linux? Check Word and web-page samples.
-6. Can `navigator.clipboard.write` with two flavours run inside the injected modal on a normal page and in a cross-origin iframe?
+## P2 spike results (2026-12-03, Chrome 158, headless, Linux)
+Method: local test pages on two origins, real mouse and key events through DevTools. Not tested: Word/Docs/Gmail (need login), Windows/macOS clipboard.
+
+| # | Question | Result |
+|---|---|---|
+| 1 | Does Ctrl+Shift+V paste omit `text/html`? | Yes. Ctrl+V: `types` = `text/plain`, `text/html`. Ctrl+Shift+V: `text/plain` only, html empty. The paste-capture rule works: Ctrl+V captures HTML, Ctrl+Shift+V pastes plain. (Tested via the editing commands `paste` / `pasteAndMatchStyle`; do one real-keyboard check.) |
+| 2 | Does `insertHTML` strip scripts and handlers? | **No.** `insertHTML` keeps `onerror`, `onclick`, `javascript:` hrefs, `<script>`, `<iframe>`; an `<img onerror>` and an `onclick` actually ran in the page. The same HTML sent through the clipboard and a native Ctrl+V is sanitized by Chrome (handlers, script, js: href removed; iframe emptied; styles kept as inline). A style tag is dropped by `insertHTML` but inlined by paste. See O6. |
+| 3 | Is `activeTab` valid after the modal? | **Moot.** The modal is injected once and inserts or copies from inside the page; no later `executeScript` call needs `activeTab`. It only mattered for the dropped manager-window round trip. |
+| 4 | Target matrix | Generic targets done. `insertText`/`insertHTML` return true everywhere. In `input` and `textarea`, `insertHTML` inserts the *text content with tags dropped* (not the code), so plain fields must always use `insertText`. In `contenteditable` both work. Real sites (Gmail, Docs body/title, Word online, Outlook web, Slack, Notion): manual, see the checklist below. Docs title with `insertText` already confirmed by the user. |
+| 5 | `StartFragment` markers on Linux? | **No markers.** Copying rendered content out of a Chrome page gives `text/html` with computed styles inlined on every element (about 1 KB per element: font-family, font-size, colour, ...). Content written with `clipboard.write` comes back wrapped as `<html><head></head><body>...</body></html>`. Capture rule: take what is between `StartFragment`/`EndFragment` if present; else the `<body>` inner HTML if wrapped; else as is. Windows/Word markers unverified. The inline styles inflate size (the 20 kB warning trips earlier) and carry the source page's fonts. |
+| 6 | `navigator.clipboard.write` with two flavours | Works in the top frame with only a user gesture (no permission prompt). In a cross-origin iframe without `allow="clipboard-write"` it throws `NotAllowedError` (permissions policy); with `allow` and for same-origin frames it works. The `execCommand('copy')` of a selected rendered node still works in the blocked iframe, but its HTML has the inlined-style bloat (see 5), so it is the degraded fallback. The existing plain `copyFallback` already handles the blocked case. |
+
+### Consequences for the design
+- Never pass stored HTML to `insertHTML` unsanitized (an imported or synced snippet could run script in the host page).
+- Plain fields: `insertText` only. `contenteditable`: raw via `insertText`, HTML via the route chosen in O6.
+- In a frame where `clipboard.write` is blocked, "Copy HTML" degrades: try the select-and-copy trick (styled HTML) or copy plain and say so.
+
+### Manual checklist (real sites; run after the P2 build)
+For each target, with one HTML snippet (bold, link, table) and one plain snippet: palette Enter and Shift+Enter, and the fallback Copy plus Ctrl+V and Ctrl+Shift+V.
+Targets: Gmail compose, Docs title, Docs body, Word online, Outlook web, Slack, Notion, a plain `input`/`textarea`. Record insert / fallback / garbled per target. Also one real-keyboard Ctrl+Shift+V check in the snippet editor, and Word desktop pasting from a copied HTML snippet.
 
 ## Parked ideas
 - HTML preview in a sandboxed iframe (`sandbox`, CSP `<meta>`, no scripts, no remote loads).
