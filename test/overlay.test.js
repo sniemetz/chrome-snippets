@@ -178,3 +178,23 @@ test("all palette text comes from options.strings", () => {
     assert.equal(empty.textContent, "S_noSnippets");
   } finally { e.restore(); }
 });
+
+test("palette row hover title is 'Full name (tag A, tag B)', or the name alone without tags", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x", "y z"] }, meta("2", "beta")]);
+    assert.deepEqual(rows(e).map((r) => r.title), ["alpha (x, y z)", "beta"]);
+  } finally { e.restore(); }
+});
+test("palette row title also covers search results and a meta without a tags array", async () => {
+  const e = env({ search: () => ({ metas: [{ id: "9", name: "zeta", tags: ["t"], preview: "p" }, { id: "8", name: "eta", preview: "p" }] }) });
+  try {
+    run(openPalette, [meta("1", "a")]);
+    const input = inputEl(e);
+    input.value = "z";
+    input.fire("input");
+    await wait(300);
+    const titles = rows(e).filter((r) => r.isConnected).map((r) => r.title);
+    assert.ok(titles.includes("zeta (t)") && titles.includes("eta"), JSON.stringify(titles));
+  } finally { e.restore(); }
+});
