@@ -110,3 +110,8 @@ test("importErrorMessage turns codes into localized text; the entry number is a 
   assert.equal(importErrorMessage({ ok: false, error: "BAD_ENTRY", entry: 4, reason: "NAME_MISSING" }, t), "Entry 4: name missing");
   assert.equal(importErrorMessage({ ok: false, error: "BAD_ENTRY", entry: 2, reason: "TAGS_INVALID" }, t), "Entry 2: tags must be a list of text");
 });
+
+test("mergeAdditive: commas in imported tags become spaces", () => {
+  const r = mergeAdditive([], [sn("a", "x", ["p,q"])], opts);
+  assert.deepEqual(r.snippets[0].tags, ["p q"]);
+});

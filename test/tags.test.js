@@ -35,3 +35,10 @@ test("suggestTags: needs 1+ chars, substring, case-insensitive, prefix first", (
 test("suggestTags: leaves out tags already on the snippet (case-insensitive)", () => {
   assert.deepEqual(suggestTags(["Mail", "Email"], ["mail"], "mail"), ["Email"]);
 });
+
+test("normalizeTags turns a comma into a space (no tag can contain one)", () => {
+  assert.deepEqual(normalizeTags(["a,b", "x, (y)", " ,c, "], []), ["a b", "x (y)", "c"]);
+});
+test("normalizeTags drops a tag that is only commas and dedupes after cleaning", () => {
+  assert.deepEqual(normalizeTags([",,", "a b", "A,B"], []), ["a b"]);
+});

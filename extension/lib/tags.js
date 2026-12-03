@@ -6,7 +6,8 @@ export function normalizeTags(input, known) {
   const seen = new Set();
   const out = [];
   for (const raw of input) {
-    const t = String(raw).trim();
+    // A comma separates tags in the input field and in the list text, so a tag never contains one.
+    const t = String(raw).replace(/\s*,[\s,]*/g, " ").trim();
     if (!t || seen.has(key(t))) continue;
     seen.add(key(t));
     out.push(spelling.get(key(t)) ?? t);
