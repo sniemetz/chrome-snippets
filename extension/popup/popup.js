@@ -154,6 +154,9 @@ function applyEditorUi() {
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   $("tagInput").readOnly = ui.readonly;
+  // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
+  $("name").inert = ui.readonly;
+  $("tagInput").inert = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
   $("copyBtn").hidden = !copyButtonVisible(ui, promptShown);
