@@ -198,3 +198,20 @@ test("palette row title also covers search results and a meta without a tags arr
     assert.ok(titles.includes("zeta (t)") && titles.includes("eta"), JSON.stringify(titles));
   } finally { e.restore(); }
 });
+
+test("palette shows tags beside the name (class tg), none for a snippet without tags; the preview stays", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x", "y z"] }, meta("2", "beta")]);
+    assert.deepEqual(e.created.filter((x) => x.className === "tg").map((x) => x.textContent), ["x, y z"]);
+    assert.deepEqual(e.created.filter((x) => x.className === "pv").map((x) => x.textContent), ["alpha preview", "beta preview"]);
+  } finally { e.restore(); }
+});
+test("palette tags sit on the same line as the name (shared parent), after it", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x"] }]);
+    const line = e.created.find((x) => x.className === "nl");
+    assert.deepEqual(line.children.map((c) => c.className), ["n", "tg"]);
+  } finally { e.restore(); }
+});
