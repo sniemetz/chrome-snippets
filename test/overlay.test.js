@@ -178,3 +178,40 @@ test("all palette text comes from options.strings", () => {
     assert.equal(empty.textContent, "S_noSnippets");
   } finally { e.restore(); }
 });
+
+test("palette row hover title is 'Full name (tag A, tag B)', or the name alone without tags", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x", "y z"] }, meta("2", "beta")]);
+    assert.deepEqual(rows(e).map((r) => r.title), ["alpha (x, y z)", "beta"]);
+  } finally { e.restore(); }
+});
+test("palette row title also covers search results and a meta without a tags array", async () => {
+  const e = env({ search: () => ({ metas: [{ id: "9", name: "zeta", tags: ["t"], preview: "p" }, { id: "8", name: "eta", preview: "p" }] }) });
+  try {
+    run(openPalette, [meta("1", "a")]);
+    const input = inputEl(e);
+    input.value = "z";
+    input.fire("input");
+    await wait(300);
+    const titles = rows(e).filter((r) => r.isConnected).map((r) => r.title);
+    assert.ok(titles.includes("zeta (t)") && titles.includes("eta"), JSON.stringify(titles));
+  } finally { e.restore(); }
+});
+
+test("palette shows tags beside the name (class tg), none for a snippet without tags; the preview stays", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x", "y z"] }, meta("2", "beta")]);
+    assert.deepEqual(e.created.filter((x) => x.className === "tg").map((x) => x.textContent), ["x, y z"]);
+    assert.deepEqual(e.created.filter((x) => x.className === "pv").map((x) => x.textContent), ["alpha preview", "beta preview"]);
+  } finally { e.restore(); }
+});
+test("palette tags sit on the same line as the name (shared parent), after it", () => {
+  const e = env();
+  try {
+    run(openPalette, [{ ...meta("1", "alpha"), tags: ["x"] }]);
+    const line = e.created.find((x) => x.className === "nl");
+    assert.deepEqual(line.children.map((c) => c.className), ["n", "tg"]);
+  } finally { e.restore(); }
+});

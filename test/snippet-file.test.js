@@ -14,3 +14,7 @@ test("parseSnippetFile rejects bad input", () => {
   assert.throws(() => parseSnippetFile(body({ name: "   " })), FolderReadError);
   assert.deepEqual(parseSnippetFile(body()), sn());
 });
+
+test("parseSnippetFile cleans commas out of tags (sync read path)", () => {
+  assert.deepEqual(parseSnippetFile(body({ tags: ["a,b", " c "] })).tags, ["a b", "c"]);
+});

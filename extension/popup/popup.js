@@ -4,10 +4,11 @@ import { freeName } from "../lib/name-clash.js";
 import { formsEqual } from "../lib/dirty.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
-import { editorUi, escapeAction } from "../lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtonVisible } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
+import { rowTooltip, tagsText } from "../lib/list-row.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback } from "./copy.js";
 import { mountTagsPanel } from "./tags-panel.js";
@@ -72,15 +73,20 @@ async function renderList() {
   for (const m of shown) {
     const li = document.createElement("li");
     li.dataset.id = m.id;
+    li.title = rowTooltip(m);
     const txt = document.createElement("div");
     txt.className = "txt";
     const n = document.createElement("div");
     n.className = "n";
     n.textContent = m.name;
-    const p = document.createElement("div");
-    p.className = "p";
-    p.textContent = m.preview;
-    txt.append(n, p);
+    txt.append(n);
+    const tags = tagsText(m);
+    if (tags) {
+      const p = document.createElement("div");
+      p.className = "tags";
+      p.textContent = tags;
+      txt.append(p);
+    }
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "copybtn";
@@ -148,9 +154,12 @@ function applyEditorUi() {
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   $("tagInput").readOnly = ui.readonly;
+  // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
+  $("name").inert = ui.readonly;
+  $("tagInput").inert = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
-  $("copyBtn").hidden = promptShown;
+  $("copyBtn").hidden = !copyButtonVisible(ui, promptShown);
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
   $("saveBtn").hidden = promptShown || ui.buttons !== "cancel-save";

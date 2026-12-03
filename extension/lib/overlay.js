@@ -104,11 +104,14 @@ export function openPalette(metas, options) {
     ul{list-style:none;margin:0;padding:0;overflow-y:auto}
     li{padding:6px 8px;border-radius:4px;cursor:pointer}
     li.sel{background:#dbeafe}
-    .n{font-weight:600}.pv{font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nl{display:flex;gap:8px;align-items:baseline}
+    .n{font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tg{flex:0 0 auto;max-width:40%;font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pv{font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .e{padding:8px;color:#656d76}
     @media (prefers-color-scheme:dark){
       .bd{color:#e6edf3}.p{background:#1b1f24}input{background:#23282e;border-color:#3d444d}
-      li.sel{background:#1e3a8a}.pv,.e{color:#8b949e}
+      li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}
     }`;
   const bd = document.createElement("div");
   bd.className = "bd";
@@ -138,13 +141,25 @@ export function openPalette(metas, options) {
     shown.forEach((m, i) => {
       const li = document.createElement("li");
       if (i === idx) li.className = "sel";
+      // Hover: "Full name (tag A, tag B)". Same format as lib/list-row.js rowTooltip (not importable here).
+      const tagText = Array.isArray(m.tags) ? m.tags.join(", ") : "";
+      li.title = tagText ? `${m.name} (${tagText})` : m.name;
+      const nl = document.createElement("div");
+      nl.className = "nl";
       const n = document.createElement("div");
       n.className = "n";
       n.textContent = m.name;
+      nl.append(n);
+      if (tagText) {
+        const tg = document.createElement("div");
+        tg.className = "tg";
+        tg.textContent = tagText;
+        nl.append(tg);
+      }
       const p = document.createElement("div");
       p.className = "pv";
       p.textContent = m.preview;
-      li.append(n, p);
+      li.append(nl, p);
       li.addEventListener("click", () => choose(m));
       ul.append(li);
     });

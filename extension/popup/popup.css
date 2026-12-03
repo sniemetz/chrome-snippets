@@ -32,7 +32,7 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 .status.error { color: var(--err); }
 .main { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 0 10px; }
 .wrap { border: 1px solid var(--border); border-radius: 4px; padding: 8px; background: var(--bg); display: flex; flex-direction: column; min-height: 0; }
-.left { width: 220px; flex: none; gap: 6px; }
+.left { flex: 0 0 40%; gap: 6px; }
 .btnrow { display: flex; gap: 6px; justify-content: space-between; flex: none; }
 .list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 .list li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--border); background: var(--bg); margin-bottom: 3px; cursor: pointer; border-radius: 3px; }
@@ -40,7 +40,7 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 .list .txt { flex: 1; min-width: 0; }
 .list .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .list .copybtn { flex: none; font-size: 11px; padding: 1px 8px; min-width: 52px; }
-.list .p { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list .tags { color: var(--muted); font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
 .right { flex: 1; min-width: 0; }
 .placeholder { margin: auto; color: var(--muted); }
 #editor { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; }
@@ -85,7 +85,8 @@ body[data-view="toolbar"] #dataMount,
 body[data-view="toolbar"] #tagsBtn,
 body[data-view="toolbar"] #syncBtn { display: none; }
 body[data-view="window"] #openMgrBtn { display: none; }
-body[data-view="window"] { height: 100vh; min-height: 445px; } /* manager fills its window height */
+/* Manager fills its window and grows with it; below 600 x 445 it scrolls (no API sets a window minimum). overflow:auto overrides the base hidden. */
+body[data-view="window"] { width: auto; min-width: 600px; height: 100vh; min-height: 445px; overflow: auto; }
 body[data-view="window"] .foot { height: 52px; padding-top: 16px; } /* gap between the panels and the footer buttons */
 
 .tagspanel { display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; flex: 1; }

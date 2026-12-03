@@ -1,4 +1,5 @@
 // Snippet file format (<uuid>.json) shared by the sync backend and the engine.
+import { normalizeTags } from "./tags.js";
 
 export class FolderReadError extends Error {
   constructor(message) {
@@ -16,5 +17,5 @@ export function parseSnippetFile(text) {
   const tagsOk = Array.isArray(o.tags) && o.tags.every((t) => typeof t === "string");
   const numOk = Number.isFinite(o.created) && Number.isFinite(o.modified);
   if (!strOk || !tagsOk || !numOk) throw new FolderReadError("invalid fields");
-  return { id: o.id, name: o.name, content: o.content, tags: o.tags, created: o.created, modified: o.modified };
+  return { id: o.id, name: o.name, content: o.content, tags: normalizeTags(o.tags, []), created: o.created, modified: o.modified };
 }
