@@ -75,7 +75,7 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - O4: Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
 - O5: ~~numbering~~ settled: 1.2.0 shipped (P1); P2 = 1.3, P3 = 1.4.
 - O6: **DECIDED (b), 2026-12-04**: never `insertHTML`; clipboard plus the user's Ctrl+V. Options were: How the HTML flavour reaches a `contenteditable` (spike 2): (a) sanitize in the injected function, then `insertHTML` (needs an allow-list sanitizer; `Element.setHTML` exists in Chrome 158 but strips `style` and is missing in Chrome 102); (b) never `insertHTML`: write the clipboard and have the user press Ctrl+V (Chrome sanitizes on native paste; also the only route for Docs/Word); (c) both: `insertHTML` only for content that passes a strict allow-list, else (b). Decide before the P2 plan.
-- O7: Paste-capture cleanup: strip the inlined computed styles of copies from web pages, or store as is (GIGO)? The size warning (20 kB) trips early either way.
+- O7: **DECIDED (A), 2026-12-04**: store the captured HTML as is (GIGO); only the wrapper extraction applies. An optional "Clean formatting" button in the HTML editor is parked.
 
 ## P2 spike results (2026-12-03, Chrome 158, headless, Linux)
 Method: local test pages on two origins, real mouse and key events through DevTools. Not tested: Word/Docs/Gmail (need login), Windows/macOS clipboard.
@@ -102,3 +102,4 @@ Targets: Gmail compose, Docs title, Docs body, Word online, Outlook web, Slack, 
 - HTML preview in a sandboxed iframe (`sandbox`, CSP `<meta>`, no scripts, no remote loads).
 - `html` type with WYSIWYG.
 - Rich "Add as snippet" (see O3).
+- "Clean formatting" button for captured HTML (see O7).
