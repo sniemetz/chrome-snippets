@@ -1,5 +1,5 @@
 import { normalizeTags, allTags } from "./tags.js";
-import { previewOf, searchText, sortSnippets } from "./filter.js";
+import { previewOf, sortSnippets, MIN_CONTENT_QUERY } from "./filter.js";
 import { normalizeType } from "./snippet-type.js";
 
 // Storage layout (chrome.storage.local):
@@ -88,8 +88,7 @@ export function createStore(
         if (lc(m.name).includes(q) || m.tags.some((x) => lc(x).includes(q))) hit.add(m.id);
         else rest.push(m.id);
       }
-      const typeOf = new Map(pool.map((m) => [m.id, m.type]));
-      await scanContent(rest, (id, c) => { if (lc(searchText(typeOf.get(id), c)).includes(q)) hit.add(id); });
+      if (q.length >= MIN_CONTENT_QUERY) await scanContent(rest, (id, c) => { if (lc(c).includes(q)) hit.add(id); });
       return sortSnippets(pool.filter((m) => hit.has(m.id)));
     },
 

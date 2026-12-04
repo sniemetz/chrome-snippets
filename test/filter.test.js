@@ -40,8 +40,13 @@ test("preview truncates to 60 chars", () => {
   assert.equal(preview("x".repeat(100)).length, 60);
 });
 
-test("filterSnippets on a rich snippet matches the text, not the markup", () => {
+test("filterSnippets: rich snippets are searched by their stored HTML", () => {
   const r = { name: "r", content: "<p>Hello <b>world</b></p>", tags: [], type: "rich" };
   assert.deepEqual(names(filterSnippets([r], { query: "world" })), ["r"]);
-  assert.deepEqual(names(filterSnippets([r], { query: "<b>" })), []);
+  assert.deepEqual(names(filterSnippets([r], { query: "<b>" })), ["r"]);
+});
+test("filterSnippets: a 1-character query ignores content", () => {
+  const s = { name: "n", content: "xyz", tags: [], type: "text" };
+  assert.deepEqual(names(filterSnippets([s], { query: "x" })), []);
+  assert.deepEqual(names(filterSnippets([s], { query: "xy" })), ["n"]);
 });

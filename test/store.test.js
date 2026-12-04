@@ -312,11 +312,18 @@ test("rich type is stored and read back by get, listMeta and list", async () => 
   assert.equal((await store.list())[0].type, "rich");
 });
 
-test("rich snippet: preview is the derived plain text, search matches the text and not the markup", async () => {
+test("rich snippet: the preview is the derived plain text; search matches the stored HTML", async () => {
   const { store } = setup();
   await store.add({ name: "R", content: '<p>Hello <b>world</b></p><p><a href="https://e.com">link</a></p>', type: "rich" });
   assert.equal((await store.listMeta())[0].preview, "Hello world link (https://e.com)");
   assert.equal((await store.search({ query: "world" })).length, 1);
-  assert.equal((await store.search({ query: "href" })).length, 0);
-  assert.equal((await store.search({ query: "<b>" })).length, 0);
+  assert.equal((await store.search({ query: "href" })).length, 1);
+  assert.equal((await store.search({ query: "<b>" })).length, 1);
+});
+test("search: a 1-character query matches names and tags only; 2 characters also scan content", async () => {
+  const { store } = setup();
+  await store.add({ name: "Alpha", content: "xyz body", tags: ["t"] });
+  assert.equal((await store.search({ query: "x" })).length, 0);
+  assert.equal((await store.search({ query: "a" })).length, 1); // name
+  assert.equal((await store.search({ query: "xy" })).length, 1); // content
 });
