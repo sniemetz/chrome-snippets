@@ -20,3 +20,22 @@ test("a missing type counts as text", () => {
   assert.equal(formsEqual(a, { ...a, type: "text" }), true);
   assert.equal(formsEqual(a, { ...a, type: "html" }), false);
 });
+
+import { formDirty } from "../extension/lib/dirty.js";
+const blank = { name: "", content: "", tags: [], type: "text" };
+test("formDirty: on an empty new snippet the type alone is not a change", () => {
+  assert.equal(formDirty({ ...blank, type: "html" }, blank, "new"), false);
+});
+test("formDirty: a new snippet with a name, content or tag is a change whatever the type", () => {
+  assert.equal(formDirty({ ...blank, name: "a" }, blank, "new"), true);
+  assert.equal(formDirty({ ...blank, content: "c", type: "html" }, blank, "new"), true);
+  assert.equal(formDirty({ ...blank, tags: ["t"] }, blank, "new"), true);
+});
+test("formDirty: on an existing snippet a type change is a change; changing it back is not", () => {
+  const base = { name: "n", content: "c", tags: [], type: "html" };
+  assert.equal(formDirty({ ...base, type: "text" }, base, "edit"), true);
+  assert.equal(formDirty({ ...base }, base, "edit"), false);
+});
+test("formDirty is false when nothing is open", () => {
+  assert.equal(formDirty({ ...blank, name: "x" }, blank, "none"), false);
+});

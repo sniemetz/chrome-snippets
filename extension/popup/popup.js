@@ -1,7 +1,7 @@
 import { createStore, StoreError } from "../lib/store.js";
 import { allTags, normalizeTags, suggestTags } from "../lib/tags.js";
 import { freeName } from "../lib/name-clash.js";
-import { formsEqual } from "../lib/dirty.js";
+import { formDirty } from "../lib/dirty.js";
 import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
 import { largeWarning } from "../lib/limits.js";
@@ -153,7 +153,7 @@ function readForm() {
   };
 }
 function isDirty() {
-  return mode !== "none" && !formsEqual(readForm(), baseline);
+  return formDirty(readForm(), baseline, mode);
 }
 function applyEditorUi() {
   const ui = editorUi({ mode, editing, dirty: isDirty(), deletedExternally });
