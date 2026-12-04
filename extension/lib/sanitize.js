@@ -11,6 +11,8 @@ const LIST = new Set(["ul", "ol"]);
 const INLINE = new Set(["b", "i", "u", "a", "span"]);
 const VOID = new Set(["br", "img", "input", "hr", "meta", "link", "source", "area", "base", "col", "embed", "wbr", "track", "param"]);
 const RAW_SKIP = new Set(["script", "style"]);
+const MAX_DEPTH = 40; // deeper nesting is flattened (content kept, extra tags dropped): bounds recursion on hostile input
+const MAX_TAG = 2048; // a tag longer than this is treated as text: bounds the per-tag scan
 const ATTR = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
 function attrsOf(s) {
@@ -39,6 +41,7 @@ function parse(html) {
   const isFlow = (n) => n.skip || INLINE.has(n.tag) || BLOCK.has(n.tag);
   const closeWhile = (pred) => { while (stack.length > 1 && pred(top())) stack.pop(); };
 
+  const lower = html.toLowerCase();
   let i = 0;
   const n = html.length;
   while (i < n) {
@@ -61,11 +64,12 @@ function parse(html) {
     // find the closing ">" outside quotes
     let j = i + m[0].length;
     let q = "";
-    for (; j < n; j++) {
+    const limit = Math.min(n, i + MAX_TAG);
+    for (; j < limit; j++) {
       const c = html[j];
       if (q) { if (c === q) q = ""; } else if (c === '"' || c === "'") q = c; else if (c === ">") break;
     }
-    if (j >= n) { text("<"); i += 1; continue; } // no end of tag: plain text
+    if (j >= limit) { text("<"); i += 1; continue; } // no end of tag within the limit: plain text
     const closing = !!m[1];
     const raw = m[2].toLowerCase();
     const attrStr = html.slice(i + m[0].length, j);
@@ -80,7 +84,7 @@ function parse(html) {
       continue;
     }
     if (RAW_SKIP.has(raw)) {
-      const e = html.toLowerCase().indexOf("</" + raw, i);
+      const e = lower.indexOf("</" + raw, i);
       if (e < 0) { i = n; } else { const g = html.indexOf(">", e); i = g < 0 ? n : g + 1; }
       continue;
     }
@@ -110,6 +114,7 @@ function parse(html) {
     } else {
       node = { skip: true, orig: raw, tag: "#skip", children: [] };
     }
+    if (stack.length >= MAX_DEPTH) continue; // too deep: the tag is dropped, its content flows into the current element
     add(node);
     stack.push(node);
   }

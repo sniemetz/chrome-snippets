@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sanitizeRich, SIZE_PRESETS } from "../extension/lib/sanitize.js";
+import { toPlain } from "../extension/lib/plain.js";
 
 test("SIZE_PRESETS are the four fixed px values", () => {
   assert.deepEqual(SIZE_PRESETS, { small: 12, normal: 16, large: 20, huge: 28 });
@@ -86,5 +87,22 @@ test("non-string input gives empty string; output is idempotent", () => {
   ]) {
     const once = sanitizeRich(h);
     assert.equal(sanitizeRich(once), once, h);
+  }
+});
+
+test("adversarial input: deep nesting does not throw and stays bounded", () => {
+  const deep = "<b>".repeat(100000) + "x";
+  const out = sanitizeRich(deep);
+  assert.match(out, /^<p><b>/);
+  assert.equal(sanitizeRich(sanitizeRich(out)), sanitizeRich(out)); // pathological depth: stable after one more pass
+  const lists = "<ul><li>".repeat(50000) + "x";
+  assert.doesNotThrow(() => sanitizeRich(lists));
+  assert.doesNotThrow(() => toPlain(lists));
+});
+test("adversarial input: many script tags and unclosed quotes finish quickly", () => {
+  for (const html of ["<script>".repeat(20000), "<a '".repeat(40000), '<p title="'.repeat(30000)]) {
+    const t = Date.now();
+    sanitizeRich(html);
+    assert.ok(Date.now() - t < 2000, `slow: ${html.slice(0, 12)} ${Date.now() - t}ms`);
   }
 });
