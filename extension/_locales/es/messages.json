@@ -536,7 +536,7 @@
     "message": "Texto"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Código HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Pegado como HTML. Ctrl+Z lo deshace. Ctrl+Mayús+V pega texto sin formato."
@@ -635,7 +635,7 @@
     "message": "Borrar formato"
   },
   "typeRich": {
-    "message": "Enriquecido"
+    "message": "Texto enriquecido"
   },
   "btnCopyAsText": {
     "message": "Copiar como texto"

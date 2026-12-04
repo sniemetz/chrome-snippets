@@ -536,7 +536,7 @@
     "message": "Szöveg"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-kód"
   },
   "noticeHtmlCaptured": {
     "message": "HTML-ként beillesztve. Ctrl+Z visszavonja. Ctrl+Shift+V egyszerű szöveget illeszt be."
@@ -635,7 +635,7 @@
     "message": "Formázás törlése"
   },
   "typeRich": {
-    "message": "Formázott"
+    "message": "Formázott szöveg"
   },
   "btnCopyAsText": {
     "message": "Másolás szövegként"

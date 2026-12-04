@@ -536,7 +536,7 @@
     "message": "Text"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Cod HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Lipit ca HTML. Ctrl+Z anulează. Ctrl+Shift+V lipește text simplu."
@@ -635,7 +635,7 @@
     "message": "Șterge formatarea"
   },
   "typeRich": {
-    "message": "Îmbogățit"
+    "message": "Text îmbogățit"
   },
   "btnCopyAsText": {
     "message": "Copiază ca text"

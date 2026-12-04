@@ -536,7 +536,7 @@
     "message": "Teksti"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-koodi"
   },
   "noticeHtmlCaptured": {
     "message": "Liitetty HTML:nä. Ctrl+Z kumoaa. Ctrl+Vaihto+V liittää pelkän tekstin."
@@ -635,7 +635,7 @@
     "message": "Poista muotoilu"
   },
   "typeRich": {
-    "message": "Rikas"
+    "message": "Rikas teksti"
   },
   "btnCopyAsText": {
     "message": "Kopioi tekstinä"

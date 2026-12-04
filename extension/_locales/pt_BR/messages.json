@@ -536,7 +536,7 @@
     "message": "Texto"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Código HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Colado como HTML. Ctrl+Z desfaz. Ctrl+Shift+V cola texto simples."
@@ -635,7 +635,7 @@
     "message": "Limpar formatação"
   },
   "typeRich": {
-    "message": "Rico"
+    "message": "Texto rico"
   },
   "btnCopyAsText": {
     "message": "Copiar como texto"

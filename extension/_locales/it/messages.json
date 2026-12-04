@@ -536,7 +536,7 @@
     "message": "Testo"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Codice HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Incollato come HTML. Ctrl+Z annulla. Ctrl+Maiusc+V incolla testo semplice."
@@ -635,7 +635,7 @@
     "message": "Cancella formattazione"
   },
   "typeRich": {
-    "message": "Ricco"
+    "message": "Testo ricco"
   },
   "btnCopyAsText": {
     "message": "Copia come testo"

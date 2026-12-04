@@ -536,7 +536,7 @@
     "message": "Tekst"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-code"
   },
   "noticeHtmlCaptured": {
     "message": "Geplakt als HTML. Ctrl+Z maakt het ongedaan. Ctrl+Shift+V plakt platte tekst."
@@ -635,7 +635,7 @@
     "message": "Opmaak wissen"
   },
   "typeRich": {
-    "message": "Rijk"
+    "message": "Rijke tekst"
   },
   "btnCopyAsText": {
     "message": "Kopiëren als tekst"

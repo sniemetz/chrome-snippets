@@ -536,7 +536,7 @@
     "message": "Texte"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Code HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Collé en HTML. Ctrl+Z annule. Ctrl+Maj+V colle du texte brut."
@@ -635,7 +635,7 @@
     "message": "Effacer la mise en forme"
   },
   "typeRich": {
-    "message": "Riche"
+    "message": "Texte enrichi"
   },
   "btnCopyAsText": {
     "message": "Copier en texte"

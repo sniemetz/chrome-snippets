@@ -536,7 +536,7 @@
     "message": "Text"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-Code"
   },
   "noticeHtmlCaptured": {
     "message": "Als HTML eingefügt. Strg+Z macht es rückgängig. Strg+Umschalt+V fügt Klartext ein."
@@ -635,7 +635,7 @@
     "message": "Formatierung entfernen"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "Rich-Text"
   },
   "btnCopyAsText": {
     "message": "Als Text kopieren"

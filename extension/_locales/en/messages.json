@@ -662,8 +662,8 @@
     "description": "Snippet type option: plain text."
   },
   "typeHtml": {
-    "message": "HTML",
-    "description": "Snippet type option: HTML code. Keep HTML."
+    "message": "HTML code",
+    "description": "Snippet type option: HTML source code, edited as text and never rendered. Keep HTML."
   },
   "noticeHtmlCaptured": {
     "message": "Pasted as HTML. Ctrl+Z undoes it. Ctrl+Shift+V pastes plain text.",
@@ -794,8 +794,8 @@
     "description": "Rich editor toolbar button tooltip: remove formatting from the selection."
   },
   "typeRich": {
-    "message": "Rich",
-    "description": "Snippet type option: formatted text edited visually. Keep Rich short."
+    "message": "Rich text",
+    "description": "Snippet type option: formatted text edited visually with a toolbar."
   },
   "btnCopyAsText": {
     "message": "Copy as text",

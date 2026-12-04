@@ -536,7 +536,7 @@
     "message": "テキスト"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTMLコード"
   },
   "noticeHtmlCaptured": {
     "message": "HTMLとして貼り付けました。Ctrl+Zで元に戻せます。Ctrl+Shift+Vでプレーンテキストを貼り付けます。"
@@ -635,7 +635,7 @@
     "message": "書式をクリア"
   },
   "typeRich": {
-    "message": "リッチ"
+    "message": "リッチテキスト"
   },
   "btnCopyAsText": {
     "message": "テキストでコピー"
