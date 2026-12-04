@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: a szövegszerkesztők formázva mutatják. Nyers: csak egyszerű szöveg."
+  },
+  "paletteCopiedHtml": {
+    "message": "HTML-ként másolva. Beillesztéshez nyomd meg a Ctrl+V-t."
+  },
+  "paletteRawPill": {
+    "message": "nyers"
   }
 }

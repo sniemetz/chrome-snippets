@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML : les éditeurs de texte enrichi l'affichent mis en forme. Brut : texte seul."
+  },
+  "paletteCopiedHtml": {
+    "message": "Copié en HTML. Appuyez sur Ctrl+V pour coller."
+  },
+  "paletteRawPill": {
+    "message": "brut"
   }
 }

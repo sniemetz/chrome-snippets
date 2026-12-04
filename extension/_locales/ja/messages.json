@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: リッチエディターでは書式付きで表示されます。そのまま: プレーンテキストのみ。"
+  },
+  "paletteCopiedHtml": {
+    "message": "HTMLとしてコピーしました。Ctrl+Vで貼り付けます。"
+  },
+  "paletteRawPill": {
+    "message": "そのまま"
   }
 }

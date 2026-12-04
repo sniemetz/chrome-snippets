@@ -42,7 +42,8 @@ export function openPalette(metas, options) {
     setTimeout(() => h.remove(), 2000);
   }
 
-  async function copyFallback(content) {
+  // Plain-text copy: Clipboard API, else execCommand("copy") on a hidden textarea.
+  async function plainCopy(content) {
     let ok = false;
     try {
       await navigator.clipboard.writeText(content);
@@ -60,9 +61,32 @@ export function openPalette(metas, options) {
         ok = false;
       }
     }
-    toast(ok ? S.copiedPaste : S.copyFailed);
-    // The palette held focus; give it back so Ctrl+V lands in the field (or iframe) the user was in.
-    if (target && target.isConnected && target.focus) target.focus();
+    return ok;
+  }
+
+  // The palette held focus; give it back so Ctrl+V lands in the field (or iframe) the user was in.
+  const refocus = () => { if (target && target.isConnected && target.focus) target.focus(); };
+
+  async function copyFallback(content) {
+    toast((await plainCopy(content)) ? S.copiedPaste : S.copyFailed);
+    refocus();
+  }
+
+  // HTML flavour (text/html + text/plain, both the content). Never inserted into the page: the user presses Ctrl+V
+  // and the target app sanitizes it. Blocked frame or no ClipboardItem: plain text instead, and the toast says so.
+  async function copyHtmlFlavour(content) {
+    let res = "failed";
+    try {
+      if (typeof ClipboardItem === "undefined") throw new Error("no ClipboardItem");
+      await navigator.clipboard.write([
+        new ClipboardItem({ "text/html": new Blob([content], { type: "text/html" }), "text/plain": new Blob([content], { type: "text/plain" }) }),
+      ]);
+      res = "html";
+    } catch (e) {
+      res = (await plainCopy(content)) ? "plain" : "failed";
+    }
+    toast(res === "html" ? S.copiedHtml : res === "plain" ? S.copiedPlainOnly : S.copyFailed);
+    refocus();
   }
 
   function insert(content) {
@@ -107,11 +131,12 @@ export function openPalette(metas, options) {
     .nl{display:flex;gap:8px;align-items:baseline}
     .n{font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .tg{flex:0 0 auto;max-width:40%;font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pill{flex:0 0 auto;font:inherit;font-size:11px;padding:0 8px;border:1px solid #d0d7de;border-radius:10px;background:#fff;color:#1f2328;cursor:pointer}
     .pv{font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .e{padding:8px;color:#656d76}
     @media (prefers-color-scheme:dark){
       .bd{color:#e6edf3}.p{background:#1b1f24}input{background:#23282e;border-color:#3d444d}
-      li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}
+      li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}.pill{background:#23282e;border-color:#3d444d;color:#e6edf3}
     }`;
   const bd = document.createElement("div");
   bd.className = "bd";
@@ -156,6 +181,14 @@ export function openPalette(metas, options) {
         tg.textContent = tagText;
         nl.append(tg);
       }
+      if (i === idx && m.type === "html") { // raw pill: insert the code as plain text instead of copying the HTML flavour
+        const pill = document.createElement("button");
+        pill.className = "pill";
+        pill.type = "button";
+        pill.textContent = S.rawPill;
+        pill.addEventListener("click", (ev) => { ev.stopPropagation(); choose(m, "raw"); });
+        nl.append(pill);
+      }
       const p = document.createElement("div");
       p.className = "pv";
       p.textContent = m.preview;
@@ -185,12 +218,15 @@ export function openPalette(metas, options) {
     host.remove();
     if (target && target.isConnected && target.focus) target.focus();
   }
-  function choose(m) {
+  // mode "default": text inserts; html copies the HTML flavour. mode "raw": insert the text / code as plain text.
+  function choose(m, mode = "default") {
     host.remove();
     chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
       (res) => {
-        if (res && typeof res.content === "string") insert(res.content);
-        else toast(S.notFound);
+        if (!res || typeof res.content !== "string") { toast(S.notFound); return; }
+        const html = (res.type ?? m.type) === "html";
+        if (html && mode !== "raw") copyHtmlFlavour(res.content);
+        else insert(res.content);
       },
       () => toast(S.unavailable),
     );
@@ -201,7 +237,7 @@ export function openPalette(metas, options) {
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); idx = Math.max(0, Math.min(idx + 1, shown.length - 1)); render(); }
     else if (e.key === "ArrowUp") { e.preventDefault(); idx = Math.max(idx - 1, 0); render(); }
-    else if (e.key === "Enter") { e.preventDefault(); if (shown[idx]) choose(shown[idx]); }
+    else if (e.key === "Enter") { e.preventDefault(); if (shown[idx]) choose(shown[idx], e.shiftKey ? "raw" : "default"); }
     else if (e.key === "Tab") { e.preventDefault(); }
   });
   bd.addEventListener("mousedown", (e) => { if (e.target === bd) close(); });

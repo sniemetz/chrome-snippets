@@ -31,8 +31,9 @@ class FakeEl {
   }
 }
 
-function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY" }), focused = null } = {}) {
+function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY" }), focused = null, writeFails = false, noItem = false } = {}) {
   const created = [];
+  const written = [];
   const messages = [];
   const copied = [];
   const execCalls = [];
@@ -49,9 +50,17 @@ function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY
       sendMessage: async (m) => { messages.push(m); return m.type === "snippet-search" ? search(m) : content(m); },
     },
   };
-  const nav = { clipboard: { writeText: async (t) => { copied.push(t); } } };
+  class FakeItem { constructor(data) { this.data = data; } }
+  const nav = { clipboard: {
+    writeText: async (t) => { copied.push(t); },
+    write: async (items) => {
+      if (writeFails) throw new Error("blocked");
+      const d = items[0].data;
+      written.push({ types: Object.keys(d).sort(), html: await d["text/html"].text(), plain: await d["text/plain"].text() });
+    },
+  } };
   const win = { getSelection: () => null };
-  const g = { document: doc, chrome: chromeFake, navigator: nav, window: win };
+  const g = { document: doc, chrome: chromeFake, navigator: nav, window: win, ...(noItem ? {} : { ClipboardItem: FakeItem }) };
   const saved = {};
   for (const [k, v] of Object.entries(g)) {
     saved[k] = Object.getOwnPropertyDescriptor(globalThis, k);
@@ -60,11 +69,12 @@ function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY
   const restore = () => {
     for (const k of Object.keys(g)) if (saved[k]) Object.defineProperty(globalThis, k, saved[k]); else delete globalThis[k];
   };
-  return { doc, created, messages, copied, execCalls, restore };
+  return { doc, created, messages, copied, written, execCalls, restore };
 }
 const STRINGS = {
   searchPlaceholder: "Search snippets", noMatches: "No matches", noSnippets: "No snippets yet",
   copiedPaste: "Copied. Press Ctrl+V", copyFailed: "Copy failed", notFound: "Snippet not found", unavailable: "Snippet unavailable",
+  copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", rawPill: "raw", showRaw: "show raw", hideRaw: "hide raw", pasteRaw: "Paste raw",
 };
 // detached: no module scope. The injector passes the localized strings in options.strings.
 const run = (fn, metas, options = {}) => new Function("return " + fn.toString())()(metas, { strings: STRINGS, ...options });
@@ -213,5 +223,115 @@ test("palette tags sit on the same line as the name (shared parent), after it", 
     run(openPalette, [{ ...meta("1", "alpha"), tags: ["x"] }]);
     const line = e.created.find((x) => x.className === "nl");
     assert.deepEqual(line.children.map((c) => c.className), ["n", "tg"]);
+  } finally { e.restore(); }
+});
+
+// ----- html snippets (1.3) -----
+const hmeta = (id, name) => ({ ...meta(id, name), type: "html" });
+const keydown = (e, key, extra = {}) => inputEl(e).fire("keydown", { key, ...extra });
+const toasts = (e) => e.created.filter((x) => x.className === "t").map((x) => x.textContent);
+const pills = (e) => e.created.filter((x) => x.className === "pill" && x.isConnected);
+
+test("text snippet: Enter inserts as before, no raw pill", async () => {
+  const field = new FakeEl("textarea");
+  const e = env({ focused: field, content: () => ({ content: "T", type: "text" }) });
+  try {
+    run(openPalette, [meta("1", "t")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "T"]);
+    assert.equal(e.created.filter((x) => x.className === "pill").length, 0);
+  } finally { e.restore(); }
+});
+test("html snippet: Enter writes text/html + text/plain, never inserts, toast says copied as HTML", async () => {
+  const field = new FakeEl("div");
+  const e = env({ focused: field, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.written, [{ types: ["text/html", "text/plain"], html: "<b>x</b>", plain: "<b>x</b>" }]);
+    assert.deepEqual(e.execCalls, []);
+    assert.deepEqual(toasts(e), ["Copied as HTML"]);
+  } finally { e.restore(); }
+});
+test("html snippet: clicking the row acts like Enter (copy HTML)", async () => {
+  const e = env({ content: () => ({ content: "<i>y</i>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    rows(e)[0].fire("click");
+    await wait(50);
+    assert.equal(e.written.length, 1);
+    assert.deepEqual(e.execCalls, []);
+  } finally { e.restore(); }
+});
+test("html snippet: Shift+Enter inserts the raw code into a focused editable field", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    keydown(e, "Enter", { shiftKey: true });
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "<b>x</b>"]);
+    assert.deepEqual(e.written, []);
+  } finally { e.restore(); }
+});
+test("html snippet: Shift+Enter with no editable target copies the raw code as plain text", async () => {
+  const e = env({ content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    keydown(e, "Enter", { shiftKey: true });
+    await wait(50);
+    assert.deepEqual(e.copied, ["<b>x</b>"]);
+    assert.deepEqual(e.written, []);
+  } finally { e.restore(); }
+});
+test("raw pill: only on the highlighted html row; clicking it acts as raw", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h1"), hmeta("2", "h2")]);
+    const p = e.created.filter((x) => x.className === "pill");
+    assert.equal(p.length, 1);
+    assert.equal(p[0].textContent, "raw");
+    p[0].fire("click");
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "<b>x</b>"]);
+    assert.deepEqual(e.messages.at(-1), { type: "snippet-content", id: "1" });
+  } finally { e.restore(); }
+});
+test("html copy blocked by write(): falls back to plain text and the toast says so", async () => {
+  const e = env({ writeFails: true, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.copied, ["<b>x</b>"]);
+    assert.deepEqual(toasts(e), ["Copied as plain text"]);
+  } finally { e.restore(); }
+});
+test("html copy without ClipboardItem: falls back to plain text and the toast says so", async () => {
+  const e = env({ noItem: true, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.copied, ["<b>x</b>"]);
+    assert.deepEqual(toasts(e), ["Copied as plain text"]);
+  } finally { e.restore(); }
+});
+test("copyOnly: html Shift+Enter copies, never inserts", async () => {
+  const field = new FakeEl("textarea");
+  const e = env({ focused: field, content: () => ({ content: "<b>x</b>", type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")], { copyOnly: true });
+    keydown(e, "Enter", { shiftKey: true });
+    await wait(50);
+    assert.deepEqual(e.execCalls, []);
+    assert.deepEqual(e.copied, ["<b>x</b>"]);
   } finally { e.restore(); }
 });

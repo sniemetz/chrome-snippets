@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: rich-text-editors tonen het opgemaakt. Ruw: alleen platte tekst."
+  },
+  "paletteCopiedHtml": {
+    "message": "Gekopieerd als HTML. Druk op Ctrl+V om te plakken."
+  },
+  "paletteRawPill": {
+    "message": "ruw"
   }
 }

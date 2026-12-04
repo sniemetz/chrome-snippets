@@ -684,5 +684,13 @@
   "copyFlavourTip": {
     "message": "HTML: rich editors show it formatted. raw: plain text only.",
     "description": "Tooltip of the Copy HTML and Copy raw buttons."
+  },
+  "paletteCopiedHtml": {
+    "message": "Copied as HTML. Press Ctrl+V to paste.",
+    "description": "Toast in the paste palette after an HTML snippet was copied."
+  },
+  "paletteRawPill": {
+    "message": "raw",
+    "description": "Small pill on a highlighted HTML snippet in the paste palette: insert as plain text."
   }
 }

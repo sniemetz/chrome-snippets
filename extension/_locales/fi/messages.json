@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: rikkaat editorit näyttävät sen muotoiltuna. Raaka: vain tekstiä."
+  },
+  "paletteCopiedHtml": {
+    "message": "Kopioitu HTML:nä. Liitä painamalla Ctrl+V."
+  },
+  "paletteRawPill": {
+    "message": "raaka"
   }
 }

@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: gli editor di testo ricco lo mostrano formattato. Semplice: solo testo."
+  },
+  "paletteCopiedHtml": {
+    "message": "Copiato come HTML. Premi Ctrl+V per incollare."
+  },
+  "paletteRawPill": {
+    "message": "semplice"
   }
 }

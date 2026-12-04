@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: editoarele rich text îl afișează formatat. Simplu: doar text."
+  },
+  "paletteCopiedHtml": {
+    "message": "Copiat ca HTML. Apasă Ctrl+V pentru a lipi."
+  },
+  "paletteRawPill": {
+    "message": "simplu"
   }
 }

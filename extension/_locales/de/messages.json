@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: Rich-Text-Editoren zeigen es formatiert. Roh: nur Klartext."
+  },
+  "paletteCopiedHtml": {
+    "message": "Als HTML kopiert. Zum Einfügen Strg+V drücken."
+  },
+  "paletteRawPill": {
+    "message": "roh"
   }
 }

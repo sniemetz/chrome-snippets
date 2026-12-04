@@ -19,4 +19,5 @@ export function createMenus(contextMenus, t) {
 export const paletteStrings = (t) => ({
   searchPlaceholder: t("paletteSearch"), noMatches: t("paletteNoMatches"), noSnippets: t("paletteNoSnippets"),
   copiedPaste: t("paletteCopied"), copyFailed: t("copyFailed"), notFound: t("paletteNotFound"), unavailable: t("paletteUnavailable"),
+  copiedHtml: t("paletteCopiedHtml"), copiedPlainOnly: t("paletteCopiedPlainOnly"), rawPill: t("paletteRawPill"),
 });

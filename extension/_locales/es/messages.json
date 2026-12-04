@@ -552,5 +552,11 @@
   },
   "copyFlavourTip": {
     "message": "HTML: los editores de texto enriquecido lo muestran con formato. Sin formato: solo texto."
+  },
+  "paletteCopiedHtml": {
+    "message": "Copiado como HTML. Pulsa Ctrl+V para pegar."
+  },
+  "paletteRawPill": {
+    "message": "plano"
   }
 }
