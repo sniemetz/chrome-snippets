@@ -84,14 +84,17 @@ Window view layout:
 - Search box (focused), list of snippets (name + preview).
 - Arrow keys move, Enter or click inserts, Esc closes.
 - Opens with names, tags and 60-char previews only. Typing asks the service worker to search (name, tags, content). Picking fetches that one snippet's content.
+- HTML snippets (1.3, design `docs/superpowers/specs/2026-12-03-rich-snippets-design.md`): Enter or click = **Copy HTML** (both clipboard flavours; toast "Press Ctrl+V"; the target app pastes and sanitizes), Shift+Enter or the **raw** pill on the highlighted row = insert the code as plain text (`insertText`; copy when no editable field has focus). HTML is never inserted with `insertHTML`. "show raw content" opens a right pane with the selected snippet's content in a read-only textarea plus its buttons; a click then only selects.
+- Blocked Clipboard API (cross-origin frame): Copy HTML falls back to plain text and the toast says so.
 
 ## 6. Data model
 
 ```json
-{ "id": "uuid", "name": "string", "content": "string", "tags": ["string"], "created": 0, "modified": 0 }
+{ "id": "uuid", "name": "string", "content": "string", "tags": ["string"], "type": "text", "created": 0, "modified": 0 }
 ```
 
-- Stored split (decided 2026-11-16, for libraries of ~400 snippets of up to 200 kB): `meta` = `[{ id, name, tags, preview, created, modified }]`, `c:<id>` = content. The export format (decision 9) is unchanged.
+- `type` (1.3, optional, additive; format stays version 1): `text` (default) or `html`; missing or unknown = `text`. An `html` snippet is stored verbatim, edited as plain text and never rendered. Copy: text = `text/plain`; html "Copy HTML" = `text/html` + `text/plain` (the code); html "Copy raw" = `text/plain`. The editor has a Text/HTML radio next to the Content label; in an html snippet Ctrl+V with HTML on the clipboard stores that HTML as source text (only the clipboard wrapper is removed; Ctrl+Z undoes it; Ctrl+Shift+V pastes plain). View mode shows **Copy HTML** + **Copy raw** for html snippets; the list row Copy = HTML. Older builds ignore `type` and drop it when they re-save a snippet (content stays).
+- Stored split (decided 2026-11-16, for libraries of ~400 snippets of up to 200 kB): `meta` = `[{ id, name, tags, type, preview, created, modified }]`, `c:<id>` = content. The export format (decision 9) is unchanged.
 
 ## 7. Structure
 

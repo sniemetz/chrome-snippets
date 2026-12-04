@@ -1,6 +1,6 @@
 # Rich snippets, layout and list rework (design)
 
-Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Released baseline: 1.1.0.
+Date: 2026-12-03. Size: three releases. Status: P1 released (1.2.0); P2 implemented on branch `rich-snippets-1-3` (plan `docs/superpowers/plans/2026-12-04-rich-snippets-1-3.md`), manual real-site checklist open; P3 not started. Released baseline: 1.2.0.
 
 ## Intent
 - Make the manager roomier and the list more useful (1.2.0).
@@ -70,9 +70,9 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 
 ## Open items
 - O1: **DECIDED (A), 2026-12-04**: html snippets: Enter = Copy HTML (then the user presses Ctrl+V), Shift+Enter = Paste raw; text snippets: Enter inserts.
-- O2: Palette scope: keep the shortcut working on any page, with best-effort insert or copy fallback. Option: no special handling for Docs body or Word online; those users use the toolbar popup.
+- O2: **SETTLED, 2026-12-04**: Palette scope: keep the shortcut working on any page, with best-effort insert or copy fallback. Option: no special handling for Docs body or Word online; those users use the toolbar popup.
 - O3: Rich "Add as snippet (HTML)" from a page selection (via `executeScript` and `getSelection`): parked.
-- O4: Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
+- O4: **DECIDED, 2026-12-04**: machine translations added for the 13 new strings; labels Text / HTML / Copy HTML / Copy raw / Paste raw / raw. Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
 - O5: ~~numbering~~ settled: 1.2.0 shipped (P1); P2 = 1.3, P3 = 1.4.
 - O6: **DECIDED (b), 2026-12-04**: never `insertHTML`; clipboard plus the user's Ctrl+V. Options were: How the HTML flavour reaches a `contenteditable` (spike 2): (a) sanitize in the injected function, then `insertHTML` (needs an allow-list sanitizer; `Element.setHTML` exists in Chrome 158 but strips `style` and is missing in Chrome 102); (b) never `insertHTML`: write the clipboard and have the user press Ctrl+V (Chrome sanitizes on native paste; also the only route for Docs/Word); (c) both: `insertHTML` only for content that passes a strict allow-list, else (b). Decide before the P2 plan.
 - O7: **DECIDED (A), 2026-12-04**: store the captured HTML as is (GIGO); only the wrapper extraction applies. An optional "Clean formatting" button in the HTML editor is parked.
