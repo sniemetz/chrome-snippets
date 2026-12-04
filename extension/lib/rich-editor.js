@@ -113,8 +113,10 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   surface.addEventListener("drop", (e) => {
     const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
     if (range) { const sel = document.getSelection(); sel.removeAllRanges(); sel.addRange(range); }
-    if (!insertFrom(e.dataTransfer)) return; // dragged plain text: native handling
-    e.preventDefault();
+    e.preventDefault(); // always handled here: files and links must not navigate the page, plain text is inserted as text
+    if (insertFrom(e.dataTransfer)) return;
+    const text = e.dataTransfer?.getData("text/plain") ?? "";
+    if (text) { exec("insertText", text); onInput(); }
   });
   surface.addEventListener("input", onInput);
   surface.addEventListener("focus", () => exec("defaultParagraphSeparator", "p"), { once: true });
