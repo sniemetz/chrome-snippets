@@ -708,5 +708,89 @@
   "copiedPlain": {
     "message": "Copied as text",
     "description": "Short label flashed on the Copy HTML button when HTML copy was blocked and plain text was copied instead."
+  },
+  "rtBold": {
+    "message": "Bold",
+    "description": "Rich editor toolbar button tooltip: bold."
+  },
+  "rtItalic": {
+    "message": "Italic",
+    "description": "Rich editor toolbar button tooltip: italic."
+  },
+  "rtUnderline": {
+    "message": "Underline",
+    "description": "Rich editor toolbar button tooltip: underline."
+  },
+  "rtFormat": {
+    "message": "Format",
+    "description": "Rich editor: block format dropdown (tooltip and first entry)."
+  },
+  "rtParagraph": {
+    "message": "Paragraph",
+    "description": "Rich editor block format: normal paragraph."
+  },
+  "rtH1": {
+    "message": "Heading 1",
+    "description": "Rich editor block format: heading level 1."
+  },
+  "rtH2": {
+    "message": "Heading 2",
+    "description": "Rich editor block format: heading level 2."
+  },
+  "rtH3": {
+    "message": "Heading 3",
+    "description": "Rich editor block format: heading level 3."
+  },
+  "rtBulletList": {
+    "message": "Bulleted list",
+    "description": "Rich editor toolbar button tooltip: bulleted list."
+  },
+  "rtNumberList": {
+    "message": "Numbered list",
+    "description": "Rich editor toolbar button tooltip: numbered list."
+  },
+  "rtLink": {
+    "message": "Link",
+    "description": "Rich editor toolbar button tooltip: add a link to the selected text."
+  },
+  "rtUnlink": {
+    "message": "Remove link",
+    "description": "Rich editor toolbar button tooltip: remove the link."
+  },
+  "rtLinkPrompt": {
+    "message": "Link address (http or https)",
+    "description": "Rich editor: label of the link address field."
+  },
+  "rtLinkApply": {
+    "message": "Apply",
+    "description": "Rich editor: button that applies the link address."
+  },
+  "rtLinkInvalid": {
+    "message": "Enter an http or https address.",
+    "description": "Rich editor: error when the link address is not http or https."
+  },
+  "rtSize": {
+    "message": "Size",
+    "description": "Rich editor: font size dropdown (tooltip and first entry)."
+  },
+  "rtSizeSmall": {
+    "message": "Small",
+    "description": "Rich editor font size: small."
+  },
+  "rtSizeNormal": {
+    "message": "Normal",
+    "description": "Rich editor font size: normal."
+  },
+  "rtSizeLarge": {
+    "message": "Large",
+    "description": "Rich editor font size: large."
+  },
+  "rtSizeHuge": {
+    "message": "Huge",
+    "description": "Rich editor font size: huge."
+  },
+  "rtClear": {
+    "message": "Clear formatting",
+    "description": "Rich editor toolbar button tooltip: remove formatting from the selection."
   }
 }

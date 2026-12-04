@@ -1,0 +1,135 @@
+// WYSIWYG editor for "rich" snippets: a contenteditable surface plus a small toolbar, built with execCommand in our own page.
+// The surface is never trusted: everything read from it or written to it passes through sanitizeRich.
+import { sanitizeRich, SIZE_PRESETS } from "./sanitize.js";
+import { toPlain } from "./plain.js";
+import { extractFragment } from "./html-capture.js";
+import { escapeHtml } from "./entities.js";
+
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+
+// opts: { onInput(), onPaste?(), t(key) }
+export function createRichEditor(host, { onInput, onPaste, t }) {
+  const exec = (cmd, value) => document.execCommand(cmd, false, value ?? null);
+  const surface = el("div", { className: "rt-surface", contentEditable: "true", spellcheck: true });
+  surface.setAttribute("role", "textbox");
+  surface.setAttribute("aria-multiline", "true");
+
+  // Keep the last selection inside the surface: toolbar selects and the link field take focus away from it.
+  let lastRange = null;
+  const onSel = () => {
+    const sel = document.getSelection();
+    if (sel && sel.rangeCount && surface.contains(sel.anchorNode)) lastRange = sel.getRangeAt(0).cloneRange();
+  };
+  document.addEventListener("selectionchange", onSel);
+  const restore = () => {
+    surface.focus();
+    if (!lastRange) return;
+    const sel = document.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(lastRange);
+  };
+  const run = (fn) => () => { restore(); exec("styleWithCSS", false); fn(); onInput(); };
+
+  const btn = (label, title, fn) => {
+    const b = el("button", { type: "button", className: "cancel rt-btn", textContent: label, title });
+    b.setAttribute("aria-label", title);
+    b.addEventListener("mousedown", (e) => e.preventDefault()); // keep the selection in the surface
+    b.addEventListener("click", run(fn));
+    return b;
+  };
+  const select = (title, options, fn) => {
+    const s = el("select", { className: "rt-select", title });
+    s.setAttribute("aria-label", title);
+    s.append(...options.map(([value, textContent]) => el("option", { value, textContent })));
+    s.addEventListener("change", () => { const v = s.value; run(() => fn(v))(); s.selectedIndex = 0; });
+    return s;
+  };
+
+  // Size: execCommand("fontSize") makes <font size=7> elements; swap them for a span with an allowed px size.
+  const applySize = (px) => {
+    exec("fontSize", "7");
+    for (const f of surface.querySelectorAll("font[size='7']")) {
+      const s = el("span");
+      s.style.fontSize = px + "px";
+      s.append(...f.childNodes);
+      f.replaceWith(s);
+    }
+  };
+
+  const bar = el("div", { className: "rt-bar" });
+  const linkRow = el("div", { className: "rt-linkrow", hidden: true });
+  const linkInput = el("input", { type: "text", placeholder: "https://", title: t("rtLinkPrompt") });
+  linkInput.setAttribute("aria-label", t("rtLinkPrompt"));
+  const linkErr = el("span", { className: "err", hidden: true, textContent: t("rtLinkInvalid") });
+  const closeLink = () => { linkRow.hidden = true; linkErr.hidden = true; linkInput.value = ""; restore(); };
+  const applyLink = () => {
+    const url = linkInput.value.trim();
+    if (!/^https?:\/\/\S+$/i.test(url)) { linkErr.hidden = false; return; }
+    linkRow.hidden = true; linkErr.hidden = true; linkInput.value = "";
+    restore();
+    if (lastRange && lastRange.collapsed) exec("insertHTML", `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
+    else exec("createLink", url);
+    onInput();
+  };
+  linkInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); applyLink(); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeLink(); }
+  });
+  const linkApply = el("button", { type: "button", textContent: t("rtLinkApply") });
+  linkApply.addEventListener("click", applyLink);
+  linkRow.append(linkInput, linkApply, linkErr);
+
+  const linkBtn = btn("\u{1F517}", t("rtLink"), () => {});
+  linkBtn.addEventListener("click", () => { linkRow.hidden = false; linkInput.focus(); }); // run() already restored and kept the range
+  bar.append(
+    btn("B", t("rtBold"), () => exec("bold")),
+    btn("I", t("rtItalic"), () => exec("italic")),
+    btn("U", t("rtUnderline"), () => exec("underline")),
+    select(t("rtFormat"), [["", t("rtFormat")], ["p", t("rtParagraph")], ["h1", t("rtH1")], ["h2", t("rtH2")], ["h3", t("rtH3")]], (v) => v && exec("formatBlock", `<${v}>`)),
+    select(t("rtSize"), [["", t("rtSize")], ["small", t("rtSizeSmall")], ["normal", t("rtSizeNormal")], ["large", t("rtSizeLarge")], ["huge", t("rtSizeHuge")]], (v) => v && applySize(SIZE_PRESETS[v])),
+    btn("•", t("rtBulletList"), () => exec("insertUnorderedList")),
+    btn("1.", t("rtNumberList"), () => exec("insertOrderedList")),
+    linkBtn,
+    btn("⊘", t("rtUnlink"), () => exec("unlink")),
+    btn("Tx", t("rtClear"), () => { exec("removeFormat"); exec("formatBlock", "<p>"); }),
+  );
+
+  // Paste: take the clipboard's HTML through the allowlist and insert only that. Plain-only pastes (Ctrl+Shift+V) stay native.
+  surface.addEventListener("paste", (e) => {
+    const html = e.clipboardData?.getData("text/html") ?? "";
+    if (!html) return;
+    const clean = sanitizeRich(extractFragment(html));
+    if (!clean) return;
+    e.preventDefault();
+    exec("insertHTML", clean);
+    onPaste?.();
+    onInput();
+  });
+  surface.addEventListener("input", onInput);
+  surface.addEventListener("focus", () => exec("defaultParagraphSeparator", "p"), { once: true });
+
+  host.replaceChildren(bar, linkRow, surface);
+
+  return {
+    // "" when the surface holds no text (an emptied surface keeps a stray <br>).
+    getHtml() {
+      const h = sanitizeRich(surface.innerHTML);
+      return toPlain(h).trim() ? h : "";
+    },
+    setHtml(html) {
+      surface.innerHTML = sanitizeRich(html);
+      lastRange = null;
+    },
+    setReadOnly(on) {
+      surface.contentEditable = on ? "false" : "true";
+      bar.hidden = on;
+      if (on) linkRow.hidden = true;
+    },
+    focus() { surface.focus(); },
+    destroy() { document.removeEventListener("selectionchange", onSel); host.replaceChildren(); },
+  };
+}

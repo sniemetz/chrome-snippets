@@ -570,5 +570,68 @@
   },
   "copiedPlain": {
     "message": "Copiat ca text"
+  },
+  "rtBold": {
+    "message": "Bold"
+  },
+  "rtItalic": {
+    "message": "Italic"
+  },
+  "rtUnderline": {
+    "message": "Underline"
+  },
+  "rtFormat": {
+    "message": "Format"
+  },
+  "rtParagraph": {
+    "message": "Paragraph"
+  },
+  "rtH1": {
+    "message": "Heading 1"
+  },
+  "rtH2": {
+    "message": "Heading 2"
+  },
+  "rtH3": {
+    "message": "Heading 3"
+  },
+  "rtBulletList": {
+    "message": "Bulleted list"
+  },
+  "rtNumberList": {
+    "message": "Numbered list"
+  },
+  "rtLink": {
+    "message": "Link"
+  },
+  "rtUnlink": {
+    "message": "Remove link"
+  },
+  "rtLinkPrompt": {
+    "message": "Link address (http or https)"
+  },
+  "rtLinkApply": {
+    "message": "Apply"
+  },
+  "rtLinkInvalid": {
+    "message": "Enter an http or https address."
+  },
+  "rtSize": {
+    "message": "Size"
+  },
+  "rtSizeSmall": {
+    "message": "Small"
+  },
+  "rtSizeNormal": {
+    "message": "Normal"
+  },
+  "rtSizeLarge": {
+    "message": "Large"
+  },
+  "rtSizeHuge": {
+    "message": "Huge"
+  },
+  "rtClear": {
+    "message": "Clear formatting"
   }
 }

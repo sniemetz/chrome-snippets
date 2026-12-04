@@ -121,3 +121,20 @@ body.gating .main { display: none; }
   border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-right-color: currentColor; opacity: .6; } }
+
+/* Rich editor (lib/rich-editor.js) */
+.rt-host { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; }
+.rt-host[hidden] { display: none; }
+.rt-bar { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; flex: none; }
+.rt-bar[hidden], .rt-linkrow[hidden] { display: none; }
+.rt-btn { min-width: 26px; padding: 1px 6px; font-size: 12px; border-radius: 4px; line-height: 1.4; }
+.rt-select { padding: 1px 2px; font-size: 12px; max-width: 96px; }
+.rt-linkrow { display: flex; gap: 4px; align-items: center; flex: none; }
+.rt-linkrow input { flex: 1; min-width: 0; padding: 2px 6px; }
+.rt-linkrow button { padding: 1px 8px; font-size: 12px; }
+.rt-surface { flex: 1; min-height: 0; overflow: auto; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--fg); font-size: 16px; line-height: 1.35; }
+.rt-surface p, .rt-surface h1, .rt-surface h2, .rt-surface h3, .rt-surface ul, .rt-surface ol { margin: 0 0 .6em; }
+.rt-surface h1 { font-size: 1.6em; } .rt-surface h2 { font-size: 1.3em; } .rt-surface h3 { font-size: 1.1em; }
+.rt-surface a { color: var(--accent); }
+.rt-surface:focus { outline: 1px solid var(--accent); }
+.rt-surface[contenteditable="false"] { background: var(--panel); }
