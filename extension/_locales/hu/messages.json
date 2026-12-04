@@ -560,12 +560,12 @@
     "message": "nyers"
   },
   "paletteShowRaw": {
-    "message": "nyers tartalom megjelenítése"
+    "message": "nyers nézet"
   },
   "paletteHideRaw": {
     "message": "nyers tartalom elrejtése"
   },
   "btnPasteRaw": {
-    "message": "Beillesztés nyersen"
+    "message": "Beillesztés"
   }
 }

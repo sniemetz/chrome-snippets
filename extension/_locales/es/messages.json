@@ -548,7 +548,7 @@
     "message": "Copiar HTML"
   },
   "btnCopyRaw": {
-    "message": "Copiar sin formato"
+    "message": "Copiar texto"
   },
   "copyFlavourTip": {
     "message": "HTML: los editores de texto enriquecido lo muestran con formato. Sin formato: solo texto."
@@ -560,12 +560,12 @@
     "message": "plano"
   },
   "paletteShowRaw": {
-    "message": "mostrar contenido sin formato"
+    "message": "ver contenido"
   },
   "paletteHideRaw": {
-    "message": "ocultar contenido sin formato"
+    "message": "ocultar contenido"
   },
   "btnPasteRaw": {
-    "message": "Pegar sin formato"
+    "message": "Pegar texto"
   }
 }

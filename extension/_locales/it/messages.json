@@ -560,12 +560,12 @@
     "message": "semplice"
   },
   "paletteShowRaw": {
-    "message": "mostra contenuto semplice"
+    "message": "mostra testo"
   },
   "paletteHideRaw": {
-    "message": "nascondi contenuto semplice"
+    "message": "nascondi testo"
   },
   "btnPasteRaw": {
-    "message": "Incolla semplice"
+    "message": "Incolla testo"
   }
 }
