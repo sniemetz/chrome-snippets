@@ -572,96 +572,96 @@
     "message": "Copiado como texto"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "Negrita"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "Cursiva"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "Subrayado"
   },
   "rtFormat": {
-    "message": "Format"
+    "message": "Formato"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "Párrafo"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "Título 1"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "Título 2"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "Título 3"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "Lista con viñetas"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "Lista numerada"
   },
   "rtLink": {
-    "message": "Link"
+    "message": "Enlace"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "Quitar enlace"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "Dirección del enlace (http o https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "Aplicar"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "Introduce una dirección http o https."
   },
   "rtSize": {
-    "message": "Size"
+    "message": "Tamaño"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "Pequeño"
   },
   "rtSizeNormal": {
     "message": "Normal"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "Grande"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "Enorme"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "Borrar formato"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "Enriquecido"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "Copiar como texto"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "Copiar: las apps de texto enriquecido muestran el formato. Copiar como texto: solo texto."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "Convertido a texto enriquecido. Cancelar restaura el original."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "Convertido a texto enriquecido. Se eliminó el marcado no admitido. Cancelar restaura el original."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "Convertido a texto sin formato. Cancelar restaura el original."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "Se conservó el HTML con formato como código. Cancelar restaura el original."
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "Pegado. Solo se conserva el formato admitido."
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "texto"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "Pegar como texto"
   }
 }

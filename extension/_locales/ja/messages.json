@@ -572,96 +572,96 @@
     "message": "テキストでコピー"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "太字"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "斜体"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "下線"
   },
   "rtFormat": {
-    "message": "Format"
+    "message": "書式"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "段落"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "見出し1"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "見出し2"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "見出し3"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "箇条書き"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "番号付きリスト"
   },
   "rtLink": {
-    "message": "Link"
+    "message": "リンク"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "リンクを削除"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "リンク先 (http または https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "適用"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "http または https のアドレスを入力してください。"
   },
   "rtSize": {
-    "message": "Size"
+    "message": "サイズ"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "小"
   },
   "rtSizeNormal": {
-    "message": "Normal"
+    "message": "標準"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "大"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "特大"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "書式をクリア"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "リッチ"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "テキストでコピー"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "コピー: リッチテキスト対応アプリでは書式が表示されます。テキストでコピー: プレーンテキストのみ。"
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "リッチテキストに変換しました。キャンセルで元に戻ります。"
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "リッチテキストに変換しました。非対応のマークアップは削除されました。キャンセルで元に戻ります。"
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "プレーンテキストに変換しました。キャンセルで元に戻ります。"
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "書式付きHTMLをコードとして保持しました。キャンセルで元に戻ります。"
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "貼り付けました。対応する書式のみ保持されます。"
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "テキスト"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "テキストで貼り付け"
   }
 }

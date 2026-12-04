@@ -1,6 +1,6 @@
 # Rich snippets, layout and list rework (design)
 
-Date: 2026-12-03. Size: three releases. Status: P1 released (1.2.0); P2 released (1.3.0); P3 split: 1.4 `rich` (design `2026-12-04-rich-type-design.md`, branch `rich-snippets-1-4`), 1.5 `md` (not designed). Released baseline: 1.3.0.
+Date: 2026-12-03. Size: three releases. Status: P1 released (1.2.0); P2 released (1.3.0); P3 split: 1.4 `rich` (design `2026-12-04-rich-type-design.md`, plan `docs/superpowers/plans/2026-12-04-rich-type-1-4.md`, implemented on branch `rich-snippets-1-4`, manual checks open), 1.5 `md` (not designed). Released baseline: 1.3.0.
 
 ## Intent
 - Make the manager roomier and the list more useful (1.2.0).

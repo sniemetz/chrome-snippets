@@ -572,96 +572,96 @@
     "message": "Gekopieerd als tekst"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "Vet"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "Cursief"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "Onderstreept"
   },
   "rtFormat": {
-    "message": "Format"
+    "message": "Opmaak"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "Alinea"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "Kop 1"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "Kop 2"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "Kop 3"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "Lijst met opsommingstekens"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "Genummerde lijst"
   },
   "rtLink": {
     "message": "Link"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "Link verwijderen"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "Linkadres (http of https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "Toepassen"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "Voer een http- of https-adres in."
   },
   "rtSize": {
-    "message": "Size"
+    "message": "Grootte"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "Klein"
   },
   "rtSizeNormal": {
-    "message": "Normal"
+    "message": "Normaal"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "Groot"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "Enorm"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "Opmaak wissen"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "Rijk"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "Kopiëren als tekst"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "Kopiëren: rich-text-apps tonen de opmaak. Kopiëren als tekst: alleen platte tekst."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "Omgezet naar rijke tekst. Annuleren herstelt het origineel."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "Omgezet naar rijke tekst. Niet-ondersteunde opmaak is verwijderd. Annuleren herstelt het origineel."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "Omgezet naar platte tekst. Annuleren herstelt het origineel."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "Opgemaakte HTML als code behouden. Annuleren herstelt het origineel."
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "Geplakt. Alleen ondersteunde opmaak blijft behouden."
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "tekst"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "Plakken als tekst"
   }
 }

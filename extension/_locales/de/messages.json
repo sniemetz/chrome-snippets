@@ -572,96 +572,96 @@
     "message": "Als Text kopiert"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "Fett"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "Kursiv"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "Unterstrichen"
   },
   "rtFormat": {
     "message": "Format"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "Absatz"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "Überschrift 1"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "Überschrift 2"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "Überschrift 3"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "Aufzählung"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "Nummerierte Liste"
   },
   "rtLink": {
     "message": "Link"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "Link entfernen"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "Linkadresse (http oder https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "Anwenden"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "Bitte eine http- oder https-Adresse eingeben."
   },
   "rtSize": {
-    "message": "Size"
+    "message": "Größe"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "Klein"
   },
   "rtSizeNormal": {
     "message": "Normal"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "Groß"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "Sehr groß"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "Formatierung entfernen"
   },
   "typeRich": {
     "message": "Rich"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "Als Text kopieren"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "Kopieren: Rich-Text-Apps zeigen die Formatierung. Als Text kopieren: nur Klartext."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "In Rich-Text umgewandelt. Abbrechen stellt das Original wieder her."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "In Rich-Text umgewandelt. Nicht unterstütztes Markup wurde entfernt. Abbrechen stellt das Original wieder her."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "In Klartext umgewandelt. Abbrechen stellt das Original wieder her."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "Formatiertes HTML als Code beibehalten. Abbrechen stellt das Original wieder her."
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "Eingefügt. Nur unterstützte Formatierung bleibt erhalten."
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "Text"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "Als Text einfügen"
   }
 }

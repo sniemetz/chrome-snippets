@@ -572,96 +572,96 @@
     "message": "Kopioitu tekstinä"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "Lihavointi"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "Kursiivi"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "Alaviiva"
   },
   "rtFormat": {
-    "message": "Format"
+    "message": "Muoto"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "Kappale"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "Otsikko 1"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "Otsikko 2"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "Otsikko 3"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "Luettelo"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "Numeroitu luettelo"
   },
   "rtLink": {
-    "message": "Link"
+    "message": "Linkki"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "Poista linkki"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "Linkin osoite (http tai https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "Käytä"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "Anna http- tai https-osoite."
   },
   "rtSize": {
-    "message": "Size"
+    "message": "Koko"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "Pieni"
   },
   "rtSizeNormal": {
-    "message": "Normal"
+    "message": "Normaali"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "Suuri"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "Valtava"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "Poista muotoilu"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "Rikas"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "Kopioi tekstinä"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "Kopioi: rikkaat sovellukset näyttävät muotoilun. Kopioi tekstinä: vain tekstiä."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "Muunnettu rikkaaksi tekstiksi. Peruuta palauttaa alkuperäisen."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "Muunnettu rikkaaksi tekstiksi. Tukematon merkintä poistettiin. Peruuta palauttaa alkuperäisen."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "Muunnettu pelkäksi tekstiksi. Peruuta palauttaa alkuperäisen."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "Muotoiltu HTML säilytettiin koodina. Peruuta palauttaa alkuperäisen."
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "Liitetty. Vain tuettu muotoilu säilyy."
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "teksti"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "Liitä tekstinä"
   }
 }

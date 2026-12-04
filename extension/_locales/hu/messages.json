@@ -572,96 +572,96 @@
     "message": "Szövegként másolva"
   },
   "rtBold": {
-    "message": "Bold"
+    "message": "Félkövér"
   },
   "rtItalic": {
-    "message": "Italic"
+    "message": "Dőlt"
   },
   "rtUnderline": {
-    "message": "Underline"
+    "message": "Aláhúzott"
   },
   "rtFormat": {
-    "message": "Format"
+    "message": "Formátum"
   },
   "rtParagraph": {
-    "message": "Paragraph"
+    "message": "Bekezdés"
   },
   "rtH1": {
-    "message": "Heading 1"
+    "message": "1. címsor"
   },
   "rtH2": {
-    "message": "Heading 2"
+    "message": "2. címsor"
   },
   "rtH3": {
-    "message": "Heading 3"
+    "message": "3. címsor"
   },
   "rtBulletList": {
-    "message": "Bulleted list"
+    "message": "Felsorolás"
   },
   "rtNumberList": {
-    "message": "Numbered list"
+    "message": "Számozott lista"
   },
   "rtLink": {
-    "message": "Link"
+    "message": "Hivatkozás"
   },
   "rtUnlink": {
-    "message": "Remove link"
+    "message": "Hivatkozás eltávolítása"
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)"
+    "message": "Hivatkozás címe (http vagy https)"
   },
   "rtLinkApply": {
-    "message": "Apply"
+    "message": "Alkalmaz"
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address."
+    "message": "Adj meg egy http vagy https címet."
   },
   "rtSize": {
-    "message": "Size"
+    "message": "Méret"
   },
   "rtSizeSmall": {
-    "message": "Small"
+    "message": "Kicsi"
   },
   "rtSizeNormal": {
-    "message": "Normal"
+    "message": "Normál"
   },
   "rtSizeLarge": {
-    "message": "Large"
+    "message": "Nagy"
   },
   "rtSizeHuge": {
-    "message": "Huge"
+    "message": "Hatalmas"
   },
   "rtClear": {
-    "message": "Clear formatting"
+    "message": "Formázás törlése"
   },
   "typeRich": {
-    "message": "Rich"
+    "message": "Formázott"
   },
   "btnCopyAsText": {
-    "message": "Copy as text"
+    "message": "Másolás szövegként"
   },
   "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+    "message": "Másolás: a formázott szöveget kezelő appok megtartják a formázást. Másolás szövegként: csak egyszerű szöveg."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original."
+    "message": "Formázott szöveggé alakítva. A Mégse visszaállítja az eredetit."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+    "message": "Formázott szöveggé alakítva. A nem támogatott jelölés eltávolítva. A Mégse visszaállítja az eredetit."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original."
+    "message": "Egyszerű szöveggé alakítva. A Mégse visszaállítja az eredetit."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original."
+    "message": "A formázott HTML kódként megmaradt. A Mégse visszaállítja az eredetit."
   },
   "noticeRichPasted": {
-    "message": "Pasted. Only supported formatting is kept."
+    "message": "Beillesztve. Csak a támogatott formázás marad meg."
   },
   "paletteTextPill": {
-    "message": "text"
+    "message": "szöveg"
   },
   "btnPasteAsText": {
-    "message": "Paste as text"
+    "message": "Beillesztés szövegként"
   }
 }
