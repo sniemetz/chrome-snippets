@@ -2,7 +2,7 @@
 // The surface is never trusted: everything read from it or written to it passes through sanitizeRich.
 import { sanitizeRich, SIZE_PRESETS } from "./sanitize.js";
 import { toPlain } from "./plain.js";
-import { extractFragment } from "./html-capture.js";
+import { richInsert } from "./html-capture.js";
 import { escapeHtml } from "./entities.js";
 
 const el = (tag, props = {}, ...kids) => {
@@ -98,16 +98,23 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     btn("Tx", t("rtClear"), () => { exec("removeFormat"); exec("formatBlock", "<p>"); }),
   );
 
-  // Paste: take the clipboard's HTML through the allowlist and insert only that. Plain-only pastes (Ctrl+Shift+V) stay native.
-  surface.addEventListener("paste", (e) => {
-    const html = e.clipboardData?.getData("text/html") ?? "";
-    if (!html) return;
-    const clean = sanitizeRich(extractFragment(html));
-    if (!clean) return;
-    e.preventDefault();
-    exec("insertHTML", clean);
+  // Paste and drop: a text/html flavour is never left to the browser; only its sanitized form (or its plain text) is inserted.
+  // Plain-only pastes (Ctrl+Shift+V) stay native.
+  const insertFrom = (dt) => {
+    const ins = richInsert({ html: dt?.getData("text/html") ?? "", text: dt?.getData("text/plain") ?? "" });
+    if (!ins) return false;
+    if (ins.html) exec("insertHTML", ins.html);
+    else if (ins.text) exec("insertText", ins.text);
     onPaste?.();
     onInput();
+    return true;
+  };
+  surface.addEventListener("paste", (e) => { if (insertFrom(e.clipboardData)) e.preventDefault(); });
+  surface.addEventListener("drop", (e) => {
+    const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
+    if (range) { const sel = document.getSelection(); sel.removeAllRanges(); sel.addRange(range); }
+    if (!insertFrom(e.dataTransfer)) return; // dragged plain text: native handling
+    e.preventDefault();
   });
   surface.addEventListener("input", onInput);
   surface.addEventListener("focus", () => exec("defaultParagraphSeparator", "p"), { once: true });
