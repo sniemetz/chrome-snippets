@@ -567,5 +567,8 @@
   },
   "btnPasteRaw": {
     "message": "Beillesztés"
+  },
+  "copiedPlain": {
+    "message": "Szövegként másolva"
   }
 }

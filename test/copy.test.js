@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback } from "../extension/popup/copy.js";
+import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFlash } from "../extension/popup/copy.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const label = (text) => ({ textContent: text, dataset: {} });
@@ -116,7 +116,7 @@ test("html copy blocked: plain text is copied and the label says so", async () =
     const el = label("Copy HTML");
     await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, T);
     assert.deepEqual(e.log, [["write", "<b>x</b>"]]);
-    assert.match(el.textContent, /plain text/);
+    assert.equal(el.textContent, "Copied as text");
   } finally { e.restore(); }
 });
 test("html copy with everything failing shows Copy failed", async () => {
@@ -125,5 +125,19 @@ test("html copy with everything failing shows Copy failed", async () => {
     const el = label("Copy HTML");
     await copyHtmlWithFeedback("<b>x</b>", el, T);
     assert.equal(el.textContent, "Copy failed");
+  } finally { e.restore(); }
+});
+
+test("cancelFlash restores the label at once and the old timer no longer overwrites it", async () => {
+  const e = env();
+  try {
+    const el = label("Copy content");
+    await copyTextWithFeedback("t", el, T);
+    assert.equal(el.textContent, "Copied!");
+    cancelFlash(el);
+    assert.equal(el.textContent, "Copy content");
+    el.textContent = "Copy HTML"; // the editor sets the new label
+    await wait(60);
+    assert.equal(el.textContent, "Copy HTML");
   } finally { e.restore(); }
 });

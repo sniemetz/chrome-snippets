@@ -567,5 +567,8 @@
   },
   "btnPasteRaw": {
     "message": "Lipește simplu"
+  },
+  "copiedPlain": {
+    "message": "Copiat ca text"
   }
 }

@@ -12,7 +12,7 @@ import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
 import { rowTooltip, tagsText } from "../lib/list-row.js";
 import { mountDataMenu } from "./data-menu.js";
-import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback } from "./copy.js";
+import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFlash } from "./copy.js";
 import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
@@ -203,6 +203,8 @@ function showNotice(text) {
 function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {}) {
   promptShown = false;
   $("promptRow").hidden = true;
+  cancelFlash($("copyBtn")); // a running "Copied!" must not restore a label that belongs to the previous snippet
+  cancelFlash($("copyRawBtn"));
   editing = ed;
   setDeleteArmed(false);
   $("tagsPanel").hidden = true;

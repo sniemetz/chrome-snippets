@@ -567,5 +567,8 @@
   },
   "btnPasteRaw": {
     "message": "Colar bruto"
+  },
+  "copiedPlain": {
+    "message": "Copiado como texto"
   }
 }

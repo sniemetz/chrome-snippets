@@ -17,6 +17,16 @@ function flash(el, message, ms) {
   );
 }
 
+// Ends a running flash now: the label goes back to its original text and the pending restore is dropped.
+export function cancelFlash(el) {
+  clearTimeout(timers.get(el));
+  timers.delete(el);
+  if (el.dataset.orig !== undefined) {
+    el.textContent = el.dataset.orig;
+    delete el.dataset.orig;
+  }
+}
+
 // Copies `text`, shows "Copied!" (or "Copy failed") in labelEl. With closeAfter the window
 // closes shortly after a successful write (never before it finished).
 export async function copyTextWithFeedback(text, labelEl, { closeAfter = false, flashMs = 1000, closeDelayMs = 600, t = defaultT } = {}) {
@@ -33,7 +43,7 @@ export async function copyTextWithFeedback(text, labelEl, { closeAfter = false, 
 // HTML flavour (text/html + text/plain). A blocked HTML write falls back to plain text and the label says so.
 export async function copyHtmlWithFeedback(content, labelEl, { closeAfter = false, flashMs = 1000, closeDelayMs = 600, t = defaultT } = {}) {
   const res = await copyHtml(content);
-  flash(labelEl, res === "html" ? t("copied") : res === "plain" ? t("paletteCopiedPlainOnly") : t("copyFailed"), res === "plain" ? flashMs * 2 : flashMs);
+  flash(labelEl, res === "html" ? t("copied") : res === "plain" ? t("copiedPlain") : t("copyFailed"), flashMs);
   if (res !== "failed" && closeAfter) setTimeout(() => window.close(), closeDelayMs);
 }
 

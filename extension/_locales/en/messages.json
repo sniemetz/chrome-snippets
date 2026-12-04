@@ -704,5 +704,9 @@
   "btnPasteRaw": {
     "message": "Paste raw",
     "description": "Button in the palette: insert the snippet as plain text (the HTML code)."
+  },
+  "copiedPlain": {
+    "message": "Copied as text",
+    "description": "Short label flashed on the Copy HTML button when HTML copy was blocked and plain text was copied instead."
   }
 }

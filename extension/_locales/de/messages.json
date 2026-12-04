@@ -567,5 +567,8 @@
   },
   "btnPasteRaw": {
     "message": "Roh einfügen"
+  },
+  "copiedPlain": {
+    "message": "Als Text kopiert"
   }
 }
