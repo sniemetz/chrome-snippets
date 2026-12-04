@@ -33,6 +33,7 @@ Items marked **[call]** are my decisions, open to correction.
 ## Approaches
 - A (chosen): Dropbox first, Drive second, both behind the existing `folder` interface. Fastest path to the goal; proves the adapter contract before the harder Google auth.
 - B: both at once. One large branch, two auth setups failing together.
+- (Researched again 2026-12-05: see "Sync backends: options considered" at the end.)
 - C: Drive only. Smallest scope but the hardest auth (Chrome-signed-in `getAuthToken`, Cloud consent screen must be "In production" or tokens expire after 7 days).
 - Chosen by the user: A, with the option to drop Google if it is a hassle.
 
@@ -68,3 +69,24 @@ Items marked **[call]** are my decisions, open to correction.
 
 ## Decided: code-paste sign-in with an embedded public app key
 Supersedes the earlier `launchWebAuthFlow` design, the per-machine redirect URI decision (unpacked extension IDs differ per machine; a fixed `key` would change the current install's ID and orphan its storage) and the "no fixed key" concern. Verified against real Dropbox: authorize URL without `redirect_uri` makes Dropbox display an access code; the token endpoint accepts it with the PKCE verifier and no `redirect_uri`. The app key is a public client id (PKCE, no secret) and is embedded. Cost: one paste step. Same approach as Super Productivity.
+
+## Sync backends: options considered (2026-12-05, parked)
+Both were researched by read-only analysis against the current `folder` adapter seam (`permission/list/read/write/remove`, `sync-plan.js` compares `fileModified` for equality). No decision to build either. API facts marked (inferred) were not confirmed against the vendor docs.
+
+Shared groundwork for any second backend: a backend factory in `background/sw.js` (today `doSync` calls `dropboxAdapter()` directly), a generic auth-lost error name (`isAuthLost` matches `DropboxAuthError`), a backend picker and per-backend panel in `popup/sync-panel.js`, manifest `host_permissions`, a privacy-policy section, and a fake HTTP helper like `test/helpers/fake-dropbox.js`. One backend at a time (the first-link merge already handles a switch); running both needs two `synced` maps and is not advised.
+
+### GitHub (conditional go, parked)
+- Recommended: fine-grained personal access token pasted by the user, Contents API, one `<uuid>.json` per snippet in a private repo; list via the trees API (one call), blob sha as `fileModified`; a write with a stale sha gives 409/422 (optimistic locking). Directory listings cap at 1000 entries, so list by tree or shard.
+- Alternatives: Git Data API with one commit per sync (atomic, few calls, history; needs a batch/flush step the engine lacks); OAuth device flow (best UX, CORS from a service worker unconfirmed, `repo` scope is broad).
+- Limits: first sync of ~2000 snippets by per-file writes is slow (secondary write limit about 80/min, inferred); later syncs are cheap. 20 kB snippets are far below the 1 MB file limit.
+- Privacy: require a private repo (check `private: true`); snippets may hold secrets and git history keeps deleted ones; add a GitHub section to the policy.
+- Effort: about 40-60% of Dropbox (token paste); 70-90% with device flow or batch commits. No verification hurdle, no extension ID change.
+- Open decisions: replace or alongside; token paste vs device flow; flat, sharded or single JSON (single breaks per-snippet merge); per-file or batch commits; fixed or user-chosen repo; accept secrets in history.
+
+### Google Drive (conditional no-go, parked)
+- Recommended if wanted: hidden `appDataFolder`, one `<uuid>.json` per snippet, scope `drive.appdata` (non-sensitive). Needs an id to Drive file id mapping (cache or name query). `modifiedTime` or `version` serves as `fileModified`; `files.list` with `spaces=appDataFolder` gives deletion detection.
+- Not recommended: visible Drive folder with `drive.file` (a second machine or reinstall may not see the files); one Google Doc per snippet (lossy HTML conversion, html and text types do not fit, edits in Docs break the modified-time conflict model); one Google Sheet (50k-character cell limit, no per-row change detection).
+- Auth is the cost: `chrome.identity.getAuthToken` needs a Cloud project, an extension OAuth client and a fixed manifest `key`, which changes the extension ID and orphans unpacked installs' storage; it uses the Chrome profile's Google account and is Chrome-only. OAuth consent in "Testing" mode may expire tokens after 7 days (inferred); production needs basic brand verification, a privacy-policy URL and a verified domain.
+- A first sync of ~2000 snippets is about 2000 reads and writes: call-heavy but within quota (inferred).
+- Effort: about 60-80% of Dropbox. GitHub is the cheaper second backend if one is wanted.
+- Open decisions: is the reach worth it given Dropbox works; hidden vs visible; accept the fixed key and ID change; replace or alongside.
