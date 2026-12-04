@@ -35,7 +35,7 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 | text snippet, any copy/paste | content | none |
 | html snippet, "HTML" | content (the code) | content |
 | html snippet, "raw" | content | none |
-- Labels: **Copy HTML / Copy raw** (name the clipboard flavour, not the snippet type); **Paste HTML / Paste raw** when an editable field has focus, otherwise **Copy...** because the user pastes themselves. Tooltip: "HTML: rich editors show it formatted. raw: plain text only."
+- Labels: **Copy HTML / Copy raw** (name the clipboard flavour, not the snippet type). **Raw** inserts at the caret when an editable field has focus (**Paste raw**), otherwise it copies (**Copy raw**). **HTML never inserts** (decision O6 = b, 2026-12-04): it always copies, and the user presses Ctrl+V in the target (Ctrl+Shift+V pastes plain). The toast says so. Tooltip: "HTML: rich editors show it formatted. raw: plain text only."
 - Plain apps get the code; rich apps get formatting. Ctrl+Shift+V in the target app forces plain.
 - Row Copy button on an html snippet = HTML flavour. Editor pane shows the explicit pair.
 - "Add as snippet" from a page selection stays plain text (`selectionText`).
@@ -46,11 +46,11 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - Cleanup is minimal (GIGO): keep only the fragment between `StartFragment` and `EndFragment` when present. No `mso-*` stripping. The existing 20 kB size warning applies.
 
 ### Palette (modal dialog)
-- Collapsed (default): unchanged speed. Click or Enter inserts and closes. For html snippets the default action follows the snippet's type: Enter = HTML, Shift+Enter = raw, plus a "raw" pill on the highlighted non-text row. (Reverses an earlier Enter = raw idea; see O1.)
+- Collapsed (default): click or Enter acts and closes. Text snippets: Enter inserts the text. Html snippets: Enter = Copy HTML (toast "Copied. Press Ctrl+V"; focus goes back to the field so Ctrl+V lands there), Shift+Enter = Paste raw (inserts the code), plus a "raw" pill on the highlighted non-text row. See O1.
 - Expanded ("show raw content" pill): a right pane shows the selected snippet's content in a read-only textarea (plain text only, nothing is rendered in the host page) plus the paste/copy buttons. Click only selects and loads; Enter and the buttons act. Arrow keys move the highlight and the pane follows. Collapsing returns to click-to-insert.
 - Size: wide enough for two panes, never larger than the viewport.
-- Insert path: `execCommand('insertText')` for raw; `insertHTML` for HTML into a `contenteditable`; plain inputs always get raw. If nothing was inserted (no editable focus, blocked frame, value unchanged) fall back to the clipboard and show the existing toast.
-- Fallback for HTML: try `navigator.clipboard.write` with both flavours; if refused, copy plain and say so.
+- Insert path: `execCommand('insertText')` only (raw, text snippets). The HTML flavour is never inserted: `navigator.clipboard.write` with both flavours, then the target app's own paste (Chrome sanitizes it on native paste; spike 2). If a raw insert did nothing (no editable focus, blocked frame, value unchanged) fall back to the clipboard and show the existing toast.
+- HTML copy in a frame where the Clipboard API is blocked: select-and-copy of a rendered node (works, but carries inlined styles) or copy plain and say so.
 
 ### Why `execCommand` stays
 - Deprecated on paper, implemented everywhere, and the only way to insert into a foreign editor so that its own undo, input events and model see the change. `setRangeText` works only for `input`/`textarea`. Direct `Range` edits bypass framework editors. The Clipboard API writes the clipboard; it does not insert. The clipboard fallback is the escape hatch if Chrome ever removes it.
@@ -65,6 +65,7 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - No rendering or preview of HTML in our UI (too messy). Editability concerns point to MD.
 - No WYSIWYG for HTML (it would normalize the stored markup).
 - No new permissions (no `clipboardRead`).
+- No `insertHTML` into pages (O6 = b).
 - No version bump of the data format.
 
 ## Open items
@@ -73,7 +74,7 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - O3: Rich "Add as snippet (HTML)" from a page selection (via `executeScript` and `getSelection`): parked.
 - O4: Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
 - O5: ~~numbering~~ settled: 1.2.0 shipped (P1); P2 = 1.3, P3 = 1.4.
-- O6: How the HTML flavour reaches a `contenteditable` (spike 2): (a) sanitize in the injected function, then `insertHTML` (needs an allow-list sanitizer; `Element.setHTML` exists in Chrome 158 but strips `style` and is missing in Chrome 102); (b) never `insertHTML`: write the clipboard and have the user press Ctrl+V (Chrome sanitizes on native paste; also the only route for Docs/Word); (c) both: `insertHTML` only for content that passes a strict allow-list, else (b). Decide before the P2 plan.
+- O6: **DECIDED (b), 2026-12-04**: never `insertHTML`; clipboard plus the user's Ctrl+V. Options were: How the HTML flavour reaches a `contenteditable` (spike 2): (a) sanitize in the injected function, then `insertHTML` (needs an allow-list sanitizer; `Element.setHTML` exists in Chrome 158 but strips `style` and is missing in Chrome 102); (b) never `insertHTML`: write the clipboard and have the user press Ctrl+V (Chrome sanitizes on native paste; also the only route for Docs/Word); (c) both: `insertHTML` only for content that passes a strict allow-list, else (b). Decide before the P2 plan.
 - O7: Paste-capture cleanup: strip the inlined computed styles of copies from web pages, or store as is (GIGO)? The size warning (20 kB) trips early either way.
 
 ## P2 spike results (2026-12-03, Chrome 158, headless, Linux)
@@ -89,8 +90,8 @@ Method: local test pages on two origins, real mouse and key events through DevTo
 | 6 | `navigator.clipboard.write` with two flavours | Works in the top frame with only a user gesture (no permission prompt). In a cross-origin iframe without `allow="clipboard-write"` it throws `NotAllowedError` (permissions policy); with `allow` and for same-origin frames it works. The `execCommand('copy')` of a selected rendered node still works in the blocked iframe, but its HTML has the inlined-style bloat (see 5), so it is the degraded fallback. The existing plain `copyFallback` already handles the blocked case. |
 
 ### Consequences for the design
-- Never pass stored HTML to `insertHTML` unsanitized (an imported or synced snippet could run script in the host page).
-- Plain fields: `insertText` only. `contenteditable`: raw via `insertText`, HTML via the route chosen in O6.
+- Stored HTML is never passed to `insertHTML` (O6 = b): an imported or synced snippet could otherwise run script in the host page. The HTML flavour goes through the clipboard and the target's native paste.
+- Plain fields and `contenteditable`: raw via `insertText` only.
 - In a frame where `clipboard.write` is blocked, "Copy HTML" degrades: try the select-and-copy trick (styled HTML) or copy plain and say so.
 
 ### Manual checklist (real sites; run after the P2 build)
