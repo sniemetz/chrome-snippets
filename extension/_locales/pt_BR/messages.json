@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "bruto"
+  },
+  "paletteShowRaw": {
+    "message": "mostrar conteúdo bruto"
+  },
+  "paletteHideRaw": {
+    "message": "ocultar conteúdo bruto"
+  },
+  "btnPasteRaw": {
+    "message": "Colar bruto"
   }
 }

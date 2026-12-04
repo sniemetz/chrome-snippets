@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "ruw"
+  },
+  "paletteShowRaw": {
+    "message": "ruwe inhoud tonen"
+  },
+  "paletteHideRaw": {
+    "message": "ruwe inhoud verbergen"
+  },
+  "btnPasteRaw": {
+    "message": "Ruw plakken"
   }
 }

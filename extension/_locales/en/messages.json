@@ -692,5 +692,17 @@
   "paletteRawPill": {
     "message": "raw",
     "description": "Small pill on a highlighted HTML snippet in the paste palette: insert as plain text."
+  },
+  "paletteShowRaw": {
+    "message": "show raw content",
+    "description": "Palette toggle that opens a pane with the raw content of the selected snippet."
+  },
+  "paletteHideRaw": {
+    "message": "hide raw content",
+    "description": "Palette toggle that closes the raw content pane."
+  },
+  "btnPasteRaw": {
+    "message": "Paste raw",
+    "description": "Button in the palette: insert the snippet as plain text (the HTML code)."
   }
 }

@@ -74,7 +74,7 @@ function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY
 const STRINGS = {
   searchPlaceholder: "Search snippets", noMatches: "No matches", noSnippets: "No snippets yet",
   copiedPaste: "Copied. Press Ctrl+V", copyFailed: "Copy failed", notFound: "Snippet not found", unavailable: "Snippet unavailable",
-  copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", rawPill: "raw", showRaw: "show raw", hideRaw: "hide raw", pasteRaw: "Paste raw",
+  copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", rawPill: "raw", showRaw: "show raw", hideRaw: "hide raw", pasteRaw: "Paste raw", copyHtml: "Copy HTML", pasteSnippet: "Paste snippet",
 };
 // detached: no module scope. The injector passes the localized strings in options.strings.
 const run = (fn, metas, options = {}) => new Function("return " + fn.toString())()(metas, { strings: STRINGS, ...options });
@@ -333,5 +333,92 @@ test("copyOnly: html Shift+Enter copies, never inserts", async () => {
     await wait(50);
     assert.deepEqual(e.execCalls, []);
     assert.deepEqual(e.copied, ["<b>x</b>"]);
+  } finally { e.restore(); }
+});
+
+// ----- expanded raw-content pane (1.3) -----
+const tog = (e) => e.created.find((x) => x.className === "tog");
+const paneEl = (e) => e.created.filter((x) => x.className === "pane" && x.isConnected).at(-1);
+const pane = (e) => paneEl(e)?.children[0];
+const paneButtons = (e) => paneEl(e).children[1].children.map((x) => x.textContent);
+
+test("expand toggle shows a read-only textarea with the selected snippet's content; toggling again removes it", async () => {
+  const e = env({ content: () => ({ content: "RAW BODY", type: "text" }) });
+  try {
+    run(openPalette, [meta("1", "a")]);
+    assert.equal(tog(e).textContent, "show raw");
+    tog(e).fire("click");
+    await wait(30);
+    assert.equal(pane(e).readOnly, true);
+    assert.equal(pane(e).value, "RAW BODY");
+    assert.equal(tog(e).textContent, "hide raw");
+    tog(e).fire("click");
+    assert.equal(pane(e), undefined);
+  } finally { e.restore(); }
+});
+test("expanded: a row click only selects and loads, it never inserts or copies", async () => {
+  const field = new FakeEl("textarea");
+  const e = env({ focused: field, content: (m) => ({ content: `C${m.id}`, type: "text" }) });
+  try {
+    run(openPalette, [meta("1", "a"), meta("2", "b")]);
+    tog(e).fire("click");
+    await wait(30);
+    rows(e).filter((r) => r.isConnected).at(-1).fire("click");
+    await wait(30);
+    assert.deepEqual(e.execCalls, []);
+    assert.deepEqual(e.copied, []);
+    assert.deepEqual(e.written, []);
+    assert.equal(pane(e).value, "C2");
+  } finally { e.restore(); }
+});
+test("expanded: arrow keys move the highlight and the pane follows; Enter still acts", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: (m) => ({ content: `C${m.id}`, type: "text" }) });
+  try {
+    run(openPalette, [meta("1", "a"), meta("2", "b")]);
+    tog(e).fire("click");
+    await wait(30);
+    keydown(e, "ArrowDown");
+    await wait(30);
+    assert.equal(pane(e).value, "C2");
+    keydown(e, "Enter");
+    await wait(30);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "C2"]);
+  } finally { e.restore(); }
+});
+test("expanded: a slow earlier response never overwrites the newer one", async () => {
+  const e = env({ content: (m) => new Promise((r) => setTimeout(() => r({ content: `C${m.id}`, type: "text" }), m.id === "1" ? 120 : 10)) });
+  try {
+    run(openPalette, [meta("1", "a"), meta("2", "b")]);
+    tog(e).fire("click");
+    keydown(e, "ArrowDown");
+    await wait(200);
+    assert.equal(pane(e).value, "C2");
+  } finally { e.restore(); }
+});
+test("expanded: HTML-looking content is shown as text only, never set through innerHTML", async () => {
+  const evil = '<script>alert(1)</script><img src=x onerror="alert(2)">';
+  Object.defineProperty(FakeEl.prototype, "innerHTML", { set() { throw new Error("innerHTML used"); }, configurable: true });
+  const e = env({ content: () => ({ content: evil, type: "html" }) });
+  try {
+    run(openPalette, [hmeta("1", "h")]);
+    tog(e).fire("click");
+    await wait(30);
+    assert.equal(pane(e).value, evil);
+    assert.ok(!e.created.some((x) => x.textContent.includes("<script>")));
+  } finally { delete FakeEl.prototype.innerHTML; e.restore(); }
+});
+test("expanded pane buttons: html gets Copy HTML + Paste raw, text gets Paste snippet", async () => {
+  const e = env({ content: (m) => ({ content: "x", type: m.id === "1" ? "html" : "text" }) });
+  try {
+    run(openPalette, [hmeta("1", "h"), meta("2", "t")]);
+    tog(e).fire("click");
+    await wait(30);
+    assert.deepEqual(paneButtons(e), ["Copy HTML", "Paste raw"]);
+    keydown(e, "ArrowDown");
+    await wait(30);
+    assert.deepEqual(paneButtons(e), ["Paste snippet"]);
   } finally { e.restore(); }
 });

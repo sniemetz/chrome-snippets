@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "そのまま"
+  },
+  "paletteShowRaw": {
+    "message": "元の内容を表示"
+  },
+  "paletteHideRaw": {
+    "message": "元の内容を隠す"
+  },
+  "btnPasteRaw": {
+    "message": "そのまま貼り付け"
   }
 }

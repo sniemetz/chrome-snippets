@@ -20,4 +20,5 @@ export const paletteStrings = (t) => ({
   searchPlaceholder: t("paletteSearch"), noMatches: t("paletteNoMatches"), noSnippets: t("paletteNoSnippets"),
   copiedPaste: t("paletteCopied"), copyFailed: t("copyFailed"), notFound: t("paletteNotFound"), unavailable: t("paletteUnavailable"),
   copiedHtml: t("paletteCopiedHtml"), copiedPlainOnly: t("paletteCopiedPlainOnly"), rawPill: t("paletteRawPill"),
+  showRaw: t("paletteShowRaw"), hideRaw: t("paletteHideRaw"), pasteRaw: t("btnPasteRaw"), copyHtml: t("btnCopyHtml"), pasteSnippet: t("menuPaste"),
 });

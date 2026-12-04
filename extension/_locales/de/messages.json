@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "roh"
+  },
+  "paletteShowRaw": {
+    "message": "Rohinhalt zeigen"
+  },
+  "paletteHideRaw": {
+    "message": "Rohinhalt ausblenden"
+  },
+  "btnPasteRaw": {
+    "message": "Roh einfügen"
   }
 }

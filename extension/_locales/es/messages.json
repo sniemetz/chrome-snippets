@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "plano"
+  },
+  "paletteShowRaw": {
+    "message": "mostrar contenido sin formato"
+  },
+  "paletteHideRaw": {
+    "message": "ocultar contenido sin formato"
+  },
+  "btnPasteRaw": {
+    "message": "Pegar sin formato"
   }
 }

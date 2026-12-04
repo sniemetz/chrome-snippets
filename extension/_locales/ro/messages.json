@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "simplu"
+  },
+  "paletteShowRaw": {
+    "message": "arată conținutul brut"
+  },
+  "paletteHideRaw": {
+    "message": "ascunde conținutul brut"
+  },
+  "btnPasteRaw": {
+    "message": "Lipește simplu"
   }
 }

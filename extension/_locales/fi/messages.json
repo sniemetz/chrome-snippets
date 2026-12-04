@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "raaka"
+  },
+  "paletteShowRaw": {
+    "message": "näytä raakasisältö"
+  },
+  "paletteHideRaw": {
+    "message": "piilota raakasisältö"
+  },
+  "btnPasteRaw": {
+    "message": "Liitä raakana"
   }
 }

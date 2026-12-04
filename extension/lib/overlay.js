@@ -131,12 +131,21 @@ export function openPalette(metas, options) {
     .nl{display:flex;gap:8px;align-items:baseline}
     .n{font-weight:600;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .tg{flex:0 0 auto;max-width:40%;font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .p.x{width:min(900px,94vw)}
+    .top{display:flex;gap:8px;align-items:center}
+    .top input{flex:1;min-width:0}
+    .tog,.pb{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #d0d7de;border-radius:12px;background:#fff;color:#1f2328;cursor:pointer;flex:0 0 auto}
+    .cols{display:flex;gap:8px;min-height:0;flex:1;overflow:hidden}
+    .cols ul{flex:1 1 50%;min-width:0}
+    .pane{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;gap:8px}
+    .pane textarea{flex:1;min-height:180px;resize:none;font:12px ui-monospace,monospace;padding:8px;border:1px solid #d0d7de;border-radius:4px;background:#fff;color:inherit}
+    .pbrow{display:flex;gap:8px;flex-wrap:wrap}
     .pill{flex:0 0 auto;font:inherit;font-size:11px;padding:0 8px;border:1px solid #d0d7de;border-radius:10px;background:#fff;color:#1f2328;cursor:pointer}
     .pv{font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .e{padding:8px;color:#656d76}
     @media (prefers-color-scheme:dark){
       .bd{color:#e6edf3}.p{background:#1b1f24}input{background:#23282e;border-color:#3d444d}
-      li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}.pill{background:#23282e;border-color:#3d444d;color:#e6edf3}
+      li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}.pill,.tog,.pb{background:#23282e;border-color:#3d444d;color:#e6edf3}.pane textarea{background:#23282e;border-color:#3d444d}
     }`;
   const bd = document.createElement("div");
   bd.className = "bd";
@@ -146,9 +155,72 @@ export function openPalette(metas, options) {
   input.type = "search";
   input.placeholder = S.searchPlaceholder;
   const ul = document.createElement("ul");
-  panel.append(input, ul);
+  const top = document.createElement("div");
+  top.className = "top";
+  const tog = document.createElement("button");
+  tog.className = "tog";
+  tog.type = "button";
+  tog.textContent = S.showRaw;
+  top.append(input, tog);
+  const cols = document.createElement("div"); // list on the left; the raw-content pane joins it on the right when expanded
+  cols.className = "cols";
+  cols.append(ul);
+  panel.append(top, cols);
   bd.append(panel);
   root.append(style, bd);
+
+  // Expanded: a read-only textarea shows the selected snippet's content as text (nothing is rendered in the host page).
+  let expanded = false;
+  let pane = null, paneTa = null, paneBtns = null, paneSeq = 0;
+  function setPaneButtons(m, type) {
+    paneBtns.replaceChildren();
+    const add = (label, fn) => {
+      const b = document.createElement("button");
+      b.className = "pb";
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      paneBtns.append(b);
+    };
+    if (type === "html") { add(S.copyHtml, () => choose(m, "default")); add(S.pasteRaw, () => choose(m, "raw")); }
+    else add(S.pasteSnippet, () => choose(m, "default"));
+  }
+  function loadPane() {
+    if (!expanded || !pane) return;
+    const m = shown[idx];
+    const mine = ++paneSeq; // the latest request wins
+    if (!m) { paneTa.value = ""; paneBtns.replaceChildren(); return; }
+    chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
+      (res) => {
+        if (mine !== paneSeq || !host.isConnected || !pane || !res || typeof res.content !== "string") return;
+        paneTa.value = res.content;
+        setPaneButtons(m, res.type ?? m.type);
+      },
+      () => {},
+    );
+  }
+  function setExpanded(on) {
+    expanded = on;
+    panel.className = on ? "p x" : "p";
+    tog.textContent = on ? S.hideRaw : S.showRaw;
+    if (on) {
+      pane = document.createElement("div");
+      pane.className = "pane";
+      paneTa = document.createElement("textarea");
+      paneTa.readOnly = true;
+      paneTa.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
+      paneBtns = document.createElement("div");
+      paneBtns.className = "pbrow";
+      pane.append(paneTa, paneBtns);
+      cols.append(pane);
+      loadPane();
+    } else {
+      paneSeq++;
+      if (pane) pane.remove();
+      pane = paneTa = paneBtns = null;
+    }
+  }
+  tog.addEventListener("click", () => setExpanded(!expanded));
 
   let shown = metas;
   let idx = 0;
@@ -193,7 +265,7 @@ export function openPalette(metas, options) {
       p.className = "pv";
       p.textContent = m.preview;
       li.append(nl, p);
-      li.addEventListener("click", () => choose(m));
+      li.addEventListener("click", () => { if (expanded) { idx = i; render(); loadPane(); } else choose(m); });
       ul.append(li);
     });
     const sel = ul.querySelector(".sel");
@@ -209,6 +281,7 @@ export function openPalette(metas, options) {
         shown = res.metas || [];
         idx = 0;
         render();
+        loadPane();
       },
       () => {},
     );
@@ -235,15 +308,15 @@ export function openPalette(metas, options) {
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 150); });
   input.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); close(); }
-    else if (e.key === "ArrowDown") { e.preventDefault(); idx = Math.max(0, Math.min(idx + 1, shown.length - 1)); render(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); idx = Math.max(idx - 1, 0); render(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); idx = Math.max(0, Math.min(idx + 1, shown.length - 1)); render(); loadPane(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); idx = Math.max(idx - 1, 0); render(); loadPane(); }
     else if (e.key === "Enter") { e.preventDefault(); if (shown[idx]) choose(shown[idx], e.shiftKey ? "raw" : "default"); }
     else if (e.key === "Tab") { e.preventDefault(); }
   });
   bd.addEventListener("mousedown", (e) => { if (e.target === bd) close(); });
   // keep keystrokes away from page hotkeys
   for (const t of ["keydown", "keyup", "keypress"]) host.addEventListener(t, (e) => e.stopPropagation());
-  input.addEventListener("blur", () => setTimeout(() => { if (host.isConnected) input.focus(); }, 0));
+  input.addEventListener("blur", () => setTimeout(() => { if (host.isConnected && !(paneTa && root.activeElement === paneTa)) input.focus(); }, 0));
 
   document.documentElement.append(host);
   render();

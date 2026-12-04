@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "nyers"
+  },
+  "paletteShowRaw": {
+    "message": "nyers tartalom megjelenítése"
+  },
+  "paletteHideRaw": {
+    "message": "nyers tartalom elrejtése"
+  },
+  "btnPasteRaw": {
+    "message": "Beillesztés nyersen"
   }
 }

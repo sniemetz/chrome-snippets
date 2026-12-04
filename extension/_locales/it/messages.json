@@ -558,5 +558,14 @@
   },
   "paletteRawPill": {
     "message": "semplice"
+  },
+  "paletteShowRaw": {
+    "message": "mostra contenuto semplice"
+  },
+  "paletteHideRaw": {
+    "message": "nascondi contenuto semplice"
+  },
+  "btnPasteRaw": {
+    "message": "Incolla semplice"
   }
 }
