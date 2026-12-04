@@ -72,18 +72,20 @@ export function openPalette(metas, options) {
     refocus();
   }
 
-  // HTML flavour (text/html + text/plain, both the content). Never inserted into the page: the user presses Ctrl+V
-  // and the target app sanitizes it. Blocked frame or no ClipboardItem: plain text instead, and the toast says so.
-  async function copyHtmlFlavour(content) {
+  // HTML flavour (text/html = content; text/plain = plain, default the content). Never inserted into the page: the user
+  // presses Ctrl+V and the target app sanitizes it. Blocked frame or no ClipboardItem: plain text instead, and the toast says so.
+  // For rich snippets the service worker already sanitized `content` and derived `plain`.
+  async function copyHtmlFlavour(content, plain) {
+    if (plain === undefined) plain = content;
     let res = "failed";
     try {
       if (typeof ClipboardItem === "undefined") throw new Error("no ClipboardItem");
       await navigator.clipboard.write([
-        new ClipboardItem({ "text/html": new Blob([content], { type: "text/html" }), "text/plain": new Blob([content], { type: "text/plain" }) }),
+        new ClipboardItem({ "text/html": new Blob([content], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) }),
       ]);
       res = "html";
     } catch (e) {
-      res = (await plainCopy(content)) ? "plain" : "failed";
+      res = (await plainCopy(plain)) ? "plain" : "failed";
     }
     toast(res === "html" ? S.copiedHtml : res === "plain" ? S.copiedPlainOnly : S.copyFailed);
     refocus();
@@ -183,6 +185,7 @@ export function openPalette(metas, options) {
       paneBtns.append(b);
     };
     if (type === "html") { add(S.copyHtml, () => choose(m, "default")); add(S.pasteRaw, () => choose(m, "raw")); }
+    else if (type === "rich") { add(S.copyRich, () => choose(m, "default")); add(S.pasteAsText, () => choose(m, "raw")); }
     else add(S.pasteSnippet, () => choose(m, "default"));
   }
   function loadPane() {
@@ -254,11 +257,11 @@ export function openPalette(metas, options) {
         tg.textContent = tagText;
         nl.append(tg);
       }
-      if (i === idx && m.type === "html") { // raw pill: insert the code as plain text instead of copying the HTML flavour
+      if (i === idx && (m.type === "html" || m.type === "rich")) { // raw / text pill: insert the code (html) or the derived text (rich) as plain text instead of copying the HTML flavour
         const pill = document.createElement("button");
         pill.className = "pill";
         pill.type = "button";
-        pill.textContent = S.rawPill;
+        pill.textContent = m.type === "rich" ? S.textPill : S.rawPill;
         pill.addEventListener("click", (ev) => { ev.stopPropagation(); choose(m, "raw"); });
         nl.append(pill);
       }
@@ -292,14 +295,15 @@ export function openPalette(metas, options) {
     host.remove();
     if (target && target.isConnected && target.focus) target.focus();
   }
-  // mode "default": text inserts; html copies the HTML flavour. mode "raw": insert the text / code as plain text.
+  // mode "default": text inserts; html and rich copy the HTML flavour. mode "raw": insert the text / code / derived text as plain text.
   function choose(m, mode = "default") {
     host.remove();
     chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
       (res) => {
         if (!res || typeof res.content !== "string") { toast(S.notFound); return; }
-        const html = (res.type ?? m.type) === "html";
-        if (html && mode !== "raw") copyHtmlFlavour(res.content);
+        const type = res.type ?? m.type;
+        if (type === "html" && mode !== "raw") copyHtmlFlavour(res.content);
+        else if (type === "rich" && mode !== "raw" && typeof res.html === "string") copyHtmlFlavour(res.html, res.content);
         else insert(res.content);
       },
       () => toast(S.unavailable),

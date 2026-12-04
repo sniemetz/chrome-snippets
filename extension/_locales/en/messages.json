@@ -824,5 +824,13 @@
   "noticeRichPasted": {
     "message": "Pasted. Only supported formatting is kept.",
     "description": "Notice in the editor after formatted content was pasted into a rich snippet."
+  },
+  "paletteTextPill": {
+    "message": "text",
+    "description": "Small pill on a highlighted rich snippet in the paste palette: insert as plain text."
+  },
+  "btnPasteAsText": {
+    "message": "Paste as text",
+    "description": "Button in the palette: insert a rich snippet as plain text."
   }
 }

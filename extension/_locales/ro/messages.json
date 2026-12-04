@@ -657,5 +657,11 @@
   },
   "noticeRichPasted": {
     "message": "Pasted. Only supported formatting is kept."
+  },
+  "paletteTextPill": {
+    "message": "text"
+  },
+  "btnPasteAsText": {
+    "message": "Paste as text"
   }
 }
