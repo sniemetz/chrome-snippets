@@ -69,7 +69,7 @@ Date: 2026-12-03. Size: three releases. Status: draft, awaiting approval. Releas
 - No version bump of the data format.
 
 ## Open items
-- O1: Palette Enter default per type: this draft uses Enter = HTML for html snippets. Confirm when writing the P2 plan.
+- O1: **DECIDED (A), 2026-12-04**: html snippets: Enter = Copy HTML (then the user presses Ctrl+V), Shift+Enter = Paste raw; text snippets: Enter inserts.
 - O2: Palette scope: keep the shortcut working on any page, with best-effort insert or copy fallback. Option: no special handling for Docs body or Word online; those users use the toolbar popup.
 - O3: Rich "Add as snippet (HTML)" from a page selection (via `executeScript` and `getSelection`): parked.
 - O4: Release naming of the type label (Text / HTML) and its i18n strings; check against the pending string-shortening review.
