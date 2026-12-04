@@ -48,7 +48,7 @@ New module (e.g. `lib/flavours.js`), pure and tested:
 - Everything else: element dropped, children kept (text survives); `script`/`style` dropped with content; all other attributes removed; `img` dropped.
 - Normalisation: `strong`->`b`, `em`->`i`, `div`->`p`, bare top-level text wrapped in `p`.
 - Runs: on load into the editor, on render, on paste into the editor, on every clipboard write, on import/sync read of a `rich` snippet. One routine, tested against a hostile-input list (handlers, `javascript:` href, nested svg, style tags, comments, entities).
-- Implementation: DOM parse in an inert `DOMParser` document / `<template>`, walk and rebuild. Not a regex. The service worker has no DOM; clipboard writes happen in the page (popup or overlay), so the sanitizer is page-side only. (Builder: confirm no SW path needs it; `snippet-content` returns raw content and the overlay sanitizes.)
+- Implementation: DOM-free tokenizer (no DOM APIs), so it runs in node tests and in the service worker. The overlay cannot import modules, so `snippet-content` returns the sanitized html and derived plain for `rich`; the page never sanitizes. (Changed in the plan, 2026-12-04.)
 
 ## Plain-text derivation (decided)
 - Blocks (`p`, `h1`-`h3`, list) separated by a blank line.
@@ -64,7 +64,7 @@ New module (e.g. `lib/flavours.js`), pure and tested:
 - Paste into the editor: native contenteditable paste, then sanitize on `input`. Ctrl+Shift+V pastes plain.
 - Dirty/Save/size-warning (20 kB) use the sanitized HTML string.
 - Dark theme: editor surface follows the page theme; content colours are not stored, so it adapts.
-- Type switching (decided: convert with notice; the notice says what changed, Ctrl+Z undoes it):
+- Type switching (decided: convert with notice; the notice says what changed and that Cancel restores the original; Ctrl+Z is not promised because a programmatic swap drops the undo stack):
   - text -> rich: each line becomes a `p`, text escaped.
   - rich -> text: derived plain text.
   - html -> rich: sanitized through the allowlist (visible loss, said in the notice).
