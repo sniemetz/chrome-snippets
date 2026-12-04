@@ -422,3 +422,34 @@ test("expanded pane buttons: html gets Copy HTML + Paste raw, text gets Paste sn
     assert.deepEqual(paneButtons(e), ["Paste snippet"]);
   } finally { e.restore(); }
 });
+
+test("expanded: keys typed in the pane textarea drive the palette too (Enter acts, arrows move)", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: (m) => ({ content: `C${m.id}`, type: "text" }) });
+  try {
+    run(openPalette, [meta("1", "a"), meta("2", "b")]);
+    tog(e).fire("click");
+    await wait(30);
+    pane(e).fire("keydown", { key: "ArrowDown" });
+    await wait(30);
+    assert.equal(pane(e).value, "C2");
+    pane(e).fire("keydown", { key: "Enter" });
+    await wait(30);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "C2"]);
+  } finally { e.restore(); }
+});
+test("expanded: pane buttons are cleared while the next snippet loads (no action on the old one)", async () => {
+  const e = env({ content: (m) => new Promise((r) => setTimeout(() => r({ content: `C${m.id}`, type: "html" }), m.id === "2" ? 80 : 5)) });
+  try {
+    run(openPalette, [hmeta("1", "a"), hmeta("2", "b")]);
+    tog(e).fire("click");
+    await wait(30);
+    assert.equal(paneButtons(e).length, 2);
+    keydown(e, "ArrowDown");
+    assert.deepEqual(paneButtons(e), []);
+    await wait(120);
+    assert.equal(paneButtons(e).length, 2);
+  } finally { e.restore(); }
+});

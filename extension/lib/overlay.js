@@ -189,7 +189,8 @@ export function openPalette(metas, options) {
     if (!expanded || !pane) return;
     const m = shown[idx];
     const mine = ++paneSeq; // the latest request wins
-    if (!m) { paneTa.value = ""; paneBtns.replaceChildren(); return; }
+    paneBtns.replaceChildren(); // no buttons until this snippet's content is here
+    if (!m) { paneTa.value = ""; return; }
     chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
       (res) => {
         if (mine !== paneSeq || !host.isConnected || !pane || !res || typeof res.content !== "string") return;
@@ -208,7 +209,7 @@ export function openPalette(metas, options) {
       pane.className = "pane";
       paneTa = document.createElement("textarea");
       paneTa.readOnly = true;
-      paneTa.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
+      paneTa.addEventListener("keydown", (e) => { if (e.key !== "Tab") onKey(e); }); // same keys as the search box
       paneBtns = document.createElement("div");
       paneBtns.className = "pbrow";
       pane.append(paneTa, paneBtns);
@@ -306,13 +307,14 @@ export function openPalette(metas, options) {
   }
 
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 150); });
-  input.addEventListener("keydown", (e) => {
+  function onKey(e) {
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); idx = Math.max(0, Math.min(idx + 1, shown.length - 1)); render(); loadPane(); }
     else if (e.key === "ArrowUp") { e.preventDefault(); idx = Math.max(idx - 1, 0); render(); loadPane(); }
     else if (e.key === "Enter") { e.preventDefault(); if (shown[idx]) choose(shown[idx], e.shiftKey ? "raw" : "default"); }
     else if (e.key === "Tab") { e.preventDefault(); }
-  });
+  }
+  input.addEventListener("keydown", onKey);
   bd.addEventListener("mousedown", (e) => { if (e.target === bd) close(); });
   // keep keystrokes away from page hotkeys
   for (const t of ["keydown", "keyup", "keypress"]) host.addEventListener(t, (e) => e.stopPropagation());
