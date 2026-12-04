@@ -225,9 +225,12 @@ async function leaveEditing() {
   await reload();
   setEditor("none", null);
 }
-function cancelEditing() {
-  if (mode === "new") guardUnsaved(() => { dropQueued(); endAddMode(); setEditor("none", null); });
-  else if (mode === "edit" && editing) guardUnsaved(leaveEditing);
+// The Cancel button is an explicit "throw this away" and discards at once (decided 2026-12-05); Esc and the other
+// leave actions still ask first when there are unsaved changes.
+function cancelEditing({ confirm = true } = {}) {
+  const go = (fn) => (confirm ? guardUnsaved(fn) : fn());
+  if (mode === "new") go(() => { dropQueued(); endAddMode(); setEditor("none", null); });
+  else if (mode === "edit" && editing) go(leaveEditing);
 }
 function showNotice(text) {
   $("editorNotice").textContent = text;
@@ -445,7 +448,7 @@ $("content").addEventListener("paste", (e) => {
 
 $("saveBtn").onclick = () => doSave(false);
 $("editBtn").onclick = () => startEditing();
-$("cancelBtn").onclick = () => cancelEditing();
+$("cancelBtn").onclick = () => cancelEditing({ confirm: false });
 
 // Re-creates a snippet that another device deleted (same id and created), after the usual checks.
 async function recreate(f) {
