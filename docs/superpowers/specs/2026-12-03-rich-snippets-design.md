@@ -61,9 +61,21 @@ Date: 2026-12-03. Size: three releases. Status: P1 released (1.2.0); P2 implemen
 - Costs: toolbar strings in 11 locales, dark theme, manual updates of the vendored file.
 - Go/no-go after 1.3: the value is "an editable, formattable snippet I can keep and paste anywhere"; judge it from real use.
 
+### P3 alternative: `rich` type (WYSIWYG, authored in our editor) - recorded 2026-12-04, undecided
+Compared with Markdown at the go/no-go after 1.3. Not exclusive: both could ship.
+- **Idea:** types are flags on the stored text. `html` = code, never rendered (as in 1.3). `rich` = HTML written by our own minimal editor, so it may be rendered and edited visually. The user never edits `rich` as source.
+- **Why the old non-goal ("WYSIWYG normalizes markup") does not apply:** the stored markup is the editor's own output. It would only bite for HTML from elsewhere, which stays `html` (code).
+- **Flag is a claim, not a guarantee:** import files, Dropbox sync and hand-edited JSON can set `type: rich` on any text. So one allowlist pass (the editor's validation routine) runs whenever content is loaded into the editor or rendered. MV3 CSP already blocks inline scripts and handlers in extension pages; the allowlist guards remote loads, links and layout.
+- **Minimal toolbar:** bold, italic, underline, paragraph and h1-h3, lists, link, font size. Allowlist: `p`, `h1`-`h3`, `b`, `i`, `u`, `ul`, `ol`, `li`, `br`, `a` (http/https only), `span` with a `font-size` style. Everything else is dropped, including `img`. Pasting into the editor passes the same allowlist (native `contenteditable` paste is already sanitized by Chrome; spike 2).
+- **Images:** none in v1 (dropped). A mail-style "show images" button is possible later.
+- **Clipboard (differs from `html`):** `text/html` = the stored HTML; `text/plain` = readable text derived from it (paragraphs as lines), not the code. Buttons would read "Copy" (rich + text) and "Copy as text"; an optional "Copy HTML code" for the source. Markdown shares this shape (plain = MD source).
+- **Foreign HTML:** a 1.3 `html` snippet can become `rich` only through an explicit "open in editor" action that visibly normalizes. Not needed for v1.
+- **Costs:** the editor (vendored library, or a small `contenteditable` toolbar using `execCommand` in our own page), the allowlist, toolbar strings in 11 locales, dark theme, a plain-text derivation step.
+- **Choose by editing style:** `rich` = see formatting while editing; Markdown = predictable source. Decide after real use of 1.3.
+
 ## Non-goals
 - No rendering or preview of HTML in our UI (too messy). Editability concerns point to MD.
-- No WYSIWYG for HTML (it would normalize the stored markup).
+- No WYSIWYG for the `html` (code) type: it would normalize pasted markup. A separate `rich` type with its own editor is a P3 option (see above).
 - No new permissions (no `clipboardRead`).
 - No `insertHTML` into pages (O6 = b).
 - No version bump of the data format.
@@ -100,6 +112,6 @@ Targets: Gmail compose, Docs title, Docs body, Word online, Outlook web, Slack, 
 
 ## Parked ideas
 - HTML preview in a sandboxed iframe (`sandbox`, CSP `<meta>`, no scripts, no remote loads).
-- `html` type with WYSIWYG.
+- `html` (code) type with WYSIWYG: replaced by the `rich` type option under P3.
 - Rich "Add as snippet" (see O3).
 - "Clean formatting" button for captured HTML (see O7).
