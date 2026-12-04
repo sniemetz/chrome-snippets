@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Másik Dropbox-fiókkal jelentkeztél be. Fiókváltáshoz előbb válaszd le a jelenlegit."
+  },
+  "labelType": {
+    "message": "Típus"
+  },
+  "typeText": {
+    "message": "Szöveg"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "HTML-ként beillesztve. Ctrl+Z visszavonja. Ctrl+Shift+V egyszerű szöveget illeszt be."
   }
 }

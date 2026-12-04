@@ -307,7 +307,7 @@ async function saveDraft(d) {
   const content = String(d?.content ?? "");
   if (!name || !content.trim()) return { ok: false };
   const metas = await store.listMeta();
-  const saved = await store.add({ name: freeName(name, metas.map((m) => m.name)), content, tags: Array.isArray(d.tags) ? d.tags : [] });
+  const saved = await store.add({ name: freeName(name, metas.map((m) => m.name)), content, tags: Array.isArray(d.tags) ? d.tags : [], type: d.type });
   await chrome.storage.session.set({ autosaved: saved.name });
   return { ok: true, snippet: saved };
 }

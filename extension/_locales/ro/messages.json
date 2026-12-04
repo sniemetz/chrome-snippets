@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Te-ai autentificat cu alt cont Dropbox. Deconectează mai întâi pentru a schimba contul."
+  },
+  "labelType": {
+    "message": "Tip"
+  },
+  "typeText": {
+    "message": "Text"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "Lipit ca HTML. Ctrl+Z anulează. Ctrl+Shift+V lipește text simplu."
   }
 }

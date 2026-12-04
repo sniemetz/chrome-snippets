@@ -66,6 +66,9 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 
 .contentbox { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
 .contenthead { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 11px; }
+.typegroup { display: inline-flex; gap: 8px; align-items: baseline; }
+#editor .typegroup label { flex-direction: row; align-items: baseline; gap: 3px; font-size: 11px; }
+#editor .typegroup input { margin: 0; }
 .copypill { margin-right: auto; font-size: 11px; padding: 1px 8px; min-width: 52px; }
 .saverow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; }
 .saverow button[hidden], .promptrow[hidden] { display: none; }

@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Connecté avec un autre compte Dropbox. Dissociez d'abord pour changer de compte."
+  },
+  "labelType": {
+    "message": "Type"
+  },
+  "typeText": {
+    "message": "Texte"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "Collé en HTML. Ctrl+Z annule. Ctrl+Maj+V colle du texte brut."
   }
 }

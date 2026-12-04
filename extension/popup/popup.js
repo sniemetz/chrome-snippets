@@ -2,6 +2,8 @@ import { createStore, StoreError } from "../lib/store.js";
 import { allTags, normalizeTags, suggestTags } from "../lib/tags.js";
 import { freeName } from "../lib/name-clash.js";
 import { formsEqual } from "../lib/dirty.js";
+import { normalizeType } from "../lib/snippet-type.js";
+import { capturePaste } from "../lib/html-capture.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction, copyButtonVisible } from "../lib/editor-ui.js";
@@ -27,7 +29,7 @@ let selectedId = null;
 let mode = "none"; // none | edit | new
 let addMode = false;
 let tags = [];
-let baseline = { name: "", content: "", tags: [] };
+let baseline = { name: "", content: "", tags: [], type: "text" };
 let loadedMeta = null; // { modified, created } of the snippet as the editor loaded it
 let deletedExternally = false;
 let editing = false; // existing snippets open read-only; "new" is always editing
@@ -138,12 +140,16 @@ function commitTagInput() {
   tags = normalizeTags([...tags, ...parts], allTags(metas));
   renderChips();
 }
+const typeRadios = () => [...document.querySelectorAll('input[name="type"]')];
+const getType = () => normalizeType(typeRadios().find((r) => r.checked)?.value);
+const setType = (v) => typeRadios().forEach((r) => { r.checked = r.value === normalizeType(v); });
 function readForm() {
   const pending = $("tagInput").value.split(",");
   return {
     name: $("name").value,
     content: $("content").value,
     tags: normalizeTags([...tags, ...pending], allTags(metas)),
+    type: getType(),
   };
 }
 function isDirty() {
@@ -157,6 +163,7 @@ function applyEditorUi() {
   // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
   $("name").inert = ui.readonly;
   $("tagInput").inert = ui.readonly;
+  $("typeGroup").inert = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
   $("copyBtn").hidden = !copyButtonVisible(ui, promptShown);
@@ -204,12 +211,13 @@ function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {})
   $("editor").hidden = !show;
   $("name").value = snippet?.name ?? "";
   $("content").value = snippet?.content ?? content;
+  setType(snippet?.type);
   tags = [...(snippet?.tags ?? [])];
   $("tagInput").value = "";
   renderChips();
   for (const id of ["nameErr", "contentErr"]) $(id).hidden = true;
-  baseline = { name: $("name").value, content: $("content").value, tags: [...tags] };
-  if (m === "new" && content) baseline = { name: "", content: "", tags: [] }; // prefilled content counts as unsaved
+  baseline = { name: $("name").value, content: $("content").value, tags: [...tags], type: getType() };
+  if (m === "new" && content) baseline = { name: "", content: "", tags: [], type: "text" }; // prefilled content counts as unsaved
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
   markSelected();
@@ -358,6 +366,19 @@ $("copyBtn").addEventListener("click", (e) => {
   if (text) copyTextWithFeedback(text, $("copyBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
+typeRadios().forEach((r) => r.addEventListener("change", updateSaveState));
+
+// HTML snippets: Ctrl+V with HTML on the clipboard stores that HTML (as source text). Ctrl+Shift+V carries no text/html, so it stays plain.
+// execCommand keeps the textarea's native undo; nothing is ever rendered or set through innerHTML.
+$("content").addEventListener("paste", (e) => {
+  if (getType() !== "html" || $("content").readOnly) return;
+  const cap = capturePaste({ html: e.clipboardData?.getData("text/html") ?? "" });
+  if (!cap) return;
+  e.preventDefault();
+  document.execCommand("insertText", false, cap.html);
+  showNotice(t("noticeHtmlCaptured"));
+  updateSaveState();
+});
 
 $("saveBtn").onclick = () => doSave(false);
 $("editBtn").onclick = () => startEditing();
@@ -370,7 +391,7 @@ async function recreate(f) {
   if (!f.content) throw new StoreError("CONTENT_REQUIRED");
   if (metas.some((m) => m.id !== selectedId && m.name.toLowerCase() === name.toLowerCase())) throw new StoreError("DUPLICATE_NAME");
   const t = Date.now();
-  const snippet = { id: selectedId, name, content: f.content, tags: f.tags, created: loadedMeta?.created ?? t, modified: t };
+  const snippet = { id: selectedId, name, content: f.content, tags: f.tags, type: f.type, created: loadedMeta?.created ?? t, modified: t };
   await store.upsertMany([snippet]);
   return snippet;
 }

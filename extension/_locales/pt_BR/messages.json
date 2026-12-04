@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Você entrou com outra conta do Dropbox. Desvincule primeiro para trocar de conta."
+  },
+  "labelType": {
+    "message": "Tipo"
+  },
+  "typeText": {
+    "message": "Texto"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "Colado como HTML. Ctrl+Z desfaz. Ctrl+Shift+V cola texto simples."
   }
 }

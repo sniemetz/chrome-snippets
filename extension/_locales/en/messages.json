@@ -652,5 +652,21 @@
   "syncErrAccountMismatch": {
     "message": "Signed in as a different Dropbox account. Unlink first to switch accounts.",
     "description": "Error when the user signed in with another Dropbox account than the linked one."
+  },
+  "labelType": {
+    "message": "Type",
+    "description": "Label of the snippet type choice (Text or HTML)."
+  },
+  "typeText": {
+    "message": "Text",
+    "description": "Snippet type option: plain text."
+  },
+  "typeHtml": {
+    "message": "HTML",
+    "description": "Snippet type option: HTML code. Keep HTML."
+  },
+  "noticeHtmlCaptured": {
+    "message": "Pasted as HTML. Ctrl+Z undoes it. Ctrl+Shift+V pastes plain text.",
+    "description": "Notice in the editor after HTML from the clipboard was pasted into an HTML snippet."
   }
 }

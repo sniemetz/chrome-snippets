@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Kirjauduit toisella Dropbox-tilillä. Poista yhteys ensin vaihtaaksesi tiliä."
+  },
+  "labelType": {
+    "message": "Tyyppi"
+  },
+  "typeText": {
+    "message": "Teksti"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "Liitetty HTML:nä. Ctrl+Z kumoaa. Ctrl+Vaihto+V liittää pelkän tekstin."
   }
 }

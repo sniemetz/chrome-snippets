@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "Aangemeld met een ander Dropbox-account. Ontkoppel eerst om van account te wisselen."
+  },
+  "labelType": {
+    "message": "Type"
+  },
+  "typeText": {
+    "message": "Tekst"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "Geplakt als HTML. Ctrl+Z maakt het ongedaan. Ctrl+Shift+V plakt platte tekst."
   }
 }

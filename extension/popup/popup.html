@@ -36,6 +36,11 @@
       <div class="grow contentbox">
         <div class="contenthead">
           <label for="content" data-i18n="labelContent">Content</label>
+          <span id="typeGroup" class="typegroup" role="radiogroup" aria-labelledby="typeLabel">
+            <span id="typeLabel" class="typelabel" data-i18n="labelType">Type</span>
+            <label><input type="radio" name="type" value="text" checked> <span data-i18n="typeText">Text</span></label>
+            <label><input type="radio" name="type" value="html"> <span data-i18n="typeHtml">HTML</span></label>
+          </span>
         </div>
         <textarea id="content"></textarea>
       </div>

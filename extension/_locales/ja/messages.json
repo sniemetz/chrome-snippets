@@ -528,5 +528,17 @@
   },
   "syncErrAccountMismatch": {
     "message": "別のDropboxアカウントでサインインしました。アカウントを切り替えるには、先に連携を解除してください。"
+  },
+  "labelType": {
+    "message": "種類"
+  },
+  "typeText": {
+    "message": "テキスト"
+  },
+  "typeHtml": {
+    "message": "HTML"
+  },
+  "noticeHtmlCaptured": {
+    "message": "HTMLとして貼り付けました。Ctrl+Zで元に戻せます。Ctrl+Shift+Vでプレーンテキストを貼り付けます。"
   }
 }
