@@ -3,7 +3,7 @@ import { createSyncState } from "../../extension/lib/sync-state.js";
 import { FolderReadError } from "../../extension/lib/snippet-file.js";
 import { memArea } from "./mem-area.js";
 
-export const sn = (id, o = {}) => ({ id, name: id, content: `content-${id}`, tags: [], created: 1, modified: 1, ...o });
+export const sn = (id, o = {}) => ({ id, name: id, content: `content-${id}`, tags: [], type: "text", created: 1, modified: 1, ...o });
 
 // In-memory Folder (same interface as createFolder) with call logs and failure injection.
 export function fakeFolder(initial = []) {

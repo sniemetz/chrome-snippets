@@ -7,7 +7,7 @@ const fakeStore = () => {
   return {
     calls,
     search: async (q) => { calls.push(["search", q]); return [{ id: "1", name: "a", tags: [], preview: "p", created: 1, modified: 2 }]; },
-    get: async (id) => { calls.push(["get", id]); return id === "1" ? { id, content: "BODY" } : undefined; },
+    get: async (id) => { calls.push(["get", id]); return id === "1" ? { id, content: "BODY" } : id === "2" ? { id, content: "<b>x</b>", type: "html" } : undefined; },
   };
 };
 
@@ -25,14 +25,19 @@ test("snippet-search coerces a non-string query to empty", async () => {
 });
 test("snippet-content returns the content of one id", async () => {
   const s = fakeStore();
-  assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "1" }), { content: "BODY" });
+  assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "1" }), { content: "BODY", type: "text" });
   assert.deepEqual(s.calls, [["get", "1"]]);
 });
 test("snippet-content for an unknown id returns no content", async () => {
-  assert.deepEqual(await handleMessage(fakeStore(), { type: "snippet-content", id: "x" }), { content: null });
+  assert.deepEqual(await handleMessage(fakeStore(), { type: "snippet-content", id: "x" }), { content: null, type: "text" });
 });
 test("unknown or malformed messages return undefined", async () => {
   assert.equal(await handleMessage(fakeStore(), { type: "nope" }), undefined);
   assert.equal(await handleMessage(fakeStore(), null), undefined);
   assert.equal(await handleMessage(fakeStore(), { type: "snippet-content", id: 5 }), undefined);
+});
+test("snippet-content returns the type of an html snippet; unknown id gives null content and text", async () => {
+  const s = fakeStore();
+  assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "2" }), { content: "<b>x</b>", type: "html" });
+  assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "9" }), { content: null, type: "text" });
 });

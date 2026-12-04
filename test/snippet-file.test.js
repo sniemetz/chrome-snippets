@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseSnippetFile, FolderReadError } from "../extension/lib/snippet-file.js";
 
 const ID = "11111111-2222-3333-4444-555555555555";
-const sn = (id = ID, o = {}) => ({ id, name: "n", content: "c", tags: ["t"], created: 1, modified: 2, ...o });
+const sn = (id = ID, o = {}) => ({ id, name: "n", content: "c", tags: ["t"], type: "text", created: 1, modified: 2, ...o });
 const body = (o = {}) => JSON.stringify({ version: 1, ...sn(), ...o });
 
 test("parseSnippetFile rejects bad input", () => {
@@ -17,4 +17,11 @@ test("parseSnippetFile rejects bad input", () => {
 
 test("parseSnippetFile cleans commas out of tags (sync read path)", () => {
   assert.deepEqual(parseSnippetFile(body({ tags: ["a,b", " c "] })).tags, ["a b", "c"]);
+});
+
+test("parseSnippetFile returns type; missing or bogus is text", () => {
+  assert.equal(parseSnippetFile(body({ type: "html" })).type, "html");
+  assert.equal(parseSnippetFile(body({ type: "md" })).type, "text");
+  const { type, ...noType } = sn();
+  assert.equal(parseSnippetFile(JSON.stringify({ version: 1, ...noType })).type, "text");
 });

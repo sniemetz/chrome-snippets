@@ -334,3 +334,12 @@ test("a token Dropbox keeps rejecting pauses the run after the first failing cal
   assert.equal(st.code, "SIGNIN_NEEDED");
   assert.equal(dbx.calls.length, 2); // list_folder + its one retry, then the run stops
 });
+
+test("equal modified, name, content and tags but different type is not the same: local is pushed", async () => {
+  const c = await setup({ local: [sn("a")] });
+  await run(c, { firstLink: true });
+  await c.store.upsertMany([sn("a", { type: "html", modified: 77 })]);
+  c.folder.put(sn("a", { type: "text", modified: 77 }));
+  await run(c);
+  assert.equal(c.folder.files.get("a").snippet.type, "html");
+});

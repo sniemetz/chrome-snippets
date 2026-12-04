@@ -6,7 +6,7 @@ import {
 
 let n = 0;
 const opts = { now: () => 5000, uuid: () => `id${++n}` };
-const sn = (name, content = "x", tags = []) => ({ id: "i", name, content, tags, created: 1, modified: 2 });
+const sn = (name, content = "x", tags = []) => ({ id: "i", name, content, tags, type: "text", created: 1, modified: 2 });
 
 test("round trip: parseFile(exportJson(x)) equals x including ids", () => {
   const x = [{ ...sn("a", "c1", ["t"]), id: "aaaaaaaa-0000-4000-8000-000000000001" }, { ...sn("b", "c2"), id: "bbbbbbbb-0000-4000-8000-000000000002" }];
@@ -114,4 +114,21 @@ test("importErrorMessage turns codes into localized text; the entry number is a 
 test("mergeAdditive: commas in imported tags become spaces", () => {
   const r = mergeAdditive([], [sn("a", "x", ["p,q"])], opts);
   assert.deepEqual(r.snippets[0].tags, ["p q"]);
+});
+
+test("exportJson includes type; parseFile keeps html", () => {
+  const x = [{ ...sn("a", "<b>x</b>"), type: "html", id: "aaaaaaaa-0000-4000-8000-000000000001" }];
+  assert.equal(JSON.parse(exportJson(x)).snippets[0].type, "html");
+  assert.equal(parseFile(exportJson(x)).snippets[0].type, "html");
+});
+test("parseFile maps a missing or bogus type to text and does not reject", () => {
+  const mk = (extra) => JSON.stringify({ version: 1, snippets: [{ name: "a", content: "c", tags: [], ...extra }] });
+  assert.equal(parseFile(mk({})).snippets[0].type, "text");
+  assert.equal(parseFile(mk({ type: "md" })).snippets[0].type, "text");
+  assert.equal(parseFile(mk({ type: 5 })).ok, true);
+});
+test("mergeAdditive and restoreList preserve type", () => {
+  const inc = [{ ...sn("h", "<b>"), type: "html" }];
+  assert.equal(mergeAdditive([], inc, opts).snippets[0].type, "html");
+  assert.equal(restoreList(inc, opts)[0].type, "html");
 });

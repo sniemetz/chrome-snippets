@@ -106,7 +106,7 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
       if (!local) return pull(file, fileMod.get(id));
       if (file.modified > local.modified) return pull(file, fileMod.get(id));
       const same = file.modified === local.modified && file.name === local.name && file.content === local.content
-        && file.tags.join("\u0000") === local.tags.join("\u0000");
+        && file.tags.join("\u0000") === local.tags.join("\u0000") && file.type === local.type;
       if (same) { record(local, fileMod.get(id)); return; }
       return push(id);
     }

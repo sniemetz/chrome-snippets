@@ -1,8 +1,9 @@
 import { normalizeTags, allTags } from "./tags.js";
 import { preview, sortSnippets } from "./filter.js";
+import { normalizeType } from "./snippet-type.js";
 
 // Storage layout (chrome.storage.local):
-//   "meta"   -> [{ id, name, tags, preview, created, modified }]
+//   "meta"   -> [{ id, name, tags, type, preview, created, modified }]   (type: "text" | "html", missing = "text")
 //   "c:<id>" -> content string
 // Content is read only to edit (get), paste (get) or search (search), never to list.
 const META = "meta";
@@ -19,7 +20,7 @@ export class StoreError extends Error {
 }
 
 const toMeta = (s) => ({
-  id: s.id, name: s.name, tags: s.tags, preview: preview(s.content), created: s.created, modified: s.modified,
+  id: s.id, name: s.name, tags: s.tags, type: normalizeType(s.type), preview: preview(s.content), created: s.created, modified: s.modified,
 });
 
 // Every write is a read-modify-write of the whole `meta` list. The service worker (sync) and extension
@@ -37,15 +38,15 @@ export function createStore(
   area = globalThis.chrome?.storage?.local,
   { now = Date.now, uuid = () => crypto.randomUUID(), lock = defaultLock } = {},
 ) {
-  const readMeta = async () => (await area.get(META))[META] ?? [];
+  const readMeta = async () => ((await area.get(META))[META] ?? []).map((m) => ({ ...m, type: normalizeType(m.type) }));
 
-  function validate(metas, { name, content, tags }, selfId) {
+  function validate(metas, { name, content, tags, type }, selfId) {
     const n = String(name ?? "").trim();
     if (!n) throw new StoreError("NAME_REQUIRED");
     if (!content) throw new StoreError("CONTENT_REQUIRED");
     const lower = lc(n);
     if (metas.some((m) => m.id !== selfId && lc(m.name) === lower)) throw new StoreError("DUPLICATE_NAME");
-    return { name: n, content, tags: normalizeTags(tags ?? [], allTags(metas)) };
+    return { name: n, content, tags: normalizeTags(tags ?? [], allTags(metas)), type: normalizeType(type) };
   }
 
   // Reads content for ids in bounded chunks; calls visit(id, content) and keeps nothing.
@@ -65,14 +66,14 @@ export function createStore(
       const metas = await readMeta();
       const content = new Map();
       await scanContent(metas.map((m) => m.id), (id, c) => content.set(id, c));
-      return metas.map((m) => ({ id: m.id, name: m.name, content: content.get(m.id), tags: m.tags, created: m.created, modified: m.modified }));
+      return metas.map((m) => ({ id: m.id, name: m.name, content: content.get(m.id), tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified }));
     },
 
     async get(id) {
       const got = await area.get([META, ck(id)]);
       const m = (got[META] ?? []).find((x) => x.id === id);
       if (!m) return undefined;
-      return { id: m.id, name: m.name, content: got[ck(id)] ?? "", tags: m.tags, created: m.created, modified: m.modified };
+      return { id: m.id, name: m.name, content: got[ck(id)] ?? "", tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified };
     },
 
     async search({ query = "", tag = "" } = {}) {

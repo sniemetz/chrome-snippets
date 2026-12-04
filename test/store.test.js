@@ -202,7 +202,7 @@ test("tag operations read no content keys", async () => {
   assert.deepEqual(contentKeysRead(area), []);
 });
 
-const sn = (id, name, o = {}) => ({ id, name, content: `c-${id}`, tags: [], created: 5, modified: 6, ...o });
+const sn = (id, name, o = {}) => ({ id, name, content: `c-${id}`, tags: [], type: "text", created: 5, modified: 6, ...o });
 
 test("renameTag bumps modified only on changed snippets", async () => {
   const { store } = setup();
@@ -265,4 +265,40 @@ test("a failing write does not block later writes", async () => {
   await assert.rejects(store.add({ name: "", content: "x", tags: [] }));
   await store.add({ name: "ok", content: "x", tags: [] });
   assert.equal((await store.listMeta()).length, 1);
+});
+
+test("add stores type html; get and listMeta carry it; default is text", async () => {
+  const { store } = setup();
+  const a = await store.add({ name: "H", content: "<b>x</b>", type: "html" });
+  const b = await store.add({ name: "T", content: "y" });
+  assert.equal(a.type, "html");
+  assert.equal(b.type, "text");
+  assert.equal((await store.get(a.id)).type, "html");
+  assert.deepEqual((await store.listMeta()).map((m) => [m.name, m.type]).sort(), [["H", "html"], ["T", "text"]]);
+});
+test("update can change the type and bumps modified", async () => {
+  const { store } = setup();
+  const a = await store.add({ name: "A", content: "x" });
+  const u = await store.update(a.id, { name: "A", content: "x", type: "html" });
+  assert.equal(u.type, "html");
+  assert.ok(u.modified > a.modified);
+  assert.equal((await store.listMeta())[0].type, "html");
+});
+test("a stored meta without type reads as text (pre-1.3 data)", async () => {
+  const { store, area } = setup();
+  await area.set({ meta: [{ id: "o1", name: "Old", tags: [], preview: "p", created: 1, modified: 2 }], "c:o1": "p" });
+  assert.equal((await store.listMeta())[0].type, "text");
+  assert.equal((await store.get("o1")).type, "text");
+  assert.equal((await store.list())[0].type, "text");
+});
+test("a bogus stored type reads as text", async () => {
+  const { store, area } = setup();
+  await area.set({ meta: [{ id: "o1", name: "Old", tags: [], type: "md", preview: "p", created: 1, modified: 2 }], "c:o1": "p" });
+  assert.equal((await store.get("o1")).type, "text");
+});
+test("list (export path) and upsertMany keep type", async () => {
+  const { store } = setup();
+  await store.upsertMany([{ id: "u1", name: "U", content: "<i>", tags: [], type: "html", created: 1, modified: 2 }]);
+  assert.equal((await store.list())[0].type, "html");
+  assert.equal((await store.listMeta())[0].type, "html");
 });

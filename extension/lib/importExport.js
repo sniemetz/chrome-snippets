@@ -1,13 +1,14 @@
 import { normalizeTags, allTags } from "./tags.js";
 import { k } from "./i18n.js";
+import { normalizeType } from "./snippet-type.js";
 
 // Ids from files become sync file names (<id>.json): only canonical UUIDs are trusted.
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const validId = (id) => typeof id === "string" && UUID_RE.test(id);
 
 export function exportJson(snippets) {
-  const out = snippets.map(({ id, name, content, tags, created, modified }) => ({
-    id, name, content, tags, created, modified,
+  const out = snippets.map(({ id, name, content, tags, type, created, modified }) => ({
+    id, name, content, tags, type: normalizeType(type), created, modified,
   }));
   return JSON.stringify({ version: 1, snippets: out }, null, 2);
 }
@@ -38,6 +39,7 @@ export function parseFile(text) {
       name: e.name.trim(),
       content: e.content,
       tags: e.tags,
+      type: normalizeType(e.type),
       created: Number.isFinite(e.created) ? e.created : 0,
       modified: Number.isFinite(e.modified) ? e.modified : 0,
     });
@@ -56,6 +58,7 @@ function build(entries, known, { now, uuid }, takenIds = new Set()) {
       name: e.name,
       content: e.content,
       tags: normalizeTags(e.tags, known),
+      type: normalizeType(e.type),
       created: e.created || t,
       modified: e.modified || t,
     };

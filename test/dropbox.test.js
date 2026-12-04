@@ -7,7 +7,7 @@ import { fakeDropbox } from "./helpers/fake-dropbox.js";
 import { memArea } from "./helpers/mem-area.js";
 
 const uid = (n) => `${String(n).padStart(8, "0")}-0000-4000-8000-000000000000`;
-const snip = (n, o = {}) => ({ id: uid(n), name: `n${n}`, content: `c${n}`, tags: ["t"], created: 1, modified: 2, ...o });
+const snip = (n, o = {}) => ({ id: uid(n), name: `n${n}`, content: `c${n}`, tags: ["t"], type: "text", created: 1, modified: 2, ...o });
 
 // Auth stub: token follows the fake's current token whenever it is (re)fetched with force.
 function setup(opts) {
