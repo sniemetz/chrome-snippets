@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Collé en HTML. Ctrl+Z annule. Ctrl+Maj+V colle du texte brut."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Copié en texte brut (mise en forme bloquée ici). Appuyez sur Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "Copier le HTML"
+  },
+  "btnCopyRaw": {
+    "message": "Copier brut"
+  },
+  "copyFlavourTip": {
+    "message": "HTML : les éditeurs de texte enrichi l'affichent mis en forme. Brut : texte seul."
   }
 }

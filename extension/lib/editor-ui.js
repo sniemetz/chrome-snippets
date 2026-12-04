@@ -1,3 +1,4 @@
+import { normalizeType } from "./snippet-type.js";
 // Pure rules for the snippet editor's view/edit states (see docs/superpowers/specs/2026-11-28-edit-mode-design.md).
 // mode: "none" | "edit" | "new". A new snippet always counts as editing.
 export function editorUi({ mode, editing, dirty, deletedExternally = false }) {
@@ -11,9 +12,11 @@ export function editorUi({ mode, editing, dirty, deletedExternally = false }) {
   };
 }
 
-// "Copy content" is a view-mode action; while editing, the text field's own select-and-copy does the job.
-export function copyButtonVisible(ui, promptShown) {
-  return ui.buttons === "edit" && !promptShown;
+// Copy buttons are a view-mode action; while editing, the text field's own select-and-copy does the job.
+// "content" = the single Copy content pill; "pair" = Copy HTML + Copy raw (html snippets).
+export function copyButtons(ui, promptShown, type) {
+  if (ui.buttons !== "edit" || promptShown) return "none";
+  return normalizeType(type) === "html" ? "pair" : "content";
 }
 
 // What Esc does at document level. Tag suggestions handle their own Esc first (they stop propagation).

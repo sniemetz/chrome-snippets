@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Als HTML eingefügt. Strg+Z macht es rückgängig. Strg+Umschalt+V fügt Klartext ein."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Als Klartext kopiert (Formatierung ist hier gesperrt). Strg+V drücken."
+  },
+  "btnCopyHtml": {
+    "message": "HTML kopieren"
+  },
+  "btnCopyRaw": {
+    "message": "Roh kopieren"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: Rich-Text-Editoren zeigen es formatiert. Roh: nur Klartext."
   }
 }

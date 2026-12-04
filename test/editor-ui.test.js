@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { editorUi, escapeAction, copyButtonVisible } from "../extension/lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtons } from "../extension/lib/editor-ui.js";
 
 test("no snippet open: read-only, no buttons, no tint", () => {
   assert.deepEqual(editorUi({ mode: "none", editing: false, dirty: false }),
@@ -31,13 +31,22 @@ test("Esc does nothing in view mode", () => assert.equal(escapeAction({ editing:
 test("Esc still disarms Delete while a prompt is shown", () => assert.equal(escapeAction({ deleteArmed: true, promptShown: true }), "disarm-delete"));
 
 test("Copy content shows in view mode only", () => {
-  assert.equal(copyButtonVisible(editorUi({ mode: "edit", editing: false, dirty: false }), false), true);
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "text"), "content");
 });
 test("Copy content is hidden while editing or adding a new snippet", () => {
-  assert.equal(copyButtonVisible(editorUi({ mode: "edit", editing: true, dirty: false }), false), false);
-  assert.equal(copyButtonVisible(editorUi({ mode: "new", editing: false, dirty: false }), false), false);
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: true, dirty: false }), false, "text"), "none");
+  assert.equal(copyButtons(editorUi({ mode: "new", editing: false, dirty: false }), false, "text"), "none");
 });
 test("Copy content is hidden while a prompt shows or nothing is open", () => {
-  assert.equal(copyButtonVisible(editorUi({ mode: "edit", editing: false, dirty: false }), true), false);
-  assert.equal(copyButtonVisible(editorUi({ mode: "none", editing: false, dirty: false }), false), false);
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), true, "text"), "none");
+  assert.equal(copyButtons(editorUi({ mode: "none", editing: false, dirty: false }), false, "text"), "none");
+});
+test("html snippet in view mode gets the Copy HTML + Copy raw pair; none while editing or prompting", () => {
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "html"), "pair");
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: true, dirty: false }), false, "html"), "none");
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), true, "html"), "none");
+});
+test("a missing or unknown type shows the single Copy content button", () => {
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, undefined), "content");
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "md"), "content");
 });

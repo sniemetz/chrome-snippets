@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "HTML-ként beillesztve. Ctrl+Z visszavonja. Ctrl+Shift+V egyszerű szöveget illeszt be."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Egyszerű szövegként másolva (a formázás itt le van tiltva). Nyomd meg a Ctrl+V-t."
+  },
+  "btnCopyHtml": {
+    "message": "HTML másolása"
+  },
+  "btnCopyRaw": {
+    "message": "Másolás nyersen"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: a szövegszerkesztők formázva mutatják. Nyers: csak egyszerű szöveg."
   }
 }

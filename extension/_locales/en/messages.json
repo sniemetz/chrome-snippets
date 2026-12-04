@@ -668,5 +668,21 @@
   "noticeHtmlCaptured": {
     "message": "Pasted as HTML. Ctrl+Z undoes it. Ctrl+Shift+V pastes plain text.",
     "description": "Notice in the editor after HTML from the clipboard was pasted into an HTML snippet."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Copied as plain text (formatting is blocked here). Press Ctrl+V.",
+    "description": "Toast in the paste palette when HTML copy is blocked on this page and plain text was copied instead."
+  },
+  "btnCopyHtml": {
+    "message": "Copy HTML",
+    "description": "Button: copy an HTML snippet so rich editors paste it formatted."
+  },
+  "btnCopyRaw": {
+    "message": "Copy raw",
+    "description": "Button: copy the snippet as plain text only (the HTML code)."
+  },
+  "copyFlavourTip": {
+    "message": "HTML: rich editors show it formatted. raw: plain text only.",
+    "description": "Tooltip of the Copy HTML and Copy raw buttons."
   }
 }

@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Colado como HTML. Ctrl+Z desfaz. Ctrl+Shift+V cola texto simples."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Copiado como texto simples (formatação bloqueada aqui). Pressione Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "Copiar HTML"
+  },
+  "btnCopyRaw": {
+    "message": "Copiar bruto"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: editores de texto rico exibem com formatação. Bruto: apenas texto."
   }
 }

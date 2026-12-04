@@ -1,5 +1,7 @@
 // Copy helpers with temporary visible feedback in a label element.
 import { t as defaultT } from "../lib/i18n.js";
+import { copyHtml } from "../lib/clipboard.js";
+import { normalizeType } from "../lib/snippet-type.js";
 const timers = new WeakMap();
 
 function flash(el, message, ms) {
@@ -28,7 +30,15 @@ export async function copyTextWithFeedback(text, labelEl, { closeAfter = false, 
   if (ok && closeAfter) setTimeout(() => window.close(), closeDelayMs);
 }
 
+// HTML flavour (text/html + text/plain). A blocked HTML write falls back to plain text and the label says so.
+export async function copyHtmlWithFeedback(content, labelEl, { closeAfter = false, flashMs = 1000, closeDelayMs = 600, t = defaultT } = {}) {
+  const res = await copyHtml(content);
+  flash(labelEl, res === "html" ? t("copied") : res === "plain" ? t("paletteCopiedPlainOnly") : t("copyFailed"), res === "plain" ? flashMs * 2 : flashMs);
+  if (res !== "failed" && closeAfter) setTimeout(() => window.close(), closeDelayMs);
+}
+
 // Reads one snippet's content by id (the only content read) and copies it.
+// opts.flavour: "html" | "raw"; default = HTML for an html snippet, plain text otherwise.
 export async function copyWithFeedback(store, id, labelEl, opts = {}) {
   let snippet;
   try {
@@ -40,5 +50,7 @@ export async function copyWithFeedback(store, id, labelEl, opts = {}) {
     flash(labelEl, (opts.t ?? defaultT)("copyFailed"), opts.flashMs ?? 1000);
     return;
   }
-  await copyTextWithFeedback(snippet.content, labelEl, opts);
+  const flavour = opts.flavour ?? (normalizeType(snippet.type) === "html" ? "html" : "raw");
+  if (flavour === "html") await copyHtmlWithFeedback(snippet.content, labelEl, opts);
+  else await copyTextWithFeedback(snippet.content, labelEl, opts);
 }

@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Pegado como HTML. Ctrl+Z lo deshace. Ctrl+Mayús+V pega texto sin formato."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Copiado como texto sin formato (aquí se bloquea el formato). Pulsa Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "Copiar HTML"
+  },
+  "btnCopyRaw": {
+    "message": "Copiar sin formato"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: los editores de texto enriquecido lo muestran con formato. Sin formato: solo texto."
   }
 }

@@ -1,17 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copyWithFeedback, copyTextWithFeedback } from "../extension/popup/copy.js";
+import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback } from "../extension/popup/copy.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const label = (text) => ({ textContent: text, dataset: {} });
 import { makeT } from "./helpers/i18n.js";
 const T = { flashMs: 30, closeDelayMs: 10, t: makeT("en") };
 
-function env({ writeFails = false } = {}) {
+class FakeItem { constructor(data) { this.data = data; } }
+function env({ writeFails = false, htmlFails = false, noItem = false } = {}) {
   const log = [];
   const saved = {};
   const fakes = {
-    navigator: { clipboard: { writeText: async (t) => { log.push(["write", t]); if (writeFails) throw new Error("denied"); } } },
+    navigator: { clipboard: {
+      writeText: async (t) => { log.push(["write", t]); if (writeFails) throw new Error("denied"); },
+      write: async (items) => { if (htmlFails) throw new Error("blocked"); log.push(["writeItems", Object.keys(items[0].data).sort().join(",")]); },
+    } },
+    ...(noItem ? {} : { ClipboardItem: FakeItem }),
     window: { close: () => log.push(["close"]) },
   };
   for (const [k, v] of Object.entries(fakes)) {
@@ -78,5 +83,47 @@ test("a second click while Copied! is showing does not make it permanent", async
     await copyTextWithFeedback("t", el, T);
     await wait(70);
     assert.equal(el.textContent, "Name");
+  } finally { e.restore(); }
+});
+
+test("an html snippet copies both flavours by default and shows Copied!", async () => {
+  const e = env();
+  try {
+    const el = label("Copy HTML");
+    await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, T);
+    assert.deepEqual(e.log, [["writeItems", "text/html,text/plain"]]);
+    assert.equal(el.textContent, "Copied!");
+  } finally { e.restore(); }
+});
+test("flavour raw copies plain text only, even for an html snippet", async () => {
+  const e = env();
+  try {
+    const el = label("Copy raw");
+    await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, { ...T, flavour: "raw" });
+    assert.deepEqual(e.log, [["write", "<b>x</b>"]]);
+  } finally { e.restore(); }
+});
+test("a text snippet still copies plain text only", async () => {
+  const e = env();
+  try {
+    await copyWithFeedback({ get: async () => ({ content: "t", type: "text" }) }, "1", label("X"), T);
+    assert.deepEqual(e.log, [["write", "t"]]);
+  } finally { e.restore(); }
+});
+test("html copy blocked: plain text is copied and the label says so", async () => {
+  const e = env({ htmlFails: true });
+  try {
+    const el = label("Copy HTML");
+    await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, T);
+    assert.deepEqual(e.log, [["write", "<b>x</b>"]]);
+    assert.match(el.textContent, /plain text/);
+  } finally { e.restore(); }
+});
+test("html copy with everything failing shows Copy failed", async () => {
+  const e = env({ htmlFails: true, writeFails: true });
+  try {
+    const el = label("Copy HTML");
+    await copyHtmlWithFeedback("<b>x</b>", el, T);
+    assert.equal(el.textContent, "Copy failed");
   } finally { e.restore(); }
 });

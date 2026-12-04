@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Lipit ca HTML. Ctrl+Z anulează. Ctrl+Shift+V lipește text simplu."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Copiat ca text simplu (formatarea este blocată aici). Apasă Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "Copiază HTML"
+  },
+  "btnCopyRaw": {
+    "message": "Copiază simplu"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: editoarele rich text îl afișează formatat. Simplu: doar text."
   }
 }

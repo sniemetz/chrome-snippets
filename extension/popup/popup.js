@@ -6,13 +6,13 @@ import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
-import { editorUi, escapeAction, copyButtonVisible } from "../lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
 import { rowTooltip, tagsText } from "../lib/list-row.js";
 import { mountDataMenu } from "./data-menu.js";
-import { copyWithFeedback, copyTextWithFeedback } from "./copy.js";
+import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback } from "./copy.js";
 import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
@@ -166,7 +166,13 @@ function applyEditorUi() {
   $("typeGroup").inert = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
-  $("copyBtn").hidden = !copyButtonVisible(ui, promptShown);
+  const kind = copyButtons(ui, promptShown, getType());
+  $("copyBtn").hidden = kind === "none";
+  $("copyRawBtn").hidden = kind !== "pair";
+  if ($("copyBtn").dataset.orig === undefined) { // not mid-flash
+    $("copyBtn").textContent = kind === "pair" ? t("btnCopyHtml") : t("btnCopyContent");
+    $("copyBtn").title = kind === "pair" ? t("copyFlavourTip") : t("copyContentTip");
+  }
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
   $("saveBtn").hidden = promptShown || ui.buttons !== "cancel-save";
@@ -363,7 +369,14 @@ async function showAutosaveNotice() {
 $("copyBtn").addEventListener("click", (e) => {
   e.preventDefault();
   const text = $("content").value;
-  if (text) copyTextWithFeedback(text, $("copyBtn"));
+  if (!text) return;
+  if (getType() === "html") copyHtmlWithFeedback(text, $("copyBtn"));
+  else copyTextWithFeedback(text, $("copyBtn"));
+});
+$("copyRawBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  const text = $("content").value;
+  if (text) copyTextWithFeedback(text, $("copyRawBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 typeRadios().forEach((r) => r.addEventListener("change", updateSaveState));

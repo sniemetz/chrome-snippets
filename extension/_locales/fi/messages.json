@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Liitetty HTML:nä. Ctrl+Z kumoaa. Ctrl+Vaihto+V liittää pelkän tekstin."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Kopioitu pelkkänä tekstinä (muotoilu on estetty). Paina Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "Kopioi HTML"
+  },
+  "btnCopyRaw": {
+    "message": "Kopioi raakana"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: rikkaat editorit näyttävät sen muotoiltuna. Raaka: vain tekstiä."
   }
 }

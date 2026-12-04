@@ -540,5 +540,17 @@
   },
   "noticeHtmlCaptured": {
     "message": "Geplakt als HTML. Ctrl+Z maakt het ongedaan. Ctrl+Shift+V plakt platte tekst."
+  },
+  "paletteCopiedPlainOnly": {
+    "message": "Gekopieerd als platte tekst (opmaak is hier geblokkeerd). Druk op Ctrl+V."
+  },
+  "btnCopyHtml": {
+    "message": "HTML kopiëren"
+  },
+  "btnCopyRaw": {
+    "message": "Ruw kopiëren"
+  },
+  "copyFlavourTip": {
+    "message": "HTML: rich-text-editors tonen het opgemaakt. Ruw: alleen platte tekst."
   }
 }
