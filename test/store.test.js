@@ -311,3 +311,12 @@ test("rich type is stored and read back by get, listMeta and list", async () => 
   assert.equal((await store.listMeta())[0].type, "rich");
   assert.equal((await store.list())[0].type, "rich");
 });
+
+test("rich snippet: preview is the derived plain text, search matches the text and not the markup", async () => {
+  const { store } = setup();
+  await store.add({ name: "R", content: '<p>Hello <b>world</b></p><p><a href="https://e.com">link</a></p>', type: "rich" });
+  assert.equal((await store.listMeta())[0].preview, "Hello world link (https://e.com)");
+  assert.equal((await store.search({ query: "world" })).length, 1);
+  assert.equal((await store.search({ query: "href" })).length, 0);
+  assert.equal((await store.search({ query: "<b>" })).length, 0);
+});

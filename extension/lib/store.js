@@ -1,5 +1,5 @@
 import { normalizeTags, allTags } from "./tags.js";
-import { preview, sortSnippets } from "./filter.js";
+import { previewOf, searchText, sortSnippets } from "./filter.js";
 import { normalizeType } from "./snippet-type.js";
 
 // Storage layout (chrome.storage.local):
@@ -20,7 +20,7 @@ export class StoreError extends Error {
 }
 
 const toMeta = (s) => ({
-  id: s.id, name: s.name, tags: s.tags, type: normalizeType(s.type), preview: preview(s.content), created: s.created, modified: s.modified,
+  id: s.id, name: s.name, tags: s.tags, type: normalizeType(s.type), preview: previewOf(normalizeType(s.type), s.content), created: s.created, modified: s.modified,
 });
 
 // Every write is a read-modify-write of the whole `meta` list. The service worker (sync) and extension
@@ -88,7 +88,8 @@ export function createStore(
         if (lc(m.name).includes(q) || m.tags.some((x) => lc(x).includes(q))) hit.add(m.id);
         else rest.push(m.id);
       }
-      await scanContent(rest, (id, c) => { if (lc(c).includes(q)) hit.add(id); });
+      const typeOf = new Map(pool.map((m) => [m.id, m.type]));
+      await scanContent(rest, (id, c) => { if (lc(searchText(typeOf.get(id), c)).includes(q)) hit.add(id); });
       return sortSnippets(pool.filter((m) => hit.has(m.id)));
     },
 
