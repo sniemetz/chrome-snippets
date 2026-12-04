@@ -50,3 +50,7 @@ test("a missing or unknown type shows the single Copy content button", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, undefined), "content");
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "md"), "content");
 });
+
+test("copyButtons: rich snippets get the pair, like html", () => {
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "rich"), "pair");
+});

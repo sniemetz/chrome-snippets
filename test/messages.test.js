@@ -7,7 +7,7 @@ const fakeStore = () => {
   return {
     calls,
     search: async (q) => { calls.push(["search", q]); return [{ id: "1", name: "a", tags: [], preview: "p", created: 1, modified: 2 }]; },
-    get: async (id) => { calls.push(["get", id]); return id === "1" ? { id, content: "BODY" } : id === "2" ? { id, content: "<b>x</b>", type: "html" } : undefined; },
+    get: async (id) => { calls.push(["get", id]); return id === "1" ? { id, content: "BODY" } : id === "2" ? { id, content: "<b>x</b>", type: "html" } : id === "3" ? { id, content: "<script>1</script><p>A</p>", type: "rich" } : undefined; },
   };
 };
 
@@ -40,4 +40,8 @@ test("snippet-content returns the type of an html snippet; unknown id gives null
   const s = fakeStore();
   assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "2" }), { content: "<b>x</b>", type: "html" });
   assert.deepEqual(await handleMessage(s, { type: "snippet-content", id: "9" }), { content: null, type: "text" });
+});
+
+test("snippet-content for a rich snippet returns derived plain as content and sanitized html", async () => {
+  assert.deepEqual(await handleMessage(fakeStore(), { type: "snippet-content", id: "3" }), { content: "A", type: "rich", html: "<p>A</p>" });
 });

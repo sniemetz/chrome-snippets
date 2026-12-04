@@ -13,10 +13,10 @@ export function editorUi({ mode, editing, dirty, deletedExternally = false }) {
 }
 
 // Copy buttons are a view-mode action; while editing, the text field's own select-and-copy does the job.
-// "content" = the single Copy content pill; "pair" = Copy HTML + Copy raw (html snippets).
+// "content" = the single Copy content pill; "pair" = Copy HTML + Copy raw (html snippets), Copy + Copy as text (rich).
 export function copyButtons(ui, promptShown, type) {
   if (ui.buttons !== "edit" || promptShown) return "none";
-  return normalizeType(type) === "html" ? "pair" : "content";
+  return normalizeType(type) === "text" ? "content" : "pair";
 }
 
 // What Esc does at document level. Tag suggestions handle their own Esc first (they stop propagation).
