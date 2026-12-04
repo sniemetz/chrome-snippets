@@ -792,5 +792,37 @@
   "rtClear": {
     "message": "Clear formatting",
     "description": "Rich editor toolbar button tooltip: remove formatting from the selection."
+  },
+  "typeRich": {
+    "message": "Rich",
+    "description": "Snippet type option: formatted text edited visually. Keep Rich short."
+  },
+  "btnCopyAsText": {
+    "message": "Copy as text",
+    "description": "Button: copy a rich snippet as plain text only."
+  },
+  "copyRichTip": {
+    "message": "Copy: rich apps show the formatting. Copy as text: plain text only.",
+    "description": "Tooltip of the Copy and Copy as text buttons of a rich snippet."
+  },
+  "noticeToRich": {
+    "message": "Converted to rich text. Cancel restores the original.",
+    "description": "Notice in the editor after the type was switched to Rich."
+  },
+  "noticeToRichLossy": {
+    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original.",
+    "description": "Notice in the editor after an HTML snippet was switched to Rich and some markup was removed."
+  },
+  "noticeFromRich": {
+    "message": "Converted to plain text. Cancel restores the original.",
+    "description": "Notice in the editor after a rich snippet was switched to Text."
+  },
+  "noticeRichToHtml": {
+    "message": "Kept the formatted HTML as code. Cancel restores the original.",
+    "description": "Notice in the editor after a rich snippet was switched to HTML."
+  },
+  "noticeRichPasted": {
+    "message": "Pasted. Only supported formatting is kept.",
+    "description": "Notice in the editor after formatted content was pasted into a rich snippet."
   }
 }

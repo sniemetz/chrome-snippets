@@ -633,5 +633,29 @@
   },
   "rtClear": {
     "message": "Clear formatting"
+  },
+  "typeRich": {
+    "message": "Rich"
+  },
+  "btnCopyAsText": {
+    "message": "Copy as text"
+  },
+  "copyRichTip": {
+    "message": "Copy: rich apps show the formatting. Copy as text: plain text only."
+  },
+  "noticeToRich": {
+    "message": "Converted to rich text. Cancel restores the original."
+  },
+  "noticeToRichLossy": {
+    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original."
+  },
+  "noticeFromRich": {
+    "message": "Converted to plain text. Cancel restores the original."
+  },
+  "noticeRichToHtml": {
+    "message": "Kept the formatted HTML as code. Cancel restores the original."
+  },
+  "noticeRichPasted": {
+    "message": "Pasted. Only supported formatting is kept."
   }
 }

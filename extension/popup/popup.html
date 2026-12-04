@@ -40,9 +40,11 @@
             <span id="typeLabel" class="typelabel" data-i18n="labelType">Type</span>
             <label><input type="radio" name="type" value="text" checked> <span data-i18n="typeText">Text</span></label>
             <label><input type="radio" name="type" value="html"> <span data-i18n="typeHtml">HTML</span></label>
+            <label><input type="radio" name="type" value="rich"> <span data-i18n="typeRich">Rich</span></label>
           </span>
         </div>
         <textarea id="content"></textarea>
+        <div id="richHost" class="rt-host" hidden></div>
       </div>
       <div id="contentErr" class="err" hidden></div>
       <div id="editorNotice" class="notice" role="status" hidden></div>
