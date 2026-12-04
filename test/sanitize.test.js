@@ -1,0 +1,90 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sanitizeRich, SIZE_PRESETS } from "../extension/lib/sanitize.js";
+
+test("SIZE_PRESETS are the four fixed px values", () => {
+  assert.deepEqual(SIZE_PRESETS, { small: 12, normal: 16, large: 20, huge: 28 });
+});
+
+test("keeps allowed markup", () => {
+  assert.equal(sanitizeRich("<p>a <b>b</b> <i>c</i> <u>d</u></p>"), "<p>a <b>b</b> <i>c</i> <u>d</u></p>");
+  assert.equal(sanitizeRich("<h1>t</h1><h2>u</h2><h3>v</h3>"), "<h1>t</h1><h2>u</h2><h3>v</h3>");
+  assert.equal(sanitizeRich("<ul><li>x</li><li>y</li></ul><ol><li>z</li></ol>"), "<ul><li>x</li><li>y</li></ul><ol><li>z</li></ol>");
+  assert.equal(sanitizeRich("<p>a<br>b</p>"), "<p>a<br>b</p>");
+});
+
+test("maps strong, em, div and wraps bare text", () => {
+  assert.equal(sanitizeRich("<strong>a</strong>"), "<p><b>a</b></p>");
+  assert.equal(sanitizeRich("<p><em>a</em></p>"), "<p><i>a</i></p>");
+  assert.equal(sanitizeRich("<div>x</div>"), "<p>x</p>");
+  assert.equal(sanitizeRich("hello"), "<p>hello</p>");
+  assert.equal(sanitizeRich("<p>a</p>tail"), "<p>a</p><p>tail</p>");
+});
+
+test("links: http/https kept with rel; other schemes unwrapped; extra attributes dropped", () => {
+  assert.equal(
+    sanitizeRich('<a href="https://e.com/?a=1&b=2" onclick="x()" target="_blank">t</a>'),
+    '<p><a href="https://e.com/?a=1&amp;b=2" rel="noopener noreferrer">t</a></p>',
+  );
+  assert.equal(sanitizeRich('<a href="javascript:alert(1)">t</a>'), "<p>t</p>");
+  assert.equal(sanitizeRich('<a href="java\nscript:alert(1)">t</a>'), "<p>t</p>");
+  assert.equal(sanitizeRich('<a href="data:text/html,x">t</a>'), "<p>t</p>");
+  assert.equal(sanitizeRich("<a>t</a>"), "<p>t</p>");
+});
+
+test("span keeps only the four preset font sizes", () => {
+  assert.equal(sanitizeRich('<p><span style="font-size:20px">a</span></p>'), '<p><span style="font-size:20px">a</span></p>');
+  assert.equal(sanitizeRich('<p><span style="font-size: 12px;">a</span></p>'), '<p><span style="font-size:12px">a</span></p>');
+  assert.equal(sanitizeRich('<p><span style="font-size:21px">a</span></p>'), "<p>a</p>");
+  assert.equal(sanitizeRich('<p><span style="color:red">a</span></p>'), "<p>a</p>");
+  assert.equal(sanitizeRich('<p><span style="font-size:20px;color:red">a</span></p>'), "<p>a</p>");
+});
+
+test("hostile input leaves no active content", () => {
+  const bad = [
+    "<script>alert(1)</script>x",
+    "<img src=x onerror=alert(1)>",
+    "<svg onload=alert(1)><circle/></svg>",
+    "<iframe src=//e.com></iframe>",
+    '<p title="a>b" onclick=x>t</p>',
+    "<!-- c --><p onmouseover=x>t</p>",
+    "<style>p{}</style>t",
+    "<p style=\"background:url(javascript:x)\">t</p>",
+    "<object data=x></object><embed src=x>",
+  ];
+  for (const h of bad) {
+    const out = sanitizeRich(h);
+    assert.doesNotMatch(out, /script|onerror|onclick|onload|onmouse|javascript|<img|<svg|<iframe|<style|<object|<embed|style=|title=/i, `${h} -> ${out}`);
+  }
+  assert.equal(sanitizeRich("<script>alert(1)</script>x"), "<p>x</p>");
+  assert.equal(sanitizeRich('<p title="a>b" onclick=x>t</p>'), "<p>t</p>");
+  assert.equal(sanitizeRich("<style>p{}</style>t"), "<p>t</p>");
+});
+
+test("unclosed tags are closed; bare < and & are escaped; entities survive", () => {
+  assert.equal(sanitizeRich("<b>x"), "<p><b>x</b></p>");
+  assert.equal(sanitizeRich("<p>1 < 2 & 3 > 0</p>"), "<p>1 &lt; 2 &amp; 3 &gt; 0</p>");
+  assert.equal(sanitizeRich("<p>a &amp; b&nbsp;c</p>"), "<p>a &amp; b&nbsp;c</p>");
+  assert.equal(sanitizeRich("<p>1 <b"), "<p>1 &lt;b</p>");
+});
+
+test("structure: blocks do not nest, list content is wrapped, empties dropped", () => {
+  assert.equal(sanitizeRich("<p>a<p>b"), "<p>a</p><p>b</p>");
+  assert.equal(sanitizeRich("<ul>x<li>y</li></ul>"), "<ul><li>x</li><li>y</li></ul>");
+  assert.equal(sanitizeRich("<li>x</li>"), "<p>x</p>");
+  assert.equal(sanitizeRich("<p></p><b></b>"), "");
+  assert.equal(sanitizeRich("<p>a</p>\n<p>b</p>\n"), "<p>a</p><p>b</p>");
+  assert.equal(sanitizeRich("<ul><li>a<ul><li>b</li></ul></li></ul>"), "<ul><li>a<ul><li>b</li></ul></li></ul>");
+});
+
+test("non-string input gives empty string; output is idempotent", () => {
+  assert.equal(sanitizeRich(null), "");
+  assert.equal(sanitizeRich(5), "");
+  for (const h of [
+    "<script>1</script>x", '<a href="https://e.com/?a=1&b=2">t</a>', "<p>1 < 2</p>", "<b>x", "<p>a<p>b", "<ul>x<li>y</li></ul>",
+    "<div><strong>a</strong>&nbsp;b</div>", '<span style="font-size:28px">q</span>', "a<br>b",
+  ]) {
+    const once = sanitizeRich(h);
+    assert.equal(sanitizeRich(once), once, h);
+  }
+});
