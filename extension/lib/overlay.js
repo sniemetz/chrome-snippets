@@ -303,7 +303,7 @@ export function openPalette(metas, options) {
         if (!res || typeof res.content !== "string") { toast(S.notFound); return; }
         const type = res.type ?? m.type;
         if (type === "html" && mode !== "raw") copyHtmlFlavour(res.content);
-        else if (type === "rich" && mode !== "raw" && typeof res.html === "string") copyHtmlFlavour(res.html, res.content);
+        else if (type === "rich" && mode !== "raw" && typeof res.html === "string" && res.html) copyHtmlFlavour(res.html, res.content);
         else insert(res.content);
       },
       () => toast(S.unavailable),

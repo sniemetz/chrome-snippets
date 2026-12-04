@@ -109,8 +109,14 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     onInput();
     return true;
   };
-  surface.addEventListener("paste", (e) => { if (insertFrom(e.clipboardData)) e.preventDefault(); });
+  surface.addEventListener("paste", (e) => {
+    if (insertFrom(e.clipboardData) || e.clipboardData?.files?.length) e.preventDefault(); // pasted images/files are ignored, never shown
+  });
+  let internalDrag = false; // a drag that started inside the surface is a move: leave it to the browser
+  surface.addEventListener("dragstart", () => { internalDrag = true; });
+  surface.addEventListener("dragend", () => { internalDrag = false; });
   surface.addEventListener("drop", (e) => {
+    if (internalDrag) { internalDrag = false; return; }
     const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
     if (range) { const sel = document.getSelection(); sel.removeAllRanges(); sel.addRange(range); }
     e.preventDefault(); // always handled here: files and links must not navigate the page, plain text is inserted as text

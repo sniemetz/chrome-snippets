@@ -73,7 +73,7 @@ function parse(html) {
     const closing = !!m[1];
     const raw = m[2].toLowerCase();
     const attrStr = html.slice(i + m[0].length, j);
-    const selfClose = /\/\s*$/.test(attrStr);
+    const selfClose = /(^|[\s"'])\/\s*$/.test(attrStr); // "/>" ends the tag; a "/" inside an unquoted value (href=x/) does not
     i = j + 1;
 
     if (closing) {

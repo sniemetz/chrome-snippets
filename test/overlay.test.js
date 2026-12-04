@@ -519,3 +519,16 @@ test("rich snippet: expanded pane shows the plain text with Copy and Paste as te
     assert.deepEqual(paneButtons(e), ["Copy", "Paste as text"]);
   } finally { e.restore(); }
 });
+test("rich snippet whose sanitized html is empty: no empty HTML copy, the plain text path is used", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: () => ({ content: "T", html: "", type: "rich" }) });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.written, []);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "T"]);
+  } finally { e.restore(); }
+});

@@ -2,15 +2,19 @@
 import { parseRich } from "./sanitize.js";
 export { decodeEntities, escapeHtml } from "./entities.js";
 
+// Source whitespace collapses to one space like rendered HTML; nbsp survives until the end of the block.
 function inline(nodes) {
+  return raw(nodes).replace(/\n +/g, "\n").replace(/\u00a0/g, " ");
+}
+function raw(nodes) {
   let s = "";
   for (const n of nodes) {
-    if (n.text !== undefined) s += n.text.replace(/ /g, " ");
+    if (n.text !== undefined) s += n.text.replace(/[ \t\r\n]+/g, " ");
     else if (n.tag === "br") s += "\n";
     else if (n.tag === "a") {
-      const t = inline(n.children);
+      const t = raw(n.children);
       s += t.trim() === n.attrs.href ? n.attrs.href : `${t} (${n.attrs.href})`;
-    } else s += inline(n.children);
+    } else s += raw(n.children);
   }
   return s;
 }

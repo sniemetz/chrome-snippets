@@ -106,3 +106,8 @@ test("adversarial input: many script tags and unclosed quotes finish quickly", (
     assert.ok(Date.now() - t < 2000, `slow: ${html.slice(0, 12)} ${Date.now() - t}ms`);
   }
 });
+
+test("a trailing slash in an unquoted attribute value is not a self-close", () => {
+  assert.equal(sanitizeRich("<a href=https://example.com/>text</a>"), '<p><a href="https://example.com/" rel="noopener noreferrer">text</a></p>');
+  assert.equal(sanitizeRich("<p>a<br/>b</p>"), "<p>a<br>b</p>");
+});

@@ -33,3 +33,9 @@ test("decodeEntities and escapeHtml", () => {
   assert.equal(decodeEntities("&amp;&lt;&gt;&quot;&apos;&#65;&#x42;&nbsp;&zzz;"), '&<>"\'AB &zzz;');
   assert.equal(escapeHtml('a & <b> "c"'), "a &amp; &lt;b&gt; &quot;c&quot;");
 });
+
+test("source whitespace is collapsed like rendered HTML; br and nbsp stay", () => {
+  assert.equal(toPlain("<p>foo\n   bar\tbaz</p>"), "foo bar baz");
+  assert.equal(toPlain("<p>a<br>\n  b</p>"), "a\nb");
+  assert.equal(toPlain("<p>a&nbsp;&nbsp;b</p>"), "a  b");
+});
