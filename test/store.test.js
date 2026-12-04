@@ -302,3 +302,12 @@ test("list (export path) and upsertMany keep type", async () => {
   assert.equal((await store.list())[0].type, "html");
   assert.equal((await store.listMeta())[0].type, "html");
 });
+
+test("rich type is stored and read back by get, listMeta and list", async () => {
+  const { store } = setup();
+  const a = await store.add({ name: "R", content: "<p>x</p>", type: "rich" });
+  assert.equal(a.type, "rich");
+  assert.equal((await store.get(a.id)).type, "rich");
+  assert.equal((await store.listMeta())[0].type, "rich");
+  assert.equal((await store.list())[0].type, "rich");
+});

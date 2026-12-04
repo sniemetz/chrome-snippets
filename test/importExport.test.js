@@ -132,3 +132,9 @@ test("mergeAdditive and restoreList preserve type", () => {
   assert.equal(mergeAdditive([], inc, opts).snippets[0].type, "html");
   assert.equal(restoreList(inc, opts)[0].type, "html");
 });
+
+test("exportJson and parseFile round-trip type rich", () => {
+  const x = [{ ...sn("r", "<p>x</p>"), type: "rich", id: "aaaaaaaa-0000-4000-8000-000000000002" }];
+  assert.equal(JSON.parse(exportJson(x)).snippets[0].type, "rich");
+  assert.equal(parseFile(exportJson(x)).snippets[0].type, "rich");
+});

@@ -3,7 +3,7 @@ import { preview, sortSnippets } from "./filter.js";
 import { normalizeType } from "./snippet-type.js";
 
 // Storage layout (chrome.storage.local):
-//   "meta"   -> [{ id, name, tags, type, preview, created, modified }]   (type: "text" | "html", missing = "text")
+//   "meta"   -> [{ id, name, tags, type, preview, created, modified }]   (type: "text" | "html" | "rich", missing = "text")
 //   "c:<id>" -> content string
 // Content is read only to edit (get), paste (get) or search (search), never to list.
 const META = "meta";
