@@ -71,7 +71,15 @@ function askConfirm(text, noLabel, yesLabel, onYes, onNo) {
 // ---------- list ----------
 async function renderList() {
   const mine = ++listSeq;
-  const shown = await store.search({ query: $("search").value, tag: $("tagFilter").value });
+  // Spinner in the search box only if the search is not instant; the text field stays editable and its value untouched.
+  const spinTimer = setTimeout(() => { if (mine === listSeq) $("searchSpin").hidden = false; }, 150);
+  let shown;
+  try {
+    shown = await store.search({ query: $("search").value, tag: $("tagFilter").value });
+  } finally {
+    clearTimeout(spinTimer);
+    if (mine === listSeq) $("searchSpin").hidden = true;
+  }
   if (mine !== listSeq) return;
   const ul = $("list");
   ul.replaceChildren();

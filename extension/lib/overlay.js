@@ -135,7 +135,11 @@ export function openPalette(metas, options) {
     .tg{flex:0 0 auto;max-width:40%;font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .p.x{width:min(900px,94vw)}
     .top{display:flex;gap:8px;align-items:center}
-    .top input{flex:1;min-width:0}
+    .sw{position:relative;flex:1;min-width:0;display:flex}
+    .sw input{flex:1;min-width:0;padding-right:26px}
+    .sp{position:absolute;right:8px;top:50%;width:12px;height:12px;margin-top:-6px;border:2px solid #656d76;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;pointer-events:none}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.sp{animation:none;opacity:.6}}
     .tog,.pb{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #d0d7de;border-radius:12px;background:#fff;color:#1f2328;cursor:pointer;flex:0 0 auto}
     .cols{display:flex;gap:8px;min-height:0;flex:1;overflow:hidden}
     .cols ul{flex:1 1 50%;min-width:0}
@@ -163,7 +167,13 @@ export function openPalette(metas, options) {
   tog.className = "tog";
   tog.type = "button";
   tog.textContent = S.showRaw;
-  top.append(input, tog);
+  const sw = document.createElement("div"); // search box wrapper: holds the spinner shown while a search runs
+  sw.className = "sw";
+  const spin = document.createElement("span");
+  spin.className = "sp";
+  spin.hidden = true;
+  sw.append(input, spin);
+  top.append(sw, tog);
   const cols = document.createElement("div"); // list on the left; the raw-content pane joins it on the right when expanded
   cols.className = "cols";
   cols.append(ul);
@@ -279,15 +289,18 @@ export function openPalette(metas, options) {
   let timer = null;
   function search() {
     const mine = ++seq;
+    const spinTimer = setTimeout(() => { if (mine === seq) spin.hidden = false; }, 150); // only if the search is not instant
+    const done = () => { clearTimeout(spinTimer); if (mine === seq) spin.hidden = true; };
     chrome.runtime.sendMessage({ type: "snippet-search", query: input.value }).then(
       (res) => {
+        done();
         if (mine !== seq || !host.isConnected || !res) return;
         shown = res.metas || [];
         idx = 0;
         render();
         loadPane();
       },
-      () => {},
+      done,
     );
   }
 

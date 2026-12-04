@@ -532,3 +532,23 @@ test("rich snippet whose sanitized html is empty: no empty HTML copy, the plain 
     assert.deepEqual(e.execCalls[0], ["insertText", false, "T"]);
   } finally { e.restore(); }
 });
+
+test("a slow search shows the spinner without touching the search text; it hides when the result arrives", async () => {
+  const e = env({ search: () => new Promise((r) => setTimeout(() => r({ metas: [meta("9", "zeta")] }), 500)) });
+  try {
+    run(openPalette, [meta("1", "a")]);
+    const input = inputEl(e);
+    const spin = () => e.created.find((x) => x.className === "sp");
+    assert.equal(spin().hidden, true);
+    input.value = "zz";
+    input.fire("input");
+    await wait(250); // 150 ms debounce + 100 ms of search: not yet worth a spinner
+    assert.equal(spin().hidden, true);
+    await wait(150);
+    assert.equal(spin().hidden, false);
+    assert.equal(input.value, "zz");
+    assert.equal(input.readOnly === true || input.disabled === true, false);
+    await wait(400);
+    assert.equal(spin().hidden, true);
+  } finally { e.restore(); }
+});
