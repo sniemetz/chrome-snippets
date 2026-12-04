@@ -527,7 +527,8 @@ $("editor").addEventListener("input", () => setDeleteArmed(false));
 // ---------- "Add as snippet" ----------
 function endAddMode() {
   addMode = false;
-  $("title").textContent = t("appTitle");
+  $("title").textContent = ""; // the icon alone is the header again
+  $("title").hidden = true;
   $("closeBtn").textContent = t("btnClose");
 }
 function dropQueued() {
@@ -538,7 +539,8 @@ function startAdd() {
   const content = queued ?? "";
   queued = null;
   addMode = true;
-  $("title").textContent = t("titleAddSnippet");
+  $("title").textContent = t("titleAddSnippet"); // shown next to the icon while adding
+  $("title").hidden = false;
   $("closeBtn").textContent = t("btnCancel");
   setEditor("new", null, { content });
   $("name").focus();

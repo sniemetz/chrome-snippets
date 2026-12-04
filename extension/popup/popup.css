@@ -25,7 +25,8 @@ button:disabled { opacity: .5; cursor: default; }
 /* All buttons are blue; cancel-type buttons, Discard, Unlink, list Copy, dropdown items and chip crosses stay plain. */
 button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg); color: var(--fg); border-color: var(--border); }
 .bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; flex: none; height: 44px; }
-.bar h1 { font-size: 14px; margin: 0; flex: none; }
+.bar h1 { font-size: 14px; margin: 0; flex: none; display: flex; align-items: center; gap: 6px; }
+.logo { width: 20px; height: 20px; display: block; }
 .searchwrap { position: relative; flex: 1; min-width: 0; display: flex; }
 .bar #search { flex: 1; min-width: 0; padding: 4px 24px 4px 6px; }
 /* Shown only while a search takes noticeable time; the field stays editable. */
