@@ -25,3 +25,7 @@ test("parseSnippetFile returns type; missing or bogus is text", () => {
   const { type, ...noType } = sn();
   assert.equal(parseSnippetFile(JSON.stringify({ version: 1, ...noType })).type, "text");
 });
+
+test("parseSnippetFile keeps type rich", () => {
+  assert.equal(parseSnippetFile(body({ type: "rich" })).type, "rich");
+});

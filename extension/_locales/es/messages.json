@@ -536,7 +536,7 @@
     "message": "Texto"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Código HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Pegado como HTML. Ctrl+Z lo deshace. Ctrl+Mayús+V pega texto sin formato."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Copiado como texto"
+  },
+  "rtBold": {
+    "message": "Negrita"
+  },
+  "rtItalic": {
+    "message": "Cursiva"
+  },
+  "rtUnderline": {
+    "message": "Subrayado"
+  },
+  "rtFormat": {
+    "message": "Formato"
+  },
+  "rtParagraph": {
+    "message": "Párrafo"
+  },
+  "rtH1": {
+    "message": "Título 1"
+  },
+  "rtH2": {
+    "message": "Título 2"
+  },
+  "rtH3": {
+    "message": "Título 3"
+  },
+  "rtBulletList": {
+    "message": "Lista con viñetas"
+  },
+  "rtNumberList": {
+    "message": "Lista numerada"
+  },
+  "rtLink": {
+    "message": "Enlace"
+  },
+  "rtUnlink": {
+    "message": "Quitar enlace"
+  },
+  "rtLinkPrompt": {
+    "message": "Dirección del enlace (http o https)"
+  },
+  "rtLinkApply": {
+    "message": "Aplicar"
+  },
+  "rtLinkInvalid": {
+    "message": "Introduce una dirección http o https."
+  },
+  "rtSize": {
+    "message": "Tamaño"
+  },
+  "rtSizeSmall": {
+    "message": "Pequeño"
+  },
+  "rtSizeNormal": {
+    "message": "Normal"
+  },
+  "rtSizeLarge": {
+    "message": "Grande"
+  },
+  "rtSizeHuge": {
+    "message": "Enorme"
+  },
+  "rtClear": {
+    "message": "Borrar formato"
+  },
+  "typeRich": {
+    "message": "Texto enriquecido"
+  },
+  "btnCopyAsText": {
+    "message": "Copiar como texto"
+  },
+  "copyRichTip": {
+    "message": "Copiar: las apps de texto enriquecido muestran el formato. Copiar como texto: solo texto."
+  },
+  "noticeToRich": {
+    "message": "Convertido a texto enriquecido. Cancelar restaura el original."
+  },
+  "noticeToRichLossy": {
+    "message": "Convertido a texto enriquecido. Se eliminó el marcado no admitido. Cancelar restaura el original."
+  },
+  "noticeFromRich": {
+    "message": "Convertido a texto sin formato. Cancelar restaura el original."
+  },
+  "noticeRichToHtml": {
+    "message": "Se conservó el HTML con formato como código. Cancelar restaura el original."
+  },
+  "noticeRichPasted": {
+    "message": "Pegado. Solo se conserva el formato admitido."
+  },
+  "paletteTextPill": {
+    "message": "texto"
+  },
+  "btnPasteAsText": {
+    "message": "Pegar como texto"
   }
 }

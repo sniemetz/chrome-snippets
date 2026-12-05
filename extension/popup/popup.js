@@ -4,6 +4,9 @@ import { freeName } from "../lib/name-clash.js";
 import { formDirty } from "../lib/dirty.js";
 import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
+import { createRichEditor } from "../lib/rich-editor.js";
+import { convertContent } from "../lib/type-convert.js";
+import { flavours } from "../lib/flavours.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
@@ -68,7 +71,15 @@ function askConfirm(text, noLabel, yesLabel, onYes, onNo) {
 // ---------- list ----------
 async function renderList() {
   const mine = ++listSeq;
-  const shown = await store.search({ query: $("search").value, tag: $("tagFilter").value });
+  // Spinner in the search box only if the search is not instant; the text field stays editable and its value untouched.
+  const spinTimer = setTimeout(() => { if (mine === listSeq) $("searchSpin").hidden = false; }, 150);
+  let shown;
+  try {
+    shown = await store.search({ query: $("search").value, tag: $("tagFilter").value });
+  } finally {
+    clearTimeout(spinTimer);
+    if (mine === listSeq) $("searchSpin").hidden = true;
+  }
   if (mine !== listSeq) return;
   const ul = $("list");
   ul.replaceChildren();
@@ -143,11 +154,27 @@ function commitTagInput() {
 const typeRadios = () => [...document.querySelectorAll('input[name="type"]')];
 const getType = () => normalizeType(typeRadios().find((r) => r.checked)?.value);
 const setType = (v) => typeRadios().forEach((r) => { r.checked = r.value === normalizeType(v); });
+// Content lives in the textarea (text, html) or the rich editor (rich). shownType = the type the surface currently shows.
+let rich = null;
+let shownType = "text";
+const richEditor = () => (rich ??= createRichEditor($("richHost"), { onInput: () => updateSaveState(), onPaste: () => showNotice(t("noticeRichPasted")), t }));
+const getContent = () => (getType() === "rich" ? richEditor().getHtml() : $("content").value);
+function showSurface() {
+  shownType = getType();
+  $("content").hidden = shownType === "rich";
+  $("richHost").hidden = shownType !== "rich";
+  if (shownType === "rich") richEditor();
+}
+function setContent(v) {
+  if (getType() === "rich") richEditor().setHtml(v);
+  else $("content").value = v;
+}
+const focusContent = () => (getType() === "rich" ? richEditor().focus() : $("content").focus());
 function readForm() {
   const pending = $("tagInput").value.split(",");
   return {
     name: $("name").value,
-    content: $("content").value,
+    content: getContent(),
     tags: normalizeTags([...tags, ...pending], allTags(metas)),
     type: getType(),
   };
@@ -159,6 +186,7 @@ function applyEditorUi() {
   const ui = editorUi({ mode, editing, dirty: isDirty(), deletedExternally });
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
+  rich?.setReadOnly(ui.readonly);
   $("tagInput").readOnly = ui.readonly;
   // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
   $("name").inert = ui.readonly;
@@ -169,9 +197,14 @@ function applyEditorUi() {
   const kind = copyButtons(ui, promptShown, getType());
   $("copyBtn").hidden = kind === "none";
   $("copyRawBtn").hidden = kind !== "pair";
+  const type = getType();
   if ($("copyBtn").dataset.orig === undefined) { // not mid-flash
-    $("copyBtn").textContent = kind === "pair" ? t("btnCopyHtml") : t("btnCopyContent");
-    $("copyBtn").title = kind === "pair" ? t("copyFlavourTip") : t("copyContentTip");
+    $("copyBtn").textContent = type === "html" ? t("btnCopyHtml") : t("btnCopyContent");
+    $("copyBtn").title = type === "html" ? t("copyFlavourTip") : type === "rich" ? t("copyRichTip") : t("copyContentTip");
+  }
+  if ($("copyRawBtn").dataset.orig === undefined) {
+    $("copyRawBtn").textContent = type === "rich" ? t("btnCopyAsText") : t("btnCopyRaw");
+    $("copyRawBtn").title = type === "rich" ? t("copyRichTip") : t("copyFlavourTip");
   }
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
@@ -182,7 +215,7 @@ const updateSaveState = applyEditorUi;
 function startEditing({ focus = true } = {}) {
   editing = true;
   applyEditorUi();
-  if (focus) $("content").focus();
+  if (focus) focusContent();
 }
 // Back to view mode (Cancel / Discard of an existing snippet). Re-reads the snippet, so notices, the
 // deleted-elsewhere flag and values changed on another device are all current again.
@@ -192,9 +225,12 @@ async function leaveEditing() {
   await reload();
   setEditor("none", null);
 }
-function cancelEditing() {
-  if (mode === "new") guardUnsaved(() => { dropQueued(); endAddMode(); setEditor("none", null); });
-  else if (mode === "edit" && editing) guardUnsaved(leaveEditing);
+// The Cancel button is an explicit "throw this away" and discards at once (decided 2026-12-05); Esc and the other
+// leave actions still ask first when there are unsaved changes.
+function cancelEditing({ confirm = true } = {}) {
+  const go = (fn) => (confirm ? guardUnsaved(fn) : fn());
+  if (mode === "new") go(() => { dropQueued(); endAddMode(); setEditor("none", null); });
+  else if (mode === "edit" && editing) go(leaveEditing);
 }
 function showNotice(text) {
   $("editorNotice").textContent = text;
@@ -218,13 +254,14 @@ function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {})
   $("placeholder").hidden = show;
   $("editor").hidden = !show;
   $("name").value = snippet?.name ?? "";
-  $("content").value = snippet?.content ?? content;
   setType(snippet?.type);
+  showSurface();
+  setContent(snippet?.content ?? content);
   tags = [...(snippet?.tags ?? [])];
   $("tagInput").value = "";
   renderChips();
   for (const id of ["nameErr", "contentErr"]) $(id).hidden = true;
-  baseline = { name: $("name").value, content: $("content").value, tags: [...tags], type: getType() };
+  baseline = { name: $("name").value, content: getContent(), tags: [...tags], type: getType() };
   if (m === "new" && content) baseline = { name: "", content: "", tags: [], type: "text" }; // prefilled content counts as unsaved
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
@@ -370,18 +407,32 @@ async function showAutosaveNotice() {
 }
 $("copyBtn").addEventListener("click", (e) => {
   e.preventDefault();
-  const text = $("content").value;
-  if (!text) return;
-  if (getType() === "html") copyHtmlWithFeedback(text, $("copyBtn"));
-  else copyTextWithFeedback(text, $("copyBtn"));
+  const f = flavours(getType(), getContent());
+  if (!f.plain) return;
+  if (f.html === null) copyTextWithFeedback(f.plain, $("copyBtn"));
+  else copyHtmlWithFeedback(f.html, $("copyBtn"), { plain: f.plain });
 });
 $("copyRawBtn").addEventListener("click", (e) => {
   e.preventDefault();
-  const text = $("content").value;
-  if (text) copyTextWithFeedback(text, $("copyRawBtn"));
+  const { plain } = flavours(getType(), getContent());
+  if (plain) copyTextWithFeedback(plain, $("copyRawBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
-typeRadios().forEach((r) => r.addEventListener("change", updateSaveState));
+// Type switch: the content is converted (text <-> rich, html -> rich) and the notice says what changed. Nothing is saved until Save.
+const SWITCH_NOTICE = { "text>rich": () => t("noticeToRich"), "html>rich": () => t("noticeToRich"), "rich>text": () => t("noticeFromRich"), "rich>html": () => t("noticeRichToHtml") };
+typeRadios().forEach((r) => r.addEventListener("change", () => {
+  const prev = shownType;
+  const next = getType();
+  if (prev !== next) {
+    const old = prev === "rich" ? richEditor().getHtml() : $("content").value;
+    const { content, lossy } = convertContent(prev, next, old);
+    showSurface();
+    setContent(content);
+    const msg = lossy ? t("noticeToRichLossy") : SWITCH_NOTICE[`${prev}>${next}`]?.();
+    if (msg) showNotice(msg);
+  }
+  updateSaveState();
+}));
 
 // HTML snippets: Ctrl+V with HTML on the clipboard stores that HTML (as source text). Ctrl+Shift+V carries no text/html, so it stays plain.
 // execCommand keeps the textarea's native undo; nothing is ever rendered or set through innerHTML.
@@ -397,7 +448,7 @@ $("content").addEventListener("paste", (e) => {
 
 $("saveBtn").onclick = () => doSave(false);
 $("editBtn").onclick = () => startEditing();
-$("cancelBtn").onclick = () => cancelEditing();
+$("cancelBtn").onclick = () => cancelEditing({ confirm: false });
 
 // Re-creates a snippet that another device deleted (same id and created), after the usual checks.
 async function recreate(f) {
@@ -476,7 +527,8 @@ $("editor").addEventListener("input", () => setDeleteArmed(false));
 // ---------- "Add as snippet" ----------
 function endAddMode() {
   addMode = false;
-  $("title").textContent = t("appTitle");
+  $("title").textContent = ""; // the icon alone is the header again
+  $("title").hidden = true;
   $("closeBtn").textContent = t("btnClose");
 }
 function dropQueued() {
@@ -487,7 +539,8 @@ function startAdd() {
   const content = queued ?? "";
   queued = null;
   addMode = true;
-  $("title").textContent = t("titleAddSnippet");
+  $("title").textContent = t("titleAddSnippet"); // shown next to the icon while adding
+  $("title").hidden = false;
   $("closeBtn").textContent = t("btnCancel");
   setEditor("new", null, { content });
   $("name").focus();

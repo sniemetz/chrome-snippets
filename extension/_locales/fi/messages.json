@@ -536,7 +536,7 @@
     "message": "Teksti"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-koodi"
   },
   "noticeHtmlCaptured": {
     "message": "Liitetty HTML:nä. Ctrl+Z kumoaa. Ctrl+Vaihto+V liittää pelkän tekstin."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Kopioitu tekstinä"
+  },
+  "rtBold": {
+    "message": "Lihavointi"
+  },
+  "rtItalic": {
+    "message": "Kursiivi"
+  },
+  "rtUnderline": {
+    "message": "Alaviiva"
+  },
+  "rtFormat": {
+    "message": "Muoto"
+  },
+  "rtParagraph": {
+    "message": "Kappale"
+  },
+  "rtH1": {
+    "message": "Otsikko 1"
+  },
+  "rtH2": {
+    "message": "Otsikko 2"
+  },
+  "rtH3": {
+    "message": "Otsikko 3"
+  },
+  "rtBulletList": {
+    "message": "Luettelo"
+  },
+  "rtNumberList": {
+    "message": "Numeroitu luettelo"
+  },
+  "rtLink": {
+    "message": "Linkki"
+  },
+  "rtUnlink": {
+    "message": "Poista linkki"
+  },
+  "rtLinkPrompt": {
+    "message": "Linkin osoite (http tai https)"
+  },
+  "rtLinkApply": {
+    "message": "Käytä"
+  },
+  "rtLinkInvalid": {
+    "message": "Anna http- tai https-osoite."
+  },
+  "rtSize": {
+    "message": "Koko"
+  },
+  "rtSizeSmall": {
+    "message": "Pieni"
+  },
+  "rtSizeNormal": {
+    "message": "Normaali"
+  },
+  "rtSizeLarge": {
+    "message": "Suuri"
+  },
+  "rtSizeHuge": {
+    "message": "Valtava"
+  },
+  "rtClear": {
+    "message": "Poista muotoilu"
+  },
+  "typeRich": {
+    "message": "Rikas teksti"
+  },
+  "btnCopyAsText": {
+    "message": "Kopioi tekstinä"
+  },
+  "copyRichTip": {
+    "message": "Kopioi: rikkaat sovellukset näyttävät muotoilun. Kopioi tekstinä: vain tekstiä."
+  },
+  "noticeToRich": {
+    "message": "Muunnettu rikkaaksi tekstiksi. Peruuta palauttaa alkuperäisen."
+  },
+  "noticeToRichLossy": {
+    "message": "Muunnettu rikkaaksi tekstiksi. Tukematon merkintä poistettiin. Peruuta palauttaa alkuperäisen."
+  },
+  "noticeFromRich": {
+    "message": "Muunnettu pelkäksi tekstiksi. Peruuta palauttaa alkuperäisen."
+  },
+  "noticeRichToHtml": {
+    "message": "Muotoiltu HTML säilytettiin koodina. Peruuta palauttaa alkuperäisen."
+  },
+  "noticeRichPasted": {
+    "message": "Liitetty. Vain tuettu muotoilu säilyy."
+  },
+  "paletteTextPill": {
+    "message": "teksti"
+  },
+  "btnPasteAsText": {
+    "message": "Liitä tekstinä"
   }
 }

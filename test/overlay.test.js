@@ -75,6 +75,7 @@ const STRINGS = {
   searchPlaceholder: "Search snippets", noMatches: "No matches", noSnippets: "No snippets yet",
   copiedPaste: "Copied. Press Ctrl+V", copyFailed: "Copy failed", notFound: "Snippet not found", unavailable: "Snippet unavailable",
   copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", rawPill: "raw", showRaw: "show raw", hideRaw: "hide raw", pasteRaw: "Paste raw", copyHtml: "Copy HTML", pasteSnippet: "Paste snippet",
+  textPill: "text", pasteAsText: "Paste as text", copyRich: "Copy",
 };
 // detached: no module scope. The injector passes the localized strings in options.strings.
 const run = (fn, metas, options = {}) => new Function("return " + fn.toString())()(metas, { strings: STRINGS, ...options });
@@ -451,5 +452,103 @@ test("expanded: pane buttons are cleared while the next snippet loads (no action
     assert.deepEqual(paneButtons(e), []);
     await wait(120);
     assert.equal(paneButtons(e).length, 2);
+  } finally { e.restore(); }
+});
+
+// ----- rich snippets (1.4): the service worker answers { content: derived plain, html: sanitized, type: "rich" } -----
+const rmeta = (id, name) => ({ ...meta(id, name), type: "rich" });
+const RICH = () => ({ content: "A b", html: "<p>A <b>b</b></p>", type: "rich" });
+
+test("rich snippet: Enter writes text/html (sanitized html) + text/plain (derived), never inserts", async () => {
+  const field = new FakeEl("div");
+  const e = env({ focused: field, content: RICH });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.written, [{ types: ["text/html", "text/plain"], html: "<p>A <b>b</b></p>", plain: "A b" }]);
+    assert.deepEqual(e.execCalls, []);
+    assert.deepEqual(toasts(e), ["Copied as HTML"]);
+  } finally { e.restore(); }
+});
+test("rich snippet: Shift+Enter inserts the derived plain text", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: RICH });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    keydown(e, "Enter", { shiftKey: true });
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "A b"]);
+    assert.deepEqual(e.written, []);
+  } finally { e.restore(); }
+});
+test("rich snippet: only the highlighted rich row has the text pill; clicking it pastes the plain text", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: RICH });
+  try {
+    run(openPalette, [rmeta("1", "r1"), rmeta("2", "r2")]);
+    const p = e.created.filter((x) => x.className === "pill");
+    assert.equal(p.length, 1);
+    assert.equal(p[0].textContent, "text");
+    p[0].fire("click");
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "A b"]);
+  } finally { e.restore(); }
+});
+test("rich snippet: a blocked clipboard write falls back to the plain text and the toast says so", async () => {
+  const e = env({ writeFails: true, content: RICH });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.copied, ["A b"]);
+    assert.deepEqual(toasts(e), ["Copied as plain text"]);
+  } finally { e.restore(); }
+});
+test("rich snippet: expanded pane shows the plain text with Copy and Paste as text buttons", async () => {
+  const e = env({ content: RICH });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    tog(e).fire("click");
+    await wait(30);
+    assert.equal(pane(e).value, "A b");
+    assert.deepEqual(paneButtons(e), ["Copy", "Paste as text"]);
+  } finally { e.restore(); }
+});
+test("rich snippet whose sanitized html is empty: no empty HTML copy, the plain text path is used", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: () => ({ content: "T", html: "", type: "rich" }) });
+  try {
+    run(openPalette, [rmeta("1", "r")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.written, []);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "T"]);
+  } finally { e.restore(); }
+});
+
+test("a slow search shows the spinner without touching the search text; it hides when the result arrives", async () => {
+  const e = env({ search: () => new Promise((r) => setTimeout(() => r({ metas: [meta("9", "zeta")] }), 500)) });
+  try {
+    run(openPalette, [meta("1", "a")]);
+    const input = inputEl(e);
+    const spin = () => e.created.find((x) => x.className === "sp");
+    assert.equal(spin().hidden, true);
+    input.value = "zz";
+    input.fire("input");
+    await wait(250); // 150 ms debounce + 100 ms of search: not yet worth a spinner
+    assert.equal(spin().hidden, true);
+    await wait(150);
+    assert.equal(spin().hidden, false);
+    assert.equal(input.value, "zz");
+    assert.equal(input.readOnly === true || input.disabled === true, false);
+    await wait(400);
+    assert.equal(spin().hidden, true);
   } finally { e.restore(); }
 });

@@ -14,3 +14,13 @@ test("isHtml reads the type of a snippet or meta", () => {
   assert.equal(isHtml({}), false);
   assert.equal(isHtml(undefined), false);
 });
+
+test("normalizeType keeps rich; isRich reads it", async () => {
+  const { isRich } = await import("../extension/lib/snippet-type.js");
+  assert.equal(normalizeType("rich"), "rich");
+  for (const v of ["RICH", null, {}]) assert.equal(normalizeType(v), "text");
+  assert.equal(isRich({ type: "rich" }), true);
+  assert.equal(isRich({}), false);
+  assert.equal(isRich(undefined), false);
+  assert.equal(isHtml({ type: "rich" }), false);
+});

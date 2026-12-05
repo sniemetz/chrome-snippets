@@ -10,11 +10,12 @@ const T = { flashMs: 30, closeDelayMs: 10, t: makeT("en") };
 class FakeItem { constructor(data) { this.data = data; } }
 function env({ writeFails = false, htmlFails = false, noItem = false } = {}) {
   const log = [];
+  const items = [];
   const saved = {};
   const fakes = {
     navigator: { clipboard: {
       writeText: async (t) => { log.push(["write", t]); if (writeFails) throw new Error("denied"); },
-      write: async (items) => { if (htmlFails) throw new Error("blocked"); log.push(["writeItems", Object.keys(items[0].data).sort().join(",")]); },
+      write: async (its) => { if (htmlFails) throw new Error("blocked"); items.push(its[0].data); log.push(["writeItems", Object.keys(its[0].data).sort().join(",")]); },
     } },
     ...(noItem ? {} : { ClipboardItem: FakeItem }),
     window: { close: () => log.push(["close"]) },
@@ -24,7 +25,7 @@ function env({ writeFails = false, htmlFails = false, noItem = false } = {}) {
     Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true });
   }
   const restore = () => { for (const k of Object.keys(fakes)) if (saved[k]) Object.defineProperty(globalThis, k, saved[k]); else delete globalThis[k]; };
-  return { log, restore };
+  return { log, items, restore };
 }
 
 test("copies the snippet content, shows Copied! then restores the name", async () => {
@@ -139,5 +140,24 @@ test("cancelFlash restores the label at once and the old timer no longer overwri
     el.textContent = "Copy HTML"; // the editor sets the new label
     await wait(60);
     assert.equal(el.textContent, "Copy HTML");
+  } finally { e.restore(); }
+});
+
+test("copyWithFeedback on a rich snippet writes sanitized html and derived plain; raw writes plain only", async () => {
+  const e = env();
+  try {
+    const store = { get: async () => ({ content: "<script>1</script><p>A <b>b</b></p>", type: "rich" }) };
+    await copyWithFeedback(store, "1", label("n"), T);
+    assert.equal(await e.items[0]["text/html"].text(), "<p>A <b>b</b></p>");
+    assert.equal(await e.items[0]["text/plain"].text(), "A b");
+    await copyWithFeedback(store, "1", label("n"), { ...T, flavour: "raw" });
+    assert.deepEqual(e.log.at(-1), ["write", "A b"]);
+  } finally { e.restore(); }
+});
+test("copyHtmlWithFeedback passes opts.plain through", async () => {
+  const e = env();
+  try {
+    await copyHtmlWithFeedback("<p>x</p>", label("n"), { ...T, plain: "PLAIN" });
+    assert.equal(await e.items[0]["text/plain"].text(), "PLAIN");
   } finally { e.restore(); }
 });

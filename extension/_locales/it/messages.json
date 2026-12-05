@@ -536,7 +536,7 @@
     "message": "Testo"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Codice HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Incollato come HTML. Ctrl+Z annulla. Ctrl+Maiusc+V incolla testo semplice."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Copiato come testo"
+  },
+  "rtBold": {
+    "message": "Grassetto"
+  },
+  "rtItalic": {
+    "message": "Corsivo"
+  },
+  "rtUnderline": {
+    "message": "Sottolineato"
+  },
+  "rtFormat": {
+    "message": "Formato"
+  },
+  "rtParagraph": {
+    "message": "Paragrafo"
+  },
+  "rtH1": {
+    "message": "Titolo 1"
+  },
+  "rtH2": {
+    "message": "Titolo 2"
+  },
+  "rtH3": {
+    "message": "Titolo 3"
+  },
+  "rtBulletList": {
+    "message": "Elenco puntato"
+  },
+  "rtNumberList": {
+    "message": "Elenco numerato"
+  },
+  "rtLink": {
+    "message": "Link"
+  },
+  "rtUnlink": {
+    "message": "Rimuovi link"
+  },
+  "rtLinkPrompt": {
+    "message": "Indirizzo del link (http o https)"
+  },
+  "rtLinkApply": {
+    "message": "Applica"
+  },
+  "rtLinkInvalid": {
+    "message": "Inserisci un indirizzo http o https."
+  },
+  "rtSize": {
+    "message": "Dimensione"
+  },
+  "rtSizeSmall": {
+    "message": "Piccolo"
+  },
+  "rtSizeNormal": {
+    "message": "Normale"
+  },
+  "rtSizeLarge": {
+    "message": "Grande"
+  },
+  "rtSizeHuge": {
+    "message": "Enorme"
+  },
+  "rtClear": {
+    "message": "Cancella formattazione"
+  },
+  "typeRich": {
+    "message": "Testo ricco"
+  },
+  "btnCopyAsText": {
+    "message": "Copia come testo"
+  },
+  "copyRichTip": {
+    "message": "Copia: le app di testo ricco mostrano la formattazione. Copia come testo: solo testo."
+  },
+  "noticeToRich": {
+    "message": "Convertito in testo ricco. Annulla ripristina l'originale."
+  },
+  "noticeToRichLossy": {
+    "message": "Convertito in testo ricco. Il markup non supportato è stato rimosso. Annulla ripristina l'originale."
+  },
+  "noticeFromRich": {
+    "message": "Convertito in testo semplice. Annulla ripristina l'originale."
+  },
+  "noticeRichToHtml": {
+    "message": "HTML formattato mantenuto come codice. Annulla ripristina l'originale."
+  },
+  "noticeRichPasted": {
+    "message": "Incollato. Resta solo la formattazione supportata."
+  },
+  "paletteTextPill": {
+    "message": "testo"
+  },
+  "btnPasteAsText": {
+    "message": "Incolla come testo"
   }
 }

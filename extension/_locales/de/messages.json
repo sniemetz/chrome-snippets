@@ -536,7 +536,7 @@
     "message": "Text"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-Code"
   },
   "noticeHtmlCaptured": {
     "message": "Als HTML eingefügt. Strg+Z macht es rückgängig. Strg+Umschalt+V fügt Klartext ein."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Als Text kopiert"
+  },
+  "rtBold": {
+    "message": "Fett"
+  },
+  "rtItalic": {
+    "message": "Kursiv"
+  },
+  "rtUnderline": {
+    "message": "Unterstrichen"
+  },
+  "rtFormat": {
+    "message": "Format"
+  },
+  "rtParagraph": {
+    "message": "Absatz"
+  },
+  "rtH1": {
+    "message": "Überschrift 1"
+  },
+  "rtH2": {
+    "message": "Überschrift 2"
+  },
+  "rtH3": {
+    "message": "Überschrift 3"
+  },
+  "rtBulletList": {
+    "message": "Aufzählung"
+  },
+  "rtNumberList": {
+    "message": "Nummerierte Liste"
+  },
+  "rtLink": {
+    "message": "Link"
+  },
+  "rtUnlink": {
+    "message": "Link entfernen"
+  },
+  "rtLinkPrompt": {
+    "message": "Linkadresse (http oder https)"
+  },
+  "rtLinkApply": {
+    "message": "Anwenden"
+  },
+  "rtLinkInvalid": {
+    "message": "Bitte eine http- oder https-Adresse eingeben."
+  },
+  "rtSize": {
+    "message": "Größe"
+  },
+  "rtSizeSmall": {
+    "message": "Klein"
+  },
+  "rtSizeNormal": {
+    "message": "Normal"
+  },
+  "rtSizeLarge": {
+    "message": "Groß"
+  },
+  "rtSizeHuge": {
+    "message": "Sehr groß"
+  },
+  "rtClear": {
+    "message": "Formatierung entfernen"
+  },
+  "typeRich": {
+    "message": "Rich-Text"
+  },
+  "btnCopyAsText": {
+    "message": "Als Text kopieren"
+  },
+  "copyRichTip": {
+    "message": "Kopieren: Rich-Text-Apps zeigen die Formatierung. Als Text kopieren: nur Klartext."
+  },
+  "noticeToRich": {
+    "message": "In Rich-Text umgewandelt. Abbrechen stellt das Original wieder her."
+  },
+  "noticeToRichLossy": {
+    "message": "In Rich-Text umgewandelt. Nicht unterstütztes Markup wurde entfernt. Abbrechen stellt das Original wieder her."
+  },
+  "noticeFromRich": {
+    "message": "In Klartext umgewandelt. Abbrechen stellt das Original wieder her."
+  },
+  "noticeRichToHtml": {
+    "message": "Formatiertes HTML als Code beibehalten. Abbrechen stellt das Original wieder her."
+  },
+  "noticeRichPasted": {
+    "message": "Eingefügt. Nur unterstützte Formatierung bleibt erhalten."
+  },
+  "paletteTextPill": {
+    "message": "Text"
+  },
+  "btnPasteAsText": {
+    "message": "Als Text einfügen"
   }
 }

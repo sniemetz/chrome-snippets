@@ -536,7 +536,7 @@
     "message": "Texte"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Code HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Collé en HTML. Ctrl+Z annule. Ctrl+Maj+V colle du texte brut."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Copié en texte"
+  },
+  "rtBold": {
+    "message": "Gras"
+  },
+  "rtItalic": {
+    "message": "Italique"
+  },
+  "rtUnderline": {
+    "message": "Souligné"
+  },
+  "rtFormat": {
+    "message": "Format"
+  },
+  "rtParagraph": {
+    "message": "Paragraphe"
+  },
+  "rtH1": {
+    "message": "Titre 1"
+  },
+  "rtH2": {
+    "message": "Titre 2"
+  },
+  "rtH3": {
+    "message": "Titre 3"
+  },
+  "rtBulletList": {
+    "message": "Liste à puces"
+  },
+  "rtNumberList": {
+    "message": "Liste numérotée"
+  },
+  "rtLink": {
+    "message": "Lien"
+  },
+  "rtUnlink": {
+    "message": "Retirer le lien"
+  },
+  "rtLinkPrompt": {
+    "message": "Adresse du lien (http ou https)"
+  },
+  "rtLinkApply": {
+    "message": "Appliquer"
+  },
+  "rtLinkInvalid": {
+    "message": "Saisissez une adresse http ou https."
+  },
+  "rtSize": {
+    "message": "Taille"
+  },
+  "rtSizeSmall": {
+    "message": "Petite"
+  },
+  "rtSizeNormal": {
+    "message": "Normale"
+  },
+  "rtSizeLarge": {
+    "message": "Grande"
+  },
+  "rtSizeHuge": {
+    "message": "Très grande"
+  },
+  "rtClear": {
+    "message": "Effacer la mise en forme"
+  },
+  "typeRich": {
+    "message": "Texte enrichi"
+  },
+  "btnCopyAsText": {
+    "message": "Copier en texte"
+  },
+  "copyRichTip": {
+    "message": "Copier : les applis de texte enrichi gardent la mise en forme. Copier en texte : texte seul."
+  },
+  "noticeToRich": {
+    "message": "Converti en texte enrichi. Annuler restaure l'original."
+  },
+  "noticeToRichLossy": {
+    "message": "Converti en texte enrichi. Le balisage non pris en charge a été retiré. Annuler restaure l'original."
+  },
+  "noticeFromRich": {
+    "message": "Converti en texte brut. Annuler restaure l'original."
+  },
+  "noticeRichToHtml": {
+    "message": "Le HTML mis en forme est conservé comme code. Annuler restaure l'original."
+  },
+  "noticeRichPasted": {
+    "message": "Collé. Seule la mise en forme prise en charge est conservée."
+  },
+  "paletteTextPill": {
+    "message": "texte"
+  },
+  "btnPasteAsText": {
+    "message": "Coller en texte"
   }
 }

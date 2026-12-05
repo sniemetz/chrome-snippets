@@ -39,3 +39,10 @@ test("formDirty: on an existing snippet a type change is a change; changing it b
 test("formDirty is false when nothing is open", () => {
   assert.equal(formDirty({ ...blank, name: "x" }, blank, "none"), false);
 });
+
+test("rich forms: equal content is clean; a type change counts on a saved snippet", () => {
+  const base = { name: "n", content: "<p>x</p>", tags: [], type: "rich" };
+  assert.equal(formDirty({ ...base }, base, "edit"), false);
+  assert.equal(formDirty({ ...base, content: "<p>y</p>" }, base, "edit"), true);
+  assert.equal(formDirty({ ...base, type: "text" }, base, "edit"), true);
+});

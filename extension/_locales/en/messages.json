@@ -662,8 +662,8 @@
     "description": "Snippet type option: plain text."
   },
   "typeHtml": {
-    "message": "HTML",
-    "description": "Snippet type option: HTML code. Keep HTML."
+    "message": "HTML code",
+    "description": "Snippet type option: HTML source code, edited as text and never rendered. Keep HTML."
   },
   "noticeHtmlCaptured": {
     "message": "Pasted as HTML. Ctrl+Z undoes it. Ctrl+Shift+V pastes plain text.",
@@ -708,5 +708,129 @@
   "copiedPlain": {
     "message": "Copied as text",
     "description": "Short label flashed on the Copy HTML button when HTML copy was blocked and plain text was copied instead."
+  },
+  "rtBold": {
+    "message": "Bold",
+    "description": "Rich editor toolbar button tooltip: bold."
+  },
+  "rtItalic": {
+    "message": "Italic",
+    "description": "Rich editor toolbar button tooltip: italic."
+  },
+  "rtUnderline": {
+    "message": "Underline",
+    "description": "Rich editor toolbar button tooltip: underline."
+  },
+  "rtFormat": {
+    "message": "Format",
+    "description": "Rich editor: block format dropdown (tooltip and first entry)."
+  },
+  "rtParagraph": {
+    "message": "Paragraph",
+    "description": "Rich editor block format: normal paragraph."
+  },
+  "rtH1": {
+    "message": "Heading 1",
+    "description": "Rich editor block format: heading level 1."
+  },
+  "rtH2": {
+    "message": "Heading 2",
+    "description": "Rich editor block format: heading level 2."
+  },
+  "rtH3": {
+    "message": "Heading 3",
+    "description": "Rich editor block format: heading level 3."
+  },
+  "rtBulletList": {
+    "message": "Bulleted list",
+    "description": "Rich editor toolbar button tooltip: bulleted list."
+  },
+  "rtNumberList": {
+    "message": "Numbered list",
+    "description": "Rich editor toolbar button tooltip: numbered list."
+  },
+  "rtLink": {
+    "message": "Link",
+    "description": "Rich editor toolbar button tooltip: add a link to the selected text."
+  },
+  "rtUnlink": {
+    "message": "Remove link",
+    "description": "Rich editor toolbar button tooltip: remove the link."
+  },
+  "rtLinkPrompt": {
+    "message": "Link address (http or https)",
+    "description": "Rich editor: label of the link address field."
+  },
+  "rtLinkApply": {
+    "message": "Apply",
+    "description": "Rich editor: button that applies the link address."
+  },
+  "rtLinkInvalid": {
+    "message": "Enter an http or https address.",
+    "description": "Rich editor: error when the link address is not http or https."
+  },
+  "rtSize": {
+    "message": "Size",
+    "description": "Rich editor: font size dropdown (tooltip and first entry)."
+  },
+  "rtSizeSmall": {
+    "message": "Small",
+    "description": "Rich editor font size: small."
+  },
+  "rtSizeNormal": {
+    "message": "Normal",
+    "description": "Rich editor font size: normal."
+  },
+  "rtSizeLarge": {
+    "message": "Large",
+    "description": "Rich editor font size: large."
+  },
+  "rtSizeHuge": {
+    "message": "Huge",
+    "description": "Rich editor font size: huge."
+  },
+  "rtClear": {
+    "message": "Clear formatting",
+    "description": "Rich editor toolbar button tooltip: remove formatting from the selection."
+  },
+  "typeRich": {
+    "message": "Rich text",
+    "description": "Snippet type option: formatted text edited visually with a toolbar."
+  },
+  "btnCopyAsText": {
+    "message": "Copy as text",
+    "description": "Button: copy a rich snippet as plain text only."
+  },
+  "copyRichTip": {
+    "message": "Copy: rich apps show the formatting. Copy as text: plain text only.",
+    "description": "Tooltip of the Copy and Copy as text buttons of a rich snippet."
+  },
+  "noticeToRich": {
+    "message": "Converted to rich text. Cancel restores the original.",
+    "description": "Notice in the editor after the type was switched to Rich."
+  },
+  "noticeToRichLossy": {
+    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original.",
+    "description": "Notice in the editor after an HTML snippet was switched to Rich and some markup was removed."
+  },
+  "noticeFromRich": {
+    "message": "Converted to plain text. Cancel restores the original.",
+    "description": "Notice in the editor after a rich snippet was switched to Text."
+  },
+  "noticeRichToHtml": {
+    "message": "Kept the formatted HTML as code. Cancel restores the original.",
+    "description": "Notice in the editor after a rich snippet was switched to HTML."
+  },
+  "noticeRichPasted": {
+    "message": "Pasted. Only supported formatting is kept.",
+    "description": "Notice in the editor after formatted content was pasted into a rich snippet."
+  },
+  "paletteTextPill": {
+    "message": "text",
+    "description": "Small pill on a highlighted rich snippet in the paste palette: insert as plain text."
+  },
+  "btnPasteAsText": {
+    "message": "Paste as text",
+    "description": "Button in the palette: insert a rich snippet as plain text."
   }
 }

@@ -42,3 +42,14 @@ test("copyRaw uses writeText only", async () => {
   assert.equal(c.writes.length, 0);
   assert.equal(await copyRaw("x", { clipboard: fake({ textFails: true }) }), false);
 });
+
+test("copyHtml writes opts.plain as text/plain and falls back to it", async () => {
+  const c = fake();
+  assert.equal(await copyHtml("<p>A</p>", { plain: "A", clipboard: c, Item }), "html");
+  const data = c.writes[0][0].data;
+  assert.equal(await blobText(data["text/html"]), "<p>A</p>");
+  assert.equal(await blobText(data["text/plain"]), "A");
+  const d = fake({ writeFails: true });
+  assert.equal(await copyHtml("<p>A</p>", { plain: "A", clipboard: d, Item }), "plain");
+  assert.deepEqual(d.texts, ["A"]);
+});

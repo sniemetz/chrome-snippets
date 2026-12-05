@@ -536,7 +536,7 @@
     "message": "Text"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "Cod HTML"
   },
   "noticeHtmlCaptured": {
     "message": "Lipit ca HTML. Ctrl+Z anulează. Ctrl+Shift+V lipește text simplu."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Copiat ca text"
+  },
+  "rtBold": {
+    "message": "Aldin"
+  },
+  "rtItalic": {
+    "message": "Cursiv"
+  },
+  "rtUnderline": {
+    "message": "Subliniat"
+  },
+  "rtFormat": {
+    "message": "Format"
+  },
+  "rtParagraph": {
+    "message": "Paragraf"
+  },
+  "rtH1": {
+    "message": "Titlu 1"
+  },
+  "rtH2": {
+    "message": "Titlu 2"
+  },
+  "rtH3": {
+    "message": "Titlu 3"
+  },
+  "rtBulletList": {
+    "message": "Listă cu marcatori"
+  },
+  "rtNumberList": {
+    "message": "Listă numerotată"
+  },
+  "rtLink": {
+    "message": "Link"
+  },
+  "rtUnlink": {
+    "message": "Elimină linkul"
+  },
+  "rtLinkPrompt": {
+    "message": "Adresa linkului (http sau https)"
+  },
+  "rtLinkApply": {
+    "message": "Aplică"
+  },
+  "rtLinkInvalid": {
+    "message": "Introdu o adresă http sau https."
+  },
+  "rtSize": {
+    "message": "Mărime"
+  },
+  "rtSizeSmall": {
+    "message": "Mică"
+  },
+  "rtSizeNormal": {
+    "message": "Normală"
+  },
+  "rtSizeLarge": {
+    "message": "Mare"
+  },
+  "rtSizeHuge": {
+    "message": "Foarte mare"
+  },
+  "rtClear": {
+    "message": "Șterge formatarea"
+  },
+  "typeRich": {
+    "message": "Text îmbogățit"
+  },
+  "btnCopyAsText": {
+    "message": "Copiază ca text"
+  },
+  "copyRichTip": {
+    "message": "Copiază: aplicațiile rich text arată formatarea. Copiază ca text: doar text."
+  },
+  "noticeToRich": {
+    "message": "Convertit în text îmbogățit. Anulează restabilește originalul."
+  },
+  "noticeToRichLossy": {
+    "message": "Convertit în text îmbogățit. Marcajul neacceptat a fost eliminat. Anulează restabilește originalul."
+  },
+  "noticeFromRich": {
+    "message": "Convertit în text simplu. Anulează restabilește originalul."
+  },
+  "noticeRichToHtml": {
+    "message": "HTML-ul formatat a fost păstrat ca cod. Anulează restabilește originalul."
+  },
+  "noticeRichPasted": {
+    "message": "Lipit. Se păstrează doar formatarea acceptată."
+  },
+  "paletteTextPill": {
+    "message": "text"
+  },
+  "btnPasteAsText": {
+    "message": "Lipește ca text"
   }
 }

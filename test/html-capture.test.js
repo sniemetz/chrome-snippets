@@ -23,3 +23,12 @@ test("capturePaste is null without usable HTML", () => {
   assert.equal(capturePaste({ text: "x" }), null);
   assert.equal(capturePaste({ html: "<html><body>  \n </body></html>" }), null);
 });
+
+import { richInsert } from "../extension/lib/html-capture.js";
+test("richInsert: sanitized html when there is html; plain text when the html sanitizes to nothing; null without html", () => {
+  assert.deepEqual(richInsert({ html: "<!--StartFragment--><b onclick=x>a</b><!--EndFragment-->", text: "a" }), { html: "<p><b>a</b></p>" });
+  assert.deepEqual(richInsert({ html: "<script>1</script><img src=x onerror=y>", text: "plain" }), { text: "plain" });
+  assert.deepEqual(richInsert({ html: "<script>1</script>" }), { text: "" });
+  assert.equal(richInsert({ html: "", text: "t" }), null);
+  assert.equal(richInsert({ text: "t" }), null);
+});

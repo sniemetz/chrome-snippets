@@ -536,7 +536,7 @@
     "message": "Szöveg"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-kód"
   },
   "noticeHtmlCaptured": {
     "message": "HTML-ként beillesztve. Ctrl+Z visszavonja. Ctrl+Shift+V egyszerű szöveget illeszt be."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Szövegként másolva"
+  },
+  "rtBold": {
+    "message": "Félkövér"
+  },
+  "rtItalic": {
+    "message": "Dőlt"
+  },
+  "rtUnderline": {
+    "message": "Aláhúzott"
+  },
+  "rtFormat": {
+    "message": "Formátum"
+  },
+  "rtParagraph": {
+    "message": "Bekezdés"
+  },
+  "rtH1": {
+    "message": "1. címsor"
+  },
+  "rtH2": {
+    "message": "2. címsor"
+  },
+  "rtH3": {
+    "message": "3. címsor"
+  },
+  "rtBulletList": {
+    "message": "Felsorolás"
+  },
+  "rtNumberList": {
+    "message": "Számozott lista"
+  },
+  "rtLink": {
+    "message": "Hivatkozás"
+  },
+  "rtUnlink": {
+    "message": "Hivatkozás eltávolítása"
+  },
+  "rtLinkPrompt": {
+    "message": "Hivatkozás címe (http vagy https)"
+  },
+  "rtLinkApply": {
+    "message": "Alkalmaz"
+  },
+  "rtLinkInvalid": {
+    "message": "Adj meg egy http vagy https címet."
+  },
+  "rtSize": {
+    "message": "Méret"
+  },
+  "rtSizeSmall": {
+    "message": "Kicsi"
+  },
+  "rtSizeNormal": {
+    "message": "Normál"
+  },
+  "rtSizeLarge": {
+    "message": "Nagy"
+  },
+  "rtSizeHuge": {
+    "message": "Hatalmas"
+  },
+  "rtClear": {
+    "message": "Formázás törlése"
+  },
+  "typeRich": {
+    "message": "Formázott szöveg"
+  },
+  "btnCopyAsText": {
+    "message": "Másolás szövegként"
+  },
+  "copyRichTip": {
+    "message": "Másolás: a formázott szöveget kezelő appok megtartják a formázást. Másolás szövegként: csak egyszerű szöveg."
+  },
+  "noticeToRich": {
+    "message": "Formázott szöveggé alakítva. A Mégse visszaállítja az eredetit."
+  },
+  "noticeToRichLossy": {
+    "message": "Formázott szöveggé alakítva. A nem támogatott jelölés eltávolítva. A Mégse visszaállítja az eredetit."
+  },
+  "noticeFromRich": {
+    "message": "Egyszerű szöveggé alakítva. A Mégse visszaállítja az eredetit."
+  },
+  "noticeRichToHtml": {
+    "message": "A formázott HTML kódként megmaradt. A Mégse visszaállítja az eredetit."
+  },
+  "noticeRichPasted": {
+    "message": "Beillesztve. Csak a támogatott formázás marad meg."
+  },
+  "paletteTextPill": {
+    "message": "szöveg"
+  },
+  "btnPasteAsText": {
+    "message": "Beillesztés szövegként"
   }
 }

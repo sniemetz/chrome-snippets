@@ -1,0 +1,36 @@
+// Plain-text derivation for "rich" content (spec: blocks separated by a blank line, "- " and "1." markers, links "text (url)").
+import { parseRich } from "./sanitize.js";
+export { decodeEntities, escapeHtml } from "./entities.js";
+
+// Source whitespace collapses to one space like rendered HTML; nbsp survives until the end of the block.
+function inline(nodes) {
+  return raw(nodes).replace(/\n +/g, "\n").replace(/\u00a0/g, " ");
+}
+function raw(nodes) {
+  let s = "";
+  for (const n of nodes) {
+    if (n.text !== undefined) s += n.text.replace(/[ \t\r\n]+/g, " ");
+    else if (n.tag === "br") s += "\n";
+    else if (n.tag === "a") {
+      const t = raw(n.children);
+      s += t.trim() === n.attrs.href ? n.attrs.href : `${t} (${n.attrs.href})`;
+    } else s += raw(n.children);
+  }
+  return s;
+}
+
+function listLines(list, out) {
+  list.children.forEach((li, i) => {
+    const marker = list.tag === "ol" ? `${i + 1}. ` : "- ";
+    out.push(marker + inline(li.children.filter((c) => c.tag !== "ul" && c.tag !== "ol")).trim());
+    for (const c of li.children) if (c.tag === "ul" || c.tag === "ol") listLines(c, out);
+  });
+}
+
+export function toPlain(html) {
+  const blocks = [];
+  for (const b of parseRich(html)) {
+    if (b.tag === "ul" || b.tag === "ol") { const l = []; listLines(b, l); blocks.push(l.join("\n")); } else blocks.push(inline(b.children));
+  }
+  return blocks.map((s) => s.split("\n").map((l) => l.trimEnd()).join("\n").trim()).filter(Boolean).join("\n\n");
+}

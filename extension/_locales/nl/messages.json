@@ -536,7 +536,7 @@
     "message": "Tekst"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTML-code"
   },
   "noticeHtmlCaptured": {
     "message": "Geplakt als HTML. Ctrl+Z maakt het ongedaan. Ctrl+Shift+V plakt platte tekst."
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "Gekopieerd als tekst"
+  },
+  "rtBold": {
+    "message": "Vet"
+  },
+  "rtItalic": {
+    "message": "Cursief"
+  },
+  "rtUnderline": {
+    "message": "Onderstreept"
+  },
+  "rtFormat": {
+    "message": "Opmaak"
+  },
+  "rtParagraph": {
+    "message": "Alinea"
+  },
+  "rtH1": {
+    "message": "Kop 1"
+  },
+  "rtH2": {
+    "message": "Kop 2"
+  },
+  "rtH3": {
+    "message": "Kop 3"
+  },
+  "rtBulletList": {
+    "message": "Lijst met opsommingstekens"
+  },
+  "rtNumberList": {
+    "message": "Genummerde lijst"
+  },
+  "rtLink": {
+    "message": "Link"
+  },
+  "rtUnlink": {
+    "message": "Link verwijderen"
+  },
+  "rtLinkPrompt": {
+    "message": "Linkadres (http of https)"
+  },
+  "rtLinkApply": {
+    "message": "Toepassen"
+  },
+  "rtLinkInvalid": {
+    "message": "Voer een http- of https-adres in."
+  },
+  "rtSize": {
+    "message": "Grootte"
+  },
+  "rtSizeSmall": {
+    "message": "Klein"
+  },
+  "rtSizeNormal": {
+    "message": "Normaal"
+  },
+  "rtSizeLarge": {
+    "message": "Groot"
+  },
+  "rtSizeHuge": {
+    "message": "Enorm"
+  },
+  "rtClear": {
+    "message": "Opmaak wissen"
+  },
+  "typeRich": {
+    "message": "Rijke tekst"
+  },
+  "btnCopyAsText": {
+    "message": "Kopiëren als tekst"
+  },
+  "copyRichTip": {
+    "message": "Kopiëren: rich-text-apps tonen de opmaak. Kopiëren als tekst: alleen platte tekst."
+  },
+  "noticeToRich": {
+    "message": "Omgezet naar rijke tekst. Annuleren herstelt het origineel."
+  },
+  "noticeToRichLossy": {
+    "message": "Omgezet naar rijke tekst. Niet-ondersteunde opmaak is verwijderd. Annuleren herstelt het origineel."
+  },
+  "noticeFromRich": {
+    "message": "Omgezet naar platte tekst. Annuleren herstelt het origineel."
+  },
+  "noticeRichToHtml": {
+    "message": "Opgemaakte HTML als code behouden. Annuleren herstelt het origineel."
+  },
+  "noticeRichPasted": {
+    "message": "Geplakt. Alleen ondersteunde opmaak blijft behouden."
+  },
+  "paletteTextPill": {
+    "message": "tekst"
+  },
+  "btnPasteAsText": {
+    "message": "Plakken als tekst"
   }
 }

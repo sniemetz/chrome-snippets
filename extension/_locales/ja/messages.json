@@ -536,7 +536,7 @@
     "message": "テキスト"
   },
   "typeHtml": {
-    "message": "HTML"
+    "message": "HTMLコード"
   },
   "noticeHtmlCaptured": {
     "message": "HTMLとして貼り付けました。Ctrl+Zで元に戻せます。Ctrl+Shift+Vでプレーンテキストを貼り付けます。"
@@ -570,5 +570,98 @@
   },
   "copiedPlain": {
     "message": "テキストでコピー"
+  },
+  "rtBold": {
+    "message": "太字"
+  },
+  "rtItalic": {
+    "message": "斜体"
+  },
+  "rtUnderline": {
+    "message": "下線"
+  },
+  "rtFormat": {
+    "message": "書式"
+  },
+  "rtParagraph": {
+    "message": "段落"
+  },
+  "rtH1": {
+    "message": "見出し1"
+  },
+  "rtH2": {
+    "message": "見出し2"
+  },
+  "rtH3": {
+    "message": "見出し3"
+  },
+  "rtBulletList": {
+    "message": "箇条書き"
+  },
+  "rtNumberList": {
+    "message": "番号付きリスト"
+  },
+  "rtLink": {
+    "message": "リンク"
+  },
+  "rtUnlink": {
+    "message": "リンクを削除"
+  },
+  "rtLinkPrompt": {
+    "message": "リンク先 (http または https)"
+  },
+  "rtLinkApply": {
+    "message": "適用"
+  },
+  "rtLinkInvalid": {
+    "message": "http または https のアドレスを入力してください。"
+  },
+  "rtSize": {
+    "message": "サイズ"
+  },
+  "rtSizeSmall": {
+    "message": "小"
+  },
+  "rtSizeNormal": {
+    "message": "標準"
+  },
+  "rtSizeLarge": {
+    "message": "大"
+  },
+  "rtSizeHuge": {
+    "message": "特大"
+  },
+  "rtClear": {
+    "message": "書式をクリア"
+  },
+  "typeRich": {
+    "message": "リッチテキスト"
+  },
+  "btnCopyAsText": {
+    "message": "テキストでコピー"
+  },
+  "copyRichTip": {
+    "message": "コピー: リッチテキスト対応アプリでは書式が表示されます。テキストでコピー: プレーンテキストのみ。"
+  },
+  "noticeToRich": {
+    "message": "リッチテキストに変換しました。キャンセルで元に戻ります。"
+  },
+  "noticeToRichLossy": {
+    "message": "リッチテキストに変換しました。非対応のマークアップは削除されました。キャンセルで元に戻ります。"
+  },
+  "noticeFromRich": {
+    "message": "プレーンテキストに変換しました。キャンセルで元に戻ります。"
+  },
+  "noticeRichToHtml": {
+    "message": "書式付きHTMLをコードとして保持しました。キャンセルで元に戻ります。"
+  },
+  "noticeRichPasted": {
+    "message": "貼り付けました。対応する書式のみ保持されます。"
+  },
+  "paletteTextPill": {
+    "message": "テキスト"
+  },
+  "btnPasteAsText": {
+    "message": "テキストで貼り付け"
   }
 }
