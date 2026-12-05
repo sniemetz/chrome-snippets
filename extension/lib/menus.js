@@ -1,6 +1,14 @@
 // Context menus, created through one function so install, update and browser start all build the same set.
 // contextMenus: chrome.contextMenus (or a fake); t: translate function. removeAll first, so there are no duplicates.
+// Calls run one after another: the service worker builds the menus at start and again on onStartup, and two
+// interleaved removeAll/create rounds would create each id twice ("Cannot create item with duplicate id").
+let queue = Promise.resolve();
 export function createMenus(contextMenus, t) {
+  queue = queue.then(() => buildMenus(contextMenus, t));
+  return queue;
+}
+
+function buildMenus(contextMenus, t) {
   return new Promise((resolve) => {
     contextMenus.removeAll(() => {
       // Not offered on chrome://, extension pages etc. (injection is impossible there; "Open Snippets" still shows).

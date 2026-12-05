@@ -22,3 +22,22 @@ test("paletteStrings has exactly the texts overlay.js reads (S.<name>)", () => {
   assert.ok(used.length >= 7);
   assert.deepEqual(Object.keys(paletteStrings(makeT("en"))).sort(), used);
 });
+
+test("two overlapping createMenus calls (service worker start + onStartup) never create a duplicate id", async () => {
+  // Chrome applies menu operations in call order; removeAll's callback runs later. Record the order, then replay it.
+  const ops = [];
+  const cm = {
+    removeAll: (cb) => { ops.push(["clear"]); setTimeout(cb, 0); },
+    create: (o) => ops.push(["create", o.id]),
+  };
+  await Promise.all([createMenus(cm, makeT("en")), createMenus(cm, makeT("en"))]);
+  const ids = new Set();
+  const dupes = [];
+  for (const [op, id] of ops) {
+    if (op === "clear") ids.clear();
+    else if (ids.has(id)) dupes.push(id);
+    else ids.add(id);
+  }
+  assert.deepEqual(dupes, []);
+  assert.deepEqual([...ids].sort(), ["add", "allow", "open", "paste"]);
+});
