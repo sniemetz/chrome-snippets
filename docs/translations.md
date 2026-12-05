@@ -19,7 +19,7 @@ Source of truth: `extension/_locales/en/messages.json`. Design: `docs/superpower
 | Dutch | `nl` | Machine-drafted, unreviewed | 2026-11-28 |
 | Hungarian | `hu` | Machine-drafted, unreviewed | 2026-11-28 |
 
-1.4.1: `rtSizeLarger` added, machine-drafted 2026-12-05. 1.4 (Rich type): 31 keys (`rt*`, `typeRich`, `btnCopyAsText`, `btnPasteAsText`, `copyRichTip`, `notice*Rich*`, `noticeFromRich`, `paletteTextPill`) were machine-drafted for all languages on 2026-12-04, unreviewed; es/hu/it were not run through the shortening review.
+1.4.1: `rtSizeLarger`, `rtIndent`, `rtOutdent` added, machine-drafted 2026-12-05. 1.4 (Rich type): 31 keys (`rt*`, `typeRich`, `btnCopyAsText`, `btnPasteAsText`, `copyRichTip`, `notice*Rich*`, `noticeFromRich`, `paletteTextPill`) were machine-drafted for all languages on 2026-12-04, unreviewed; es/hu/it were not run through the shortening review.
 
 Machine-drafted means written by an AI model without a native speaker's review. Mistakes are likely in tone and word choice.
 

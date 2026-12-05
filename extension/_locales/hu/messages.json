@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Nagyobb"
+  },
+  "rtIndent": {
+    "message": "Behúzás növelése (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Behúzás csökkentése (Shift+Tab)"
   }
 }

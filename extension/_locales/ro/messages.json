@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Mai mare"
+  },
+  "rtIndent": {
+    "message": "Mărește indentarea (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Micșorează indentarea (Shift+Tab)"
   }
 }

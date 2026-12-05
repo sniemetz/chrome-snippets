@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Plus grande"
+  },
+  "rtIndent": {
+    "message": "Augmenter le retrait (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Diminuer le retrait (Maj+Tab)"
   }
 }

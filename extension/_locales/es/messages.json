@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Más grande"
+  },
+  "rtIndent": {
+    "message": "Aumentar sangría (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Reducir sangría (Mayús+Tab)"
   }
 }

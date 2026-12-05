@@ -57,6 +57,7 @@ New module (e.g. `lib/flavours.js`), pure and tested:
 - Inline formatting dropped. Trailing whitespace trimmed.
 
 ## Editor
+- Revised 2026-12-05 (1.4.1): nested lists via Tab / Shift+Tab inside a list item and Indent / Outdent toolbar buttons (outside lists Tab still moves focus); a list placed directly in a list joins the previous item; plain text indents nested items 2 spaces per level (was: flattened).
 - Revised 2026-12-05 (1.4.1): five size presets Small 12 / Normal 14 / Large 16 / Larger 20 / Huge 28 px; Normal is an explicit 14px span; the editor shows unsized text at 14px.
 - Type control: the 1.3 radio group gains **Rich** (Text / HTML / Rich).
 - Rich editing surface: `contenteditable` div replacing the textarea when type = rich. Read-only (non-editable, rendered) in view mode like the other fields.

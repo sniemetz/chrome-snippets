@@ -836,5 +836,13 @@
   "rtSizeLarger": {
     "message": "Larger",
     "description": "Rich editor font size: larger (between Large and Huge)."
+  },
+  "rtIndent": {
+    "message": "Indent list item (Tab)",
+    "description": "Rich editor toolbar button tooltip: nest the list item one level deeper."
+  },
+  "rtOutdent": {
+    "message": "Outdent list item (Shift+Tab)",
+    "description": "Rich editor toolbar button tooltip: move the list item one level up."
   }
 }

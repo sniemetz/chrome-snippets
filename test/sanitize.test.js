@@ -115,3 +115,9 @@ test("a trailing slash in an unquoted attribute value is not a self-close", () =
   assert.equal(sanitizeRich("<a href=https://example.com/>text</a>"), '<p><a href="https://example.com/" rel="noopener noreferrer">text</a></p>');
   assert.equal(sanitizeRich("<p>a<br/>b</p>"), "<p>a<br>b</p>");
 });
+
+test("a list directly inside a list (Chrome's indent) joins the previous item", () => {
+  assert.equal(sanitizeRich("<ul><li>a</li><ul><li>b</li></ul><li>c</li></ul>"), "<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>");
+  assert.equal(sanitizeRich("<ol><li>a</li><ol><li>b</li></ol></ol>"), "<ol><li>a<ol><li>b</li></ol></li></ol>");
+  assert.equal(sanitizeRich("<ul><ul><li>b</li></ul></ul>"), "<ul><li><ul><li>b</li></ul></li></ul>"); // no previous item: wrapped
+});

@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Suurempi"
+  },
+  "rtIndent": {
+    "message": "Sisennä (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Poista sisennys (Vaihto+Tab)"
   }
 }

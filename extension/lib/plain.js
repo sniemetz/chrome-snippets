@@ -19,11 +19,13 @@ function raw(nodes) {
   return s;
 }
 
-function listLines(list, out) {
+// Nested lists are indented 2 spaces per level.
+function listLines(list, out, depth = 0) {
+  const pad = "  ".repeat(depth);
   list.children.forEach((li, i) => {
     const marker = list.tag === "ol" ? `${i + 1}. ` : "- ";
-    out.push(marker + inline(li.children.filter((c) => c.tag !== "ul" && c.tag !== "ol")).trim());
-    for (const c of li.children) if (c.tag === "ul" || c.tag === "ol") listLines(c, out);
+    out.push(pad + marker + inline(li.children.filter((c) => c.tag !== "ul" && c.tag !== "ol")).trim());
+    for (const c of li.children) if (c.tag === "ul" || c.tag === "ol") listLines(c, out, depth + 1);
   });
 }
 

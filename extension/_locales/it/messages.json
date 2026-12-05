@@ -666,5 +666,11 @@
   },
   "rtSizeLarger": {
     "message": "Più grande"
+  },
+  "rtIndent": {
+    "message": "Aumenta rientro (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Riduci rientro (Maiusc+Tab)"
   }
 }

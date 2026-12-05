@@ -11,8 +11,9 @@ test("lists use - and 1. markers, one item per line", () => {
   assert.equal(toPlain("<ol><li>x</li><li>y</li></ol>"), "1. x\n2. y");
   assert.equal(toPlain("<p>A</p><ul><li>x</li></ul>"), "A\n\n- x");
 });
-test("nested lists are flattened", () => {
-  assert.equal(toPlain("<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>"), "- a\n- b\n- c");
+test("nested lists are indented 2 spaces per level", () => {
+  assert.equal(toPlain("<ul><li>a<ul><li>b<ul><li>c</li></ul></li></ul></li><li>d</li></ul>"), "- a\n  - b\n    - c\n- d");
+  assert.equal(toPlain("<ol><li>a<ol><li>b</li><li>c</li></ol></li><li>d</li></ol>"), "1. a\n  1. b\n  2. c\n2. d");
 });
 test("br is a newline; inline formatting is dropped", () => {
   assert.equal(toPlain("<p>a<br>b <b>c</b></p>"), "a\nb c");
