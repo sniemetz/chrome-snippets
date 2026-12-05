@@ -663,5 +663,8 @@
   },
   "btnPasteAsText": {
     "message": "Beillesztés szövegként"
+  },
+  "rtSizeLarger": {
+    "message": "Nagyobb"
   }
 }

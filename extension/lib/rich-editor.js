@@ -90,7 +90,7 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     btn("I", t("rtItalic"), () => exec("italic")),
     btn("U", t("rtUnderline"), () => exec("underline")),
     select(t("rtFormat"), [["", t("rtFormat")], ["p", t("rtParagraph")], ["h1", t("rtH1")], ["h2", t("rtH2")], ["h3", t("rtH3")]], (v) => v && exec("formatBlock", `<${v}>`)),
-    select(t("rtSize"), [["", t("rtSize")], ["small", t("rtSizeSmall")], ["normal", t("rtSizeNormal")], ["large", t("rtSizeLarge")], ["huge", t("rtSizeHuge")]], (v) => v && applySize(SIZE_PRESETS[v])),
+    select(t("rtSize"), [["", t("rtSize")], ["small", t("rtSizeSmall")], ["normal", t("rtSizeNormal")], ["large", t("rtSizeLarge")], ["larger", t("rtSizeLarger")], ["huge", t("rtSizeHuge")]], (v) => v && applySize(SIZE_PRESETS[v])),
     btn("•", t("rtBulletList"), () => exec("insertUnorderedList")),
     btn("1.", t("rtNumberList"), () => exec("insertOrderedList")),
     linkBtn,

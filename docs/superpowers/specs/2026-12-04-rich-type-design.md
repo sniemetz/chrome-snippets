@@ -57,6 +57,7 @@ New module (e.g. `lib/flavours.js`), pure and tested:
 - Inline formatting dropped. Trailing whitespace trimmed.
 
 ## Editor
+- Revised 2026-12-05 (1.4.1): five size presets Small 12 / Normal 14 / Large 16 / Larger 20 / Huge 28 px; Normal is an explicit 14px span; the editor shows unsized text at 14px.
 - Type control: the 1.3 radio group gains **Rich** (Text / HTML / Rich).
 - Rich editing surface: `contenteditable` div replacing the textarea when type = rich. Read-only (non-editable, rendered) in view mode like the other fields.
 - Toolbar (buttons with title tooltips): Bold, Italic, Underline, Paragraph/H1/H2/H3 (select), Bullet list, Numbered list, Link (inline prompt row, http/https only, Remove link), Size (4 presets: Small / Normal / Large / Huge, stored as px values chosen in the plan), Clear formatting.

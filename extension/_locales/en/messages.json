@@ -832,5 +832,9 @@
   "btnPasteAsText": {
     "message": "Paste as text",
     "description": "Button in the palette: insert a rich snippet as plain text."
+  },
+  "rtSizeLarger": {
+    "message": "Larger",
+    "description": "Rich editor font size: larger (between Large and Huge)."
   }
 }

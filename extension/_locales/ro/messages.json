@@ -663,5 +663,8 @@
   },
   "btnPasteAsText": {
     "message": "Lipește ca text"
+  },
+  "rtSizeLarger": {
+    "message": "Mai mare"
   }
 }

@@ -663,5 +663,8 @@
   },
   "btnPasteAsText": {
     "message": "Als Text einfügen"
+  },
+  "rtSizeLarger": {
+    "message": "Größer"
   }
 }

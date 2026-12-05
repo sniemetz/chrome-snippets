@@ -663,5 +663,8 @@
   },
   "btnPasteAsText": {
     "message": "Plakken als tekst"
+  },
+  "rtSizeLarger": {
+    "message": "Groter"
   }
 }

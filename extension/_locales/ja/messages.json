@@ -663,5 +663,8 @@
   },
   "btnPasteAsText": {
     "message": "テキストで貼り付け"
+  },
+  "rtSizeLarger": {
+    "message": "さらに大"
   }
 }

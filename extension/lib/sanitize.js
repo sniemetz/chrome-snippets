@@ -2,7 +2,7 @@
 // Output only ever contains: p h1-h3 b i u ul ol li br a(href http/https + rel) span(font-size preset). Idempotent.
 import { decodeEntities } from "./entities.js";
 
-export const SIZE_PRESETS = { small: 12, normal: 16, large: 20, huge: 28 };
+export const SIZE_PRESETS = { small: 12, normal: 14, large: 16, larger: 20, huge: 28 };
 const SIZES = new Set(Object.values(SIZE_PRESETS));
 
 const ALIAS = { strong: "b", em: "i", div: "p" };
