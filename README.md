@@ -3,7 +3,7 @@
 Chrome extension (Manifest V3). Save, search, and paste text snippets. Sync across devices via dropbox connection.
 
 - [On Chrome Web Store](https://chromewebstore.google.com/detail/chromesnippets/djnmbdagifoojbpaojnlchcfbdbclakn)
-- [Latest release (1.4.0)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
+- [Latest release (1.4.1)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
 - License: MIT (`LICENSE`)
 - Privacy policy: [`docs/privacy-policy.md`](docs/privacy-policy.md) (no tracking; data stays on your device unless you turn on sync)
 
@@ -73,6 +73,7 @@ No default keys. Bind them at `chrome://extensions/shortcuts`:
 
 ## Notes
 
+- 1.4.1: Rich text lists can be nested (Tab / Shift+Tab in a list item, or the Indent / Outdent buttons); "Copy as text" indents nested items. Font sizes are now Small 12 / Normal 14 / Large 16 / Larger 20 / Huge 28 px. Smaller list indent; the "Type" label before the type choices is gone.
 - 1.4.0: search matches name, tags and (for queries of 2+ characters) content; a spinner in the search box shows while a search takes noticeable time. New type **Rich text**: edit formatted text visually (bold, italic, underline, headings, lists (nest with Tab / Shift+Tab), links, 5 font sizes). **Copy** pastes it formatted into rich apps (press Ctrl+V; Ctrl+Shift+V pastes plain text), **Copy as text** copies readable plain text. In the paste palette, Enter copies it (then Ctrl+V), Shift+Enter or the **text** pill inserts the plain text. Only the supported formatting is kept (no images). Builds before 1.4 show a Rich snippet as text. Switching the type converts the content; Cancel restores the original.
 - 1.3.0: snippets have a **type**, Text or HTML (radio in the editor). HTML snippets are stored as code (never rendered); **Copy HTML** puts formatted HTML plus the code on the clipboard (rich editors paste it formatted, Ctrl+Shift+V pastes the code), **Copy raw** copies the code only. In an HTML snippet, Ctrl+V of formatted text stores its HTML. The paste palette: Enter or click on an HTML snippet copies it as HTML (then press Ctrl+V), Shift+Enter or the **raw** pill inserts the code, and **show raw content** opens a pane with the full text. Older versions ignore the type and reset it when they re-save a snippet (the content stays).
 - 1.2.0: the manager window can be resized (the panels grow with it) and its list shows each snippet's tags instead of a content preview. Hover a row to see the full name and tags.
