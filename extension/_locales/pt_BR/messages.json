@@ -533,7 +533,7 @@
     "message": "Tipo"
   },
   "typeText": {
-    "message": "Texto"
+    "message": "Texto simples"
   },
   "typeHtml": {
     "message": "Código HTML"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Diminuir recuo (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "Linha horizontal"
+  },
+  "btnMaximize": {
+    "message": "Maximizar janela"
+  },
+  "btnRestoreSize": {
+    "message": "Restaurar tamanho"
   }
 }

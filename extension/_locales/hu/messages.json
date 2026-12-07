@@ -533,7 +533,7 @@
     "message": "Típus"
   },
   "typeText": {
-    "message": "Szöveg"
+    "message": "Egyszerű szöveg"
   },
   "typeHtml": {
     "message": "HTML-kód"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Behúzás csökkentése (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "Vízszintes vonal"
+  },
+  "btnMaximize": {
+    "message": "Ablak nagyítása"
+  },
+  "btnRestoreSize": {
+    "message": "Eredeti méret"
   }
 }

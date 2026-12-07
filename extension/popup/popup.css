@@ -71,9 +71,7 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 
 .contentbox { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
 .contenthead { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 11px; }
-.typegroup { display: inline-flex; gap: 8px; align-items: baseline; }
-#editor .typegroup label { flex-direction: row; align-items: baseline; gap: 3px; font-size: 11px; }
-#editor .typegroup input { margin: 0; }
+.typeselect { font-size: 11px; padding: 0 2px; color: var(--fg); }
 .copypill { margin-right: auto; font-size: 10px; padding: 0 6px 1px 6px; min-width: 52px; }
 .saverow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; }
 .saverow button[hidden], .promptrow[hidden] { display: none; }
@@ -145,5 +143,17 @@ body.gating .main { display: none; }
 .rt-surface ul, .rt-surface ol { padding-left: var(--rt-list-indent); }
 .rt-surface li > ul, .rt-surface li > ol { margin: 0; }
 .rt-surface a { color: var(--accent); }
+.rt-surface hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
+.rt-surface table { margin: 0 0 .6em; }
+.rt-linkrow button[hidden] { display: none; }
 .rt-surface:focus { outline: 1px solid var(--accent); }
 .rt-surface[contenteditable="false"] { background: var(--panel); }
+
+/* Full-width editing: while editing, the editor takes the whole page. Save or Cancel brings the rest back. */
+body.focus-edit .bar, body.focus-edit .left, body.focus-edit .foot { display: none; }
+body.focus-edit .main { padding: 10px; }
+body.focus-edit .status { top: 0; }
+.contentbox { position: relative; }
+.maxbtn { position: absolute; right: 8px; bottom: 6px; z-index: 2; padding: 0 5px; font-size: 13px; line-height: 1.4; border-radius: 4px; opacity: .7; }
+.maxbtn:hover, .maxbtn:focus-visible { opacity: 1; }
+.maxbtn[hidden] { display: none; }

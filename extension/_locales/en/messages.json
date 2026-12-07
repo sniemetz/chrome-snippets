@@ -658,7 +658,7 @@
     "description": "Label of the snippet type choice (Text or HTML)."
   },
   "typeText": {
-    "message": "Text",
+    "message": "Plain text",
     "description": "Snippet type option: plain text."
   },
   "typeHtml": {
@@ -844,5 +844,17 @@
   "rtOutdent": {
     "message": "Outdent list item (Shift+Tab)",
     "description": "Rich editor toolbar button tooltip: move the list item one level up."
+  },
+  "rtRule": {
+    "message": "Horizontal rule",
+    "description": "Rich editor toolbar button tooltip: insert a horizontal rule."
+  },
+  "btnMaximize": {
+    "message": "Maximize window",
+    "description": "Tooltip of the button in the manager window that enlarges the window while editing."
+  },
+  "btnRestoreSize": {
+    "message": "Restore window size",
+    "description": "Tooltip of the same button when the window is enlarged: put it back."
   }
 }

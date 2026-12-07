@@ -7,6 +7,7 @@ import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
 import { convertContent } from "../lib/type-convert.js";
 import { flavours } from "../lib/flavours.js";
+import { createMaximizer } from "../lib/window-size.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
@@ -22,6 +23,8 @@ import { createSyncState, needsAttention } from "../lib/sync-state.js";
 
 const $ = (id) => document.getElementById(id);
 const view = viewFromSearch(location.search);
+// Only the manager window can be resized; the toolbar popup has a fixed size.
+const maximizer = view === "window" ? createMaximizer({ windows: chrome.windows, screen: window.screen }) : null;
 document.body.dataset.view = view;
 const store = createStore(chrome.storage.local);
 
@@ -151,9 +154,8 @@ function commitTagInput() {
   tags = normalizeTags([...tags, ...parts], allTags(metas));
   renderChips();
 }
-const typeRadios = () => [...document.querySelectorAll('input[name="type"]')];
-const getType = () => normalizeType(typeRadios().find((r) => r.checked)?.value);
-const setType = (v) => typeRadios().forEach((r) => { r.checked = r.value === normalizeType(v); });
+const getType = () => normalizeType($("typeSelect").value);
+const setType = (v) => { $("typeSelect").value = normalizeType(v); };
 // Content lives in the textarea (text, html) or the rich editor (rich). shownType = the type the surface currently shows.
 let rich = null;
 let shownType = "text";
@@ -191,9 +193,12 @@ function applyEditorUi() {
   // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
   $("name").inert = ui.readonly;
   $("tagInput").inert = ui.readonly;
-  $("typeGroup").inert = ui.readonly;
+  $("typeSelect").disabled = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
+  document.body.classList.toggle("focus-edit", ui.focus);
+  if (!ui.focus) maximizer?.restore(); // leaving edit mode by any route puts the window back
+  showMaxButton(ui.focus);
   const kind = copyButtons(ui, promptShown, getType());
   $("copyBtn").hidden = kind === "none";
   $("copyRawBtn").hidden = kind !== "pair";
@@ -212,6 +217,16 @@ function applyEditorUi() {
   $("saveBtn").disabled = ui.saveDisabled;
 }
 const updateSaveState = applyEditorUi;
+function showMaxButton(editingNow) {
+  $("maxBtn").hidden = !(maximizer && editingNow);
+  const label = maximizer?.active ? t("btnRestoreSize") : t("btnMaximize");
+  $("maxBtn").title = label;
+  $("maxBtn").setAttribute("aria-label", label);
+}
+$("maxBtn").addEventListener("click", async () => {
+  await maximizer?.toggle();
+  applyEditorUi();
+});
 function startEditing({ focus = true } = {}) {
   editing = true;
   applyEditorUi();
@@ -420,7 +435,7 @@ $("copyRawBtn").addEventListener("click", (e) => {
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 // Type switch: the content is converted (text <-> rich, html -> rich) and the notice says what changed. Nothing is saved until Save.
 const SWITCH_NOTICE = { "text>rich": () => t("noticeToRich"), "html>rich": () => t("noticeToRich"), "rich>text": () => t("noticeFromRich"), "rich>html": () => t("noticeRichToHtml") };
-typeRadios().forEach((r) => r.addEventListener("change", () => {
+$("typeSelect").addEventListener("change", () => {
   const prev = shownType;
   const next = getType();
   if (prev !== next) {
@@ -432,7 +447,7 @@ typeRadios().forEach((r) => r.addEventListener("change", () => {
     if (msg) showNotice(msg);
   }
   updateSaveState();
-}));
+});
 
 // HTML snippets: Ctrl+V with HTML on the clipboard stores that HTML (as source text). Ctrl+Shift+V carries no text/html, so it stays plain.
 // execCommand keeps the textarea's native undo; nothing is ever rendered or set through innerHTML.

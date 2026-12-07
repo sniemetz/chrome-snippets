@@ -533,7 +533,7 @@
     "message": "種類"
   },
   "typeText": {
-    "message": "テキスト"
+    "message": "プレーンテキスト"
   },
   "typeHtml": {
     "message": "HTMLコード"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "インデントを減らす (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "水平線"
+  },
+  "btnMaximize": {
+    "message": "ウィンドウを拡大"
+  },
+  "btnRestoreSize": {
+    "message": "元のサイズに戻す"
   }
 }

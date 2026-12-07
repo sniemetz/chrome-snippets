@@ -9,7 +9,7 @@ test("rich to text: derived plain text", () => {
   assert.deepEqual(convertContent("rich", "text", "<p>A</p><p>B</p>"), { content: "A\n\nB", lossy: false });
 });
 test("html to rich is sanitized; lossy only when markup was removed", () => {
-  const r = convertContent("html", "rich", "<table><tr><td>x</td></tr></table>");
+  const r = convertContent("html", "rich", "<article><p>x</p></article>");
   assert.equal(r.lossy, true);
   assert.equal(r.content, "<p>x</p>");
   assert.deepEqual(convertContent("html", "rich", "<p>x</p>"), { content: "<p>x</p>", lossy: false });

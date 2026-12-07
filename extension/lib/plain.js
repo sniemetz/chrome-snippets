@@ -29,10 +29,22 @@ function listLines(list, out, depth = 0) {
   });
 }
 
+// One line per row, cells joined with " | ".
+function tableLines(table, out) {
+  for (const part of table.children) {
+    for (const row of part.tag === "tr" ? [part] : part.children) {
+      out.push(row.children.map((c) => inline(c.children).replace(/\n+/g, " ").trim()).join(" | "));
+    }
+  }
+}
+
 export function toPlain(html) {
   const blocks = [];
   for (const b of parseRich(html)) {
-    if (b.tag === "ul" || b.tag === "ol") { const l = []; listLines(b, l); blocks.push(l.join("\n")); } else blocks.push(inline(b.children));
+    if (b.tag === "ul" || b.tag === "ol") { const l = []; listLines(b, l); blocks.push(l.join("\n")); }
+    else if (b.tag === "table") { const l = []; tableLines(b, l); blocks.push(l.join("\n")); }
+    else if (b.tag === "hr") blocks.push("---");
+    else blocks.push(inline(b.children));
   }
   return blocks.map((s) => s.split("\n").map((l) => l.trimEnd()).join("\n").trim()).filter(Boolean).join("\n\n");
 }

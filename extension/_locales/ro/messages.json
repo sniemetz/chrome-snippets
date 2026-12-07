@@ -533,7 +533,7 @@
     "message": "Tip"
   },
   "typeText": {
-    "message": "Text"
+    "message": "Text simplu"
   },
   "typeHtml": {
     "message": "Cod HTML"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Micșorează indentarea (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "Linie orizontală"
+  },
+  "btnMaximize": {
+    "message": "Maximizează fereastra"
+  },
+  "btnRestoreSize": {
+    "message": "Restabilește mărimea"
   }
 }

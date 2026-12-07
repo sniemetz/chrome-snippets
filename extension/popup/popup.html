@@ -36,14 +36,15 @@
       <div class="grow contentbox">
         <div class="contenthead">
           <label for="content" data-i18n="labelContent">Content</label>
-          <span id="typeGroup" class="typegroup" role="radiogroup" aria-label="Type" data-i18n-aria-label="labelType">
-            <label><input type="radio" name="type" value="text" checked> <span data-i18n="typeText">Text</span></label>
-            <label><input type="radio" name="type" value="html"> <span data-i18n="typeHtml">HTML</span></label>
-            <label><input type="radio" name="type" value="rich"> <span data-i18n="typeRich">Rich</span></label>
-          </span>
+          <select id="typeSelect" class="typeselect" aria-label="Type" data-i18n-aria-label="labelType">
+            <option value="text" data-i18n="typeText">Plain text</option>
+            <option value="html" data-i18n="typeHtml">HTML code</option>
+            <option value="rich" data-i18n="typeRich">Rich text</option>
+          </select>
         </div>
         <textarea id="content"></textarea>
         <div id="richHost" class="rt-host" hidden></div>
+        <button id="maxBtn" class="cancel maxbtn" type="button" hidden>&#x2922;</button>
       </div>
       <div id="contentErr" class="err" hidden></div>
       <div id="editorNotice" class="notice" role="status" hidden></div>

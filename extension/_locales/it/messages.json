@@ -533,7 +533,7 @@
     "message": "Tipo"
   },
   "typeText": {
-    "message": "Testo"
+    "message": "Testo semplice"
   },
   "typeHtml": {
     "message": "Codice HTML"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Riduci rientro (Maiusc+Tab)"
+  },
+  "rtRule": {
+    "message": "Linea orizzontale"
+  },
+  "btnMaximize": {
+    "message": "Ingrandisci finestra"
+  },
+  "btnRestoreSize": {
+    "message": "Ripristina dimensioni"
   }
 }

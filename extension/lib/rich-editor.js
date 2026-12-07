@@ -81,26 +81,60 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   const linkInput = el("input", { type: "text", placeholder: "https://", title: t("rtLinkPrompt") });
   linkInput.setAttribute("aria-label", t("rtLinkPrompt"));
   const linkErr = el("span", { className: "err", hidden: true, textContent: t("rtLinkInvalid") });
-  const closeLink = () => { linkRow.hidden = true; linkErr.hidden = true; linkInput.value = ""; restore(); };
+  // One link button: inside a link the row edits or removes it, otherwise it inserts a new one.
+  let editingLink = null;
+  const linkAround = (n) => { for (; n && n !== surface; n = n.parentNode) if (n.nodeName === "A") return n; return null; };
+  const linkAt = () => { // only when the cursor or the whole selection lies inside one link
+    const a = linkAround(lastRange?.startContainer);
+    return a && a === linkAround(lastRange?.endContainer) ? a : null;
+  };
+  const selectLink = (link) => { // whole link text, so the browser command (and its undo) applies to all of it
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    lastRange = range;
+    restore();
+  };
+  const hideRow = () => { linkRow.hidden = true; linkErr.hidden = true; linkInput.value = ""; };
+  const closeLink = () => { hideRow(); restore(); };
   const applyLink = () => {
     const url = linkInput.value.trim();
     if (!/^https?:\/\/\S+$/i.test(url)) { linkErr.hidden = false; return; }
-    linkRow.hidden = true; linkErr.hidden = true; linkInput.value = "";
-    restore();
-    if (lastRange && lastRange.collapsed) exec("insertHTML", `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
-    else exec("createLink", url);
+    hideRow();
+    if (editingLink?.isConnected) { selectLink(editingLink); exec("createLink", url); }
+    else {
+      restore();
+      if (lastRange && lastRange.collapsed) exec("insertHTML", `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
+      else exec("createLink", url);
+    }
+    onInput();
+  };
+  const removeLink = () => {
+    hideRow();
+    if (editingLink?.isConnected) { selectLink(editingLink); exec("unlink"); }
     onInput();
   };
   linkInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") { e.preventDefault(); applyLink(); }
     else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeLink(); }
   });
+  // Going back into the text closes the row: it would otherwise still act on the previously chosen link.
+  surface.addEventListener("mousedown", () => { if (!linkRow.hidden) { hideRow(); editingLink = null; } });
+  surface.addEventListener("keydown", () => { if (!linkRow.hidden) { hideRow(); editingLink = null; } });
   const linkApply = el("button", { type: "button", textContent: t("rtLinkApply") });
   linkApply.addEventListener("click", applyLink);
-  linkRow.append(linkInput, linkApply, linkErr);
+  const linkRemove = el("button", { type: "button", className: "cancel", textContent: t("rtUnlink"), hidden: true });
+  linkRemove.addEventListener("click", removeLink);
+  linkRow.append(linkInput, linkApply, linkRemove, linkErr);
 
   const linkBtn = btn("\u{1F517}", t("rtLink"), () => {});
-  linkBtn.addEventListener("click", () => { linkRow.hidden = false; linkInput.focus(); }); // run() already restored and kept the range
+  linkBtn.addEventListener("click", () => { // run() already restored and kept the range
+    editingLink = linkAt();
+    linkInput.value = editingLink?.getAttribute("href") ?? "";
+    linkRemove.hidden = !editingLink;
+    linkErr.hidden = true;
+    linkRow.hidden = false;
+    linkInput.focus();
+  });
   bar.append(
     btn("B", t("rtBold"), () => exec("bold")),
     btn("I", t("rtItalic"), () => exec("italic")),
@@ -112,7 +146,7 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     btn("\u21E5", t("rtIndent"), () => indent(false)),
     btn("\u21E4", t("rtOutdent"), () => indent(true)),
     linkBtn,
-    btn("⊘", t("rtUnlink"), () => exec("unlink")),
+    btn("―", t("rtRule"), () => exec("insertHorizontalRule")),
     btn("Tx", t("rtClear"), () => { exec("removeFormat"); exec("formatBlock", "<p>"); }),
   );
 

@@ -533,7 +533,7 @@
     "message": "Type"
   },
   "typeText": {
-    "message": "Tekst"
+    "message": "Platte tekst"
   },
   "typeHtml": {
     "message": "HTML-code"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Uitspringen (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "Horizontale lijn"
+  },
+  "btnMaximize": {
+    "message": "Venster vergroten"
+  },
+  "btnRestoreSize": {
+    "message": "Venstergrootte herstellen"
   }
 }

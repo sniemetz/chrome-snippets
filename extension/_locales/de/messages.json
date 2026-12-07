@@ -533,7 +533,7 @@
     "message": "Typ"
   },
   "typeText": {
-    "message": "Text"
+    "message": "Klartext"
   },
   "typeHtml": {
     "message": "HTML-Code"
@@ -672,5 +672,14 @@
   },
   "rtOutdent": {
     "message": "Listenpunkt ausrücken (Umschalt+Tab)"
+  },
+  "rtRule": {
+    "message": "Horizontale Linie"
+  },
+  "btnMaximize": {
+    "message": "Fenster vergrößern"
+  },
+  "btnRestoreSize": {
+    "message": "Fenstergröße wiederherstellen"
   }
 }
