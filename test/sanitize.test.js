@@ -159,3 +159,19 @@ test("malformed tables lose no text and stay well formed", () => {
   assert.equal(same("<table><tr><td>a<tr><td>b"), `${TB}<tr><td${CS}>a</td></tr><tr><td${CS}>b</td></tr></table>`);
   assert.equal(same("<table><tr><td>a</td></tr></table><p>after</p>"), `${TB}<tr><td${CS}>a</td></tr></table><p>after</p>`);
 });
+
+test("flattened cells: source whitespace around blocks adds no blank line", () => {
+  assert.equal(same("<table><tr><td>\n  <p>Cell</p>\n</td></tr></table>"), `${TB}<tr><td${CS}>Cell</td></tr></table>`);
+  assert.equal(same("<table><tr><td> <p>a</p> <p>b</p> </td></tr></table>"), `${TB}<tr><td${CS}>a<br>b</td></tr></table>`);
+});
+test("flattened blocks are separated on both sides; words are never glued", () => {
+  const cell = (h) => same(`<table><tr><td>${h}</td></tr></table>`);
+  assert.equal(cell("<p>a</p>b"), `${TB}<tr><td${CS}>a<br>b</td></tr></table>`);
+  assert.equal(cell("<ul><li>c</li></ul>d"), `${TB}<tr><td${CS}>c<br>d</td></tr></table>`);
+  assert.equal(cell("a<table><tr><td>b</td></tr></table>c"), `${TB}<tr><td${CS}>a<br>b<br>c</td></tr></table>`);
+  assert.equal(same("<ul><li><p>a</p>b</li></ul>"), "<ul><li>a<br>b</li></ul>");
+});
+test("a rule inside a list item or cell becomes a line break", () => {
+  assert.equal(same("<ul><li>one<hr>two</li></ul>"), "<ul><li>one<br>two</li></ul>");
+  assert.equal(same("<table><tr><td>one<hr>two</td></tr></table>"), `${TB}<tr><td${CS}>one<br>two</td></tr></table>`);
+});

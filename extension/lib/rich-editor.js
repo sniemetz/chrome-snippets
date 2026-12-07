@@ -83,11 +83,10 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   const linkErr = el("span", { className: "err", hidden: true, textContent: t("rtLinkInvalid") });
   // One link button: inside a link the row edits or removes it, otherwise it inserts a new one.
   let editingLink = null;
-  const linkAt = () => {
-    for (let n of [lastRange?.startContainer, lastRange?.endContainer]) {
-      for (; n && n !== surface; n = n.parentNode) if (n.nodeName === "A") return n;
-    }
-    return null;
+  const linkAround = (n) => { for (; n && n !== surface; n = n.parentNode) if (n.nodeName === "A") return n; return null; };
+  const linkAt = () => { // only when the cursor or the whole selection lies inside one link
+    const a = linkAround(lastRange?.startContainer);
+    return a && a === linkAround(lastRange?.endContainer) ? a : null;
   };
   const selectLink = (link) => { // whole link text, so the browser command (and its undo) applies to all of it
     const range = document.createRange();
@@ -118,6 +117,9 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     if (e.key === "Enter") { e.preventDefault(); applyLink(); }
     else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeLink(); }
   });
+  // Going back into the text closes the row: it would otherwise still act on the previously chosen link.
+  surface.addEventListener("mousedown", () => { if (!linkRow.hidden) { hideRow(); editingLink = null; } });
+  surface.addEventListener("keydown", () => { if (!linkRow.hidden) { hideRow(); editingLink = null; } });
   const linkApply = el("button", { type: "button", textContent: t("rtLinkApply") });
   linkApply.addEventListener("click", applyLink);
   const linkRemove = el("button", { type: "button", className: "cancel", textContent: t("rtUnlink"), hidden: true });

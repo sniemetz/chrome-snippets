@@ -157,17 +157,36 @@ function flat(children) {
   return out;
 }
 
-// Inline content: text, br, b/i/u/a/span; block tags met here are unwrapped (separated by br).
+// Inline content: text, br, b/i/u/a/span. Block tags and rules met here are unwrapped, with a line break before and
+// after them; source whitespace next to such a break is dropped, so words are never glued and no blank lines appear.
 function inlineOf(children) {
   const out = [];
+  let pending = false; // a break is owed before the next real content
+  const blank = (n) => n.text !== undefined && isWs(n.text);
+  const trimTail = () => { while (out.length && blank(out[out.length - 1])) out.pop(); };
+  const push = (n) => {
+    if (pending) {
+      if (blank(n)) return;
+      if (n.tag !== "br") out.push({ tag: "br" });
+      pending = false;
+    }
+    out.push(n);
+  };
   for (const c of flat(children)) {
-    if (c.text !== undefined || c.tag === "br") out.push(c);
+    if (c.text !== undefined || c.tag === "br") push(c);
     else if (INLINE.has(c.tag)) {
       const kids = inlineOf(c.children);
-      if (kids.length) out.push({ ...c, children: kids });
+      if (kids.length) push({ ...c, children: kids });
+    } else if (c.tag === "hr") {
+      trimTail();
+      pending = out.length > 0;
     } else {
       const kids = inlineOf(c.children);
-      if (kids.length) { if (out.length && out[out.length - 1].tag !== "br") out.push({ tag: "br" }); out.push(...kids); }
+      if (!kids.some((k) => !blank(k))) continue;
+      trimTail();
+      if (out.length && out[out.length - 1].tag !== "br") out.push({ tag: "br" });
+      out.push(...kids);
+      pending = true;
     }
   }
   return out;
