@@ -2,7 +2,7 @@
 // Output only ever contains: p h1-h3 b i u ul ol li br a(href http/https + rel) span(font-size preset). Idempotent.
 import { decodeEntities } from "./entities.js";
 
-export const SIZE_PRESETS = { small: 12, normal: 16, large: 20, huge: 28 };
+export const SIZE_PRESETS = { small: 12, normal: 14, large: 16, larger: 20, huge: 28 };
 const SIZES = new Set(Object.values(SIZE_PRESETS));
 
 const ALIAS = { strong: "b", em: "i", div: "p" };
@@ -170,7 +170,14 @@ function blockify(children, ctx) {
       const kids = inlineOf(c.children);
       if (hasContent(kids)) out.push({ tag: c.tag, children: kids });
     } else if (LIST.has(c.tag)) {
-      if (ctx === "list") { flush(); out.push({ tag: "li", children: [normList(c)] }); continue; }
+      if (ctx === "list") { // a list directly inside a list (Chrome's indent): nest it in the previous item
+        flush();
+        const l = normList(c);
+        if (!l.children.length) continue;
+        const prev = out[out.length - 1];
+        if (prev && prev.tag === "li") prev.children.push(l); else out.push({ tag: "li", children: [l] });
+        continue;
+      }
       flush();
       const l = normList(c);
       if (l.children.length) out.push(l);

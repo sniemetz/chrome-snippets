@@ -663,5 +663,14 @@
   },
   "btnPasteAsText": {
     "message": "テキストで貼り付け"
+  },
+  "rtSizeLarger": {
+    "message": "さらに大"
+  },
+  "rtIndent": {
+    "message": "インデントを増やす (Tab)"
+  },
+  "rtOutdent": {
+    "message": "インデントを減らす (Shift+Tab)"
   }
 }

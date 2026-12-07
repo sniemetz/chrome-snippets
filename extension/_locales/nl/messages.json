@@ -663,5 +663,14 @@
   },
   "btnPasteAsText": {
     "message": "Plakken als tekst"
+  },
+  "rtSizeLarger": {
+    "message": "Groter"
+  },
+  "rtIndent": {
+    "message": "Inspringen (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Uitspringen (Shift+Tab)"
   }
 }

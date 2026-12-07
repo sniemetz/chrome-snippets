@@ -663,5 +663,14 @@
   },
   "btnPasteAsText": {
     "message": "Coller en texte"
+  },
+  "rtSizeLarger": {
+    "message": "Plus grande"
+  },
+  "rtIndent": {
+    "message": "Augmenter le retrait (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Diminuer le retrait (Maj+Tab)"
   }
 }

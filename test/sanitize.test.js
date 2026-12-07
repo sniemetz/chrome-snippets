@@ -3,8 +3,12 @@ import assert from "node:assert/strict";
 import { sanitizeRich, SIZE_PRESETS } from "../extension/lib/sanitize.js";
 import { toPlain } from "../extension/lib/plain.js";
 
-test("SIZE_PRESETS are the four fixed px values", () => {
-  assert.deepEqual(SIZE_PRESETS, { small: 12, normal: 16, large: 20, huge: 28 });
+test("SIZE_PRESETS are the five fixed px values", () => {
+  assert.deepEqual(SIZE_PRESETS, { small: 12, normal: 14, large: 16, larger: 20, huge: 28 });
+});
+test("span keeps 14px (Normal) and 16px (Large)", () => {
+  assert.equal(sanitizeRich('<p><span style="font-size:14px">a</span></p>'), '<p><span style="font-size:14px">a</span></p>');
+  assert.equal(sanitizeRich('<p><span style="font-size:16px">a</span></p>'), '<p><span style="font-size:16px">a</span></p>');
 });
 
 test("keeps allowed markup", () => {
@@ -110,4 +114,10 @@ test("adversarial input: many script tags and unclosed quotes finish quickly", (
 test("a trailing slash in an unquoted attribute value is not a self-close", () => {
   assert.equal(sanitizeRich("<a href=https://example.com/>text</a>"), '<p><a href="https://example.com/" rel="noopener noreferrer">text</a></p>');
   assert.equal(sanitizeRich("<p>a<br/>b</p>"), "<p>a<br>b</p>");
+});
+
+test("a list directly inside a list (Chrome's indent) joins the previous item", () => {
+  assert.equal(sanitizeRich("<ul><li>a</li><ul><li>b</li></ul><li>c</li></ul>"), "<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>");
+  assert.equal(sanitizeRich("<ol><li>a</li><ol><li>b</li></ol></ol>"), "<ol><li>a<ol><li>b</li></ol></li></ol>");
+  assert.equal(sanitizeRich("<ul><ul><li>b</li></ul></ul>"), "<ul><li><ul><li>b</li></ul></li></ul>"); // no previous item: wrapped
 });

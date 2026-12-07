@@ -60,6 +60,22 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     }
   };
 
+  // Indent and outdent only act inside a list item (Chrome would otherwise wrap text in a blockquote, which the allowlist drops).
+  const inListItem = () => {
+    const sel = document.getSelection();
+    let n = sel && sel.rangeCount ? sel.anchorNode : null;
+    for (; n && n !== surface; n = n.parentNode) if (n.nodeName === "LI") return true;
+    return false;
+  };
+  const indent = (out) => { if (inListItem()) exec(out ? "outdent" : "indent"); };
+  // Tab / Shift+Tab inside a list item; elsewhere Tab keeps moving focus.
+  surface.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey || !inListItem()) return;
+    e.preventDefault();
+    indent(e.shiftKey);
+    onInput();
+  });
+
   const bar = el("div", { className: "rt-bar" });
   const linkRow = el("div", { className: "rt-linkrow", hidden: true });
   const linkInput = el("input", { type: "text", placeholder: "https://", title: t("rtLinkPrompt") });
@@ -90,9 +106,11 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     btn("I", t("rtItalic"), () => exec("italic")),
     btn("U", t("rtUnderline"), () => exec("underline")),
     select(t("rtFormat"), [["", t("rtFormat")], ["p", t("rtParagraph")], ["h1", t("rtH1")], ["h2", t("rtH2")], ["h3", t("rtH3")]], (v) => v && exec("formatBlock", `<${v}>`)),
-    select(t("rtSize"), [["", t("rtSize")], ["small", t("rtSizeSmall")], ["normal", t("rtSizeNormal")], ["large", t("rtSizeLarge")], ["huge", t("rtSizeHuge")]], (v) => v && applySize(SIZE_PRESETS[v])),
+    select(t("rtSize"), [["", t("rtSize")], ["small", t("rtSizeSmall")], ["normal", t("rtSizeNormal")], ["large", t("rtSizeLarge")], ["larger", t("rtSizeLarger")], ["huge", t("rtSizeHuge")]], (v) => v && applySize(SIZE_PRESETS[v])),
     btn("•", t("rtBulletList"), () => exec("insertUnorderedList")),
     btn("1.", t("rtNumberList"), () => exec("insertOrderedList")),
+    btn("\u21E5", t("rtIndent"), () => indent(false)),
+    btn("\u21E4", t("rtOutdent"), () => indent(true)),
     linkBtn,
     btn("⊘", t("rtUnlink"), () => exec("unlink")),
     btn("Tx", t("rtClear"), () => { exec("removeFormat"); exec("formatBlock", "<p>"); }),

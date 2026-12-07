@@ -663,5 +663,14 @@
   },
   "btnPasteAsText": {
     "message": "Colar como texto"
+  },
+  "rtSizeLarger": {
+    "message": "Maior"
+  },
+  "rtIndent": {
+    "message": "Aumentar recuo (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Diminuir recuo (Shift+Tab)"
   }
 }

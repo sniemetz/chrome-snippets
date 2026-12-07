@@ -663,5 +663,14 @@
   },
   "btnPasteAsText": {
     "message": "Als Text einfügen"
+  },
+  "rtSizeLarger": {
+    "message": "Größer"
+  },
+  "rtIndent": {
+    "message": "Listenpunkt einrücken (Tab)"
+  },
+  "rtOutdent": {
+    "message": "Listenpunkt ausrücken (Umschalt+Tab)"
   }
 }
