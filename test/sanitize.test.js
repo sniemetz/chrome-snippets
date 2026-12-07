@@ -121,3 +121,41 @@ test("a list directly inside a list (Chrome's indent) joins the previous item", 
   assert.equal(sanitizeRich("<ol><li>a</li><ol><li>b</li></ol></ol>"), "<ol><li>a<ol><li>b</li></ol></li></ol>");
   assert.equal(sanitizeRich("<ul><ul><li>b</li></ul></ul>"), "<ul><li><ul><li>b</li></ul></li></ul>"); // no previous item: wrapped
 });
+
+const TB = '<table style="border-collapse:collapse">';
+const CS = ' style="border:1px solid #999;padding:4px 8px"';
+const same = (h) => { const o = sanitizeRich(h); assert.equal(sanitizeRich(o), o, `not idempotent: ${h} -> ${o}`); return o; };
+
+test("horizontal rule is kept as a block", () => {
+  assert.equal(same("<p>a</p><hr><p>b</p>"), "<p>a</p><hr><p>b</p>");
+  assert.equal(same("<p>a<hr/>b</p>"), "<p>a</p><hr><p>b</p>");
+});
+test("tables keep structure with only the fixed border styles", () => {
+  assert.equal(
+    same('<table class=x onclick=y><tbody><tr><th>h</th><td style="color:red">c</td></tr></tbody></table>'),
+    `${TB}<tbody><tr><th${CS}>h</th><td${CS}>c</td></tr></tbody></table>`,
+  );
+});
+test("colspan and rowspan: integers 2 to 100 only", () => {
+  assert.equal(same('<table><tr><td colspan="2" rowspan="3">a</td></tr></table>'), `${TB}<tr><td${CS} colspan="2" rowspan="3">a</td></tr></table>`);
+  for (const bad of ['colspan="999999"', 'colspan="1"', 'rowspan="x"', 'colspan="2 onclick=x"']) {
+    assert.equal(same(`<table><tr><td ${bad}>a</td></tr></table>`), `${TB}<tr><td${CS}>a</td></tr></table>`, bad);
+  }
+});
+test("cell content is inline: blocks, lists and nested tables become lines", () => {
+  assert.equal(same("<table><tr><td><p>a</p><ul><li>b</li></ul></td></tr></table>"), `${TB}<tr><td${CS}>a<br>b</td></tr></table>`);
+  const n = same("<table><tr><td>x<table><tr><td>y</td></tr></table></td></tr></table>");
+  assert.match(n, /x/);
+  assert.match(n, /y/);
+  assert.equal((n.match(/<table/g) || []).length, 1, n);
+});
+test("malformed tables lose no text and stay well formed", () => {
+  assert.equal(same("<table><td>x</td></table>"), `${TB}<tr><td${CS}>x</td></tr></table>`);
+  assert.equal(same("<table>loose<tr><td>x</td></tr></table>"), `<p>loose</p>${TB}<tr><td${CS}>x</td></tr></table>`);
+  assert.equal(same("<td>x</td>"), "<p>x</p>");
+  assert.equal(same("<table></table>"), "");
+  assert.equal(same("<table><caption>c</caption><tr><td>x</td></tr></table>"), `<p>c</p>${TB}<tr><td${CS}>x</td></tr></table>`);
+  assert.equal(same("<table><colgroup><col></colgroup><tr><td>x</td></tr></table>"), `${TB}<tr><td${CS}>x</td></tr></table>`);
+  assert.equal(same("<table><tr><td>a<tr><td>b"), `${TB}<tr><td${CS}>a</td></tr><tr><td${CS}>b</td></tr></table>`);
+  assert.equal(same("<table><tr><td>a</td></tr></table><p>after</p>"), `${TB}<tr><td${CS}>a</td></tr></table><p>after</p>`);
+});

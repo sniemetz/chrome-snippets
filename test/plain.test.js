@@ -40,3 +40,10 @@ test("source whitespace is collapsed like rendered HTML; br and nbsp stay", () =
   assert.equal(toPlain("<p>a<br>\n  b</p>"), "a\nb");
   assert.equal(toPlain("<p>a&nbsp;&nbsp;b</p>"), "a  b");
 });
+
+test("tables: one line per row, cells joined with |; br in a cell is a space", () => {
+  assert.equal(toPlain("<table><tr><th>h</th><th>c</th></tr><tbody><tr><td>d<br>x</td><td><b>e</b></td></tr></tbody></table>"), "h | c\nd x | e");
+});
+test("a horizontal rule reads ---", () => {
+  assert.equal(toPlain("<p>a</p><hr><p>b</p>"), "a\n\n---\n\nb");
+});

@@ -1,5 +1,6 @@
 // Allowlist sanitizer for "rich" snippets. DOM-free (a small scanner), so it runs in node tests and in the service worker.
-// Output only ever contains: p h1-h3 b i u ul ol li br a(href http/https + rel) span(font-size preset). Idempotent.
+// Output only ever contains: p h1-h3 b i u ul ol li br hr a(href http/https + rel) span(font-size preset)
+// table thead tbody tfoot tr th td (fixed border styles written here; colspan/rowspan 2-100). Idempotent.
 import { decodeEntities } from "./entities.js";
 
 export const SIZE_PRESETS = { small: 12, normal: 14, large: 16, larger: 20, huge: 28 };
@@ -9,6 +10,10 @@ const ALIAS = { strong: "b", em: "i", div: "p" };
 const BLOCK = new Set(["p", "h1", "h2", "h3"]);
 const LIST = new Set(["ul", "ol"]);
 const INLINE = new Set(["b", "i", "u", "a", "span"]);
+const SECTION = new Set(["thead", "tbody", "tfoot"]);
+const CELL = new Set(["td", "th"]);
+const TABLE_STYLE = "border-collapse:collapse";
+const CELL_STYLE = "border:1px solid #999;padding:4px 8px";
 const VOID = new Set(["br", "img", "input", "hr", "meta", "link", "source", "area", "base", "col", "embed", "wbr", "track", "param"]);
 const RAW_SKIP = new Set(["script", "style"]);
 const MAX_DEPTH = 40; // deeper nesting is flattened (content kept, extra tags dropped): bounds recursion on hostile input
@@ -24,6 +29,11 @@ function attrsOf(s) {
 function cleanHref(v) {
   const h = decodeEntities(v).replace(/[\u0000- \u007f-\u009f]/g, "");
   return /^https?:\/\/[^\s]+$/i.test(h) ? h : null;
+}
+
+function cleanSpan(v) {
+  if (!/^\d{1,3}$/.test(v ?? "")) return null;
+  return +v >= 2 && +v <= 100 ? +v : null;
 }
 
 function cleanSize(v) {
@@ -89,12 +99,25 @@ function parse(html) {
       continue;
     }
     if (raw === "br") { add({ tag: "br" }); continue; }
+    if (raw === "hr") { closeWhile(isFlow); add({ tag: "hr", children: [] }); continue; }
     if (VOID.has(raw) || selfClose) continue;
 
     const tag = ALIAS[raw] ?? raw;
     const a = attrsOf(attrStr);
     let node;
-    if (BLOCK.has(tag)) {
+    if (tag === "table") {
+      closeWhile(isFlow);
+      node = { tag, orig: raw, children: [] };
+    } else if (SECTION.has(tag)) {
+      closeWhile((x) => isFlow(x) || CELL.has(x.tag) || x.tag === "tr" || SECTION.has(x.tag));
+      node = { tag, orig: raw, children: [] };
+    } else if (tag === "tr") {
+      closeWhile((x) => isFlow(x) || CELL.has(x.tag) || x.tag === "tr");
+      node = { tag, orig: raw, children: [] };
+    } else if (CELL.has(tag)) {
+      closeWhile((x) => isFlow(x) || CELL.has(x.tag));
+      node = { tag, orig: raw, attrs: { colspan: cleanSpan(a.colspan), rowspan: cleanSpan(a.rowspan) }, children: [] };
+    } else if (BLOCK.has(tag)) {
       closeWhile(isFlow);
       node = { tag, orig: raw, children: [] };
     } else if (LIST.has(tag)) {
@@ -181,6 +204,16 @@ function blockify(children, ctx) {
       flush();
       const l = normList(c);
       if (l.children.length) out.push(l);
+    } else if (c.tag === "hr") {
+      flush();
+      if (ctx === "root") out.push(c);
+    } else if (c.tag === "table") {
+      if (ctx === "list") { flush(); run.push(c); flush(); continue; }
+      flush();
+      out.push(...normTable(c));
+    } else if (SECTION.has(c.tag) || c.tag === "tr" || CELL.has(c.tag)) { // table parts outside a table: unwrapped
+      flush();
+      out.push(...blockify(c.children, ctx));
     } else if (c.tag === "li") {
       if (ctx === "list") { flush(); const li = normLi(c); if (li) out.push(li); }
       else { flush(); const kids = inlineOf(c.children); if (hasContent(kids)) out.push({ tag: "p", children: kids }); }
@@ -201,6 +234,41 @@ function normLi(li) {
   return hasContent(kids.filter((k) => !LIST.has(k.tag))) || kids.some((k) => LIST.has(k.tag)) ? { tag: "li", children: kids } : null;
 }
 
+// Returns the blocks for one <table>: stray content (loose text, caption) as paragraphs first, then the table if it has rows.
+function normTable(t) {
+  const strays = [];
+  const cell = (c) => ({ tag: c.tag, attrs: c.attrs, children: inlineOf(c.children) });
+  const rowsOf = (nodes) => {
+    const rows = [];
+    let loose = []; // cells without a row
+    const close = () => { if (loose.length) rows.push({ tag: "tr", children: loose }); loose = []; };
+    for (const c of flat(nodes)) {
+      if (c.tag === "tr") {
+        close();
+        const cells = [];
+        for (const x of flat(c.children)) if (CELL.has(x.tag)) cells.push(cell(x)); else strays.push(x);
+        if (cells.length) rows.push({ tag: "tr", children: cells });
+      } else if (CELL.has(c.tag)) loose.push(cell(c));
+      else strays.push(c);
+    }
+    close();
+    return rows;
+  };
+  const parts = [];
+  let direct = [];
+  const flushDirect = () => { parts.push(...rowsOf(direct)); direct = []; };
+  for (const c of flat(t.children)) {
+    if (SECTION.has(c.tag)) {
+      flushDirect();
+      const rows = rowsOf(c.children);
+      if (rows.length) parts.push({ tag: c.tag, children: rows });
+    } else direct.push(c);
+  }
+  flushDirect();
+  const before = blockify(strays, "root");
+  return parts.length ? [...before, { tag: "table", children: parts }] : before;
+}
+
 function normList(l) {
   return { tag: l.tag, children: blockify(l.children, "list") };
 }
@@ -216,9 +284,15 @@ const escAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(
 function out(node) {
   if (node.text !== undefined) return esc(node.text);
   if (node.tag === "br") return "<br>";
+  if (node.tag === "hr") return "<hr>";
   const inner = node.children.map(out).join("");
   if (node.tag === "a") return `<a href="${escAttr(node.attrs.href)}" rel="noopener noreferrer">${inner}</a>`;
   if (node.tag === "span") return `<span style="font-size:${node.attrs.px}px">${inner}</span>`;
+  if (node.tag === "table") return `<table style="${TABLE_STYLE}">${inner}</table>`;
+  if (CELL.has(node.tag)) {
+    const spans = ["colspan", "rowspan"].map((k) => (node.attrs[k] ? ` ${k}="${node.attrs[k]}"` : "")).join("");
+    return `<${node.tag} style="${CELL_STYLE}"${spans}>${inner}</${node.tag}>`;
+  }
   return `<${node.tag}>${inner}</${node.tag}>`;
 }
 
