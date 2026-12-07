@@ -144,7 +144,7 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
     btn("\u21E5", t("rtIndent"), () => indent(false)),
     btn("\u21E4", t("rtOutdent"), () => indent(true)),
     linkBtn,
-    btn("⊘", t("rtUnlink"), () => exec("unlink")),
+    btn("―", t("rtRule"), () => exec("insertHorizontalRule")),
     btn("Tx", t("rtClear"), () => { exec("removeFormat"); exec("formatBlock", "<p>"); }),
   );
 
