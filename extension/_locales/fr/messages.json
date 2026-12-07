@@ -533,7 +533,7 @@
     "message": "Type"
   },
   "typeText": {
-    "message": "Texte"
+    "message": "Texte brut"
   },
   "typeHtml": {
     "message": "Code HTML"

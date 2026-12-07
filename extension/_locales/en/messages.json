@@ -658,7 +658,7 @@
     "description": "Label of the snippet type choice (Text or HTML)."
   },
   "typeText": {
-    "message": "Text",
+    "message": "Plain text",
     "description": "Snippet type option: plain text."
   },
   "typeHtml": {

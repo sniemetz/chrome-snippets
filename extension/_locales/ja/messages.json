@@ -533,7 +533,7 @@
     "message": "種類"
   },
   "typeText": {
-    "message": "テキスト"
+    "message": "プレーンテキスト"
   },
   "typeHtml": {
     "message": "HTMLコード"

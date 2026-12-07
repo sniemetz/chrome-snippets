@@ -533,7 +533,7 @@
     "message": "Tyyppi"
   },
   "typeText": {
-    "message": "Teksti"
+    "message": "Pelkkä teksti"
   },
   "typeHtml": {
     "message": "HTML-koodi"
