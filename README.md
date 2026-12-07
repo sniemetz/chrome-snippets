@@ -3,7 +3,7 @@
 Chrome extension (Manifest V3). Save, search, and paste text snippets. Sync across devices via dropbox connection.
 
 - [On Chrome Web Store](https://chromewebstore.google.com/detail/chromesnippets/djnmbdagifoojbpaojnlchcfbdbclakn)
-- [Latest release (1.4.1)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
+- [Latest release (1.5.0)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
 - License: MIT (`LICENSE`)
 - Privacy policy: [`docs/privacy-policy.md`](docs/privacy-policy.md) (no tracking; data stays on your device unless you turn on sync)
 
