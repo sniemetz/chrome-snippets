@@ -193,6 +193,7 @@ function applyEditorUi() {
   $("typeSelect").disabled = ui.readonly;
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
+  document.body.classList.toggle("focus-edit", ui.focus);
   const kind = copyButtons(ui, promptShown, getType());
   $("copyBtn").hidden = kind === "none";
   $("copyRawBtn").hidden = kind !== "pair";

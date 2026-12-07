@@ -148,3 +148,8 @@ body.gating .main { display: none; }
 .rt-linkrow button[hidden] { display: none; }
 .rt-surface:focus { outline: 1px solid var(--accent); }
 .rt-surface[contenteditable="false"] { background: var(--panel); }
+
+/* Full-width editing: while editing, the editor takes the whole page. Save or Cancel brings the rest back. */
+body.focus-edit .bar, body.focus-edit .left, body.focus-edit .foot { display: none; }
+body.focus-edit .main { padding: 10px; }
+body.focus-edit .status { top: 0; }

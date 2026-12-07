@@ -4,15 +4,15 @@ import { editorUi, escapeAction, copyButtons } from "../extension/lib/editor-ui.
 
 test("no snippet open: read-only, no buttons, no tint", () => {
   assert.deepEqual(editorUi({ mode: "none", editing: false, dirty: false }),
-    { readonly: true, buttons: "none", saveDisabled: true, tint: false });
+    { readonly: true, buttons: "none", saveDisabled: true, tint: false, focus: false });
 });
 test("existing snippet in view mode: read-only with Edit, tinted (selected)", () => {
   assert.deepEqual(editorUi({ mode: "edit", editing: false, dirty: false }),
-    { readonly: true, buttons: "edit", saveDisabled: true, tint: true });
+    { readonly: true, buttons: "edit", saveDisabled: true, tint: true, focus: false });
 });
 test("editing, clean: Cancel + Save, Save disabled, tinted", () => {
   assert.deepEqual(editorUi({ mode: "edit", editing: true, dirty: false }),
-    { readonly: false, buttons: "cancel-save", saveDisabled: true, tint: true });
+    { readonly: false, buttons: "cancel-save", saveDisabled: true, tint: true, focus: true });
 });
 test("editing, dirty: Save enabled", () => {
   assert.equal(editorUi({ mode: "edit", editing: true, dirty: true }).saveDisabled, false);
@@ -22,7 +22,7 @@ test("deleted elsewhere: Save enabled even when clean (re-create)", () => {
 });
 test("new snippet counts as editing even if the flag is false", () => {
   assert.deepEqual(editorUi({ mode: "new", editing: false, dirty: false }),
-    { readonly: false, buttons: "cancel-save", saveDisabled: true, tint: true });
+    { readonly: false, buttons: "cancel-save", saveDisabled: true, tint: true, focus: true });
 });
 test("Esc disarms Delete first", () => assert.equal(escapeAction({ deleteArmed: true, editing: true }), "disarm-delete"));
 test("Esc cancels editing", () => assert.equal(escapeAction({ editing: true }), "cancel-edit"));
@@ -53,4 +53,11 @@ test("a missing or unknown type shows the single Copy content button", () => {
 
 test("copyButtons: rich snippets get the pair, like html", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "rich"), "pair");
+});
+
+test("editorUi.focus is true exactly while editing", () => {
+  assert.equal(editorUi({ mode: "new", editing: false, dirty: false }).focus, true);
+  assert.equal(editorUi({ mode: "edit", editing: true, dirty: false }).focus, true);
+  assert.equal(editorUi({ mode: "edit", editing: false, dirty: false }).focus, false);
+  assert.equal(editorUi({ mode: "none", editing: false, dirty: false }).focus, false);
 });
