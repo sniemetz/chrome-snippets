@@ -61,3 +61,9 @@ Date: 2026-12-07. Branch: `editor-1-5`. Baseline: 1.4.1 released. Status: approv
 ## Open items
 - O1: **DECIDED (b), 2026-12-07:** the sanitizer writes one fixed style on `table` (`border-collapse:collapse`) and on `th` / `td` (`border:1px solid #999;padding:4px 8px`). Incoming styles are still dropped.
 - O2: **DECIDED, 2026-12-07:** full-width editing hides the whole header and footer, including the "Add snippet" text.
+
+## Parked ideas
+- **Maximize from the toolbar popup** (parked 2026-12-07). The popup cannot grow, so it would open the manager and hand over the edit through `chrome.storage.session` (as `pendingNew` does today).
+  - Carried: name, content, tags, type, snippet id, unsaved state. Lost: undo history, cursor, selection, scroll.
+  - Edge cases: suppress the popup's autosave of a new draft during the hand-over; a manager already holding unsaved edits needs the prompt; the popup keeps the text until the manager confirms receipt. Estimate: about half a day.
+  - Cheaper variant: enable the button only without unsaved changes and open the manager on that snippet in edit mode.
