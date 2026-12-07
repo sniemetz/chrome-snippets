@@ -143,5 +143,8 @@ body.gating .main { display: none; }
 .rt-surface ul, .rt-surface ol { padding-left: var(--rt-list-indent); }
 .rt-surface li > ul, .rt-surface li > ol { margin: 0; }
 .rt-surface a { color: var(--accent); }
+.rt-surface hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
+.rt-surface table { margin: 0 0 .6em; }
+.rt-linkrow button[hidden] { display: none; }
 .rt-surface:focus { outline: 1px solid var(--accent); }
 .rt-surface[contenteditable="false"] { background: var(--panel); }

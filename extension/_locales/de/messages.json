@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "Listenpunkt ausrücken (Umschalt+Tab)"
+  },
+  "rtRule": {
+    "message": "Horizontale Linie"
   }
 }

@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "インデントを減らす (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "水平線"
   }
 }

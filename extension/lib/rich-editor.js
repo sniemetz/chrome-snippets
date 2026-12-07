@@ -81,14 +81,37 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   const linkInput = el("input", { type: "text", placeholder: "https://", title: t("rtLinkPrompt") });
   linkInput.setAttribute("aria-label", t("rtLinkPrompt"));
   const linkErr = el("span", { className: "err", hidden: true, textContent: t("rtLinkInvalid") });
-  const closeLink = () => { linkRow.hidden = true; linkErr.hidden = true; linkInput.value = ""; restore(); };
+  // One link button: inside a link the row edits or removes it, otherwise it inserts a new one.
+  let editingLink = null;
+  const linkAt = () => {
+    for (let n of [lastRange?.startContainer, lastRange?.endContainer]) {
+      for (; n && n !== surface; n = n.parentNode) if (n.nodeName === "A") return n;
+    }
+    return null;
+  };
+  const selectLink = (link) => { // whole link text, so the browser command (and its undo) applies to all of it
+    const range = document.createRange();
+    range.selectNodeContents(link);
+    lastRange = range;
+    restore();
+  };
+  const hideRow = () => { linkRow.hidden = true; linkErr.hidden = true; linkInput.value = ""; };
+  const closeLink = () => { hideRow(); restore(); };
   const applyLink = () => {
     const url = linkInput.value.trim();
     if (!/^https?:\/\/\S+$/i.test(url)) { linkErr.hidden = false; return; }
-    linkRow.hidden = true; linkErr.hidden = true; linkInput.value = "";
-    restore();
-    if (lastRange && lastRange.collapsed) exec("insertHTML", `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
-    else exec("createLink", url);
+    hideRow();
+    if (editingLink?.isConnected) { selectLink(editingLink); exec("createLink", url); }
+    else {
+      restore();
+      if (lastRange && lastRange.collapsed) exec("insertHTML", `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
+      else exec("createLink", url);
+    }
+    onInput();
+  };
+  const removeLink = () => {
+    hideRow();
+    if (editingLink?.isConnected) { selectLink(editingLink); exec("unlink"); }
     onInput();
   };
   linkInput.addEventListener("keydown", (e) => {
@@ -97,10 +120,19 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   });
   const linkApply = el("button", { type: "button", textContent: t("rtLinkApply") });
   linkApply.addEventListener("click", applyLink);
-  linkRow.append(linkInput, linkApply, linkErr);
+  const linkRemove = el("button", { type: "button", className: "cancel", textContent: t("rtUnlink"), hidden: true });
+  linkRemove.addEventListener("click", removeLink);
+  linkRow.append(linkInput, linkApply, linkRemove, linkErr);
 
   const linkBtn = btn("\u{1F517}", t("rtLink"), () => {});
-  linkBtn.addEventListener("click", () => { linkRow.hidden = false; linkInput.focus(); }); // run() already restored and kept the range
+  linkBtn.addEventListener("click", () => { // run() already restored and kept the range
+    editingLink = linkAt();
+    linkInput.value = editingLink?.getAttribute("href") ?? "";
+    linkRemove.hidden = !editingLink;
+    linkErr.hidden = true;
+    linkRow.hidden = false;
+    linkInput.focus();
+  });
   bar.append(
     btn("B", t("rtBold"), () => exec("bold")),
     btn("I", t("rtItalic"), () => exec("italic")),

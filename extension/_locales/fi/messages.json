@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "Poista sisennys (Vaihto+Tab)"
+  },
+  "rtRule": {
+    "message": "Vaakaviiva"
   }
 }

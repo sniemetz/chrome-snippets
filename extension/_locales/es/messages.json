@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "Reducir sangría (Mayús+Tab)"
+  },
+  "rtRule": {
+    "message": "Línea horizontal"
   }
 }

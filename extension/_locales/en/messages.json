@@ -844,5 +844,9 @@
   "rtOutdent": {
     "message": "Outdent list item (Shift+Tab)",
     "description": "Rich editor toolbar button tooltip: move the list item one level up."
+  },
+  "rtRule": {
+    "message": "Horizontal rule",
+    "description": "Rich editor toolbar button tooltip: insert a horizontal rule."
   }
 }

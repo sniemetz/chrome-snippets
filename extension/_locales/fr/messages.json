@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "Diminuer le retrait (Maj+Tab)"
+  },
+  "rtRule": {
+    "message": "Ligne horizontale"
   }
 }

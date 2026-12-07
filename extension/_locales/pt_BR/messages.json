@@ -672,5 +672,8 @@
   },
   "rtOutdent": {
     "message": "Diminuir recuo (Shift+Tab)"
+  },
+  "rtRule": {
+    "message": "Linha horizontal"
   }
 }
