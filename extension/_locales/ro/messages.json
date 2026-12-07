@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Linie orizontală"
+  },
+  "btnMaximize": {
+    "message": "Maximizează fereastra"
+  },
+  "btnRestoreSize": {
+    "message": "Restabilește mărimea"
   }
 }

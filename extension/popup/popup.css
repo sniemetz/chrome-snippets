@@ -153,3 +153,7 @@ body.gating .main { display: none; }
 body.focus-edit .bar, body.focus-edit .left, body.focus-edit .foot { display: none; }
 body.focus-edit .main { padding: 10px; }
 body.focus-edit .status { top: 0; }
+.contentbox { position: relative; }
+.maxbtn { position: absolute; right: 8px; bottom: 6px; z-index: 2; padding: 0 5px; font-size: 13px; line-height: 1.4; border-radius: 4px; opacity: .7; }
+.maxbtn:hover, .maxbtn:focus-visible { opacity: 1; }
+.maxbtn[hidden] { display: none; }

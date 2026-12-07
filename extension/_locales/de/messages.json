@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Horizontale Linie"
+  },
+  "btnMaximize": {
+    "message": "Fenster vergrößern"
+  },
+  "btnRestoreSize": {
+    "message": "Fenstergröße wiederherstellen"
   }
 }

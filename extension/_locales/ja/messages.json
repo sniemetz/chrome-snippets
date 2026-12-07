@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "水平線"
+  },
+  "btnMaximize": {
+    "message": "ウィンドウを拡大"
+  },
+  "btnRestoreSize": {
+    "message": "元のサイズに戻す"
   }
 }

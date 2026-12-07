@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Vízszintes vonal"
+  },
+  "btnMaximize": {
+    "message": "Ablak nagyítása"
+  },
+  "btnRestoreSize": {
+    "message": "Eredeti méret"
   }
 }

@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Linha horizontal"
+  },
+  "btnMaximize": {
+    "message": "Maximizar janela"
+  },
+  "btnRestoreSize": {
+    "message": "Restaurar tamanho"
   }
 }

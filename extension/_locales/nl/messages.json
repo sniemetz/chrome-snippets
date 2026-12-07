@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Horizontale lijn"
+  },
+  "btnMaximize": {
+    "message": "Venster vergroten"
+  },
+  "btnRestoreSize": {
+    "message": "Venstergrootte herstellen"
   }
 }

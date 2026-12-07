@@ -7,6 +7,7 @@ import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
 import { convertContent } from "../lib/type-convert.js";
 import { flavours } from "../lib/flavours.js";
+import { createMaximizer } from "../lib/window-size.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
 import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
@@ -22,6 +23,8 @@ import { createSyncState, needsAttention } from "../lib/sync-state.js";
 
 const $ = (id) => document.getElementById(id);
 const view = viewFromSearch(location.search);
+// Only the manager window can be resized; the toolbar popup has a fixed size.
+const maximizer = view === "window" ? createMaximizer({ windows: chrome.windows, screen: window.screen }) : null;
 document.body.dataset.view = view;
 const store = createStore(chrome.storage.local);
 
@@ -194,6 +197,8 @@ function applyEditorUi() {
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
   document.body.classList.toggle("focus-edit", ui.focus);
+  if (!ui.focus) maximizer?.restore(); // leaving edit mode by any route puts the window back
+  showMaxButton(ui.focus);
   const kind = copyButtons(ui, promptShown, getType());
   $("copyBtn").hidden = kind === "none";
   $("copyRawBtn").hidden = kind !== "pair";
@@ -212,6 +217,16 @@ function applyEditorUi() {
   $("saveBtn").disabled = ui.saveDisabled;
 }
 const updateSaveState = applyEditorUi;
+function showMaxButton(editingNow) {
+  $("maxBtn").hidden = !(maximizer && editingNow);
+  const label = maximizer?.active ? t("btnRestoreSize") : t("btnMaximize");
+  $("maxBtn").title = label;
+  $("maxBtn").setAttribute("aria-label", label);
+}
+$("maxBtn").addEventListener("click", async () => {
+  await maximizer?.toggle();
+  applyEditorUi();
+});
 function startEditing({ focus = true } = {}) {
   editing = true;
   applyEditorUi();

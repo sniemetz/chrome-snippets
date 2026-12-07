@@ -675,5 +675,11 @@
   },
   "rtRule": {
     "message": "Vaakaviiva"
+  },
+  "btnMaximize": {
+    "message": "Suurenna ikkuna"
+  },
+  "btnRestoreSize": {
+    "message": "Palauta ikkunan koko"
   }
 }
