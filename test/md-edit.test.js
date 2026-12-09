@@ -194,3 +194,14 @@ test("inline code around text that contains a backtick uses a longer delimiter",
   assert.equal(r("code", "a`b", 0, 3).text, "`` a`b ``");
   assert.match(markdownToHtml(r("code", "a`b", 0, 3).text), /<code>a`b<\/code>/);
 });
+test("link and image: brackets in the text and parentheses in the address cannot break the Markdown", () => {
+  const l = linkMd(sel("a]b", 0, 3), "https://x.com/a)b");
+  assert.equal(l.text, "[a\\]b](https://x.com/a%29b)");
+  const html = markdownToHtml(l.text);
+  assert.match(html, /<a href="https:\/\/x\.com\/a%29b">a\]b<\/a>/);
+  assert.equal(linkMd(sel("", 0), "https://x.com/w_(x)").text, "[https://x.com/w_(x)](https://x.com/w_%28x%29)");
+  const i = imageMd(sel("", 0), "a [b]", "https://x/y(1).png");
+  assert.equal(i.text, "![a \\[b\\]](https://x/y%281%29.png)");
+  assert.match(markdownToHtml(i.text), /<img src="https:\/\/x\/y%281%29\.png" alt="a \[b\]"/);
+  assert.equal(linkMd(sel("go", 0, 2), "https://x.com").text, "[go](https://x.com)"); // plain input is untouched
+});

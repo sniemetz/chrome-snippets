@@ -160,13 +160,16 @@ const replaceSel = (selection, insert) => {
   const { text, start, end } = clamp(selection);
   return out(text.slice(0, start) + insert + text.slice(end), start + insert.length);
 };
+// Brackets in link text / alt text, and parentheses or angle brackets in an address, would end the markup early.
+const escLabel = (t) => t.replace(/([[\]])/g, "\\$1");
+const escUrl = (u) => u.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/</g, "%3C").replace(/>/g, "%3E");
 export function linkMd(selection, url) {
   const { text, start, end } = clamp(selection);
   const label = text.slice(start, end) || url;
-  return replaceSel({ text, start, end }, `[${label}](${url})`);
+  return replaceSel({ text, start, end }, `[${escLabel(label)}](${escUrl(url)})`);
 }
 export function imageMd(selection, alt, url) {
-  return replaceSel(selection, `![${alt}](${url})`);
+  return replaceSel(selection, `![${escLabel(alt)}](${escUrl(url)})`);
 }
 
 // ----- Lists: Enter continues the item, Tab / Shift+Tab nest it. Each returns a new { text, start, end }, or null when the key should do its normal thing. -----
