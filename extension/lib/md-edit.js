@@ -2,7 +2,9 @@
 const WRAP = { bold: "**", italic: "*", strike: "~~", code: "`" };
 const HEADING = { h1: "# ", h2: "## ", h3: "### " };
 const LIST = { ul: () => "- ", task: () => "- [ ] ", quote: () => "> ", ol: (n) => `${n}. ` };
-const LIST_RE = { ul: /^- (?!\[[ xX]\] )/, task: /^- \[[ xX]\] /, quote: /^> ?/, ol: /^\d+\. / };
+// A line's list or quote marker, after its indent. The first match wins, so a task item is not read as a bullet.
+const KINDS = [["task", /^( *)- \[[ xX]\] /], ["ul", /^( *)[-*+] /], ["ol", /^( *)\d{1,9}[.)] /], ["quote", /^( *)(?:> ?)+/]];
+const markerOf = (line) => { for (const [kind, re] of KINDS) { const m = re.exec(line); if (m) return { kind, indent: m[1], len: m[0].length }; } return null; };
 const TABLE = "| Header | Header |\n| --- | --- |\n| Cell | Cell |";
 
 const clamp = ({ text, start, end }) => {
@@ -60,16 +62,19 @@ function perLine(s, edit) {
   return out(result, from, from + block.length);
 }
 
+// Lists and quotes act per line: the indent stays, an existing marker (of any kind) is swapped, the same kind again removes it.
 function prefixLines(s, kind) {
-  const re = LIST_RE[kind];
   return perLine(s, (lines) => {
-    const filled = lines.filter((l) => l.replace(/\r$/, "") !== "");
+    const blank = (l) => l.replace(/\r$/, "") === "";
+    const filled = lines.filter((l) => !blank(l));
     const targets = filled.length ? filled : lines;
-    if (targets.every((l) => re.test(l))) return lines.map((l) => l.replace(re, ""));
+    if (targets.every((l) => markerOf(l)?.kind === kind)) return lines.map((l) => { const m = markerOf(l); return m ? m.indent + l.slice(m.len) : l; });
     let n = 0;
     return lines.map((l) => {
-      if (lines.length > 1 && l.replace(/\r$/, "") === "") return l;
-      return LIST[kind](++n) + l.replace(re, "");
+      if (lines.length > 1 && blank(l)) return l;
+      const m = markerOf(l);
+      const indent = m ? m.indent : /^ */.exec(l)[0];
+      return indent + LIST[kind](++n) + l.slice(m ? m.len : indent.length);
     });
   });
 }

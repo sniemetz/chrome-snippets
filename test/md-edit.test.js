@@ -135,3 +135,25 @@ test("Tab on several selected items nests each; non-list lines make it null", ()
   assert.equal(tab("- a\n- b\n- c", 4, 11).text, "- a\n  - b\n  - c");
   assert.equal(tab("text", 2), null);
 });
+test("list buttons swap the marker in place and keep the indent (no doubled markers)", () => {
+  assert.equal(r("ul", "   4. asdasd", 12).text, "   - asdasd");
+  assert.equal(r("ol", "  - a", 5).text, "  1. a");
+  assert.equal(r("task", "1. a", 4).text, "- [ ] a");
+  assert.equal(r("ul", "- [ ] a", 7).text, "- a");
+  assert.equal(r("quote", "  - a", 5).text, "  > a");
+  assert.equal(r("ul", "1. a\n2. b", 0, 9).text, "- a\n- b");
+});
+test("clicking the same list button again removes the marker and keeps the indent", () => {
+  assert.equal(r("ul", "  - a", 5).text, "  a");
+  assert.equal(r("ol", "   1. a\n   2. b", 0, 15).text, "   a\n   b");
+  assert.equal(r("task", "- [x] a", 7).text, "a");
+});
+test("the reported case: a numbered item turned bullet, then Tab, nests under the previous item", () => {
+  const text = "1. a\n2. b\n   1. c\n   2. d\n   3. e\n   4. f";
+  const swapped = r("ul", text, text.length);
+  assert.equal(swapped.text, "1. a\n2. b\n   1. c\n   2. d\n   3. e\n   - f");
+  assert.equal(listTab({ text: swapped.text, start: swapped.start, end: swapped.end }).text, "1. a\n2. b\n   1. c\n   2. d\n   3. e\n      - f");
+});
+test("a plain indented line gets the marker after its indent", () => {
+  assert.equal(r("ul", "   text", 8).text, "   - text");
+});
