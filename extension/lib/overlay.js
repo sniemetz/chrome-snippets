@@ -127,6 +127,7 @@ export function openPalette(metas, options) {
     .p{width:min(480px,92vw);max-height:min(420px,80vh);background:#fff;border-radius:8px;box-shadow:0 8px 32px #0007;
       display:flex;flex-direction:column;padding:10px;gap:8px}
     input{font:inherit;padding:8px;border:1px solid #d0d7de;border-radius:4px;background:#fff;color:inherit}
+    input:focus{background:#fffbe0;border-color:#2563eb;outline:none}
     ul{list-style:none;margin:0;padding:0;overflow-y:auto}
     li{padding:6px 8px;border-radius:4px;cursor:pointer}
     li.sel{background:#dbeafe}
@@ -150,7 +151,7 @@ export function openPalette(metas, options) {
     .pv{font-size:12px;color:#656d76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .e{padding:8px;color:#656d76}
     @media (prefers-color-scheme:dark){
-      .bd{color:#e6edf3}.p{background:#1b1f24}input{background:#23282e;border-color:#3d444d}
+      .bd{color:#e6edf3}.p{background:#1b1f24}input{background:#23282e;border-color:#3d444d}input:focus{background:#3a3720;border-color:#3b82f6}
       li.sel{background:#1e3a8a}.pv,.e,.tg{color:#8b949e}.pill,.tog,.pb{background:#23282e;border-color:#3d444d;color:#e6edf3}.pane textarea{background:#23282e;border-color:#3d444d}
     }`;
   const bd = document.createElement("div");

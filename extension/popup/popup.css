@@ -2,13 +2,13 @@
   color-scheme: light dark;
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --border: #d0d7de;
   --panel: #f6f8fa; --sel: #dbeafe; --accent: #2563eb; --accent-fg: #ffffff;
-  --err: #b91c1c; --ok: #166534;
+  --err: #b91c1c; --ok: #166534; --focus-bg: #fffbe0;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1f24; --fg: #e6edf3; --muted: #8b949e; --border: #3d444d;
     --panel: #23282e; --sel: #1e3a8a; --accent: #3b82f6; --accent-fg: #ffffff;
-    --err: #f87171; --ok: #4ade80;
+    --err: #f87171; --ok: #4ade80; --focus-bg: #3a3720;
   }
 }
 * { box-sizing: border-box; }
@@ -146,7 +146,14 @@ body.gating .main { display: none; }
 .rt-surface hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
 .rt-surface table { margin: 0 0 .6em; }
 .rt-linkrow button[hidden] { display: none; }
-.rt-surface:focus { outline: 1px solid var(--accent); }
+.rt-surface:focus { outline: none; }
+/* Focus: light yellow fill and a thin accent border on editable text fields only (not read-only fields, not selects). */
+input:is([type=text],[type=search]):not([readonly]):focus,
+textarea:not([readonly]):focus,
+.rt-surface[contenteditable="true"]:focus,
+.chips:focus-within { background: var(--focus-bg); border-color: var(--accent); outline: none; }
+.chips input { background: transparent; }
+.chips input:focus { outline: none; }
 .rt-surface[contenteditable="false"] { background: var(--panel); }
 
 /* Full-width editing: while editing, the editor takes the whole page. Save or Cancel brings the rest back. */
