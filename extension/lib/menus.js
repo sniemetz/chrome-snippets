@@ -11,13 +11,15 @@ export function createMenus(contextMenus, t) {
 function buildMenus(contextMenus, t) {
   return new Promise((resolve) => {
     contextMenus.removeAll(() => {
-      // Not offered on chrome://, extension pages etc. (injection is impossible there; "Open Snippets" still shows).
+      // Paste and Allow are not offered on chrome://, extension pages etc. (injection is impossible there).
       const web = ["http://*/*", "https://*/*", "file:///*"];
       contextMenus.create({ id: "paste", title: t("menuPaste"), contexts: ["editable"], documentUrlPatterns: web });
       // Only inside nested iframes: the top page is already covered by activeTab.
       contextMenus.create({ id: "allow", title: t("menuAllowSite"), contexts: ["frame"], documentUrlPatterns: web });
-      contextMenus.create({ id: "add", title: t("menuAddSnippet"), contexts: ["selection"] });
-      contextMenus.create({ id: "open", title: t("menuOpenSnippets"), contexts: ["all"] });
+      // Web pages and chrome:// pages, but not our own popup and manager (chrome-extension://). Chrome has no "all except" filter.
+      const shown = [...web, "chrome://*/*"];
+      contextMenus.create({ id: "add", title: t("menuAddSnippet"), contexts: ["selection"], documentUrlPatterns: shown });
+      contextMenus.create({ id: "open", title: t("menuOpenSnippets"), contexts: ["all"], documentUrlPatterns: shown });
       resolve();
     });
   });

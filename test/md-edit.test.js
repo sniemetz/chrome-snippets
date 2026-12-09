@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyMd, linkMd, imageMd } from "../extension/lib/md-edit.js";
+import { applyMd, linkMd, imageMd, listEnter, listTab } from "../extension/lib/md-edit.js";
+import { markdownToHtml } from "../extension/lib/markdown.js";
 
 const sel = (text, start, end = start) => ({ text, start, end });
 const r = (action, text, start, end) => applyMd(action, sel(text, start, end));
@@ -78,4 +79,59 @@ test("bold and italic combine: star runs decide which marker is already there", 
   assert.deepEqual(r("bold", "***x***", 3, 4), sel("*x*", 1, 2));
   assert.deepEqual(r("bold", "**x**", 2, 3), sel("x", 0, 1));
   assert.deepEqual(r("italic", "*x*", 1, 2), sel("x", 0, 1));
+});
+
+// ----- list behaviour: Enter continues, Tab / Shift+Tab nest -----
+const enter = (text, start, end) => listEnter(sel(text, start, end));
+const tab = (text, start, end, out = false) => listTab(sel(text, start, end), out);
+
+test("Enter at the end of a list item starts the next item", () => {
+  assert.deepEqual(enter("- a", 3), sel("- a\n- ", 6, 6));
+  assert.deepEqual(enter("* a", 3), sel("* a\n* ", 6, 6));
+  assert.deepEqual(enter("1. a", 4), sel("1. a\n2. ", 8, 8));
+  assert.deepEqual(enter("9) a", 4), sel("9) a\n10) ", 9, 9));
+  assert.deepEqual(enter("- [x] a", 7), sel("- [x] a\n- [ ] ", 14, 14));
+  assert.deepEqual(enter("> a", 3), sel("> a\n> ", 6, 6));
+  assert.deepEqual(enter("  - a", 5), sel("  - a\n  - ", 10, 10));
+});
+test("Enter in the middle of an item splits it", () => {
+  assert.deepEqual(enter("- ab", 3), sel("- a\n- b", 6, 6));
+});
+test("Enter on an empty item ends the list", () => {
+  assert.deepEqual(enter("- a\n- ", 6), sel("- a\n", 4, 4));
+  assert.deepEqual(enter("  1. ", 5), sel("", 0, 0));
+  assert.deepEqual(enter("> ", 2), sel("", 0, 0));
+});
+test("Enter is left alone outside a list, before the marker, or with a selection; CRLF is kept", () => {
+  assert.equal(enter("plain", 5), null);
+  assert.equal(enter("- a", 1), null);
+  assert.equal(enter("- ab", 2, 4), null);
+  assert.deepEqual(enter("- a\r\nb", 3), sel("- a\r\n- \r\nb", 7, 7));
+});
+test("Tab nests under the previous item by its marker width: valid Markdown", () => {
+  const t = tab("- a\n- b", 7);
+  assert.equal(t.text, "- a\n  - b");
+  assert.match(markdownToHtml(t.text), /<li>a\s*<ul>\s*<li>b<\/li>/);
+  const o = tab("1. a\n2. b", 9); // a nested numbered list must start at 1 or it is read as text
+  assert.equal(o.text, "1. a\n   1. b");
+  assert.match(markdownToHtml(o.text), /<li>a\s*<ol[^>]*>\s*<li>b<\/li>/);
+  assert.equal(tab("10. a\n- b", 9).text, "10. a\n    - b");
+  assert.equal(tab("1. a\n7) b", 9).text, "1. a\n   1) b");
+});
+test("Tab: the cursor moves with the text; the first item and an already nested item do not change", () => {
+  assert.deepEqual(tab("- a\n- b", 7), sel("- a\n  - b", 9, 9));
+  assert.deepEqual(tab("- a", 3), sel("- a", 3, 3));
+  assert.deepEqual(tab("- a\n  - b", 9), sel("- a\n  - b", 9, 9));
+});
+test("Tab goes one level deeper than the current one, never two", () => {
+  assert.equal(tab("- a\n  - b\n    - c\n- d", 22).text, "- a\n  - b\n    - c\n  - d");
+});
+test("Shift+Tab goes back to the previous shallower level", () => {
+  assert.equal(tab("- a\n  - b", 9, 9, true).text, "- a\n- b");
+  assert.equal(tab("- a\n  - b\n    - c", 19, 19, true).text, "- a\n  - b\n  - c");
+  assert.deepEqual(tab("- a", 3, 3, true), sel("- a", 3, 3));
+});
+test("Tab on several selected items nests each; non-list lines make it null", () => {
+  assert.equal(tab("- a\n- b\n- c", 4, 11).text, "- a\n  - b\n  - c");
+  assert.equal(tab("text", 2), null);
 });

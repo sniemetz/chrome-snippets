@@ -41,3 +41,14 @@ test("two overlapping createMenus calls (service worker start + onStartup) never
   assert.deepEqual(dupes, []);
   assert.deepEqual([...ids].sort(), ["add", "allow", "open", "paste"]);
 });
+
+test("Open Snippets and Add snippet are limited to web and chrome:// pages, so they do not show in our own pages", async () => {
+  const opts = {};
+  const cm = { removeAll: (cb) => cb(), create: (o) => { opts[o.id] = o; } };
+  await createMenus(cm, makeT("en"));
+  const web = ["http://*/*", "https://*/*", "file:///*"];
+  assert.deepEqual(opts.open.documentUrlPatterns, [...web, "chrome://*/*"]);
+  assert.deepEqual(opts.add.documentUrlPatterns, [...web, "chrome://*/*"]);
+  assert.ok(!opts.open.documentUrlPatterns.some((p) => p.startsWith("chrome-extension")));
+  assert.deepEqual(opts.paste.documentUrlPatterns, web); // unchanged
+});

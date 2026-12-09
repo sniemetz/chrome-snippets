@@ -143,3 +143,79 @@ export function linkMd(selection, url) {
 export function imageMd(selection, alt, url) {
   return replaceSel(selection, `![${alt}](${url})`);
 }
+
+// ----- Lists: Enter continues the item, Tab / Shift+Tab nest it. Each returns a new { text, start, end }, or null when the key should do its normal thing. -----
+const ITEM_RE = /^( *)((?:[-*+]|\d{1,9}[.)]))( +)(\[[ xX]\] )?/;
+const QUOTE_RE = /^( *)((?:> ?)+)/;
+const lineBounds = (text, at) => {
+  const from = text.lastIndexOf("\n", at - 1) + 1;
+  const nlAt = text.indexOf("\n", at);
+  const to = nlAt === -1 ? text.length : nlAt;
+  return [from, text[to - 1] === "\r" && to > from ? to - 1 : to, to];
+};
+// Width of the marker, i.e. the column where a nested item must start (CommonMark: content column of the parent).
+const markerWidth = (m) => m[2].length + (m[3].length <= 4 ? m[3].length : 1);
+
+export function listEnter(selection) {
+  const { text, start, end } = clamp(selection);
+  if (start !== end) return null;
+  const [from, to, rawTo] = lineBounds(text, start);
+  const line = text.slice(from, to);
+  const item = ITEM_RE.exec(line);
+  const quote = item ? null : QUOTE_RE.exec(line);
+  const prefix = (item ?? quote)?.[0];
+  if (prefix === undefined || start < from + prefix.length) return null;
+  const atEnd = start >= to;
+  if (atEnd && line.slice(prefix.length).trim() === "") { // empty item: end the list
+    return out(text.slice(0, from) + text.slice(to), from);
+  }
+  let next = prefix;
+  if (item) {
+    const m = item[2];
+    const marker = /\d/.test(m) ? `${parseInt(m, 10) + 1}${m.slice(-1)}` : m;
+    next = item[1] + marker + item[3] + (item[4] ? "[ ] " : "");
+  }
+  const nl = nlOf(text);
+  const ins = nl + next;
+  return out(text.slice(0, start) + ins + text.slice(start), start + ins.length);
+}
+
+export function listTab(selection, outdent = false) {
+  const { text, start, end } = clamp(selection);
+  const [from] = lineBounds(text, start);
+  const last = end > start && text[end - 1] === "\n" ? end - 1 : end;
+  const [, , selTo] = lineBounds(text, last);
+  const lines = text.slice(from, selTo).split("\n");
+  const items = lines.map((l) => ITEM_RE.exec(l));
+  if (!items.some(Boolean)) return null;
+  // Previous list lines above `from`, nearest first, as { indent, width }.
+  const above = text.slice(0, from).split("\n").reverse().map((l) => ITEM_RE.exec(l)).filter(Boolean).map((m) => ({ indent: m[1].length, width: markerWidth(m) }));
+  const seen = [...above];
+  let delta0 = 0;
+  const next = lines.map((l, i) => {
+    const m = items[i];
+    if (!m) return l;
+    const cur = m[1].length;
+    let target = cur;
+    if (outdent) {
+      const shallower = seen.find((p) => p.indent < cur);
+      target = shallower ? shallower.indent : 0;
+    } else {
+      let deeper = null;
+      for (const p of seen) { if (p.indent <= cur) break; deeper = deeper === null ? p.indent : Math.min(deeper, p.indent); }
+      const prev = seen[0];
+      if (deeper !== null) target = deeper;
+      else if (prev && prev.indent === cur) target = cur + prev.width;
+    }
+    seen.unshift({ indent: target, width: markerWidth(m) });
+    let body = l.slice(cur);
+    if (!outdent && target > cur && /^\d/.test(m[2]) && parseInt(m[2], 10) !== 1) body = "1" + body.slice(m[2].length - 1); // a nested numbered list only starts at 1
+    const nextLine = " ".repeat(target) + body;
+    if (i === 0) delta0 = nextLine.length - l.length;
+    return nextLine;
+  });
+  const block = next.join("\n");
+  const result = text.slice(0, from) + block + text.slice(selTo);
+  if (start === end) return out(result, Math.max(from, start + delta0));
+  return out(result, Math.max(from, start + delta0), end + (block.length - (selTo - from)));
+}

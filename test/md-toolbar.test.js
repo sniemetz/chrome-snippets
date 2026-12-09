@@ -147,3 +147,32 @@ test("hiding the toolbar closes an open link row, so a stale row cannot apply at
   s.tb.setVisible(false);
   assert.equal(row.hidden, true);
 });
+
+test("Enter at the end of a list item starts the next item; elsewhere it stays native", () => {
+  const s = setup({ value: "- a", start: 3 });
+  assert.equal(s.ta.fire("keydown", { key: "Enter" }).prevented, true);
+  assert.equal(s.ta.value, "- a\n- ");
+  assert.deepEqual([s.ta.selectionStart, s.ta.selectionEnd], [6, 6]);
+  assert.equal(s.inputs(), 1);
+  const p = setup({ value: "plain", start: 5 });
+  assert.equal(p.ta.fire("keydown", { key: "Enter" }).prevented, undefined);
+  assert.equal(p.ta.value, "plain");
+});
+test("Tab and Shift+Tab nest and unnest a list item; Tab outside a list keeps moving focus", () => {
+  const s = setup({ value: "- a\n- b", start: 7 });
+  assert.equal(s.ta.fire("keydown", { key: "Tab" }).prevented, true);
+  assert.equal(s.ta.value, "- a\n  - b");
+  assert.equal(s.ta.fire("keydown", { key: "Tab", shiftKey: true }).prevented, true);
+  assert.equal(s.ta.value, "- a\n- b");
+  const p = setup({ value: "plain", start: 2 });
+  assert.equal(p.ta.fire("keydown", { key: "Tab" }).prevented, undefined);
+});
+test("list keys are ignored when read-only, with modifiers, or while composing", () => {
+  const s = setup({ value: "- a", start: 3 });
+  for (const mod of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }, { shiftKey: true }, { isComposing: true }]) {
+    assert.equal(s.ta.fire("keydown", { key: "Enter", ...mod }).prevented, undefined);
+  }
+  s.tb.setReadOnly(true);
+  assert.equal(s.ta.fire("keydown", { key: "Enter" }).prevented, undefined);
+  assert.equal(s.ta.value, "- a");
+});

@@ -1,6 +1,6 @@
 // Syntax toolbar for Markdown snippets: buttons that insert or wrap Markdown characters in the textarea. Nothing is rendered.
 // Edits go through execCommand on the changed range, so the textarea's native undo (Ctrl+Z) reverts them.
-import { applyMd, linkMd, imageMd } from "./md-edit.js";
+import { applyMd, linkMd, imageMd, listEnter, listTab } from "./md-edit.js";
 
 // opts: { onInput(), t(key), doc? } — doc is injectable for tests.
 export function createMdToolbar(host, textarea, { onInput, t, doc = document }) {
@@ -112,9 +112,18 @@ export function createMdToolbar(host, textarea, { onInput, t, doc = document }) 
   host.replaceChildren(bar, row);
 
   textarea.addEventListener("keydown", (e) => {
-    if (readOnly || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    if (readOnly || e.isComposing) return;
     const key = String(e.key).toLowerCase();
-    if (key === "b" || key === "i") { e.preventDefault(); act(key === "b" ? "bold" : "italic"); }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+      if (key === "b" || key === "i") { e.preventDefault(); act(key === "b" ? "bold" : "italic"); }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Lists: Enter continues the item, Tab / Shift+Tab nest it. Anywhere else the keys do their normal thing.
+    let next = null;
+    if (key === "enter" && !e.shiftKey) next = listEnter(current());
+    else if (key === "tab") next = listTab(current(), e.shiftKey);
+    if (next) { e.preventDefault(); commit(next); }
   });
 
   return {
