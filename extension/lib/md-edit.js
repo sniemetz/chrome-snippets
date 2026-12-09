@@ -8,14 +8,14 @@ const THEMATIC = /^ {0,3}([-*_])(?: *\1){2,} *$/; // "- - -" and "* * *" are rul
 const markerOf = (line) => { if (THEMATIC.test(line)) return null; for (const [kind, re] of KINDS) { const m = re.exec(line); if (m) return { kind, indent: m[1], len: m[0].length }; } return null; };
 const TABLE = "| Header | Header |\n| --- | --- |\n| Cell | Cell |";
 
-const clamp = ({ text, start, end }) => {
+export const clamp = ({ text, start, end }) => {
   const n = text.length;
   const a = Math.min(Math.max(Number(start) || 0, 0), n);
   const b = Math.min(Math.max(Number(end) || 0, 0), n);
   return { text, start: Math.min(a, b), end: Math.max(a, b) };
 };
-const nlOf = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
-const out = (text, start, end = start) => ({ text, start, end });
+export const nlOf = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
+export const out = (text, start, end = start) => ({ text, start, end });
 
 // "*" and "**" share a character: the run of stars around the selection says which are on. Odd run = italic, 2 or more = bold.
 function wrapStars(s, m) {
@@ -178,7 +178,7 @@ const ITEM_RE = /^( *)((?:[-*+]|\d{1,9}[.)]))( +)(\[[ xX]\] )?/;
 const QUOTE_RE = /^( *)((?:> ?)+)/;
 const FENCE_RE = /^ {0,3}(?:```|~~~)/;
 const itemMatch = (line) => (THEMATIC.test(line) ? null : ITEM_RE.exec(line));
-const lineBounds = (text, at) => {
+export const lineBounds = (text, at) => {
   const from = text.lastIndexOf("\n", at - 1) + 1;
   const nlAt = text.indexOf("\n", at);
   const to = nlAt === -1 ? text.length : nlAt;
