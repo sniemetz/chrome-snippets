@@ -1,0 +1,131 @@
+// Pure text edits for the Markdown toolbar: { text, start, end } in, { text, start, end } out. No DOM.
+const WRAP = { bold: "**", italic: "*", strike: "~~", code: "`" };
+const HEADING = { h1: "# ", h2: "## ", h3: "### " };
+const LIST = { ul: () => "- ", task: () => "- [ ] ", quote: () => "> ", ol: (n) => `${n}. ` };
+const LIST_RE = { ul: /^- (?!\[[ xX]\] )/, task: /^- \[[ xX]\] /, quote: /^> ?/, ol: /^\d+\. / };
+const TABLE = "| Header | Header |\n| --- | --- |\n| Cell | Cell |";
+
+const clamp = ({ text, start, end }) => {
+  const n = text.length;
+  const a = Math.min(Math.max(Number(start) || 0, 0), n);
+  const b = Math.min(Math.max(Number(end) || 0, 0), n);
+  return { text, start: Math.min(a, b), end: Math.max(a, b) };
+};
+const nlOf = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
+const out = (text, start, end = start) => ({ text, start, end });
+
+function wrap(s, m) {
+  const { text, start, end } = s;
+  const sel = text.slice(start, end);
+  if (start === end) return out(text.slice(0, start) + m + m + text.slice(end), start + m.length);
+  if (text.slice(start - m.length, start) === m && text.slice(end, end + m.length) === m && start >= m.length) {
+    return out(text.slice(0, start - m.length) + sel + text.slice(end + m.length), start - m.length, end - m.length);
+  }
+  if (sel.length >= 2 * m.length && sel.startsWith(m) && sel.endsWith(m)) {
+    return out(text.slice(0, start) + sel.slice(m.length, -m.length) + text.slice(end), start, end - 2 * m.length);
+  }
+  return out(text.slice(0, start) + m + sel + m + text.slice(end), start + m.length, end + m.length);
+}
+
+// The lines the selection touches: [from, to) in text. A selection ending right after a newline does not touch the next line.
+function lineRange({ text, start, end }) {
+  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const last = end > start && text[end - 1] === "\n" ? end - 1 : end;
+  const nl = text.indexOf("\n", last);
+  return [from, nl === -1 ? text.length : nl];
+}
+
+function perLine(s, edit) {
+  const { text, start, end } = s;
+  const [from, to] = lineRange(s);
+  const lines = text.slice(from, to).split("\n");
+  const next = edit(lines);
+  const block = next.join("\n");
+  const result = text.slice(0, from) + block + text.slice(to);
+  if (start === end) return out(result, Math.max(from, start + block.length - (to - from)));
+  return out(result, from, from + block.length);
+}
+
+function prefixLines(s, kind) {
+  const re = LIST_RE[kind];
+  return perLine(s, (lines) => {
+    const filled = lines.filter((l) => l.replace(/\r$/, "") !== "");
+    const targets = filled.length ? filled : lines;
+    if (targets.every((l) => re.test(l))) return lines.map((l) => l.replace(re, ""));
+    let n = 0;
+    return lines.map((l) => {
+      if (lines.length > 1 && l.replace(/\r$/, "") === "") return l;
+      return LIST[kind](++n) + l.replace(re, "");
+    });
+  });
+}
+
+function heading(s, action) {
+  const prefix = HEADING[action];
+  return perLine(s, (lines) => {
+    const has = (l) => l.startsWith(prefix) && !l.startsWith(prefix + "#");
+    if (lines.every(has)) return lines.map((l) => l.slice(prefix.length));
+    return lines.map((l) => prefix + l.replace(/^#{1,6} /, ""));
+  });
+}
+
+// Newlines needed so that `before` ends with a blank line (or is empty).
+const blankBefore = (before, nl) => (before.trim() === "" ? "" : before.endsWith(nl + nl) ? "" : before.endsWith(nl) ? nl : nl + nl);
+const lineBreakAfter = (after, nl) => (after === "" || after.startsWith("\n") || after.startsWith("\r\n") ? "" : nl);
+
+function codeBlock(s) {
+  const { text, start, end } = s;
+  const nl = nlOf(text);
+  const before = text.slice(0, start);
+  const after = text.slice(end);
+  const lead = before === "" || before.endsWith("\n") ? "" : nl;
+  const head = before + lead + "```" + nl;
+  return out(head + text.slice(start, end) + nl + "```" + lineBreakAfter(after, nl) + after, head.length, head.length + (end - start));
+}
+
+function rule(s) {
+  const { text, end } = s;
+  const nl = nlOf(text);
+  const lineStart = text.lastIndexOf("\n", end - 1) + 1;
+  const nlAt = text.indexOf("\n", end);
+  const lineEnd = nlAt === -1 ? text.length : text[nlAt - 1] === "\r" ? nlAt - 1 : nlAt;
+  if (text.slice(lineStart, lineEnd).trim() === "") {
+    return out(text.slice(0, lineStart) + "---" + text.slice(lineEnd), lineStart + 3);
+  }
+  const ins = nl + nl + "---" + nl;
+  return out(text.slice(0, lineEnd) + ins + text.slice(lineEnd), lineEnd + ins.length - nl.length);
+}
+
+function table(s) {
+  const { text, start, end } = s;
+  const nl = nlOf(text);
+  const before = text.slice(0, start);
+  const after = text.slice(end);
+  const head = before + blankBefore(before, nl);
+  const tpl = TABLE.replace(/\n/g, nl);
+  return out(head + tpl + lineBreakAfter(after, nl) + after, head.length + 2, head.length + 2 + "Header".length);
+}
+
+export function applyMd(action, selection) {
+  const s = clamp(selection);
+  if (action in WRAP) return wrap(s, WRAP[action]);
+  if (action in HEADING) return heading(s, action);
+  if (action in LIST) return prefixLines(s, action);
+  if (action === "codeblock") return codeBlock(s);
+  if (action === "rule") return rule(s);
+  if (action === "table") return table(s);
+  return out(s.text, s.start, s.end);
+}
+
+const replaceSel = (selection, insert) => {
+  const { text, start, end } = clamp(selection);
+  return out(text.slice(0, start) + insert + text.slice(end), start + insert.length);
+};
+export function linkMd(selection, url) {
+  const { text, start, end } = clamp(selection);
+  const label = text.slice(start, end) || url;
+  return replaceSel({ text, start, end }, `[${label}](${url})`);
+}
+export function imageMd(selection, alt, url) {
+  return replaceSel(selection, `![${alt}](${url})`);
+}
