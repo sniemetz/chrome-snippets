@@ -41,7 +41,7 @@ test("Copy content is hidden while a prompt shows or nothing is open", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), true, "text"), "none");
   assert.equal(copyButtons(editorUi({ mode: "none", editing: false, dirty: false }), false, "text"), "none");
 });
-test("html snippet in view mode gets the Copy HTML + Copy raw pair; none while editing or prompting", () => {
+test("html snippet in view mode gets the Copy + Copy as code pair; none while editing or prompting", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "html"), "pair");
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: true, dirty: false }), false, "html"), "none");
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), true, "html"), "none");

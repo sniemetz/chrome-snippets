@@ -139,3 +139,11 @@ test("Esc closes the row and returns focus to the textarea", () => {
   assert.equal(row.hidden, true);
   assert.ok(s.ta.focused > before);
 });
+test("hiding the toolbar closes an open link row, so a stale row cannot apply at old offsets", () => {
+  const s = setup({ value: "a", start: 1 });
+  click(s.byLabel("mdLink"));
+  const { row } = rowParts(s);
+  assert.equal(row.hidden, false);
+  s.tb.setVisible(false);
+  assert.equal(row.hidden, true);
+});

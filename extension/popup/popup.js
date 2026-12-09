@@ -175,7 +175,9 @@ function showSurface() {
 }
 // The toolbar exists only for md snippets and only while editing.
 function syncMdToolbar(readonly = $("content").readOnly) {
-  $("mdHost").hidden = shownType !== "md" || readonly;
+  const show = shownType === "md" && !readonly;
+  $("mdHost").hidden = !show;
+  if (!show) mdBar?.setVisible(false); // also closes an open link row, so it cannot apply at stale offsets later
   mdBar?.setReadOnly(readonly);
 }
 function setContent(v) {

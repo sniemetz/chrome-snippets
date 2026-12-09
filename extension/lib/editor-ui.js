@@ -14,7 +14,7 @@ export function editorUi({ mode, editing, dirty, deletedExternally = false, cont
 }
 
 // Copy buttons are a view-mode action; while editing, the text field's own select-and-copy does the job.
-// "content" = the single Copy content pill; "pair" = Copy HTML + Copy raw (html snippets), Copy + Copy as text (rich).
+// "content" = the single Copy content pill; "pair" = Copy + Copy as code (html, rich and md snippets).
 export function copyButtons(ui, promptShown, type) {
   if (ui.buttons !== "edit" || promptShown) return "none";
   return normalizeType(type) === "text" ? "content" : "pair";
