@@ -2,5 +2,13 @@
   "name": "chrome-snippets",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "build:markdown": "node scripts/build-markdown.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "micromark": "4.0.2",
+    "micromark-extension-gfm": "3.0.0"
+  }
 }
