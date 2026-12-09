@@ -52,6 +52,7 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 #editor[hidden] { display: none; }
 #editor label, #editor .field { display: flex; flex-direction: column; gap: 2px; color: var(--muted); font-size: 11px; }
 #editor input[type=text], #editor textarea { padding: 4px 6px; color: var(--fg); }
+#editor #name { font-size: 14px; }
 #editor textarea { flex: 1; width: 100%; resize: none; min-height: 0; font-family: ui-monospace, monospace; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; border: 1px solid var(--border); border-radius: 4px; padding: 3px; max-height: 52px; overflow-y: auto; }
 .chips input { border: 0; flex: 1; min-width: 90px; padding: 1px 3px; }
