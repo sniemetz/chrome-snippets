@@ -193,3 +193,6 @@ mdAltLabel,Markdown toolbar: image description field.,Alt text,Alternativtext,�
 mdUrlLabel,Markdown toolbar: link or image address field.,Address,Adresse,アドレス,Adresă,Dirección,Adresse,Endereço,Osoite,Indirizzo,Adres,Cím
 mdUrlInvalid,Markdown toolbar: error when the link or image address is empty.,Enter an address.,Adresse eingeben.,アドレスを入力してください。,Introdu o adresă.,Introduce una dirección.,Saisissez une adresse.,Digite um endereço.,Anna osoite.,Inserisci un indirizzo.,Voer een adres in.,Adj meg egy címet.
 mdApply,Markdown toolbar: button that applies the link or image.,Apply,Anwenden,適用,Aplică,Aplicar,Appliquer,Aplicar,Käytä,Applica,Toepassen,Alkalmaz
+htmlUnderline,HTML toolbar button tooltip: underline (u tag).,Underline,Unterstrichen,下線,Subliniat,Subrayado,Souligné,Sublinhado,Alleviivaus,Sottolineato,Onderstrepen,Aláhúzott
+htmlLineBreak,HTML toolbar button tooltip: line break (br tag).,Line break,Zeilenumbruch,改行,Rând nou,Salto de línea,Saut de ligne,Quebra de linha,Rivinvaihto,A capo,Regeleinde,Sortörés
+htmlParagraph,HTML toolbar button tooltip: paragraph (p tag).,Paragraph,Absatz,段落,Paragraf,Párrafo,Paragraphe,Parágrafo,Kappale,Paragrafo,Alinea,Bekezdés
