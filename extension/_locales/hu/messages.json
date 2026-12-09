@@ -626,16 +626,16 @@
     "message": "Formázott szöveg"
   },
   "noticeToRich": {
-    "message": "Formázott szöveggé alakítva. A Mégse visszaállítja az eredetit."
+    "message": "Formázott szöveggé alakítva."
   },
   "noticeToRichLossy": {
-    "message": "Formázott szöveggé alakítva. A nem támogatott jelölés eltávolítva. A Mégse visszaállítja az eredetit."
+    "message": "Formázott szöveggé alakítva. A nem támogatott jelölés eltávolítva."
   },
   "noticeFromRich": {
-    "message": "Egyszerű szöveggé alakítva. A Mégse visszaállítja az eredetit."
+    "message": "Egyszerű szöveggé alakítva."
   },
   "noticeRichToHtml": {
-    "message": "A formázott HTML kódként megmaradt. A Mégse visszaállítja az eredetit."
+    "message": "A formázott HTML kódként megmaradt."
   },
   "noticeRichPasted": {
     "message": "Beillesztve. Csak a támogatott formázás marad meg."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "HTML-kóddá alakítva. A Mégse visszaállítja az eredetit."
+    "message": "HTML-kóddá alakítva."
   },
   "noticeToMd": {
-    "message": "A tartalom Markdown-forrásként megmaradt. A Mégse visszaállítja az eredetit."
+    "message": "A tartalom Markdown-forrásként megmaradt."
   },
   "btnCopyAsCode": {
     "message": "Másolás kódként"

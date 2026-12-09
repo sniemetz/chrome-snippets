@@ -626,16 +626,16 @@
     "message": "Rikas teksti"
   },
   "noticeToRich": {
-    "message": "Muunnettu rikkaaksi tekstiksi. Peruuta palauttaa alkuperäisen."
+    "message": "Muunnettu rikkaaksi tekstiksi."
   },
   "noticeToRichLossy": {
-    "message": "Muunnettu rikkaaksi tekstiksi. Tukematon merkintä poistettiin. Peruuta palauttaa alkuperäisen."
+    "message": "Muunnettu rikkaaksi tekstiksi. Tukematon merkintä poistettiin."
   },
   "noticeFromRich": {
-    "message": "Muunnettu pelkäksi tekstiksi. Peruuta palauttaa alkuperäisen."
+    "message": "Muunnettu pelkäksi tekstiksi."
   },
   "noticeRichToHtml": {
-    "message": "Muotoiltu HTML säilytettiin koodina. Peruuta palauttaa alkuperäisen."
+    "message": "Muotoiltu HTML säilytettiin koodina."
   },
   "noticeRichPasted": {
     "message": "Liitetty. Vain tuettu muotoilu säilyy."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Muunnettu HTML-koodiksi. Peruuta palauttaa alkuperäisen."
+    "message": "Muunnettu HTML-koodiksi."
   },
   "noticeToMd": {
-    "message": "Sisältö säilytetty Markdown-lähteenä. Peruuta palauttaa alkuperäisen."
+    "message": "Sisältö säilytetty Markdown-lähteenä."
   },
   "btnCopyAsCode": {
     "message": "Kopioi koodina"

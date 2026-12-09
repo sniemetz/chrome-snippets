@@ -626,16 +626,16 @@
     "message": "Rijke tekst"
   },
   "noticeToRich": {
-    "message": "Omgezet naar rijke tekst. Annuleren herstelt het origineel."
+    "message": "Omgezet naar rijke tekst."
   },
   "noticeToRichLossy": {
-    "message": "Omgezet naar rijke tekst. Niet-ondersteunde opmaak is verwijderd. Annuleren herstelt het origineel."
+    "message": "Omgezet naar rijke tekst. Niet-ondersteunde opmaak is verwijderd."
   },
   "noticeFromRich": {
-    "message": "Omgezet naar platte tekst. Annuleren herstelt het origineel."
+    "message": "Omgezet naar platte tekst."
   },
   "noticeRichToHtml": {
-    "message": "Opgemaakte HTML als code behouden. Annuleren herstelt het origineel."
+    "message": "Opgemaakte HTML als code behouden."
   },
   "noticeRichPasted": {
     "message": "Geplakt. Alleen ondersteunde opmaak blijft behouden."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Omgezet naar HTML-code. Annuleren herstelt het origineel."
+    "message": "Omgezet naar HTML-code."
   },
   "noticeToMd": {
-    "message": "Inhoud behouden als Markdown-bron. Annuleren herstelt het origineel."
+    "message": "Inhoud behouden als Markdown-bron."
   },
   "btnCopyAsCode": {
     "message": "Kopieer als code"

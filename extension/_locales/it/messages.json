@@ -626,16 +626,16 @@
     "message": "Testo ricco"
   },
   "noticeToRich": {
-    "message": "Convertito in testo ricco. Annulla ripristina l'originale."
+    "message": "Convertito in testo ricco."
   },
   "noticeToRichLossy": {
-    "message": "Convertito in testo ricco. Il markup non supportato è stato rimosso. Annulla ripristina l'originale."
+    "message": "Convertito in testo ricco. Il markup non supportato è stato rimosso."
   },
   "noticeFromRich": {
-    "message": "Convertito in testo semplice. Annulla ripristina l'originale."
+    "message": "Convertito in testo semplice."
   },
   "noticeRichToHtml": {
-    "message": "HTML formattato mantenuto come codice. Annulla ripristina l'originale."
+    "message": "HTML formattato mantenuto come codice."
   },
   "noticeRichPasted": {
     "message": "Incollato. Resta solo la formattazione supportata."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Convertito in codice HTML. Annulla ripristina l'originale."
+    "message": "Convertito in codice HTML."
   },
   "noticeToMd": {
-    "message": "Contenuto mantenuto come sorgente Markdown. Annulla ripristina l'originale."
+    "message": "Contenuto mantenuto come sorgente Markdown."
   },
   "btnCopyAsCode": {
     "message": "Copia come codice"

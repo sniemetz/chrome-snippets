@@ -626,16 +626,16 @@
     "message": "Texto enriquecido"
   },
   "noticeToRich": {
-    "message": "Convertido a texto enriquecido. Cancelar restaura el original."
+    "message": "Convertido a texto enriquecido."
   },
   "noticeToRichLossy": {
-    "message": "Convertido a texto enriquecido. Se eliminó el marcado no admitido. Cancelar restaura el original."
+    "message": "Convertido a texto enriquecido. Se eliminó el marcado no admitido."
   },
   "noticeFromRich": {
-    "message": "Convertido a texto sin formato. Cancelar restaura el original."
+    "message": "Convertido a texto sin formato."
   },
   "noticeRichToHtml": {
-    "message": "Se conservó el HTML con formato como código. Cancelar restaura el original."
+    "message": "Se conservó el HTML con formato como código."
   },
   "noticeRichPasted": {
     "message": "Pegado. Solo se conserva el formato admitido."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Convertido a código HTML. Cancelar restaura el original."
+    "message": "Convertido a código HTML."
   },
   "noticeToMd": {
-    "message": "Contenido conservado como fuente Markdown. Cancelar restaura el original."
+    "message": "Contenido conservado como fuente Markdown."
   },
   "btnCopyAsCode": {
     "message": "Copiar como código"

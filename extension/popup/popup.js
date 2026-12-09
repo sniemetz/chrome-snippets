@@ -5,7 +5,7 @@ import { formDirty } from "../lib/dirty.js";
 import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
-import { convertContent } from "../lib/type-convert.js";
+import { convertContent, switchNotice } from "../lib/type-convert.js";
 import { createMdToolbar } from "../lib/md-toolbar.js";
 import { flavours } from "../lib/flavours.js";
 import { createMaximizer } from "../lib/window-size.js";
@@ -448,7 +448,6 @@ $("copyRawBtn").addEventListener("click", (e) => {
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 // Type switch: the content is converted (text <-> rich, html -> rich, md -> html / rich) and the notice says what changed. Nothing is saved until Save.
-const SWITCH_NOTICE = { "text>rich": () => t("noticeToRich"), "html>rich": () => t("noticeToRich"), "rich>text": () => t("noticeFromRich"), "rich>html": () => t("noticeRichToHtml"), "md>html": () => t("noticeMdToHtml"), "md>rich": () => t("noticeToRich"), "html>md": () => t("noticeToMd"), "rich>md": () => t("noticeToMd") };
 $("typeSelect").addEventListener("change", () => {
   const prev = shownType;
   const next = getType();
@@ -457,7 +456,7 @@ $("typeSelect").addEventListener("change", () => {
     const { content, lossy } = convertContent(prev, next, old);
     showSurface();
     setContent(content);
-    const msg = lossy ? t("noticeToRichLossy") : SWITCH_NOTICE[`${prev}>${next}`]?.();
+    const msg = switchNotice(prev, next, old, lossy, t);
     if (msg) showNotice(msg);
   }
   updateSaveState();

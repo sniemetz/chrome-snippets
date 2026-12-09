@@ -782,19 +782,19 @@
     "description": "Snippet type option: formatted text edited visually with a toolbar."
   },
   "noticeToRich": {
-    "message": "Converted to rich text. Cancel restores the original.",
+    "message": "Converted to rich text.",
     "description": "Notice in the editor after the type was switched to Rich."
   },
   "noticeToRichLossy": {
-    "message": "Converted to rich text. Unsupported markup was removed. Cancel restores the original.",
+    "message": "Converted to rich text. Unsupported markup was removed.",
     "description": "Notice in the editor after an HTML snippet was switched to Rich and some markup was removed."
   },
   "noticeFromRich": {
-    "message": "Converted to plain text. Cancel restores the original.",
+    "message": "Converted to plain text.",
     "description": "Notice in the editor after a rich snippet was switched to Text."
   },
   "noticeRichToHtml": {
-    "message": "Kept the formatted HTML as code. Cancel restores the original.",
+    "message": "Kept the formatted HTML as code.",
     "description": "Notice in the editor after a rich snippet was switched to HTML."
   },
   "noticeRichPasted": {
@@ -830,11 +830,11 @@
     "description": "Option in the snippet type dropdown: content is Markdown source."
   },
   "noticeMdToHtml": {
-    "message": "Converted to HTML code. Cancel restores the original.",
+    "message": "Converted to HTML code.",
     "description": "Notice in the editor after a Markdown snippet was switched to HTML code."
   },
   "noticeToMd": {
-    "message": "Kept the content as the Markdown source. Cancel restores the original.",
+    "message": "Kept the content as the Markdown source.",
     "description": "Notice in the editor after an HTML or rich snippet was switched to Markdown (the HTML stays as written)."
   },
   "btnCopyAsCode": {

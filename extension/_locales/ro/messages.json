@@ -626,16 +626,16 @@
     "message": "Text îmbogățit"
   },
   "noticeToRich": {
-    "message": "Convertit în text îmbogățit. Anulează restabilește originalul."
+    "message": "Convertit în text îmbogățit."
   },
   "noticeToRichLossy": {
-    "message": "Convertit în text îmbogățit. Marcajul neacceptat a fost eliminat. Anulează restabilește originalul."
+    "message": "Convertit în text îmbogățit. Marcajul neacceptat a fost eliminat."
   },
   "noticeFromRich": {
-    "message": "Convertit în text simplu. Anulează restabilește originalul."
+    "message": "Convertit în text simplu."
   },
   "noticeRichToHtml": {
-    "message": "HTML-ul formatat a fost păstrat ca cod. Anulează restabilește originalul."
+    "message": "HTML-ul formatat a fost păstrat ca cod."
   },
   "noticeRichPasted": {
     "message": "Lipit. Se păstrează doar formatarea acceptată."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Convertit în cod HTML. Anulare restaurează originalul."
+    "message": "Convertit în cod HTML."
   },
   "noticeToMd": {
-    "message": "Conținut păstrat ca sursă Markdown. Anulare restaurează originalul."
+    "message": "Conținut păstrat ca sursă Markdown."
   },
   "btnCopyAsCode": {
     "message": "Copiază ca cod"

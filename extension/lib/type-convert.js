@@ -31,3 +31,18 @@ export function convertContent(from, to, content) {
   if (from === "rich" && to === "text") return { content: toPlain(c), lossy: false };
   return { content: c, lossy: false }; // rich -> html keeps the code; text <-> html, anything -> md and md -> text unchanged
 }
+
+// Text of the notice after a type switch, or null when there is nothing to say (no conversion, or nothing to convert).
+// t: translate function (the key guard needs the static t("...") calls).
+export function switchNotice(from, to, oldContent, lossy, t) {
+  if (!String(oldContent ?? "").trim()) return null;
+  if (lossy) return t("noticeToRichLossy");
+  switch (`${from}>${to}`) {
+    case "text>rich": case "html>rich": case "md>rich": return t("noticeToRich");
+    case "rich>text": return t("noticeFromRich");
+    case "rich>html": return t("noticeRichToHtml");
+    case "md>html": return t("noticeMdToHtml");
+    case "html>md": case "rich>md": return t("noticeToMd");
+    default: return null;
+  }
+}

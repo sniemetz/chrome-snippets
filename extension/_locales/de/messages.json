@@ -626,16 +626,16 @@
     "message": "Rich-Text"
   },
   "noticeToRich": {
-    "message": "In Rich-Text umgewandelt. Abbrechen stellt das Original wieder her."
+    "message": "In Rich-Text umgewandelt."
   },
   "noticeToRichLossy": {
-    "message": "In Rich-Text umgewandelt. Nicht unterstütztes Markup wurde entfernt. Abbrechen stellt das Original wieder her."
+    "message": "In Rich-Text umgewandelt. Nicht unterstütztes Markup wurde entfernt."
   },
   "noticeFromRich": {
-    "message": "In Klartext umgewandelt. Abbrechen stellt das Original wieder her."
+    "message": "In Klartext umgewandelt."
   },
   "noticeRichToHtml": {
-    "message": "Formatiertes HTML als Code beibehalten. Abbrechen stellt das Original wieder her."
+    "message": "Formatiertes HTML als Code beibehalten."
   },
   "noticeRichPasted": {
     "message": "Eingefügt. Nur unterstützte Formatierung bleibt erhalten."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "In HTML-Code umgewandelt. Abbrechen stellt das Original wieder her."
+    "message": "In HTML-Code umgewandelt."
   },
   "noticeToMd": {
-    "message": "Inhalt als Markdown-Quelltext beibehalten. Abbrechen stellt das Original wieder her."
+    "message": "Inhalt als Markdown-Quelltext beibehalten."
   },
   "btnCopyAsCode": {
     "message": "Als Code kopieren"

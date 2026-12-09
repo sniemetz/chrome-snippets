@@ -626,16 +626,16 @@
     "message": "Texte enrichi"
   },
   "noticeToRich": {
-    "message": "Converti en texte enrichi. Annuler restaure l'original."
+    "message": "Converti en texte enrichi."
   },
   "noticeToRichLossy": {
-    "message": "Converti en texte enrichi. Le balisage non pris en charge a été retiré. Annuler restaure l'original."
+    "message": "Converti en texte enrichi. Le balisage non pris en charge a été retiré."
   },
   "noticeFromRich": {
-    "message": "Converti en texte brut. Annuler restaure l'original."
+    "message": "Converti en texte brut."
   },
   "noticeRichToHtml": {
-    "message": "Le HTML mis en forme est conservé comme code. Annuler restaure l'original."
+    "message": "Le HTML mis en forme est conservé comme code."
   },
   "noticeRichPasted": {
     "message": "Collé. Seule la mise en forme prise en charge est conservée."
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "Converti en code HTML. Annuler rétablit l'original."
+    "message": "Converti en code HTML."
   },
   "noticeToMd": {
-    "message": "Contenu conservé comme source Markdown. Annuler rétablit l'original."
+    "message": "Contenu conservé comme source Markdown."
   },
   "btnCopyAsCode": {
     "message": "Copier comme code"

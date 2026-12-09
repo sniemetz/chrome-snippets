@@ -626,16 +626,16 @@
     "message": "リッチテキスト"
   },
   "noticeToRich": {
-    "message": "リッチテキストに変換しました。キャンセルで元に戻ります。"
+    "message": "リッチテキストに変換しました。"
   },
   "noticeToRichLossy": {
-    "message": "リッチテキストに変換しました。非対応のマークアップは削除されました。キャンセルで元に戻ります。"
+    "message": "リッチテキストに変換しました。非対応のマークアップは削除されました。"
   },
   "noticeFromRich": {
-    "message": "プレーンテキストに変換しました。キャンセルで元に戻ります。"
+    "message": "プレーンテキストに変換しました。"
   },
   "noticeRichToHtml": {
-    "message": "書式付きHTMLをコードとして保持しました。キャンセルで元に戻ります。"
+    "message": "書式付きHTMLをコードとして保持しました。"
   },
   "noticeRichPasted": {
     "message": "貼り付けました。対応する書式のみ保持されます。"
@@ -662,10 +662,10 @@
     "message": "Markdown"
   },
   "noticeMdToHtml": {
-    "message": "HTMLコードに変換しました。キャンセルすると元に戻ります。"
+    "message": "HTMLコードに変換しました。"
   },
   "noticeToMd": {
-    "message": "内容をMarkdownソースとして保持しました。キャンセルすると元に戻ります。"
+    "message": "内容をMarkdownソースとして保持しました。"
   },
   "btnCopyAsCode": {
     "message": "コードとしてコピー"
