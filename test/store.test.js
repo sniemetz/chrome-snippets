@@ -293,7 +293,7 @@ test("a stored meta without type reads as text (pre-1.3 data)", async () => {
 });
 test("a bogus stored type reads as text", async () => {
   const { store, area } = setup();
-  await area.set({ meta: [{ id: "o1", name: "Old", tags: [], type: "md", preview: "p", created: 1, modified: 2 }], "c:o1": "p" });
+  await area.set({ meta: [{ id: "o1", name: "Old", tags: [], type: "markdown", preview: "p", created: 1, modified: 2 }], "c:o1": "p" });
   assert.equal((await store.get("o1")).type, "text");
 });
 test("list (export path) and upsertMany keep type", async () => {
@@ -326,4 +326,13 @@ test("search: a 1-character query matches names and tags only; 2 characters also
   assert.equal((await store.search({ query: "x" })).length, 0);
   assert.equal((await store.search({ query: "a" })).length, 1); // name
   assert.equal((await store.search({ query: "xy" })).length, 1); // content
+});
+
+test("md type is stored and read back by get, listMeta and list", async () => {
+  const { store } = setup();
+  const a = await store.add({ name: "M", content: "# T", type: "md" });
+  assert.equal(a.type, "md");
+  assert.equal((await store.get(a.id)).type, "md");
+  assert.equal((await store.listMeta())[0].type, "md");
+  assert.equal((await store.list())[0].type, "md");
 });

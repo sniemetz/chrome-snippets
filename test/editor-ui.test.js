@@ -48,7 +48,7 @@ test("html snippet in view mode gets the Copy HTML + Copy raw pair; none while e
 });
 test("a missing or unknown type shows the single Copy content button", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, undefined), "content");
-  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "md"), "content");
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "markdown"), "content");
 });
 
 test("copyButtons: rich snippets get the pair, like html", () => {

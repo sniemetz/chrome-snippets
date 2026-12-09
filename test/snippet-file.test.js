@@ -21,11 +21,15 @@ test("parseSnippetFile cleans commas out of tags (sync read path)", () => {
 
 test("parseSnippetFile returns type; missing or bogus is text", () => {
   assert.equal(parseSnippetFile(body({ type: "html" })).type, "html");
-  assert.equal(parseSnippetFile(body({ type: "md" })).type, "text");
+  assert.equal(parseSnippetFile(body({ type: "markdown" })).type, "text");
   const { type, ...noType } = sn();
   assert.equal(parseSnippetFile(JSON.stringify({ version: 1, ...noType })).type, "text");
 });
 
 test("parseSnippetFile keeps type rich", () => {
   assert.equal(parseSnippetFile(body({ type: "rich" })).type, "rich");
+});
+
+test("parseSnippetFile keeps type md", () => {
+  assert.equal(parseSnippetFile(body({ type: "md" })).type, "md");
 });

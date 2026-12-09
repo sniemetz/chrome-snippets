@@ -856,5 +856,9 @@
   "btnRestoreSize": {
     "message": "Restore window size",
     "description": "Tooltip of the same button when the window is enlarged: put it back."
+  },
+  "typeMd": {
+    "message": "Markdown",
+    "description": "Option in the snippet type dropdown: content is Markdown source."
   }
 }

@@ -124,7 +124,7 @@ test("exportJson includes type; parseFile keeps html", () => {
 test("parseFile maps a missing or bogus type to text and does not reject", () => {
   const mk = (extra) => JSON.stringify({ version: 1, snippets: [{ name: "a", content: "c", tags: [], ...extra }] });
   assert.equal(parseFile(mk({})).snippets[0].type, "text");
-  assert.equal(parseFile(mk({ type: "md" })).snippets[0].type, "text");
+  assert.equal(parseFile(mk({ type: "markdown" })).snippets[0].type, "text");
   assert.equal(parseFile(mk({ type: 5 })).ok, true);
 });
 test("mergeAdditive and restoreList preserve type", () => {
@@ -137,4 +137,10 @@ test("exportJson and parseFile round-trip type rich", () => {
   const x = [{ ...sn("r", "<p>x</p>"), type: "rich", id: "aaaaaaaa-0000-4000-8000-000000000002" }];
   assert.equal(JSON.parse(exportJson(x)).snippets[0].type, "rich");
   assert.equal(parseFile(exportJson(x)).snippets[0].type, "rich");
+});
+
+test("exportJson and parseFile round-trip type md", () => {
+  const x = [{ ...sn("m", "# T"), type: "md", id: "aaaaaaaa-0000-4000-8000-000000000003" }];
+  assert.equal(JSON.parse(exportJson(x)).snippets[0].type, "md");
+  assert.equal(parseFile(exportJson(x)).snippets[0].type, "md");
 });

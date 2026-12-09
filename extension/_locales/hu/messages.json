@@ -681,5 +681,8 @@
   },
   "btnRestoreSize": {
     "message": "Eredeti méret"
+  },
+  "typeMd": {
+    "message": "Markdown"
   }
 }

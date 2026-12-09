@@ -681,5 +681,8 @@
   },
   "btnRestoreSize": {
     "message": "Venstergrootte herstellen"
+  },
+  "typeMd": {
+    "message": "Markdown"
   }
 }

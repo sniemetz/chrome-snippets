@@ -681,5 +681,8 @@
   },
   "btnRestoreSize": {
     "message": "Restabilește mărimea"
+  },
+  "typeMd": {
+    "message": "Markdown"
   }
 }

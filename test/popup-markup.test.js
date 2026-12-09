@@ -15,3 +15,8 @@ test("the tag chips are not inside a <label>", () => {
 test("the tag input still has a label", () => {
   assert.match(html, /<label for="tagInput"/);
 });
+
+test("the type dropdown offers Markdown after Rich text", () => {
+  const sel = html.match(/<select id="typeSelect"[\s\S]*?<\/select>/)[0];
+  assert.match(sel, /<option value="rich"[^>]*>[^<]*<\/option>\s*<option value="md" data-i18n="typeMd">Markdown<\/option>/);
+});

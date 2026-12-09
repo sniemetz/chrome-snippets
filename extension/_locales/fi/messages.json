@@ -681,5 +681,8 @@
   },
   "btnRestoreSize": {
     "message": "Palauta ikkunan koko"
+  },
+  "typeMd": {
+    "message": "Markdown"
   }
 }
