@@ -205,3 +205,13 @@ test("link and image: brackets in the text and parentheses in the address cannot
   assert.match(markdownToHtml(i.text), /<img src="https:\/\/x\/y%281%29\.png" alt="a \[b\]"/);
   assert.equal(linkMd(sel("go", 0, 2), "https://x.com").text, "[go](https://x.com)"); // plain input is untouched
 });
+test("link text: a trailing backslash and an already escaped bracket keep their meaning", () => {
+  const a = linkMd(sel("a\\", 0, 2), "https://x.com");
+  assert.equal(a.text, "[a\\\\](https://x.com)");
+  assert.match(markdownToHtml(a.text), /<a href="https:\/\/x\.com">a\\<\/a>/);
+  const b = linkMd(sel("a\\]b", 0, 4), "https://x.com"); // "\]" is already escaped: not escaped twice
+  assert.equal(b.text, "[a\\]b](https://x.com)");
+  assert.match(markdownToHtml(b.text), /<a href="https:\/\/x\.com">a\]b<\/a>/);
+  assert.equal(linkMd(sel("\\*x\\*", 0, 5), "https://x.com").text, "[\\*x\\*](https://x.com)"); // other escapes untouched
+  assert.equal(linkMd(sel("a\\\\", 0, 3), "https://x.com").text, "[a\\\\](https://x.com)"); // an even run is already balanced
+});

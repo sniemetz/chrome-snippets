@@ -161,7 +161,8 @@ const replaceSel = (selection, insert) => {
   return out(text.slice(0, start) + insert + text.slice(end), start + insert.length);
 };
 // Brackets in link text / alt text, and parentheses or angle brackets in an address, would end the markup early.
-const escLabel = (t) => t.replace(/([[\]])/g, "\\$1");
+// A bracket that is already escaped (odd run of backslashes before it) stays; a trailing odd backslash would swallow the closing "]", so it gets a partner.
+const escLabel = (t) => t.replace(/(\\*)([[\]])/g, (m, bs, br) => (bs.length % 2 ? m : `${bs}\\${br}`)).replace(/(?<!\\)((?:\\\\)*\\)$/, "$1\\");
 const escUrl = (u) => u.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/</g, "%3C").replace(/>/g, "%3E");
 export function linkMd(selection, url) {
   const { text, start, end } = clamp(selection);
