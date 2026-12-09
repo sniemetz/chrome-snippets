@@ -66,3 +66,9 @@ test("copyButtons: md snippets get the pair, like html and rich", () => {
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "md"), "pair");
   assert.equal(copyButtons(editorUi({ mode: "edit", editing: true, dirty: false }), false, "md"), "none");
 });
+
+test("Save stays disabled while the content is empty, even when the form is dirty (md -> rich can leave nothing)", () => {
+  assert.equal(editorUi({ mode: "edit", editing: true, dirty: true, contentEmpty: true }).saveDisabled, true);
+  assert.equal(editorUi({ mode: "edit", editing: true, dirty: true, contentEmpty: false }).saveDisabled, false);
+  assert.equal(editorUi({ mode: "edit", editing: true, dirty: true }).saveDisabled, false);
+});
