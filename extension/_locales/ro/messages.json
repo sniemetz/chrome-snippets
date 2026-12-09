@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "Copiază HTML"
   },
-  "btnCopyRaw": {
-    "message": "Copiază simplu"
-  },
   "copyFlavourTip": {
-    "message": "HTML: editoarele rich text îl afișează formatat. Simplu: doar text."
+    "message": "Copiază: aplicațiile bogate afișează formatarea. Copiază ca cod: sursa ca text simplu."
   },
   "paletteCopiedHtml": {
     "message": "Copiat ca HTML. Apasă Ctrl+V pentru a lipi."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Text îmbogățit"
   },
-  "btnCopyAsText": {
-    "message": "Copiază ca text"
-  },
-  "copyRichTip": {
-    "message": "Copiază: aplicațiile rich text arată formatarea. Copiază ca text: doar text."
-  },
   "noticeToRich": {
     "message": "Convertit în text îmbogățit. Anulează restabilește originalul."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Conținut păstrat ca sursă Markdown. Anulare restaurează originalul."
+  },
+  "btnCopyAsCode": {
+    "message": "Copiază ca cod"
   }
 }

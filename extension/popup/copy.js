@@ -49,8 +49,8 @@ export async function copyHtmlWithFeedback(content, labelEl, { closeAfter = fals
 }
 
 // Reads one snippet's content by id (the only content read) and copies it.
-// opts.flavour: "html" | "raw"; default = HTML for an html or rich snippet, plain text otherwise.
-// rich: html = sanitized HTML, raw = the derived plain text.
+// opts.flavour: "html" | "code"; default = HTML for an html, rich or md snippet, plain text otherwise.
+// html = rendered / sanitized HTML (with text/plain beside it); code = the stored source as text/plain only.
 export async function copyWithFeedback(store, id, labelEl, opts = {}) {
   let snippet;
   try {
@@ -64,7 +64,7 @@ export async function copyWithFeedback(store, id, labelEl, opts = {}) {
   }
   const type = normalizeType(snippet.type);
   const f = flavours(type, snippet.content);
-  const flavour = opts.flavour ?? (type === "text" ? "raw" : "html");
+  const flavour = opts.flavour ?? (type === "text" ? "plain" : "html");
   if (flavour === "html" && f.html !== null) await copyHtmlWithFeedback(f.html, labelEl, { ...opts, plain: f.plain });
-  else await copyTextWithFeedback(f.plain, labelEl, opts);
+  else await copyTextWithFeedback(flavour === "code" ? f.code ?? f.plain : f.plain, labelEl, opts);
 }

@@ -61,3 +61,8 @@ test("editorUi.focus is true exactly while editing", () => {
   assert.equal(editorUi({ mode: "edit", editing: false, dirty: false }).focus, false);
   assert.equal(editorUi({ mode: "none", editing: false, dirty: false }).focus, false);
 });
+
+test("copyButtons: md snippets get the pair, like html and rich", () => {
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: false, dirty: false }), false, "md"), "pair");
+  assert.equal(copyButtons(editorUi({ mode: "edit", editing: true, dirty: false }), false, "md"), "none");
+});

@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "HTML kopieren"
   },
-  "btnCopyRaw": {
-    "message": "Roh kopieren"
-  },
   "copyFlavourTip": {
-    "message": "HTML: Rich-Text-Editoren zeigen es formatiert. Roh: nur Klartext."
+    "message": "Kopieren: Rich-Apps zeigen die Formatierung. Als Code kopieren: der Quelltext als reiner Text."
   },
   "paletteCopiedHtml": {
     "message": "Als HTML kopiert. Zum Einfügen Strg+V drücken."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Rich-Text"
   },
-  "btnCopyAsText": {
-    "message": "Als Text kopieren"
-  },
-  "copyRichTip": {
-    "message": "Kopieren: Rich-Text-Apps zeigen die Formatierung. Als Text kopieren: nur Klartext."
-  },
   "noticeToRich": {
     "message": "In Rich-Text umgewandelt. Abbrechen stellt das Original wieder her."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Inhalt als Markdown-Quelltext beibehalten. Abbrechen stellt das Original wieder her."
+  },
+  "btnCopyAsCode": {
+    "message": "Als Code kopieren"
   }
 }

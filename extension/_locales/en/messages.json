@@ -677,13 +677,9 @@
     "message": "Copy HTML",
     "description": "Button: copy an HTML snippet so rich editors paste it formatted."
   },
-  "btnCopyRaw": {
-    "message": "Copy raw",
-    "description": "Button: copy the snippet as plain text only (the HTML code)."
-  },
   "copyFlavourTip": {
-    "message": "HTML: rich editors show it formatted. raw: plain text only.",
-    "description": "Tooltip of the Copy HTML and Copy raw buttons."
+    "message": "Copy: rich apps show the formatting. Copy as code: the source as plain text.",
+    "description": "Tooltip of the Copy and Copy as code buttons of an HTML, rich or Markdown snippet."
   },
   "paletteCopiedHtml": {
     "message": "Copied as HTML. Press Ctrl+V to paste.",
@@ -797,14 +793,6 @@
     "message": "Rich text",
     "description": "Snippet type option: formatted text edited visually with a toolbar."
   },
-  "btnCopyAsText": {
-    "message": "Copy as text",
-    "description": "Button: copy a rich snippet as plain text only."
-  },
-  "copyRichTip": {
-    "message": "Copy: rich apps show the formatting. Copy as text: plain text only.",
-    "description": "Tooltip of the Copy and Copy as text buttons of a rich snippet."
-  },
   "noticeToRich": {
     "message": "Converted to rich text. Cancel restores the original.",
     "description": "Notice in the editor after the type was switched to Rich."
@@ -868,5 +856,9 @@
   "noticeToMd": {
     "message": "Kept the content as the Markdown source. Cancel restores the original.",
     "description": "Notice in the editor after an HTML or rich snippet was switched to Markdown (the HTML stays as written)."
+  },
+  "btnCopyAsCode": {
+    "message": "Copy as code",
+    "description": "Button: copy the stored source (HTML code or Markdown) as plain text only."
   }
 }

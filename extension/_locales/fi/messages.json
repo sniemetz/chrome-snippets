@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "Kopioi HTML"
   },
-  "btnCopyRaw": {
-    "message": "Kopioi raakana"
-  },
   "copyFlavourTip": {
-    "message": "HTML: rikkaat editorit näyttävät sen muotoiltuna. Raaka: vain tekstiä."
+    "message": "Kopioi: rikkaat sovellukset näyttävät muotoilun. Kopioi koodina: lähdekoodi pelkkänä tekstinä."
   },
   "paletteCopiedHtml": {
     "message": "Kopioitu HTML:nä. Liitä painamalla Ctrl+V."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Rikas teksti"
   },
-  "btnCopyAsText": {
-    "message": "Kopioi tekstinä"
-  },
-  "copyRichTip": {
-    "message": "Kopioi: rikkaat sovellukset näyttävät muotoilun. Kopioi tekstinä: vain tekstiä."
-  },
   "noticeToRich": {
     "message": "Muunnettu rikkaaksi tekstiksi. Peruuta palauttaa alkuperäisen."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Sisältö säilytetty Markdown-lähteenä. Peruuta palauttaa alkuperäisen."
+  },
+  "btnCopyAsCode": {
+    "message": "Kopioi koodina"
   }
 }

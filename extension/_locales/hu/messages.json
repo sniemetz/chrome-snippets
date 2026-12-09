@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "HTML másolása"
   },
-  "btnCopyRaw": {
-    "message": "Másolás nyersen"
-  },
   "copyFlavourTip": {
-    "message": "HTML: a szövegszerkesztők formázva mutatják. Nyers: csak egyszerű szöveg."
+    "message": "Másolás: a formázást kezelő alkalmazások megtartják a formázást. Másolás kódként: a forrás egyszerű szövegként."
   },
   "paletteCopiedHtml": {
     "message": "HTML-ként másolva. Beillesztéshez nyomd meg a Ctrl+V-t."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Formázott szöveg"
   },
-  "btnCopyAsText": {
-    "message": "Másolás szövegként"
-  },
-  "copyRichTip": {
-    "message": "Másolás: a formázott szöveget kezelő appok megtartják a formázást. Másolás szövegként: csak egyszerű szöveg."
-  },
   "noticeToRich": {
     "message": "Formázott szöveggé alakítva. A Mégse visszaállítja az eredetit."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "A tartalom Markdown-forrásként megmaradt. A Mégse visszaállítja az eredetit."
+  },
+  "btnCopyAsCode": {
+    "message": "Másolás kódként"
   }
 }

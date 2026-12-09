@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "HTMLをコピー"
   },
-  "btnCopyRaw": {
-    "message": "そのままコピー"
-  },
   "copyFlavourTip": {
-    "message": "HTML: リッチエディターでは書式付きで表示されます。そのまま: プレーンテキストのみ。"
+    "message": "コピー: リッチ対応アプリでは書式が保持されます。コードとしてコピー: ソースをプレーンテキストで。"
   },
   "paletteCopiedHtml": {
     "message": "HTMLとしてコピーしました。Ctrl+Vで貼り付けます。"
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "リッチテキスト"
   },
-  "btnCopyAsText": {
-    "message": "テキストでコピー"
-  },
-  "copyRichTip": {
-    "message": "コピー: リッチテキスト対応アプリでは書式が表示されます。テキストでコピー: プレーンテキストのみ。"
-  },
   "noticeToRich": {
     "message": "リッチテキストに変換しました。キャンセルで元に戻ります。"
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "内容をMarkdownソースとして保持しました。キャンセルすると元に戻ります。"
+  },
+  "btnCopyAsCode": {
+    "message": "コードとしてコピー"
   }
 }

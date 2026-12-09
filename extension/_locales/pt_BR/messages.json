@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "Copiar HTML"
   },
-  "btnCopyRaw": {
-    "message": "Copiar bruto"
-  },
   "copyFlavourTip": {
-    "message": "HTML: editores de texto rico exibem com formatação. Bruto: apenas texto."
+    "message": "Copiar: apps com formatação mantêm o estilo. Copiar como código: o código-fonte como texto simples."
   },
   "paletteCopiedHtml": {
     "message": "Copiado como HTML. Pressione Ctrl+V para colar."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Texto rico"
   },
-  "btnCopyAsText": {
-    "message": "Copiar como texto"
-  },
-  "copyRichTip": {
-    "message": "Copiar: apps de texto rico exibem a formatação. Copiar como texto: apenas texto."
-  },
   "noticeToRich": {
     "message": "Convertido em texto rico. Cancelar restaura o original."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Conteúdo mantido como código-fonte Markdown. Cancelar restaura o original."
+  },
+  "btnCopyAsCode": {
+    "message": "Copiar como código"
   }
 }

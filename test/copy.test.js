@@ -96,11 +96,11 @@ test("an html snippet copies both flavours by default and shows Copied!", async 
     assert.equal(el.textContent, "Copied!");
   } finally { e.restore(); }
 });
-test("flavour raw copies plain text only, even for an html snippet", async () => {
+test("flavour code copies plain text only, even for an html snippet", async () => {
   const e = env();
   try {
-    const el = label("Copy raw");
-    await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, { ...T, flavour: "raw" });
+    const el = label("Copy as code");
+    await copyWithFeedback({ get: async () => ({ content: "<b>x</b>", type: "html" }) }, "1", el, { ...T, flavour: "code" });
     assert.deepEqual(e.log, [["write", "<b>x</b>"]]);
   } finally { e.restore(); }
 });
@@ -143,15 +143,15 @@ test("cancelFlash restores the label at once and the old timer no longer overwri
   } finally { e.restore(); }
 });
 
-test("copyWithFeedback on a rich snippet writes sanitized html and derived plain; raw writes plain only", async () => {
+test("copyWithFeedback on a rich snippet writes sanitized html and derived plain; code writes the stored HTML as plain only", async () => {
   const e = env();
   try {
     const store = { get: async () => ({ content: "<script>1</script><p>A <b>b</b></p>", type: "rich" }) };
     await copyWithFeedback(store, "1", label("n"), T);
     assert.equal(await e.items[0]["text/html"].text(), "<p>A <b>b</b></p>");
     assert.equal(await e.items[0]["text/plain"].text(), "A b");
-    await copyWithFeedback(store, "1", label("n"), { ...T, flavour: "raw" });
-    assert.deepEqual(e.log.at(-1), ["write", "A b"]);
+    await copyWithFeedback(store, "1", label("n"), { ...T, flavour: "code" });
+    assert.deepEqual(e.log.at(-1), ["write", "<script>1</script><p>A <b>b</b></p>"]);
   } finally { e.restore(); }
 });
 test("copyHtmlWithFeedback passes opts.plain through", async () => {
@@ -159,5 +159,17 @@ test("copyHtmlWithFeedback passes opts.plain through", async () => {
   try {
     await copyHtmlWithFeedback("<p>x</p>", label("n"), { ...T, plain: "PLAIN" });
     assert.equal(await e.items[0]["text/plain"].text(), "PLAIN");
+  } finally { e.restore(); }
+});
+
+test("md snippet: Copy writes rendered html + the source as plain; code writes the source only", async () => {
+  const e = env();
+  try {
+    const store = { get: async () => ({ content: "# T\n\n**b**", type: "md" }) };
+    await copyWithFeedback(store, "1", label("n"), T);
+    assert.match(await e.items[0]["text/html"].text(), /<h1>T<\/h1>/);
+    assert.equal(await e.items[0]["text/plain"].text(), "# T\n\n**b**");
+    await copyWithFeedback(store, "1", label("n"), { ...T, flavour: "code" });
+    assert.deepEqual(e.log.at(-1), ["write", "# T\n\n**b**"]);
   } finally { e.restore(); }
 });

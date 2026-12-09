@@ -204,12 +204,12 @@ function applyEditorUi() {
   $("copyRawBtn").hidden = kind !== "pair";
   const type = getType();
   if ($("copyBtn").dataset.orig === undefined) { // not mid-flash
-    $("copyBtn").textContent = type === "html" ? t("btnCopyHtml") : t("btnCopyContent");
-    $("copyBtn").title = type === "html" ? t("copyFlavourTip") : type === "rich" ? t("copyRichTip") : t("copyContentTip");
+    $("copyBtn").textContent = t("btnCopyContent");
+    $("copyBtn").title = type === "text" ? t("copyContentTip") : t("copyFlavourTip");
   }
   if ($("copyRawBtn").dataset.orig === undefined) {
-    $("copyRawBtn").textContent = type === "rich" ? t("btnCopyAsText") : t("btnCopyRaw");
-    $("copyRawBtn").title = type === "rich" ? t("copyRichTip") : t("copyFlavourTip");
+    $("copyRawBtn").textContent = t("btnCopyAsCode");
+    $("copyRawBtn").title = t("copyFlavourTip");
   }
   $("editBtn").hidden = promptShown || ui.buttons !== "edit";
   $("cancelBtn").hidden = promptShown || ui.buttons !== "cancel-save";
@@ -429,8 +429,8 @@ $("copyBtn").addEventListener("click", (e) => {
 });
 $("copyRawBtn").addEventListener("click", (e) => {
   e.preventDefault();
-  const { plain } = flavours(getType(), getContent());
-  if (plain) copyTextWithFeedback(plain, $("copyRawBtn"));
+  const { code } = flavours(getType(), getContent());
+  if (code) copyTextWithFeedback(code, $("copyRawBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
 // Type switch: the content is converted (text <-> rich, html -> rich, md -> html / rich) and the notice says what changed. Nothing is saved until Save.

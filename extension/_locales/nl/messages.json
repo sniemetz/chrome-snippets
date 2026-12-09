@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "HTML kopiëren"
   },
-  "btnCopyRaw": {
-    "message": "Ruw kopiëren"
-  },
   "copyFlavourTip": {
-    "message": "HTML: rich-text-editors tonen het opgemaakt. Ruw: alleen platte tekst."
+    "message": "Kopieer: rich-apps tonen de opmaak. Kopieer als code: de bron als platte tekst."
   },
   "paletteCopiedHtml": {
     "message": "Gekopieerd als HTML. Druk op Ctrl+V om te plakken."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Rijke tekst"
   },
-  "btnCopyAsText": {
-    "message": "Kopiëren als tekst"
-  },
-  "copyRichTip": {
-    "message": "Kopiëren: rich-text-apps tonen de opmaak. Kopiëren als tekst: alleen platte tekst."
-  },
   "noticeToRich": {
     "message": "Omgezet naar rijke tekst. Annuleren herstelt het origineel."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Inhoud behouden als Markdown-bron. Annuleren herstelt het origineel."
+  },
+  "btnCopyAsCode": {
+    "message": "Kopieer als code"
   }
 }

@@ -547,11 +547,8 @@
   "btnCopyHtml": {
     "message": "Copiar HTML"
   },
-  "btnCopyRaw": {
-    "message": "Copiar texto"
-  },
   "copyFlavourTip": {
-    "message": "HTML: los editores de texto enriquecido lo muestran con formato. Sin formato: solo texto."
+    "message": "Copiar: las apps con formato conservan el formato. Copiar como código: el código fuente como texto sin formato."
   },
   "paletteCopiedHtml": {
     "message": "Copiado como HTML. Pulsa Ctrl+V para pegar."
@@ -637,12 +634,6 @@
   "typeRich": {
     "message": "Texto enriquecido"
   },
-  "btnCopyAsText": {
-    "message": "Copiar como texto"
-  },
-  "copyRichTip": {
-    "message": "Copiar: las apps de texto enriquecido muestran el formato. Copiar como texto: solo texto."
-  },
   "noticeToRich": {
     "message": "Convertido a texto enriquecido. Cancelar restaura el original."
   },
@@ -690,5 +681,8 @@
   },
   "noticeToMd": {
     "message": "Contenido conservado como fuente Markdown. Cancelar restaura el original."
+  },
+  "btnCopyAsCode": {
+    "message": "Copiar como código"
   }
 }

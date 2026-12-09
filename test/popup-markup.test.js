@@ -20,3 +20,7 @@ test("the type dropdown offers Markdown after Rich text", () => {
   const sel = html.match(/<select id="typeSelect"[\s\S]*?<\/select>/)[0];
   assert.match(sel, /<option value="rich"[^>]*>[^<]*<\/option>\s*<option value="md" data-i18n="typeMd">Markdown<\/option>/);
 });
+
+test("the second copy button is labelled Copy as code", () => {
+  assert.match(html, /<button id="copyRawBtn"[^>]*data-i18n="btnCopyAsCode"/);
+});
