@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Copiat ca text simplu (formatarea este blocată aici). Apasă Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "Copiază HTML"
-  },
   "copyFlavourTip": {
     "message": "Copiază: aplicațiile bogate afișează formatarea. Copiază ca cod: sursa ca text simplu."
   },
   "paletteCopiedHtml": {
     "message": "Copiat ca HTML. Apasă Ctrl+V pentru a lipi."
   },
-  "paletteRawPill": {
-    "message": "simplu"
-  },
   "paletteShowRaw": {
     "message": "arată conținutul brut"
   },
   "paletteHideRaw": {
     "message": "ascunde conținutul brut"
-  },
-  "btnPasteRaw": {
-    "message": "Lipește simplu"
   },
   "copiedPlain": {
     "message": "Copiat ca text"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Lipit. Se păstrează doar formatarea acceptată."
   },
-  "paletteTextPill": {
-    "message": "text"
-  },
-  "btnPasteAsText": {
-    "message": "Lipește ca text"
-  },
   "rtSizeLarger": {
     "message": "Mai mare"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Copiază ca cod"
+  },
+  "paletteCodePill": {
+    "message": "cod"
+  },
+  "btnPasteAsCode": {
+    "message": "Lipește ca cod"
   }
 }

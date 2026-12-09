@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Copié en texte brut (mise en forme bloquée ici). Appuyez sur Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "Copier le HTML"
-  },
   "copyFlavourTip": {
     "message": "Copier : les applis riches gardent la mise en forme. Copier comme code : la source en texte brut."
   },
   "paletteCopiedHtml": {
     "message": "Copié en HTML. Appuyez sur Ctrl+V pour coller."
   },
-  "paletteRawPill": {
-    "message": "brut"
-  },
   "paletteShowRaw": {
     "message": "afficher le contenu brut"
   },
   "paletteHideRaw": {
     "message": "masquer le contenu brut"
-  },
-  "btnPasteRaw": {
-    "message": "Coller brut"
   },
   "copiedPlain": {
     "message": "Copié en texte"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Collé. Seule la mise en forme prise en charge est conservée."
   },
-  "paletteTextPill": {
-    "message": "texte"
-  },
-  "btnPasteAsText": {
-    "message": "Coller en texte"
-  },
   "rtSizeLarger": {
     "message": "Plus grande"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Copier comme code"
+  },
+  "paletteCodePill": {
+    "message": "code"
+  },
+  "btnPasteAsCode": {
+    "message": "Coller comme code"
   }
 }

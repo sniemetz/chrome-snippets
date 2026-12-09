@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Copiato come testo semplice (formattazione bloccata qui). Premi Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "Copia HTML"
-  },
   "copyFlavourTip": {
     "message": "Copia: le app ricche mantengono la formattazione. Copia come codice: il sorgente come testo semplice."
   },
   "paletteCopiedHtml": {
     "message": "Copiato come HTML. Premi Ctrl+V per incollare."
   },
-  "paletteRawPill": {
-    "message": "semplice"
-  },
   "paletteShowRaw": {
     "message": "mostra testo"
   },
   "paletteHideRaw": {
     "message": "nascondi testo"
-  },
-  "btnPasteRaw": {
-    "message": "Incolla testo"
   },
   "copiedPlain": {
     "message": "Copiato come testo"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Incollato. Resta solo la formattazione supportata."
   },
-  "paletteTextPill": {
-    "message": "testo"
-  },
-  "btnPasteAsText": {
-    "message": "Incolla come testo"
-  },
   "rtSizeLarger": {
     "message": "Più grande"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Copia come codice"
+  },
+  "paletteCodePill": {
+    "message": "codice"
+  },
+  "btnPasteAsCode": {
+    "message": "Incolla come codice"
   }
 }

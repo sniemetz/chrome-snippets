@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Kopioitu pelkkänä tekstinä (muotoilu on estetty). Paina Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "Kopioi HTML"
-  },
   "copyFlavourTip": {
     "message": "Kopioi: rikkaat sovellukset näyttävät muotoilun. Kopioi koodina: lähdekoodi pelkkänä tekstinä."
   },
   "paletteCopiedHtml": {
     "message": "Kopioitu HTML:nä. Liitä painamalla Ctrl+V."
   },
-  "paletteRawPill": {
-    "message": "raaka"
-  },
   "paletteShowRaw": {
     "message": "näytä raakasisältö"
   },
   "paletteHideRaw": {
     "message": "piilota raakasisältö"
-  },
-  "btnPasteRaw": {
-    "message": "Liitä raakana"
   },
   "copiedPlain": {
     "message": "Kopioitu tekstinä"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Liitetty. Vain tuettu muotoilu säilyy."
   },
-  "paletteTextPill": {
-    "message": "teksti"
-  },
-  "btnPasteAsText": {
-    "message": "Liitä tekstinä"
-  },
   "rtSizeLarger": {
     "message": "Suurempi"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Kopioi koodina"
+  },
+  "paletteCodePill": {
+    "message": "koodi"
+  },
+  "btnPasteAsCode": {
+    "message": "Liitä koodina"
   }
 }

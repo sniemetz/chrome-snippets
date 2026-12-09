@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Als Klartext kopiert (Formatierung ist hier gesperrt). Strg+V drücken."
   },
-  "btnCopyHtml": {
-    "message": "HTML kopieren"
-  },
   "copyFlavourTip": {
     "message": "Kopieren: Rich-Apps zeigen die Formatierung. Als Code kopieren: der Quelltext als reiner Text."
   },
   "paletteCopiedHtml": {
     "message": "Als HTML kopiert. Zum Einfügen Strg+V drücken."
   },
-  "paletteRawPill": {
-    "message": "roh"
-  },
   "paletteShowRaw": {
     "message": "Rohinhalt zeigen"
   },
   "paletteHideRaw": {
     "message": "Rohinhalt ausblenden"
-  },
-  "btnPasteRaw": {
-    "message": "Roh einfügen"
   },
   "copiedPlain": {
     "message": "Als Text kopiert"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Eingefügt. Nur unterstützte Formatierung bleibt erhalten."
   },
-  "paletteTextPill": {
-    "message": "Text"
-  },
-  "btnPasteAsText": {
-    "message": "Als Text einfügen"
-  },
   "rtSizeLarger": {
     "message": "Größer"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Als Code kopieren"
+  },
+  "paletteCodePill": {
+    "message": "Code"
+  },
+  "btnPasteAsCode": {
+    "message": "Als Code einfügen"
   }
 }

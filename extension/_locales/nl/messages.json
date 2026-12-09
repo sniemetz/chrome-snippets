@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Gekopieerd als platte tekst (opmaak is hier geblokkeerd). Druk op Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "HTML kopiëren"
-  },
   "copyFlavourTip": {
     "message": "Kopieer: rich-apps tonen de opmaak. Kopieer als code: de bron als platte tekst."
   },
   "paletteCopiedHtml": {
     "message": "Gekopieerd als HTML. Druk op Ctrl+V om te plakken."
   },
-  "paletteRawPill": {
-    "message": "ruw"
-  },
   "paletteShowRaw": {
     "message": "ruwe inhoud tonen"
   },
   "paletteHideRaw": {
     "message": "ruwe inhoud verbergen"
-  },
-  "btnPasteRaw": {
-    "message": "Ruw plakken"
   },
   "copiedPlain": {
     "message": "Gekopieerd als tekst"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Geplakt. Alleen ondersteunde opmaak blijft behouden."
   },
-  "paletteTextPill": {
-    "message": "tekst"
-  },
-  "btnPasteAsText": {
-    "message": "Plakken als tekst"
-  },
   "rtSizeLarger": {
     "message": "Groter"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Kopieer als code"
+  },
+  "paletteCodePill": {
+    "message": "code"
+  },
+  "btnPasteAsCode": {
+    "message": "Plak als code"
   }
 }

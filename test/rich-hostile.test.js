@@ -18,10 +18,11 @@ test("an import file keeps hostile rich content byte-identical", () => {
   const x = [{ id: ID, name: "n", content: HOSTILE, tags: [], type: "rich", created: 1, modified: 2 }];
   assert.equal(parseFile(exportJson(x)).snippets[0].content, HOSTILE);
 });
-test("snippet-content for hostile rich content returns sanitized html and plain text only", async () => {
+// The stored source travels as `content` for "Copy as code" (inserted as text only, never rendered); the formatted flavours are clean.
+test("snippet-content for hostile rich content: html and plain are clean, content is the stored source", async () => {
   const store = { get: async (id) => ({ id, content: HOSTILE, type: "rich" }) };
   const res = await handleMessage(store, { type: "snippet-content", id: "1" });
-  assert.deepEqual(res, { content: "ok", type: "rich", html: "<p>ok</p>" });
+  assert.deepEqual(res, { content: HOSTILE, type: "rich", html: "<p>ok</p>", plain: "ok" });
 });
 test("flavours of hostile rich content carry no active markup", () => {
   const f = flavours("rich", HOSTILE);

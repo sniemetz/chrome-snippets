@@ -11,8 +11,8 @@ export async function handleMessage(store, msg) {
     const s = await store.get(msg.id);
     if (!s) return { content: null, type: "text" };
     const type = normalizeType(s.type);
-    // rich: content = derived plain text (what a plain insert uses), html = the sanitized flavour; the page never sanitizes
-    if (type === "rich") { const f = flavours(type, s.content); return { content: f.plain, type, html: f.html }; }
+    // content = the stored source (what "code" pastes); html and plain = the Copy flavours, made here: the page never renders or sanitizes.
+    if (type === "rich" || type === "md") { const f = flavours(type, s.content); return { content: s.content, type, html: f.html, plain: f.plain }; }
     return { content: s.content, type };
   }
   return undefined;

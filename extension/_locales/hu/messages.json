@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Egyszerű szövegként másolva (a formázás itt le van tiltva). Nyomd meg a Ctrl+V-t."
   },
-  "btnCopyHtml": {
-    "message": "HTML másolása"
-  },
   "copyFlavourTip": {
     "message": "Másolás: a formázást kezelő alkalmazások megtartják a formázást. Másolás kódként: a forrás egyszerű szövegként."
   },
   "paletteCopiedHtml": {
     "message": "HTML-ként másolva. Beillesztéshez nyomd meg a Ctrl+V-t."
   },
-  "paletteRawPill": {
-    "message": "nyers"
-  },
   "paletteShowRaw": {
     "message": "nyers nézet"
   },
   "paletteHideRaw": {
     "message": "nyers tartalom elrejtése"
-  },
-  "btnPasteRaw": {
-    "message": "Beillesztés"
   },
   "copiedPlain": {
     "message": "Szövegként másolva"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Beillesztve. Csak a támogatott formázás marad meg."
   },
-  "paletteTextPill": {
-    "message": "szöveg"
-  },
-  "btnPasteAsText": {
-    "message": "Beillesztés szövegként"
-  },
   "rtSizeLarger": {
     "message": "Nagyobb"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Másolás kódként"
+  },
+  "paletteCodePill": {
+    "message": "kód"
+  },
+  "btnPasteAsCode": {
+    "message": "Beillesztés kódként"
   }
 }

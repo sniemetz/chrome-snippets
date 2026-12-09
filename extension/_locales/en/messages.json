@@ -673,10 +673,6 @@
     "message": "Copied as plain text (formatting is blocked here). Press Ctrl+V.",
     "description": "Toast in the paste palette when HTML copy is blocked on this page and plain text was copied instead."
   },
-  "btnCopyHtml": {
-    "message": "Copy HTML",
-    "description": "Button: copy an HTML snippet so rich editors paste it formatted."
-  },
   "copyFlavourTip": {
     "message": "Copy: rich apps show the formatting. Copy as code: the source as plain text.",
     "description": "Tooltip of the Copy and Copy as code buttons of an HTML, rich or Markdown snippet."
@@ -685,10 +681,6 @@
     "message": "Copied as HTML. Press Ctrl+V to paste.",
     "description": "Toast in the paste palette after an HTML snippet was copied."
   },
-  "paletteRawPill": {
-    "message": "raw",
-    "description": "Small pill on a highlighted HTML snippet in the paste palette: insert as plain text."
-  },
   "paletteShowRaw": {
     "message": "show raw content",
     "description": "Palette toggle that opens a pane with the raw content of the selected snippet."
@@ -696,10 +688,6 @@
   "paletteHideRaw": {
     "message": "hide raw content",
     "description": "Palette toggle that closes the raw content pane."
-  },
-  "btnPasteRaw": {
-    "message": "Paste raw",
-    "description": "Button in the palette: insert the snippet as plain text (the HTML code)."
   },
   "copiedPlain": {
     "message": "Copied as text",
@@ -813,14 +801,6 @@
     "message": "Pasted. Only supported formatting is kept.",
     "description": "Notice in the editor after formatted content was pasted into a rich snippet."
   },
-  "paletteTextPill": {
-    "message": "text",
-    "description": "Small pill on a highlighted rich snippet in the paste palette: insert as plain text."
-  },
-  "btnPasteAsText": {
-    "message": "Paste as text",
-    "description": "Button in the palette: insert a rich snippet as plain text."
-  },
   "rtSizeLarger": {
     "message": "Larger",
     "description": "Rich editor font size: larger (between Large and Huge)."
@@ -860,5 +840,13 @@
   "btnCopyAsCode": {
     "message": "Copy as code",
     "description": "Button: copy the stored source (HTML code or Markdown) as plain text only."
+  },
+  "paletteCodePill": {
+    "message": "code",
+    "description": "Small pill on a highlighted HTML, rich or Markdown snippet in the paste modal: insert the stored source as plain text."
+  },
+  "btnPasteAsCode": {
+    "message": "Paste as code",
+    "description": "Button in the paste modal: insert the stored source (HTML code or Markdown) as plain text."
   }
 }

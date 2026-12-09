@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "Copiado como texto sin formato (aquí se bloquea el formato). Pulsa Ctrl+V."
   },
-  "btnCopyHtml": {
-    "message": "Copiar HTML"
-  },
   "copyFlavourTip": {
     "message": "Copiar: las apps con formato conservan el formato. Copiar como código: el código fuente como texto sin formato."
   },
   "paletteCopiedHtml": {
     "message": "Copiado como HTML. Pulsa Ctrl+V para pegar."
   },
-  "paletteRawPill": {
-    "message": "plano"
-  },
   "paletteShowRaw": {
     "message": "ver contenido"
   },
   "paletteHideRaw": {
     "message": "ocultar contenido"
-  },
-  "btnPasteRaw": {
-    "message": "Pegar texto"
   },
   "copiedPlain": {
     "message": "Copiado como texto"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "Pegado. Solo se conserva el formato admitido."
   },
-  "paletteTextPill": {
-    "message": "texto"
-  },
-  "btnPasteAsText": {
-    "message": "Pegar como texto"
-  },
   "rtSizeLarger": {
     "message": "Más grande"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "Copiar como código"
+  },
+  "paletteCodePill": {
+    "message": "código"
+  },
+  "btnPasteAsCode": {
+    "message": "Pegar como código"
   }
 }

@@ -544,26 +544,17 @@
   "paletteCopiedPlainOnly": {
     "message": "プレーンテキストとしてコピーしました(ここでは書式をコピーできません)。Ctrl+Vで貼り付けます。"
   },
-  "btnCopyHtml": {
-    "message": "HTMLをコピー"
-  },
   "copyFlavourTip": {
     "message": "コピー: リッチ対応アプリでは書式が保持されます。コードとしてコピー: ソースをプレーンテキストで。"
   },
   "paletteCopiedHtml": {
     "message": "HTMLとしてコピーしました。Ctrl+Vで貼り付けます。"
   },
-  "paletteRawPill": {
-    "message": "そのまま"
-  },
   "paletteShowRaw": {
     "message": "元の内容を表示"
   },
   "paletteHideRaw": {
     "message": "元の内容を隠す"
-  },
-  "btnPasteRaw": {
-    "message": "そのまま貼り付け"
   },
   "copiedPlain": {
     "message": "テキストでコピー"
@@ -649,12 +640,6 @@
   "noticeRichPasted": {
     "message": "貼り付けました。対応する書式のみ保持されます。"
   },
-  "paletteTextPill": {
-    "message": "テキスト"
-  },
-  "btnPasteAsText": {
-    "message": "テキストで貼り付け"
-  },
   "rtSizeLarger": {
     "message": "さらに大"
   },
@@ -684,5 +669,11 @@
   },
   "btnCopyAsCode": {
     "message": "コードとしてコピー"
+  },
+  "paletteCodePill": {
+    "message": "コード"
+  },
+  "btnPasteAsCode": {
+    "message": "コードとして貼り付け"
   }
 }

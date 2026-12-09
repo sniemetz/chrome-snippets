@@ -74,8 +74,8 @@ function env({ search = () => ({ metas: [] }), content = () => ({ content: "BODY
 const STRINGS = {
   searchPlaceholder: "Search snippets", noMatches: "No matches", noSnippets: "No snippets yet",
   copiedPaste: "Copied. Press Ctrl+V", copyFailed: "Copy failed", notFound: "Snippet not found", unavailable: "Snippet unavailable",
-  copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", rawPill: "raw", showRaw: "show raw", hideRaw: "hide raw", pasteRaw: "Paste raw", copyHtml: "Copy HTML", pasteSnippet: "Paste snippet",
-  textPill: "text", pasteAsText: "Paste as text", copyRich: "Copy",
+  copiedHtml: "Copied as HTML", copiedPlainOnly: "Copied as plain text", codePill: "code", showRaw: "show raw", hideRaw: "hide raw", pasteAsCode: "Paste as code", pasteSnippet: "Paste snippet",
+  copyRich: "Copy",
 };
 // detached: no module scope. The injector passes the localized strings in options.strings.
 const run = (fn, metas, options = {}) => new Function("return " + fn.toString())()(metas, { strings: STRINGS, ...options });
@@ -289,7 +289,7 @@ test("html snippet: Shift+Enter with no editable target copies the raw code as p
     assert.deepEqual(e.written, []);
   } finally { e.restore(); }
 });
-test("raw pill: only on the highlighted html row; clicking it acts as raw", async () => {
+test("code pill: only on the highlighted html row; clicking it inserts the code", async () => {
   const field = new FakeEl("textarea");
   field.selectionStart = 0;
   field.selectionEnd = 0;
@@ -298,7 +298,7 @@ test("raw pill: only on the highlighted html row; clicking it acts as raw", asyn
     run(openPalette, [hmeta("1", "h1"), hmeta("2", "h2")]);
     const p = e.created.filter((x) => x.className === "pill");
     assert.equal(p.length, 1);
-    assert.equal(p[0].textContent, "raw");
+    assert.equal(p[0].textContent, "code");
     p[0].fire("click");
     await wait(50);
     assert.deepEqual(e.execCalls[0], ["insertText", false, "<b>x</b>"]);
@@ -411,13 +411,13 @@ test("expanded: HTML-looking content is shown as text only, never set through in
     assert.ok(!e.created.some((x) => x.textContent.includes("<script>")));
   } finally { delete FakeEl.prototype.innerHTML; e.restore(); }
 });
-test("expanded pane buttons: html gets Copy HTML + Paste raw, text gets Paste snippet", async () => {
+test("expanded pane buttons: html gets Copy + Paste as code, text gets Paste snippet", async () => {
   const e = env({ content: (m) => ({ content: "x", type: m.id === "1" ? "html" : "text" }) });
   try {
     run(openPalette, [hmeta("1", "h"), meta("2", "t")]);
     tog(e).fire("click");
     await wait(30);
-    assert.deepEqual(paneButtons(e), ["Copy HTML", "Paste raw"]);
+    assert.deepEqual(paneButtons(e), ["Copy", "Paste as code"]);
     keydown(e, "ArrowDown");
     await wait(30);
     assert.deepEqual(paneButtons(e), ["Paste snippet"]);
@@ -455,9 +455,9 @@ test("expanded: pane buttons are cleared while the next snippet loads (no action
   } finally { e.restore(); }
 });
 
-// ----- rich snippets (1.4): the service worker answers { content: derived plain, html: sanitized, type: "rich" } -----
+// ----- rich snippets: the service worker answers { content: stored HTML (the code), html: sanitized, plain: flattened text, type: "rich" } -----
 const rmeta = (id, name) => ({ ...meta(id, name), type: "rich" });
-const RICH = () => ({ content: "A b", html: "<p>A <b>b</b></p>", type: "rich" });
+const RICH = () => ({ content: "<p>A <b>b</b></p>", html: "<p>A <b>b</b></p>", plain: "A b", type: "rich" });
 
 test("rich snippet: Enter writes text/html (sanitized html) + text/plain (derived), never inserts", async () => {
   const field = new FakeEl("div");
@@ -471,7 +471,7 @@ test("rich snippet: Enter writes text/html (sanitized html) + text/plain (derive
     assert.deepEqual(toasts(e), ["Copied as HTML"]);
   } finally { e.restore(); }
 });
-test("rich snippet: Shift+Enter inserts the derived plain text", async () => {
+test("rich snippet: Shift+Enter inserts the code (the stored HTML)", async () => {
   const field = new FakeEl("textarea");
   field.selectionStart = 0;
   field.selectionEnd = 0;
@@ -480,11 +480,11 @@ test("rich snippet: Shift+Enter inserts the derived plain text", async () => {
     run(openPalette, [rmeta("1", "r")]);
     keydown(e, "Enter", { shiftKey: true });
     await wait(50);
-    assert.deepEqual(e.execCalls[0], ["insertText", false, "A b"]);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "<p>A <b>b</b></p>"]);
     assert.deepEqual(e.written, []);
   } finally { e.restore(); }
 });
-test("rich snippet: only the highlighted rich row has the text pill; clicking it pastes the plain text", async () => {
+test("rich snippet: only the highlighted rich row has the code pill; clicking it pastes the code", async () => {
   const field = new FakeEl("textarea");
   field.selectionStart = 0;
   field.selectionEnd = 0;
@@ -493,10 +493,10 @@ test("rich snippet: only the highlighted rich row has the text pill; clicking it
     run(openPalette, [rmeta("1", "r1"), rmeta("2", "r2")]);
     const p = e.created.filter((x) => x.className === "pill");
     assert.equal(p.length, 1);
-    assert.equal(p[0].textContent, "text");
+    assert.equal(p[0].textContent, "code");
     p[0].fire("click");
     await wait(50);
-    assert.deepEqual(e.execCalls[0], ["insertText", false, "A b"]);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "<p>A <b>b</b></p>"]);
   } finally { e.restore(); }
 });
 test("rich snippet: a blocked clipboard write falls back to the plain text and the toast says so", async () => {
@@ -509,21 +509,21 @@ test("rich snippet: a blocked clipboard write falls back to the plain text and t
     assert.deepEqual(toasts(e), ["Copied as plain text"]);
   } finally { e.restore(); }
 });
-test("rich snippet: expanded pane shows the plain text with Copy and Paste as text buttons", async () => {
+test("rich snippet: expanded pane shows the code with Copy and Paste as code buttons", async () => {
   const e = env({ content: RICH });
   try {
     run(openPalette, [rmeta("1", "r")]);
     tog(e).fire("click");
     await wait(30);
-    assert.equal(pane(e).value, "A b");
-    assert.deepEqual(paneButtons(e), ["Copy", "Paste as text"]);
+    assert.equal(pane(e).value, "<p>A <b>b</b></p>");
+    assert.deepEqual(paneButtons(e), ["Copy", "Paste as code"]);
   } finally { e.restore(); }
 });
 test("rich snippet whose sanitized html is empty: no empty HTML copy, the plain text path is used", async () => {
   const field = new FakeEl("textarea");
   field.selectionStart = 0;
   field.selectionEnd = 0;
-  const e = env({ focused: field, content: () => ({ content: "T", html: "", type: "rich" }) });
+  const e = env({ focused: field, content: () => ({ content: "<p></p>", html: "", plain: "T", type: "rich" }) });
   try {
     run(openPalette, [rmeta("1", "r")]);
     keydown(e, "Enter");
@@ -531,6 +531,50 @@ test("rich snippet whose sanitized html is empty: no empty HTML copy, the plain 
     assert.deepEqual(e.written, []);
     assert.deepEqual(e.execCalls[0], ["insertText", false, "T"]);
   } finally { e.restore(); }
+});
+
+// ----- md snippets: { content: Markdown source, html: rendered, plain: source, type: "md" } -----
+const mmeta = (id, name) => ({ ...meta(id, name), type: "md" });
+const MD = () => ({ content: "# T", html: "<h1>T</h1>", plain: "# T", type: "md" });
+
+test("md snippet: Enter writes the rendered html + the source as plain, never inserts", async () => {
+  const field = new FakeEl("div");
+  const e = env({ focused: field, content: MD });
+  try {
+    run(openPalette, [mmeta("1", "m")]);
+    keydown(e, "Enter");
+    await wait(50);
+    assert.deepEqual(e.written, [{ types: ["text/html", "text/plain"], html: "<h1>T</h1>", plain: "# T" }]);
+    assert.deepEqual(e.execCalls, []);
+  } finally { e.restore(); }
+});
+test("md snippet: Shift+Enter and the code pill insert the Markdown source", async () => {
+  const field = new FakeEl("textarea");
+  field.selectionStart = 0;
+  field.selectionEnd = 0;
+  const e = env({ focused: field, content: MD });
+  try {
+    run(openPalette, [mmeta("1", "m1"), mmeta("2", "m2")]);
+    const p = e.created.filter((x) => x.className === "pill");
+    assert.equal(p.length, 1);
+    assert.equal(p[0].textContent, "code");
+    p[0].fire("click");
+    await wait(50);
+    assert.deepEqual(e.execCalls[0], ["insertText", false, "# T"]);
+  } finally { e.restore(); }
+});
+test("md snippet with script and onerror: the pane shows it as text only, nothing is built from it", async () => {
+  const evil = '<script>alert(1)</script>\n\n<img src=x onerror="alert(2)">';
+  Object.defineProperty(FakeEl.prototype, "innerHTML", { set() { throw new Error("innerHTML used"); }, configurable: true });
+  const e = env({ content: () => ({ content: evil, html: evil, plain: evil, type: "md" }) });
+  try {
+    run(openPalette, [mmeta("1", "m")]);
+    tog(e).fire("click");
+    await wait(30);
+    assert.equal(pane(e).value, evil);
+    assert.deepEqual(paneButtons(e), ["Copy", "Paste as code"]);
+    assert.ok(!e.created.some((x) => x.textContent.includes("<script>")));
+  } finally { delete FakeEl.prototype.innerHTML; e.restore(); }
 });
 
 test("a slow search shows the spinner without touching the search text; it hides when the result arrives", async () => {

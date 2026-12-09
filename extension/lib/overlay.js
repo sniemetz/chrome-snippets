@@ -195,8 +195,7 @@ export function openPalette(metas, options) {
       b.addEventListener("click", fn);
       paneBtns.append(b);
     };
-    if (type === "html") { add(S.copyHtml, () => choose(m, "default")); add(S.pasteRaw, () => choose(m, "raw")); }
-    else if (type === "rich") { add(S.copyRich, () => choose(m, "default")); add(S.pasteAsText, () => choose(m, "raw")); }
+    if (type === "html" || type === "rich" || type === "md") { add(S.copyRich, () => choose(m, "default")); add(S.pasteAsCode, () => choose(m, "raw")); }
     else add(S.pasteSnippet, () => choose(m, "default"));
   }
   function loadPane() {
@@ -268,11 +267,11 @@ export function openPalette(metas, options) {
         tg.textContent = tagText;
         nl.append(tg);
       }
-      if (i === idx && (m.type === "html" || m.type === "rich")) { // raw / text pill: insert the code (html) or the derived text (rich) as plain text instead of copying the HTML flavour
+      if (i === idx && (m.type === "html" || m.type === "rich" || m.type === "md")) { // code pill: insert the stored source as plain text instead of copying the HTML flavour
         const pill = document.createElement("button");
         pill.className = "pill";
         pill.type = "button";
-        pill.textContent = m.type === "rich" ? S.textPill : S.rawPill;
+        pill.textContent = S.codePill;
         pill.addEventListener("click", (ev) => { ev.stopPropagation(); choose(m, "raw"); });
         nl.append(pill);
       }
@@ -309,16 +308,20 @@ export function openPalette(metas, options) {
     host.remove();
     if (target && target.isConnected && target.focus) target.focus();
   }
-  // mode "default": text inserts; html and rich copy the HTML flavour. mode "raw": insert the text / code / derived text as plain text.
+  // mode "default": text inserts; html, rich and md copy the HTML flavour. mode "raw": insert the stored source ("code") as plain text.
   function choose(m, mode = "default") {
     host.remove();
     chrome.runtime.sendMessage({ type: "snippet-content", id: m.id }).then(
       (res) => {
         if (!res || typeof res.content !== "string") { toast(S.notFound); return; }
         const type = res.type ?? m.type;
-        if (type === "html" && mode !== "raw") copyHtmlFlavour(res.content);
-        else if (type === "rich" && mode !== "raw" && typeof res.html === "string" && res.html) copyHtmlFlavour(res.html, res.content);
-        else insert(res.content);
+        const formatted = type === "html" || type === "rich" || type === "md";
+        if (formatted && mode !== "raw") {
+          const html = type === "html" ? res.html ?? res.content : res.html;
+          const plain = typeof res.plain === "string" ? res.plain : res.content;
+          if (typeof html === "string" && html) copyHtmlFlavour(html, plain);
+          else insert(plain); // nothing left to format (for example a rich snippet that sanitizes to nothing)
+        } else insert(res.content);
       },
       () => toast(S.unavailable),
     );
