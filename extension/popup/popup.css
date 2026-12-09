@@ -132,6 +132,8 @@ body.gating .main { display: none; }
 .rt-bar[hidden], .rt-linkrow[hidden] { display: none; }
 .rt-btn { min-width: 26px; padding: 1px 6px; font-size: 12px; border-radius: 4px; line-height: 1.4; }
 .rt-select { padding: 1px 2px; font-size: 12px; max-width: 96px; }
+.md-host { flex: none; display: flex; flex-direction: column; gap: 3px; }
+.md-host[hidden] { display: none; }
 .rt-linkrow { display: flex; gap: 4px; align-items: center; flex: none; }
 .rt-linkrow input { flex: 1; min-width: 0; padding: 2px 6px; }
 .rt-linkrow button { padding: 1px 8px; font-size: 12px; }

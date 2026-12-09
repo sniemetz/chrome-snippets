@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Coller comme code"
+  },
+  "mdBold": {
+    "message": "Gras"
+  },
+  "mdItalic": {
+    "message": "Italique"
+  },
+  "mdStrike": {
+    "message": "Barré"
+  },
+  "mdHeading": {
+    "message": "Titre"
+  },
+  "mdH1": {
+    "message": "Titre 1"
+  },
+  "mdH2": {
+    "message": "Titre 2"
+  },
+  "mdH3": {
+    "message": "Titre 3"
+  },
+  "mdBullet": {
+    "message": "Liste à puces"
+  },
+  "mdNumbered": {
+    "message": "Liste numérotée"
+  },
+  "mdTask": {
+    "message": "Liste de tâches"
+  },
+  "mdQuote": {
+    "message": "Citation"
+  },
+  "mdCode": {
+    "message": "Code en ligne"
+  },
+  "mdCodeBlock": {
+    "message": "Bloc de code"
+  },
+  "mdLink": {
+    "message": "Lien"
+  },
+  "mdImage": {
+    "message": "Image"
+  },
+  "mdRule": {
+    "message": "Ligne horizontale"
+  },
+  "mdTable": {
+    "message": "Tableau"
+  },
+  "mdAltLabel": {
+    "message": "Texte alternatif"
+  },
+  "mdUrlLabel": {
+    "message": "Adresse"
+  },
+  "mdUrlInvalid": {
+    "message": "Saisissez une adresse."
+  },
+  "mdApply": {
+    "message": "Appliquer"
   }
 }

@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Pegar como código"
+  },
+  "mdBold": {
+    "message": "Negrita"
+  },
+  "mdItalic": {
+    "message": "Cursiva"
+  },
+  "mdStrike": {
+    "message": "Tachado"
+  },
+  "mdHeading": {
+    "message": "Encabezado"
+  },
+  "mdH1": {
+    "message": "Encabezado 1"
+  },
+  "mdH2": {
+    "message": "Encabezado 2"
+  },
+  "mdH3": {
+    "message": "Encabezado 3"
+  },
+  "mdBullet": {
+    "message": "Lista con viñetas"
+  },
+  "mdNumbered": {
+    "message": "Lista numerada"
+  },
+  "mdTask": {
+    "message": "Lista de tareas"
+  },
+  "mdQuote": {
+    "message": "Cita"
+  },
+  "mdCode": {
+    "message": "Código en línea"
+  },
+  "mdCodeBlock": {
+    "message": "Bloque de código"
+  },
+  "mdLink": {
+    "message": "Enlace"
+  },
+  "mdImage": {
+    "message": "Imagen"
+  },
+  "mdRule": {
+    "message": "Línea horizontal"
+  },
+  "mdTable": {
+    "message": "Tabla"
+  },
+  "mdAltLabel": {
+    "message": "Texto alternativo"
+  },
+  "mdUrlLabel": {
+    "message": "Dirección"
+  },
+  "mdUrlInvalid": {
+    "message": "Introduce una dirección."
+  },
+  "mdApply": {
+    "message": "Aplicar"
   }
 }

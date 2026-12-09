@@ -848,5 +848,89 @@
   "btnPasteAsCode": {
     "message": "Paste as code",
     "description": "Button in the paste modal: insert the stored source (HTML code or Markdown) as plain text."
+  },
+  "mdBold": {
+    "message": "Bold",
+    "description": "Markdown toolbar button tooltip: bold."
+  },
+  "mdItalic": {
+    "message": "Italic",
+    "description": "Markdown toolbar button tooltip: italic."
+  },
+  "mdStrike": {
+    "message": "Strikethrough",
+    "description": "Markdown toolbar button tooltip: strikethrough."
+  },
+  "mdHeading": {
+    "message": "Heading",
+    "description": "Markdown toolbar: heading dropdown title."
+  },
+  "mdH1": {
+    "message": "Heading 1",
+    "description": "Markdown toolbar: heading dropdown option."
+  },
+  "mdH2": {
+    "message": "Heading 2",
+    "description": "Markdown toolbar: heading dropdown option."
+  },
+  "mdH3": {
+    "message": "Heading 3",
+    "description": "Markdown toolbar: heading dropdown option."
+  },
+  "mdBullet": {
+    "message": "Bullet list",
+    "description": "Markdown toolbar button tooltip: bullet list."
+  },
+  "mdNumbered": {
+    "message": "Numbered list",
+    "description": "Markdown toolbar button tooltip: numbered list."
+  },
+  "mdTask": {
+    "message": "Task list",
+    "description": "Markdown toolbar button tooltip: task list with checkboxes."
+  },
+  "mdQuote": {
+    "message": "Quote",
+    "description": "Markdown toolbar button tooltip: block quote."
+  },
+  "mdCode": {
+    "message": "Inline code",
+    "description": "Markdown toolbar button tooltip: code inside a line."
+  },
+  "mdCodeBlock": {
+    "message": "Code block",
+    "description": "Markdown toolbar button tooltip: fenced code block."
+  },
+  "mdLink": {
+    "message": "Link",
+    "description": "Markdown toolbar button tooltip: add a link."
+  },
+  "mdImage": {
+    "message": "Image",
+    "description": "Markdown toolbar button tooltip: add an image by address."
+  },
+  "mdRule": {
+    "message": "Horizontal rule",
+    "description": "Markdown toolbar button tooltip: horizontal rule."
+  },
+  "mdTable": {
+    "message": "Table",
+    "description": "Markdown toolbar button tooltip: insert a table template."
+  },
+  "mdAltLabel": {
+    "message": "Alt text",
+    "description": "Markdown toolbar: image description field."
+  },
+  "mdUrlLabel": {
+    "message": "Address",
+    "description": "Markdown toolbar: link or image address field."
+  },
+  "mdUrlInvalid": {
+    "message": "Enter an address.",
+    "description": "Markdown toolbar: error when the link or image address is empty."
+  },
+  "mdApply": {
+    "message": "Apply",
+    "description": "Markdown toolbar: button that applies the link or image."
   }
 }

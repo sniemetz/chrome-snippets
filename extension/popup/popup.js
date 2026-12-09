@@ -6,6 +6,7 @@ import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
 import { convertContent } from "../lib/type-convert.js";
+import { createMdToolbar } from "../lib/md-toolbar.js";
 import { flavours } from "../lib/flavours.js";
 import { createMaximizer } from "../lib/window-size.js";
 import { largeWarning } from "../lib/limits.js";
@@ -160,12 +161,22 @@ const setType = (v) => { $("typeSelect").value = normalizeType(v); };
 let rich = null;
 let shownType = "text";
 const richEditor = () => (rich ??= createRichEditor($("richHost"), { onInput: () => updateSaveState(), onPaste: () => showNotice(t("noticeRichPasted")), t }));
+// Markdown: the plain textarea plus a syntax toolbar above it (shown only while editing).
+let mdBar = null;
+const mdToolbar = () => (mdBar ??= createMdToolbar($("mdHost"), $("content"), { onInput: () => updateSaveState(), t }));
 const getContent = () => (getType() === "rich" ? richEditor().getHtml() : $("content").value);
 function showSurface() {
   shownType = getType();
   $("content").hidden = shownType === "rich";
   $("richHost").hidden = shownType !== "rich";
   if (shownType === "rich") richEditor();
+  if (shownType === "md") mdToolbar();
+  syncMdToolbar();
+}
+// The toolbar exists only for md snippets and only while editing.
+function syncMdToolbar(readonly = $("content").readOnly) {
+  $("mdHost").hidden = shownType !== "md" || readonly;
+  mdBar?.setReadOnly(readonly);
 }
 function setContent(v) {
   if (getType() === "rich") richEditor().setHtml(v);
@@ -189,6 +200,7 @@ function applyEditorUi() {
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   rich?.setReadOnly(ui.readonly);
+  syncMdToolbar(ui.readonly);
   $("tagInput").readOnly = ui.readonly;
   // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
   $("name").inert = ui.readonly;

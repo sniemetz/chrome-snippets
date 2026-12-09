@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Colar como código"
+  },
+  "mdBold": {
+    "message": "Negrito"
+  },
+  "mdItalic": {
+    "message": "Itálico"
+  },
+  "mdStrike": {
+    "message": "Tachado"
+  },
+  "mdHeading": {
+    "message": "Título"
+  },
+  "mdH1": {
+    "message": "Título 1"
+  },
+  "mdH2": {
+    "message": "Título 2"
+  },
+  "mdH3": {
+    "message": "Título 3"
+  },
+  "mdBullet": {
+    "message": "Lista com marcadores"
+  },
+  "mdNumbered": {
+    "message": "Lista numerada"
+  },
+  "mdTask": {
+    "message": "Lista de tarefas"
+  },
+  "mdQuote": {
+    "message": "Citação"
+  },
+  "mdCode": {
+    "message": "Código em linha"
+  },
+  "mdCodeBlock": {
+    "message": "Bloco de código"
+  },
+  "mdLink": {
+    "message": "Link"
+  },
+  "mdImage": {
+    "message": "Imagem"
+  },
+  "mdRule": {
+    "message": "Linha horizontal"
+  },
+  "mdTable": {
+    "message": "Tabela"
+  },
+  "mdAltLabel": {
+    "message": "Texto alternativo"
+  },
+  "mdUrlLabel": {
+    "message": "Endereço"
+  },
+  "mdUrlInvalid": {
+    "message": "Digite um endereço."
+  },
+  "mdApply": {
+    "message": "Aplicar"
   }
 }

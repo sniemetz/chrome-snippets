@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Liitä koodina"
+  },
+  "mdBold": {
+    "message": "Lihavointi"
+  },
+  "mdItalic": {
+    "message": "Kursiivi"
+  },
+  "mdStrike": {
+    "message": "Yliviivaus"
+  },
+  "mdHeading": {
+    "message": "Otsikko"
+  },
+  "mdH1": {
+    "message": "Otsikko 1"
+  },
+  "mdH2": {
+    "message": "Otsikko 2"
+  },
+  "mdH3": {
+    "message": "Otsikko 3"
+  },
+  "mdBullet": {
+    "message": "Luettelo"
+  },
+  "mdNumbered": {
+    "message": "Numeroitu luettelo"
+  },
+  "mdTask": {
+    "message": "Tehtävälista"
+  },
+  "mdQuote": {
+    "message": "Lainaus"
+  },
+  "mdCode": {
+    "message": "Koodi (rivin sisällä)"
+  },
+  "mdCodeBlock": {
+    "message": "Koodilohko"
+  },
+  "mdLink": {
+    "message": "Linkki"
+  },
+  "mdImage": {
+    "message": "Kuva"
+  },
+  "mdRule": {
+    "message": "Vaakaviiva"
+  },
+  "mdTable": {
+    "message": "Taulukko"
+  },
+  "mdAltLabel": {
+    "message": "Vaihtoehtoinen teksti"
+  },
+  "mdUrlLabel": {
+    "message": "Osoite"
+  },
+  "mdUrlInvalid": {
+    "message": "Anna osoite."
+  },
+  "mdApply": {
+    "message": "Käytä"
   }
 }

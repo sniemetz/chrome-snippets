@@ -14,9 +14,23 @@ const clamp = ({ text, start, end }) => {
 const nlOf = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
 const out = (text, start, end = start) => ({ text, start, end });
 
+// "*" and "**" share a character: the run of stars around the selection says which are on. Odd run = italic, 2 or more = bold.
+function wrapStars(s, m) {
+  const { text, start, end } = s;
+  let l = 0;
+  while (text[start - 1 - l] === "*") l++;
+  let r = 0;
+  while (text[end + r] === "*") r++;
+  const n = Math.min(l, r);
+  const on = m === "*" ? n % 2 === 1 : n >= 2;
+  if (!on) return out(text.slice(0, start) + m + text.slice(start, end) + m + text.slice(end), start + m.length, end + m.length);
+  return out(text.slice(0, start - m.length) + text.slice(start, end) + text.slice(end + m.length), start - m.length, end - m.length);
+}
+
 function wrap(s, m) {
   const { text, start, end } = s;
   const sel = text.slice(start, end);
+  if ((m === "*" || m === "**") && start !== end && !(sel.length >= 2 * m.length && sel.startsWith(m) && sel.endsWith(m))) return wrapStars(s, m);
   if (start === end) return out(text.slice(0, start) + m + m + text.slice(end), start + m.length);
   if (text.slice(start - m.length, start) === m && text.slice(end, end + m.length) === m && start >= m.length) {
     return out(text.slice(0, start - m.length) + sel + text.slice(end + m.length), start - m.length, end - m.length);

@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Als Code einfügen"
+  },
+  "mdBold": {
+    "message": "Fett"
+  },
+  "mdItalic": {
+    "message": "Kursiv"
+  },
+  "mdStrike": {
+    "message": "Durchgestrichen"
+  },
+  "mdHeading": {
+    "message": "Überschrift"
+  },
+  "mdH1": {
+    "message": "Überschrift 1"
+  },
+  "mdH2": {
+    "message": "Überschrift 2"
+  },
+  "mdH3": {
+    "message": "Überschrift 3"
+  },
+  "mdBullet": {
+    "message": "Aufzählung"
+  },
+  "mdNumbered": {
+    "message": "Nummerierte Liste"
+  },
+  "mdTask": {
+    "message": "Aufgabenliste"
+  },
+  "mdQuote": {
+    "message": "Zitat"
+  },
+  "mdCode": {
+    "message": "Code (inline)"
+  },
+  "mdCodeBlock": {
+    "message": "Codeblock"
+  },
+  "mdLink": {
+    "message": "Link"
+  },
+  "mdImage": {
+    "message": "Bild"
+  },
+  "mdRule": {
+    "message": "Trennlinie"
+  },
+  "mdTable": {
+    "message": "Tabelle"
+  },
+  "mdAltLabel": {
+    "message": "Alternativtext"
+  },
+  "mdUrlLabel": {
+    "message": "Adresse"
+  },
+  "mdUrlInvalid": {
+    "message": "Adresse eingeben."
+  },
+  "mdApply": {
+    "message": "Anwenden"
   }
 }

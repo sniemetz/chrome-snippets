@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Lipește ca cod"
+  },
+  "mdBold": {
+    "message": "Aldin"
+  },
+  "mdItalic": {
+    "message": "Cursiv"
+  },
+  "mdStrike": {
+    "message": "Tăiat"
+  },
+  "mdHeading": {
+    "message": "Titlu"
+  },
+  "mdH1": {
+    "message": "Titlu 1"
+  },
+  "mdH2": {
+    "message": "Titlu 2"
+  },
+  "mdH3": {
+    "message": "Titlu 3"
+  },
+  "mdBullet": {
+    "message": "Listă cu marcatori"
+  },
+  "mdNumbered": {
+    "message": "Listă numerotată"
+  },
+  "mdTask": {
+    "message": "Listă de sarcini"
+  },
+  "mdQuote": {
+    "message": "Citat"
+  },
+  "mdCode": {
+    "message": "Cod în linie"
+  },
+  "mdCodeBlock": {
+    "message": "Bloc de cod"
+  },
+  "mdLink": {
+    "message": "Link"
+  },
+  "mdImage": {
+    "message": "Imagine"
+  },
+  "mdRule": {
+    "message": "Linie orizontală"
+  },
+  "mdTable": {
+    "message": "Tabel"
+  },
+  "mdAltLabel": {
+    "message": "Text alternativ"
+  },
+  "mdUrlLabel": {
+    "message": "Adresă"
+  },
+  "mdUrlInvalid": {
+    "message": "Introdu o adresă."
+  },
+  "mdApply": {
+    "message": "Aplică"
   }
 }

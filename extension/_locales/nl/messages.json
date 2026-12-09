@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Plak als code"
+  },
+  "mdBold": {
+    "message": "Vet"
+  },
+  "mdItalic": {
+    "message": "Cursief"
+  },
+  "mdStrike": {
+    "message": "Doorhalen"
+  },
+  "mdHeading": {
+    "message": "Kop"
+  },
+  "mdH1": {
+    "message": "Kop 1"
+  },
+  "mdH2": {
+    "message": "Kop 2"
+  },
+  "mdH3": {
+    "message": "Kop 3"
+  },
+  "mdBullet": {
+    "message": "Lijst met opsommingstekens"
+  },
+  "mdNumbered": {
+    "message": "Genummerde lijst"
+  },
+  "mdTask": {
+    "message": "Takenlijst"
+  },
+  "mdQuote": {
+    "message": "Citaat"
+  },
+  "mdCode": {
+    "message": "Inline code"
+  },
+  "mdCodeBlock": {
+    "message": "Codeblok"
+  },
+  "mdLink": {
+    "message": "Link"
+  },
+  "mdImage": {
+    "message": "Afbeelding"
+  },
+  "mdRule": {
+    "message": "Horizontale lijn"
+  },
+  "mdTable": {
+    "message": "Tabel"
+  },
+  "mdAltLabel": {
+    "message": "Alternatieve tekst"
+  },
+  "mdUrlLabel": {
+    "message": "Adres"
+  },
+  "mdUrlInvalid": {
+    "message": "Voer een adres in."
+  },
+  "mdApply": {
+    "message": "Toepassen"
   }
 }

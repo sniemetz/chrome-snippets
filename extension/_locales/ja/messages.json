@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "コードとして貼り付け"
+  },
+  "mdBold": {
+    "message": "太字"
+  },
+  "mdItalic": {
+    "message": "斜体"
+  },
+  "mdStrike": {
+    "message": "取り消し線"
+  },
+  "mdHeading": {
+    "message": "見出し"
+  },
+  "mdH1": {
+    "message": "見出し1"
+  },
+  "mdH2": {
+    "message": "見出し2"
+  },
+  "mdH3": {
+    "message": "見出し3"
+  },
+  "mdBullet": {
+    "message": "箇条書き"
+  },
+  "mdNumbered": {
+    "message": "番号付きリスト"
+  },
+  "mdTask": {
+    "message": "タスクリスト"
+  },
+  "mdQuote": {
+    "message": "引用"
+  },
+  "mdCode": {
+    "message": "インラインコード"
+  },
+  "mdCodeBlock": {
+    "message": "コードブロック"
+  },
+  "mdLink": {
+    "message": "リンク"
+  },
+  "mdImage": {
+    "message": "画像"
+  },
+  "mdRule": {
+    "message": "水平線"
+  },
+  "mdTable": {
+    "message": "表"
+  },
+  "mdAltLabel": {
+    "message": "代替テキスト"
+  },
+  "mdUrlLabel": {
+    "message": "アドレス"
+  },
+  "mdUrlInvalid": {
+    "message": "アドレスを入力してください。"
+  },
+  "mdApply": {
+    "message": "適用"
   }
 }

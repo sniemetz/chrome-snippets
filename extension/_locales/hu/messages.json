@@ -675,5 +675,68 @@
   },
   "btnPasteAsCode": {
     "message": "Beillesztés kódként"
+  },
+  "mdBold": {
+    "message": "Félkövér"
+  },
+  "mdItalic": {
+    "message": "Dőlt"
+  },
+  "mdStrike": {
+    "message": "Áthúzott"
+  },
+  "mdHeading": {
+    "message": "Címsor"
+  },
+  "mdH1": {
+    "message": "Címsor 1"
+  },
+  "mdH2": {
+    "message": "Címsor 2"
+  },
+  "mdH3": {
+    "message": "Címsor 3"
+  },
+  "mdBullet": {
+    "message": "Felsorolás"
+  },
+  "mdNumbered": {
+    "message": "Számozott lista"
+  },
+  "mdTask": {
+    "message": "Feladatlista"
+  },
+  "mdQuote": {
+    "message": "Idézet"
+  },
+  "mdCode": {
+    "message": "Beágyazott kód"
+  },
+  "mdCodeBlock": {
+    "message": "Kódblokk"
+  },
+  "mdLink": {
+    "message": "Hivatkozás"
+  },
+  "mdImage": {
+    "message": "Kép"
+  },
+  "mdRule": {
+    "message": "Vízszintes vonal"
+  },
+  "mdTable": {
+    "message": "Táblázat"
+  },
+  "mdAltLabel": {
+    "message": "Alternatív szöveg"
+  },
+  "mdUrlLabel": {
+    "message": "Cím"
+  },
+  "mdUrlInvalid": {
+    "message": "Adj meg egy címet."
+  },
+  "mdApply": {
+    "message": "Alkalmaz"
   }
 }

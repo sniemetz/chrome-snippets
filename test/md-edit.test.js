@@ -71,3 +71,11 @@ test("out-of-range and reversed indices are clamped, never thrown", () => {
   assert.deepEqual(r("bold", "ab", -5, 1), sel("**a**b", 2, 3));
   assert.deepEqual(r("nope", "ab", 0), sel("ab", 0, 0));
 });
+test("bold and italic combine: star runs decide which marker is already there", () => {
+  assert.deepEqual(r("italic", "**x**", 2, 3), sel("***x***", 3, 4));
+  assert.deepEqual(r("bold", "*x*", 1, 2), sel("***x***", 3, 4));
+  assert.deepEqual(r("italic", "***x***", 3, 4), sel("**x**", 2, 3));
+  assert.deepEqual(r("bold", "***x***", 3, 4), sel("*x*", 1, 2));
+  assert.deepEqual(r("bold", "**x**", 2, 3), sel("x", 0, 1));
+  assert.deepEqual(r("italic", "*x*", 1, 2), sel("x", 0, 1));
+});
