@@ -25,6 +25,7 @@ test("the second copy button is labelled Copy as code", () => {
   assert.match(html, /<button id="copyRawBtn"[^>]*data-i18n="btnCopyAsCode"/);
 });
 
-test("the Markdown toolbar host sits directly above the content textarea", () => {
-  assert.match(html, /<div id="mdHost" class="md-host" hidden><\/div>\s*<textarea id="content">/);
+
+test("the HTML toolbar host sits next to the Markdown one, above the textarea", () => {
+  assert.match(html, /<div id="mdHost" class="md-host" hidden><\/div>\s*<div id="htmlHost" class="md-host" hidden><\/div>\s*<textarea id="content">/);
 });

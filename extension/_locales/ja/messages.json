@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "適用"
+  },
+  "htmlUnderline": {
+    "message": "下線"
+  },
+  "htmlLineBreak": {
+    "message": "改行"
+  },
+  "htmlParagraph": {
+    "message": "段落"
   }
 }

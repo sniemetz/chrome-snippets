@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Aplică"
+  },
+  "htmlUnderline": {
+    "message": "Subliniat"
+  },
+  "htmlLineBreak": {
+    "message": "Rând nou"
+  },
+  "htmlParagraph": {
+    "message": "Paragraf"
   }
 }

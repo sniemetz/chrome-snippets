@@ -932,5 +932,17 @@
   "mdApply": {
     "message": "Apply",
     "description": "Markdown toolbar: button that applies the link or image."
+  },
+  "htmlUnderline": {
+    "message": "Underline",
+    "description": "HTML toolbar button tooltip: underline (u tag)."
+  },
+  "htmlLineBreak": {
+    "message": "Line break",
+    "description": "HTML toolbar button tooltip: line break (br tag)."
+  },
+  "htmlParagraph": {
+    "message": "Paragraph",
+    "description": "HTML toolbar button tooltip: paragraph (p tag)."
   }
 }

@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Alkalmaz"
+  },
+  "htmlUnderline": {
+    "message": "Aláhúzott"
+  },
+  "htmlLineBreak": {
+    "message": "Sortörés"
+  },
+  "htmlParagraph": {
+    "message": "Bekezdés"
   }
 }

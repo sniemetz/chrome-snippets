@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Appliquer"
+  },
+  "htmlUnderline": {
+    "message": "Souligné"
+  },
+  "htmlLineBreak": {
+    "message": "Saut de ligne"
+  },
+  "htmlParagraph": {
+    "message": "Paragraphe"
   }
 }

@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Toepassen"
+  },
+  "htmlUnderline": {
+    "message": "Onderstrepen"
+  },
+  "htmlLineBreak": {
+    "message": "Regeleinde"
+  },
+  "htmlParagraph": {
+    "message": "Alinea"
   }
 }

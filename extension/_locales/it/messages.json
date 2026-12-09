@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Applica"
+  },
+  "htmlUnderline": {
+    "message": "Sottolineato"
+  },
+  "htmlLineBreak": {
+    "message": "A capo"
+  },
+  "htmlParagraph": {
+    "message": "Paragrafo"
   }
 }

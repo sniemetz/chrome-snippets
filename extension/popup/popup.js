@@ -7,6 +7,7 @@ import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
 import { convertContent, switchNotice } from "../lib/type-convert.js";
 import { createMdToolbar } from "../lib/md-toolbar.js";
+import { createHtmlToolbar } from "../lib/html-toolbar.js";
 import { flavours } from "../lib/flavours.js";
 import { createMaximizer } from "../lib/window-size.js";
 import { largeWarning } from "../lib/limits.js";
@@ -164,6 +165,8 @@ const richEditor = () => (rich ??= createRichEditor($("richHost"), { onInput: ()
 // Markdown: the plain textarea plus a syntax toolbar above it (shown only while editing).
 let mdBar = null;
 const mdToolbar = () => (mdBar ??= createMdToolbar($("mdHost"), $("content"), { onInput: () => updateSaveState(), t }));
+let htmlBar = null;
+const htmlToolbar = () => (htmlBar ??= createHtmlToolbar($("htmlHost"), $("content"), { onInput: () => updateSaveState(), t }));
 const getContent = () => (getType() === "rich" ? richEditor().getHtml() : $("content").value);
 function showSurface() {
   shownType = getType();
@@ -171,14 +174,17 @@ function showSurface() {
   $("richHost").hidden = shownType !== "rich";
   if (shownType === "rich") richEditor();
   if (shownType === "md") mdToolbar();
-  syncMdToolbar();
+  if (shownType === "html") htmlToolbar();
+  syncToolbars();
 }
-// The toolbar exists only for md snippets and only while editing.
-function syncMdToolbar(readonly = $("content").readOnly) {
-  const show = shownType === "md" && !readonly;
-  $("mdHost").hidden = !show;
-  if (!show) mdBar?.setVisible(false); // also closes an open link row, so it cannot apply at stale offsets later
-  mdBar?.setReadOnly(readonly);
+// A syntax toolbar exists only for its own type (md, html) and only while editing.
+function syncToolbars(readonly = $("content").readOnly) {
+  for (const [type, host, bar] of [["md", "mdHost", mdBar], ["html", "htmlHost", htmlBar]]) {
+    const show = shownType === type && !readonly;
+    $(host).hidden = !show;
+    if (!show) bar?.setVisible(false); // also closes an open link row, so it cannot apply at stale offsets later
+    bar?.setReadOnly(readonly);
+  }
 }
 function setContent(v) {
   if (getType() === "rich") richEditor().setHtml(v);
@@ -203,7 +209,7 @@ function applyEditorUi() {
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   rich?.setReadOnly(ui.readonly);
-  syncMdToolbar(ui.readonly);
+  syncToolbars(ui.readonly);
   $("tagInput").readOnly = ui.readonly;
   // View mode: name and tag input take no focus or caret (the content stays selectable for copying).
   $("name").inert = ui.readonly;

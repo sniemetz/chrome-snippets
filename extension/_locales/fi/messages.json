@@ -738,5 +738,14 @@
   },
   "mdApply": {
     "message": "Käytä"
+  },
+  "htmlUnderline": {
+    "message": "Alleviivaus"
+  },
+  "htmlLineBreak": {
+    "message": "Rivinvaihto"
+  },
+  "htmlParagraph": {
+    "message": "Kappale"
   }
 }
