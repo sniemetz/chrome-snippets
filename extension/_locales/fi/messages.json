@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "Muunnettu HTML-koodiksi. Peruuta palauttaa alkuperäisen."
+  },
+  "noticeToMd": {
+    "message": "Sisältö säilytetty Markdown-lähteenä. Peruuta palauttaa alkuperäisen."
   }
 }

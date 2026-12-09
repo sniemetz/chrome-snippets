@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "HTMLコードに変換しました。キャンセルすると元に戻ります。"
+  },
+  "noticeToMd": {
+    "message": "内容をMarkdownソースとして保持しました。キャンセルすると元に戻ります。"
   }
 }

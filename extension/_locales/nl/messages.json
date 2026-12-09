@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "Omgezet naar HTML-code. Annuleren herstelt het origineel."
+  },
+  "noticeToMd": {
+    "message": "Inhoud behouden als Markdown-bron. Annuleren herstelt het origineel."
   }
 }

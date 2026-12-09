@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "HTML-kóddá alakítva. A Mégse visszaállítja az eredetit."
+  },
+  "noticeToMd": {
+    "message": "A tartalom Markdown-forrásként megmaradt. A Mégse visszaállítja az eredetit."
   }
 }

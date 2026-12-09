@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "Convertito in codice HTML. Annulla ripristina l'originale."
+  },
+  "noticeToMd": {
+    "message": "Contenuto mantenuto come sorgente Markdown. Annulla ripristina l'originale."
   }
 }

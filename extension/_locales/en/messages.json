@@ -860,5 +860,13 @@
   "typeMd": {
     "message": "Markdown",
     "description": "Option in the snippet type dropdown: content is Markdown source."
+  },
+  "noticeMdToHtml": {
+    "message": "Converted to HTML code. Cancel restores the original.",
+    "description": "Notice in the editor after a Markdown snippet was switched to HTML code."
+  },
+  "noticeToMd": {
+    "message": "Kept the content as the Markdown source. Cancel restores the original.",
+    "description": "Notice in the editor after an HTML or rich snippet was switched to Markdown (the HTML stays as written)."
   }
 }

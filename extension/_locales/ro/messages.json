@@ -684,5 +684,11 @@
   },
   "typeMd": {
     "message": "Markdown"
+  },
+  "noticeMdToHtml": {
+    "message": "Convertit în cod HTML. Anulare restaurează originalul."
+  },
+  "noticeToMd": {
+    "message": "Conținut păstrat ca sursă Markdown. Anulare restaurează originalul."
   }
 }

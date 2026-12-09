@@ -433,8 +433,8 @@ $("copyRawBtn").addEventListener("click", (e) => {
   if (plain) copyTextWithFeedback(plain, $("copyRawBtn"));
 });
 for (const id of ["name", "content", "tagInput"]) $(id).addEventListener("input", updateSaveState);
-// Type switch: the content is converted (text <-> rich, html -> rich) and the notice says what changed. Nothing is saved until Save.
-const SWITCH_NOTICE = { "text>rich": () => t("noticeToRich"), "html>rich": () => t("noticeToRich"), "rich>text": () => t("noticeFromRich"), "rich>html": () => t("noticeRichToHtml") };
+// Type switch: the content is converted (text <-> rich, html -> rich, md -> html / rich) and the notice says what changed. Nothing is saved until Save.
+const SWITCH_NOTICE = { "text>rich": () => t("noticeToRich"), "html>rich": () => t("noticeToRich"), "rich>text": () => t("noticeFromRich"), "rich>html": () => t("noticeRichToHtml"), "md>html": () => t("noticeMdToHtml"), "md>rich": () => t("noticeToRich"), "html>md": () => t("noticeToMd"), "rich>md": () => t("noticeToMd") };
 $("typeSelect").addEventListener("change", () => {
   const prev = shownType;
   const next = getType();
