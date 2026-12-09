@@ -109,3 +109,11 @@ Content is kept as written unless listed.
 
 ## Parked
 - Rich → Markdown converter. Rendered preview. Image upload or embedding.
+
+## Addendum 2026-12-10: toolbar for HTML code (decided with the user; same branch, own commits)
+- Intent: HTML code is edited as source too; the toolbar inserts tags the way the Markdown toolbar inserts syntax. Nothing is rendered; HTML code stays unsanitized.
+- Buttons: everything the Markdown toolbar has, with semantic tags: **B** `<strong>`, **I** `<em>`, **U** `<u>` (new), **S** `<del>`, headings `<h1>`–`<h3>`, bullet `<ul>`, numbered `<ol>`, task list (`<li><input type="checkbox" disabled> …`), quote `<blockquote>`, inline code `<code>`, code block `<pre><code>`, link `<a href>`, image `<img src alt>`, rule `<hr>`, table template; plus **Line break** `<br>` and **Paragraph** `<p>` (new).
+- Inline and block tags wrap the selection (caret between the tags when nothing is selected); the same tag around the selection is removed; a different heading level swaps. Lists wrap the selected lines as `<li>` items, one per line, 2-space indent; a selected list block swaps `<ul>` ↔ `<ol>` or unwraps. Attribute values are escaped (`& " < >`); selected text is left as typed.
+- Keys: Ctrl+B / Ctrl+I; **Enter** on a single-line `<li>…</li>` starts the next item (splits at the caret; an empty item is removed); **Tab / Shift+Tab** on such a line nest and unnest it by moving it into a nested list inside the previous item (Shift+Tab only for the last item of a nested list; otherwise unchanged); Tab on any other line moves focus; **Shift+Enter** inserts `<br>` + newline. Plain **Enter** elsewhere is a newline (HTML ignores it). Works for lists the toolbar writes (one item per line, 2-space indent); other shapes are left alone.
+- Out of scope: multi-line `<li>` items, attributes on list tags beyond what is typed, toggling a list per line.
+- Tests: pure edit functions (including tag balance after every list nesting) and the shared toolbar shell with a fake DOM.
