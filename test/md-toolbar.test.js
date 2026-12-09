@@ -188,7 +188,11 @@ test("editing the textarea while the link row is open closes it, so Apply cannot
   url.fire("keydown", { key: "Enter" });
   assert.equal(s.ta.value, "PREPENDED hello world"); // nothing was written
 });
-test("Tab on the first list item is not trapped: the key keeps its normal job", () => {
+test("Tab on the first list item is handled (stays in the editor, like Rich text); on a plain line it keeps moving focus", () => {
   const s = setup({ value: "- a", start: 3 });
-  assert.equal(s.ta.fire("keydown", { key: "Tab" }).prevented, undefined);
+  assert.equal(s.ta.fire("keydown", { key: "Tab" }).prevented, true);
+  assert.equal(s.ta.value, "- a");
+  assert.equal(s.ta.fire("keydown", { key: "Tab", shiftKey: true }).prevented, true);
+  const p = setup({ value: "plain", start: 2 });
+  assert.equal(p.ta.fire("keydown", { key: "Tab" }).prevented, undefined);
 });

@@ -119,10 +119,10 @@ test("Tab nests under the previous item by its marker width: valid Markdown", ()
   assert.equal(tab("10. a\n- b", 9).text, "10. a\n    - b");
   assert.equal(tab("1. a\n7) b", 9).text, "1. a\n   1) b");
 });
-test("Tab: the cursor moves with the text; the first item and an already nested item return null, so Tab keeps moving focus", () => {
+test("Tab: the cursor moves with the text; the first item and an already nested item stay unchanged (the key is still handled, like Rich text)", () => {
   assert.deepEqual(tab("- a\n- b", 7), sel("- a\n  - b", 9, 9));
-  assert.equal(tab("- a", 3), null);
-  assert.equal(tab("- a\n  - b", 9), null);
+  assert.deepEqual(tab("- a", 3), sel("- a", 3, 3));
+  assert.deepEqual(tab("- a\n  - b", 9), sel("- a\n  - b", 9, 9));
 });
 test("Tab goes one level deeper than the current one, never two", () => {
   assert.equal(tab("- a\n  - b\n    - c\n- d", 22).text, "- a\n  - b\n    - c\n  - d");
@@ -130,7 +130,7 @@ test("Tab goes one level deeper than the current one, never two", () => {
 test("Shift+Tab goes back to the previous shallower level", () => {
   assert.equal(tab("- a\n  - b", 9, 9, true).text, "- a\n- b");
   assert.equal(tab("- a\n  - b\n    - c", 19, 19, true).text, "- a\n  - b\n  - c");
-  assert.equal(tab("- a", 3, 3, true), null);
+  assert.deepEqual(tab("- a", 3, 3, true), sel("- a", 3, 3));
 });
 test("Tab on several selected items nests each; non-list lines make it null", () => {
   assert.equal(tab("- a\n- b\n- c", 4, 11).text, "- a\n  - b\n  - c");

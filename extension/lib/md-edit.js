@@ -267,7 +267,7 @@ export function listTab(selection, outdent = false) {
     return nextLine;
   });
   const block = next.join("\n");
-  if (block === text.slice(from, selTo)) return null; // nothing to nest: the key keeps its normal job
+  if (block === text.slice(from, selTo)) return out(text, start, end); // nothing to nest: unchanged, but the key stays in the editor (like Rich text)
   const result = text.slice(0, from) + block + text.slice(selTo);
   if (start === end) return out(result, Math.max(from, start + delta0));
   return out(result, Math.max(from, start + delta0), end + (block.length - (selTo - from)));
