@@ -54,6 +54,7 @@ export function applyHtml(action, selection) {
   const s = clamp(selection);
   if (action in INLINE) return wrapPair(s, INLINE[action]);
   if (action in HEADINGS) return wrapPair(s, HEADINGS[action], Object.values(HEADINGS));
+  if (action === "ul" || action === "ol" || action === "task") return listAction(s, action);
   if (action === "br") return out(s.text.slice(0, s.end) + "<br>" + s.text.slice(s.end), s.end + 4);
   if (action === "rule") return rule(s);
   if (action === "table") return table(s);
@@ -80,4 +81,118 @@ export function linkHtml(selection, url) {
 }
 export function imageHtml(selection, alt, url) {
   return replaceSel(selection, `<img src="${escAttr(url)}" alt="${escAttr(alt)}">`);
+}
+
+// ----- Lists: one item per line (<li>…</li>), 2-space indent, as the toolbar writes them. Anything else is left alone. -----
+const CHECKBOX = '<input type="checkbox" disabled> ';
+const LI_FULL = /^<li>[\s\S]*<\/li>$/;
+const indentOf = (l) => /^ */.exec(l)[0].length;
+const pad = (n, s) => " ".repeat(n) + s;
+
+// ul / ol / task buttons. A selected list block is swapped (ul <-> ol), unwrapped (same button) or has its checkboxes toggled (task); other lines become items.
+function listAction(s, kind) {
+  const { text, start, end } = s;
+  const nl = nlOf(text);
+  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const last = end > start && text[end - 1] === "\n" ? end - 1 : end;
+  const to = lineEndOf(text, last);
+  const lines = text.slice(from, to).split(/\r?\n/);
+  const filled = lines.filter((l) => l.trim());
+  const base = indentOf(lines[0]);
+  const tag = kind === "ol" ? "ol" : "ul";
+  const done = (rows, caret) => {
+    const block = rows.join(nl);
+    return out(text.slice(0, from) + block + text.slice(to), caret ?? from, caret ?? from + block.length);
+  };
+  const first = filled[0]?.trim() ?? "";
+  const block = /^<(ul|ol)>$/.exec(first);
+  if (block && filled.length >= 2 && filled.at(-1).trim() === `</${block[1]}>`) {
+    if (kind === "task") {
+      const items = filled.slice(1, -1);
+      const allBoxed = items.every((l) => l.includes(CHECKBOX));
+      return done(filled.map((l, i) => (i === 0 || i === filled.length - 1 || !LI_FULL.test(l.trim()) ? l : allBoxed ? l.replace(CHECKBOX, "") : l.replace("<li>", `<li>${CHECKBOX}`))));
+    }
+    if (kind === block[1]) return done(filled.slice(1, -1).map((l) => pad(base, l.trim().replace(/^<li>([\s\S]*)<\/li>$/, "$1"))));
+    return done(filled.map((l, i) => (i === 0 ? l.replace(`<${block[1]}>`, `<${tag}>`) : i === filled.length - 1 ? l.replace(`</${block[1]}>`, `</${tag}>`) : l)));
+  }
+  const box = kind === "task" ? CHECKBOX : "";
+  if (!filled.length) {
+    const rows = [pad(base, `<${tag}>`), pad(base + 2, `<li>${box}</li>`), pad(base, `</${tag}>`)];
+    return done(rows, from + rows[0].length + nl.length + base + 2 + 4 + box.length);
+  }
+  const items = filled.map((l) => { const t = l.trim(); return pad(base + 2, LI_FULL.test(t) ? t : `<li>${box}${t}</li>`); });
+  return done([pad(base, `<${tag}>`), ...items, pad(base, `</${tag}>`)]);
+}
+
+export function htmlListEnter(selection) {
+  const { text, start, end } = clamp(selection);
+  if (start !== end) return null;
+  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const lineEnd = lineEndOf(text, start);
+  const line = text.slice(from, lineEnd);
+  const m = /^( *)<li>(<input[^>]*type="checkbox"[^>]*>\s*)?/.exec(line);
+  const closeAt = line.lastIndexOf("</li>");
+  if (!m || closeAt < 0) return null;
+  const contentStart = from + m[0].length;
+  const contentEnd = from + closeAt;
+  if (start < contentStart || start > contentEnd) return null;
+  if (text.slice(contentStart, contentEnd).trim() === "") return out(text.slice(0, from) + text.slice(lineEnd), from); // empty item: the list ends
+  const head = text.slice(from, start) + "</li>" + nlOf(text) + m[1] + "<li>" + (m[2] ? CHECKBOX : "");
+  return out(text.slice(0, from) + head + text.slice(start), from + head.length);
+}
+
+// Tab nests a single-line item under the previous item (a nested list inside its <li>); Shift+Tab undoes that for the last item of a nested list.
+// null: not an item line. Unchanged selection: the key is handled but nothing can move.
+export function htmlListTab(selection, outdent = false) {
+  const { text, start, end } = clamp(selection);
+  const nl = nlOf(text);
+  const lines = text.split(/\r?\n/);
+  let idx = 0, pos = 0;
+  for (; idx < lines.length - 1; idx++) { if (start <= pos + lines[idx].length) break; pos += lines[idx].length + nl.length; }
+  const m = /^( *)<li>([\s\S]*)<\/li>\s*$/.exec(lines[idx]);
+  if (!m) return null;
+  const unchanged = out(text, start, end);
+  const n = m[1].length;
+  const item = lines[idx].trim();
+  const isClose = (l, k) => /^ *<\/(ul|ol)>\s*$/.test(l ?? "") && indentOf(l) === k;
+  const isLiClose = (l, k) => /^ *<\/li>\s*$/.test(l ?? "") && indentOf(l) === k;
+  let rows, at;
+  if (!outdent) {
+    let prev = -1;
+    for (let j = idx - 1; j >= 0; j--) { if (!lines[j].trim()) continue; const k = indentOf(lines[j]); if (k > n) continue; if (k === n) prev = j; break; }
+    if (prev < 0) return unchanged;
+    const P = lines[prev];
+    if (isLiClose(P, n)) { // the previous item already has a nested list: join it
+      const closeAt = prev - 1;
+      if (!isClose(lines[closeAt], n + 2)) return unchanged;
+      rows = [...lines.slice(0, closeAt), pad(n + 4, item), ...lines.slice(closeAt, idx), ...lines.slice(idx + 1)];
+      at = closeAt;
+    } else {
+      const pm = /^ *<li>([\s\S]*)<\/li>\s*$/.exec(P);
+      if (!pm) return unchanged;
+      let tag = "ul";
+      for (let j = prev - 1; j >= 0; j--) { const lm = /^ *<(ul|ol)\b/.exec(lines[j]); if (lm && indentOf(lines[j]) < n) { tag = lm[1]; break; } }
+      rows = [...lines.slice(0, prev), pad(n, `<li>${pm[1]}`), pad(n + 2, `<${tag}>`), pad(n + 4, item), pad(n + 2, `</${tag}>`), pad(n, "</li>"), ...lines.slice(idx + 1)];
+      at = prev + 2;
+    }
+  } else {
+    if (n < 4) return unchanged;
+    let q = idx + 1;
+    while (q < lines.length && !lines[q].trim()) q++;
+    const after = q + 1;
+    if (!isClose(lines[q], n - 2) || !isLiClose(lines[after], n - 4)) return unchanged; // only the last item of a nested list
+    let o = idx - 1;
+    while (o >= 0 && !(indentOf(lines[o]) === n - 2 && /^ *<(ul|ol)\b[^>]*>\s*$/.test(lines[o]))) { if (lines[o].trim() && indentOf(lines[o]) < n - 2) return unchanged; o--; }
+    const parent = lines[o - 1] ?? "";
+    if (o < 1 || indentOf(parent) !== n - 4 || !/^ *<li>/.test(parent) || parent.includes("</li>")) return unchanged;
+    if (o === idx - 1) { // the only nested item: the nested list disappears
+      rows = [...lines.slice(0, o - 1), pad(n - 4, parent.trim() + "</li>"), pad(n - 4, item), ...lines.slice(after + 1)];
+      at = o;
+    } else {
+      rows = [...lines.slice(0, idx), ...lines.slice(idx + 1, after + 1), pad(n - 4, item), ...lines.slice(after + 1)];
+      at = after;
+    }
+  }
+  const caret = rows.slice(0, at).join(nl).length + (at > 0 ? nl.length : 0) + rows[at].length;
+  return out(rows.join(nl), caret);
 }

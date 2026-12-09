@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyHtml, linkHtml, imageHtml, htmlLineBreak } from "../extension/lib/html-edit.js";
+import { applyHtml, linkHtml, imageHtml, htmlLineBreak, htmlListEnter, htmlListTab } from "../extension/lib/html-edit.js";
 
 const sel = (text, start, end = start) => ({ text, start, end });
 const r = (action, text, start, end) => applyHtml(action, sel(text, start, end));
@@ -60,4 +60,100 @@ test("unknown action, reversed and out-of-range indices never throw", () => {
   assert.deepEqual(r("nope", "ab", 0), sel("ab", 0, 0));
   assert.deepEqual(r("bold", "ab", 2, 0), sel("<strong>ab</strong>", 8, 10));
   assert.deepEqual(r("bold", "ab", 99, 99), sel("ab<strong></strong>", 10, 10));
+});
+
+// ----- lists -----
+const balanced = (text) => {
+  const stack = [];
+  for (const m of text.matchAll(/<(\/?)(ul|ol|li)\b[^>]*>/g)) {
+    if (!m[1]) stack.push(m[2]);
+    else if (stack.pop() !== m[2]) return false;
+  }
+  return stack.length === 0;
+};
+const CB = '<input type="checkbox" disabled> ';
+
+test("list buttons wrap the selected lines as items, one per line", () => {
+  const x = r("ul", "a\nb", 0, 3);
+  assert.equal(x.text, "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>");
+  assert.deepEqual([x.start, x.end], [0, x.text.length]);
+  assert.equal(r("ol", "a", 0, 1).text, "<ol>\n  <li>a</li>\n</ol>");
+  assert.equal(r("task", "a", 0, 1).text, `<ul>\n  <li>${CB}a</li>\n</ul>`);
+  assert.equal(r("ul", "  x", 0, 3).text, "  <ul>\n    <li>x</li>\n  </ul>"); // indent of the first line is kept
+  assert.equal(r("ul", "<li>a</li>\n\n<li>b</li>", 0, 21).text, "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>"); // existing items stay, blank lines go
+  assert.ok(balanced(x.text));
+});
+test("a list button on no text writes an empty item with the caret inside", () => {
+  const x = r("ul", "", 0);
+  assert.equal(x.text, "<ul>\n  <li></li>\n</ul>");
+  assert.equal(x.start, 11);
+  const t = r("task", "", 0);
+  assert.equal(t.text.slice(0, t.start).endsWith(CB), true);
+});
+test("a selected list block swaps ul and ol, unwraps on the same button, and toggles task boxes", () => {
+  const ul = "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>";
+  assert.equal(r("ol", ul, 0, ul.length).text, "<ol>\n  <li>a</li>\n  <li>b</li>\n</ol>");
+  assert.equal(r("ul", ul, 0, ul.length).text, "a\nb");
+  const task = r("task", ul, 0, ul.length).text;
+  assert.equal(task, `<ul>\n  <li>${CB}a</li>\n  <li>${CB}b</li>\n</ul>`);
+  assert.equal(r("task", task, 0, task.length).text, ul);
+});
+
+test("Enter in a list item starts the next item; mid-item it splits; an empty item is removed", () => {
+  assert.deepEqual(htmlListEnter(sel("<li>a</li>", 5)), sel("<li>a</li>\n<li></li>", 15, 15));
+  assert.deepEqual(htmlListEnter(sel("  <li>a</li>", 7)), sel("  <li>a</li>\n  <li></li>", 19, 19));
+  const split = htmlListEnter(sel("<li>ab</li>", 5));
+  assert.equal(split.text, "<li>a</li>\n<li>b</li>");
+  assert.equal(split.start, split.text.indexOf("b"));
+  const task = htmlListEnter(sel(`<li>${CB}a</li>`, 4 + CB.length + 1));
+  assert.equal(task.text, `<li>${CB}a</li>\n<li>${CB}</li>`);
+  assert.deepEqual(htmlListEnter(sel("a\n<li></li>", 6)), sel("a\n", 2, 2));
+});
+test("Enter outside a list item, before its content, after it, or with a selection is left alone", () => {
+  assert.equal(htmlListEnter(sel("plain", 5)), null);
+  assert.equal(htmlListEnter(sel("<li>a</li>", 2)), null);
+  assert.equal(htmlListEnter(sel("<li>a</li>", 10)), null);
+  assert.equal(htmlListEnter(sel("<li>ab</li>", 4, 6)), null);
+});
+
+const L = (items) => `<ul>\n${items.map((i) => `  <li>${i}</li>`).join("\n")}\n</ul>`;
+const at = (text, needle) => text.indexOf(needle) + needle.length; // caret at the end of the line holding needle
+const tabAt = (text, needle, out = false) => htmlListTab(sel(text, at(text, needle)), out);
+const NESTED = "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n    </ul>\n  </li>\n</ul>";
+
+test("Tab nests an item under the previous one; the result is balanced", () => {
+  const x = tabAt(L(["a", "b"]), "<li>b</li>");
+  assert.equal(x.text, NESTED);
+  assert.ok(balanced(x.text));
+  assert.equal(x.text.slice(0, x.start).endsWith("<li>b</li>"), true); // caret stays on the moved item
+});
+test("Tab on the next sibling joins the existing nested list", () => {
+  const text = "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n    </ul>\n  </li>\n  <li>c</li>\n</ul>";
+  const x = tabAt(text, "<li>c</li>");
+  assert.equal(x.text, "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n      <li>c</li>\n    </ul>\n  </li>\n</ul>");
+  assert.ok(balanced(x.text));
+});
+test("Shift+Tab undoes Tab exactly, for the only nested item and for the last of several", () => {
+  assert.equal(tabAt(NESTED, "<li>b</li>", true).text, L(["a", "b"]));
+  const two = "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n      <li>c</li>\n    </ul>\n  </li>\n</ul>";
+  const x = tabAt(two, "<li>c</li>", true);
+  assert.equal(x.text, NESTED.replace("</ul>\n  </li>\n</ul>", "</ul>\n  </li>\n  <li>c</li>\n</ul>"));
+  assert.ok(balanced(x.text));
+  assert.equal(tabAt(L(["a", "b", "c"]), "<li>b</li>").text.includes("<li>c</li>"), true); // other items survive
+});
+test("Tab and Shift+Tab that cannot act leave the text unchanged; non-item lines return null", () => {
+  const one = L(["a", "b"]);
+  assert.deepEqual(tabAt(one, "<li>a</li>"), sel(one, at(one, "<li>a</li>")));
+  assert.equal(tabAt(one, "<li>a</li>", true).text, one);
+  const two = "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n      <li>c</li>\n    </ul>\n  </li>\n</ul>";
+  assert.equal(tabAt(two, "<li>b</li>", true).text, two); // not the last nested item: not supported
+  assert.equal(htmlListTab(sel("<ul>", 2)), null);
+  assert.equal(htmlListTab(sel("text", 2)), null);
+});
+test("a nested list round trip with an ordered list keeps its tag", () => {
+  const ol = "<ol>\n  <li>a</li>\n  <li>b</li>\n</ol>";
+  const x = tabAt(ol, "<li>b</li>");
+  assert.equal(x.text, "<ol>\n  <li>a\n    <ol>\n      <li>b</li>\n    </ol>\n  </li>\n</ol>");
+  assert.ok(balanced(x.text));
+  assert.equal(tabAt(x.text, "<li>b</li>", true).text, ol);
 });
