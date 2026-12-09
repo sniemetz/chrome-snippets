@@ -4,9 +4,6 @@ const lc = (s) => s.toLowerCase();
 // Queries shorter than this match names and tags only; the content scan (the expensive part) needs 2+ characters.
 export const MIN_CONTENT_QUERY = 2;
 
-// Preview text: rich snippets show their derived plain text, not markup. (Search runs on the stored content, markup included.)
-const previewText = plainText;
-
 export function sortSnippets(snippets) {
   return [...snippets].sort((a, b) => lc(a.name).localeCompare(lc(b.name)));
 }
@@ -28,6 +25,6 @@ export function preview(content, max = 60) {
 
 // Preview of a stored snippet; rich paragraphs run together on one line.
 export const previewOf = (type, content) => {
-  const text = previewText(type, content);
+  const text = plainText(type, content);
   return preview(type === "rich" ? text.replace(/\n+/g, " ") : text);
 };

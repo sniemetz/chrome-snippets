@@ -99,7 +99,8 @@ test("Enter in the middle of an item splits it", () => {
 });
 test("Enter on an empty item ends the list", () => {
   assert.deepEqual(enter("- a\n- ", 6), sel("- a\n", 4, 4));
-  assert.deepEqual(enter("  1. ", 5), sel("", 0, 0));
+  assert.deepEqual(enter("  1. ", 5), sel("1. ", 3, 3)); // nested: one level out first; a second Enter then ends the list
+  assert.deepEqual(enter("1. ", 3), sel("", 0, 0));
   assert.deepEqual(enter("> ", 2), sel("", 0, 0));
 });
 test("Enter is left alone outside a list, before the marker, or with a selection; CRLF is kept", () => {
@@ -118,10 +119,10 @@ test("Tab nests under the previous item by its marker width: valid Markdown", ()
   assert.equal(tab("10. a\n- b", 9).text, "10. a\n    - b");
   assert.equal(tab("1. a\n7) b", 9).text, "1. a\n   1) b");
 });
-test("Tab: the cursor moves with the text; the first item and an already nested item do not change", () => {
+test("Tab: the cursor moves with the text; the first item and an already nested item return null, so Tab keeps moving focus", () => {
   assert.deepEqual(tab("- a\n- b", 7), sel("- a\n  - b", 9, 9));
-  assert.deepEqual(tab("- a", 3), sel("- a", 3, 3));
-  assert.deepEqual(tab("- a\n  - b", 9), sel("- a\n  - b", 9, 9));
+  assert.equal(tab("- a", 3), null);
+  assert.equal(tab("- a\n  - b", 9), null);
 });
 test("Tab goes one level deeper than the current one, never two", () => {
   assert.equal(tab("- a\n  - b\n    - c\n- d", 22).text, "- a\n  - b\n    - c\n  - d");
@@ -129,7 +130,7 @@ test("Tab goes one level deeper than the current one, never two", () => {
 test("Shift+Tab goes back to the previous shallower level", () => {
   assert.equal(tab("- a\n  - b", 9, 9, true).text, "- a\n- b");
   assert.equal(tab("- a\n  - b\n    - c", 19, 19, true).text, "- a\n  - b\n  - c");
-  assert.deepEqual(tab("- a", 3, 3, true), sel("- a", 3, 3));
+  assert.equal(tab("- a", 3, 3, true), null);
 });
 test("Tab on several selected items nests each; non-list lines make it null", () => {
   assert.equal(tab("- a\n- b\n- c", 4, 11).text, "- a\n  - b\n  - c");
@@ -156,4 +157,40 @@ test("the reported case: a numbered item turned bullet, then Tab, nests under th
 });
 test("a plain indented line gets the marker after its indent", () => {
   assert.equal(r("ul", "   text", 8).text, "   - text");
+});
+
+test("code fences are not lists: Enter and Tab leave them alone, but lists after the fence work", () => {
+  assert.equal(enter("```\n1. a", 8), null);
+  assert.deepEqual(enter("```\nx\n```\n1. b", 14), sel("```\nx\n```\n1. b\n2. ", 18, 18));
+  assert.equal(tab("- a\n```\n- b\n```", 13), null);
+  assert.equal(tab("```\n- a\n- b", 11), null);
+  assert.equal(tab("```\n- a\n```\n- b\n- c", 21).text, "```\n- a\n```\n- b\n  - c"); // the fenced item above is not a sibling
+});
+test("a thematic break is not a list item", () => {
+  assert.equal(enter("- - -", 5), null);
+  assert.equal(enter("* * *", 5), null);
+  assert.equal(r("ul", "* * *", 5).text, "- * * *");
+});
+test("list buttons and Enter keep a quote prefix", () => {
+  assert.equal(r("ol", "> - a", 5).text, "> 1. a");
+  assert.equal(r("task", "> a", 3).text, "> - [ ] a");
+  assert.equal(r("ul", "> - a", 5).text, "> a"); // same list kind again: marker off, quote stays
+  assert.deepEqual(enter("> - a", 5), sel("> - a\n> - ", 10, 10));
+  assert.deepEqual(enter("> - ", 4), sel("> ", 2, 2));
+});
+test("Enter on an empty nested item outdents one level; at level 0 it ends the list", () => {
+  assert.deepEqual(enter("- a\n  - ", 8), sel("- a\n- ", 6, 6));
+});
+test("italic and bold work when the selection includes the markers", () => {
+  assert.deepEqual(r("italic", "**b**", 0, 5), sel("***b***", 3, 4));
+  assert.deepEqual(r("bold", "*b*", 0, 3), sel("***b***", 3, 4));
+  assert.deepEqual(r("bold", "**b**", 0, 5), sel("b", 0, 1));
+});
+test("headings skip blank lines in a multi-line selection", () => {
+  assert.equal(r("h1", "a\n\nb", 0, 4).text, "# a\n\n# b");
+  assert.equal(r("h1", "# a\n\n# b", 0, 8).text, "a\n\nb");
+});
+test("inline code around text that contains a backtick uses a longer delimiter", () => {
+  assert.equal(r("code", "a`b", 0, 3).text, "`` a`b ``");
+  assert.match(markdownToHtml(r("code", "a`b", 0, 3).text), /<code>a`b<\/code>/);
 });

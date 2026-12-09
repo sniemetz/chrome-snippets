@@ -176,3 +176,19 @@ test("list keys are ignored when read-only, with modifiers, or while composing",
   assert.equal(s.ta.fire("keydown", { key: "Enter" }).prevented, undefined);
   assert.equal(s.ta.value, "- a");
 });
+
+test("editing the textarea while the link row is open closes it, so Apply cannot write at old offsets", () => {
+  const s = setup({ value: "hello world", start: 6, end: 11 });
+  click(s.byLabel("mdLink"));
+  const { row, url } = rowParts(s);
+  s.ta.value = "PREPENDED hello world";
+  s.ta.fire("input");
+  assert.equal(row.hidden, true);
+  url.value = "http://x";
+  url.fire("keydown", { key: "Enter" });
+  assert.equal(s.ta.value, "PREPENDED hello world"); // nothing was written
+});
+test("Tab on the first list item is not trapped: the key keeps its normal job", () => {
+  const s = setup({ value: "- a", start: 3 });
+  assert.equal(s.ta.fire("keydown", { key: "Tab" }).prevented, undefined);
+});

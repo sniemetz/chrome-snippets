@@ -69,6 +69,7 @@ export function createMdToolbar(host, textarea, { onInput, t, doc = document }) 
     (kind === "image" && !altInput.value ? altInput : urlInput).focus();
   };
   const applyRow = () => {
+    if (rowKind === null) return; // the row was closed (for example by an edit): nothing to apply
     const url = urlInput.value.trim();
     if (!url || /\s/.test(url)) { err.hidden = false; return; }
     const sel = { text: textarea.value, start: saved.start, end: saved.end };
@@ -79,6 +80,8 @@ export function createMdToolbar(host, textarea, { onInput, t, doc = document }) 
     commit(next);
   };
   apply.addEventListener("click", applyRow);
+  // Any edit while the row is open moves the offsets it saved, so the row closes instead of writing at a stale spot.
+  textarea.addEventListener("input", () => { if (rowKind !== null) closeRow(); });
   for (const input of [altInput, urlInput]) {
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); applyRow(); }

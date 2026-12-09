@@ -198,7 +198,8 @@ function isDirty() {
   return formDirty(readForm(), baseline, mode);
 }
 function applyEditorUi() {
-  const ui = editorUi({ mode, editing, dirty: isDirty(), deletedExternally, contentEmpty: !getContent() });
+  const form = readForm(); // once: in Rich mode every read sanitizes the editor HTML
+  const ui = editorUi({ mode, editing, dirty: formDirty(form, baseline, mode), deletedExternally, contentEmpty: !form.content });
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   rich?.setReadOnly(ui.readonly);
