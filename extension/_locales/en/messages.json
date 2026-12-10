@@ -944,5 +944,9 @@
   "htmlParagraph": {
     "message": "Paragraph",
     "description": "HTML toolbar button tooltip: paragraph (p tag)."
+  },
+  "copyFormattedTip": {
+    "message": "Copy: rich apps keep the formatting, plain boxes get the text.",
+    "description": "Tooltip of the Copy pill in a list row of an HTML, rich or Markdown snippet."
   }
 }

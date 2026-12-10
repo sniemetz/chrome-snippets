@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Bekezdés"
+  },
+  "copyFormattedTip": {
+    "message": "Másolás: a formázást kezelő alkalmazások megtartják a formázást, az egyszerű mezők szöveget kapnak."
   }
 }

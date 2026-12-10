@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Alinea"
+  },
+  "copyFormattedTip": {
+    "message": "Kopieer: rich-apps behouden de opmaak, gewone velden krijgen de tekst."
   }
 }

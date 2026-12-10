@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Paragraf"
+  },
+  "copyFormattedTip": {
+    "message": "Copiază: aplicațiile bogate păstrează formatarea, câmpurile simple primesc textul."
   }
 }

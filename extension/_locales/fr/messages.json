@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Paragraphe"
+  },
+  "copyFormattedTip": {
+    "message": "Copier : les applis riches gardent la mise en forme, les champs simples reçoivent le texte."
   }
 }

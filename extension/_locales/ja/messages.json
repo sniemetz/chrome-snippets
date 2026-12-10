@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "段落"
+  },
+  "copyFormattedTip": {
+    "message": "コピー: リッチ対応アプリでは書式が保持され、プレーンな入力欄にはテキストが入ります。"
   }
 }

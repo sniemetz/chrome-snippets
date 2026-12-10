@@ -16,7 +16,7 @@ import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
-import { rowTooltip, tagsText } from "../lib/list-row.js";
+import { rowTooltip, tagsText, rowCopyTip } from "../lib/list-row.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFlash } from "./copy.js";
 import { mountTagsPanel } from "./tags-panel.js";
@@ -109,7 +109,7 @@ async function renderList() {
     copy.type = "button";
     copy.className = "copybtn";
     copy.textContent = t("btnCopyRow");
-    copy.title = t("copyContentTip");
+    copy.title = rowCopyTip(m, t);
     li.append(txt, copy);
     ul.append(li);
   }

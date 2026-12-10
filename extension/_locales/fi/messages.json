@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Kappale"
+  },
+  "copyFormattedTip": {
+    "message": "Kopioi: rikkaat sovellukset säilyttävät muotoilun, tavalliset kentät saavat tekstin."
   }
 }

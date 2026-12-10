@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Párrafo"
+  },
+  "copyFormattedTip": {
+    "message": "Copiar: las apps con formato lo conservan; los campos de texto plano reciben el texto."
   }
 }

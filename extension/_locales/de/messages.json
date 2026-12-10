@@ -747,5 +747,8 @@
   },
   "htmlParagraph": {
     "message": "Absatz"
+  },
+  "copyFormattedTip": {
+    "message": "Kopieren: Rich-Apps behalten die Formatierung, einfache Felder erhalten den Text."
   }
 }
