@@ -12,7 +12,7 @@
     "message": "スニペットを開く"
   },
   "cmdOpenPalette": {
-    "message": "貼り付けパレットを開く"
+    "message": "貼り付けモーダルを開く"
   },
   "appTitle": {
     "message": "スニペット"

@@ -22,7 +22,7 @@ Without sync, nothing is sent anywhere. The extension has no analytics, telemetr
 ## Permissions and why
 
 - `storage`, `unlimitedStorage`: keep your snippets locally.
-- `contextMenus`, `activeTab`, `scripting`, `clipboardWrite`: add selected text as a snippet, open the paste palette, and paste or copy a snippet. The extension reads page content only when you invoke it (for example "Add as snippet" on a selection), and only the text you select.
+- `contextMenus`, `activeTab`, `scripting`, `clipboardWrite`: add selected text as a snippet, open the paste modal, and paste or copy a snippet. The extension reads page content only when you invoke it (for example "Add as snippet" on a selection), and only the text you select.
 - Optional site access (`https://*/*`, `http://*/*`): requested per site, only if you choose "Allow Snippets on this site" to paste directly inside an embedded frame. You can remove it at `chrome://extensions`.
 - `alarms`, `idle`: schedule background sync and run it when the computer wakes.
 - Dropbox hosts (`api.dropboxapi.com`, `content.dropboxapi.com`): sync with your Dropbox.

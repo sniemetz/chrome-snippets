@@ -16,8 +16,8 @@
     "description": "Description of the keyboard shortcut that opens the snippet list."
   },
   "cmdOpenPalette": {
-    "message": "Open paste palette",
-    "description": "Description of the keyboard shortcut that opens the search palette on a web page."
+    "message": "Open paste modal",
+    "description": "Description of the keyboard shortcut that opens the paste modal on a web page."
   },
   "appTitle": {
     "message": "Snippets",
@@ -581,7 +581,7 @@
   },
   "menuPaste": {
     "message": "Paste snippet",
-    "description": "Context menu item on editable fields: opens the paste palette."
+    "description": "Context menu item on editable fields: opens the paste modal."
   },
   "menuAllowSite": {
     "message": "Allow Snippets on this site",
@@ -597,7 +597,7 @@
   },
   "paletteSearch": {
     "message": "Search snippets",
-    "description": "Placeholder of the search field in the paste palette on a web page."
+    "description": "Placeholder of the search field in the paste modal on a web page."
   },
   "paletteNoMatches": {
     "message": "No matches",
@@ -671,7 +671,7 @@
   },
   "paletteCopiedPlainOnly": {
     "message": "Copied as plain text (formatting is blocked here). Press Ctrl+V.",
-    "description": "Toast in the paste palette when HTML copy is blocked on this page and plain text was copied instead."
+    "description": "Toast in the paste modal when HTML copy is blocked on this page and plain text was copied instead."
   },
   "copyFlavourTip": {
     "message": "Copy: rich apps show the formatting. Copy as code: the source as plain text.",
@@ -679,15 +679,15 @@
   },
   "paletteCopiedHtml": {
     "message": "Copied as HTML. Press Ctrl+V to paste.",
-    "description": "Toast in the paste palette after an HTML snippet was copied."
+    "description": "Toast in the paste modal after an HTML snippet was copied."
   },
   "paletteShowRaw": {
     "message": "show raw content",
-    "description": "Palette toggle that opens a pane with the raw content of the selected snippet."
+    "description": "Modal toggle that opens a pane with the raw content of the selected snippet."
   },
   "paletteHideRaw": {
     "message": "hide raw content",
-    "description": "Palette toggle that closes the raw content pane."
+    "description": "Modal toggle that closes the raw content pane."
   },
   "copiedPlain": {
     "message": "Copied as text",

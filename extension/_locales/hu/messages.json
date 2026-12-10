@@ -12,7 +12,7 @@
     "message": "Részletek megnyitása"
   },
   "cmdOpenPalette": {
-    "message": "Beillesztő paletta megnyitása"
+    "message": "Beillesztő modális ablak megnyitása"
   },
   "appTitle": {
     "message": "Részletek"

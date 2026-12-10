@@ -12,7 +12,7 @@ Chrome extension (Manifest V3). Save text snippets with name and tags. Search th
 ### In v1
 - Manager UI (list, search, tag filter, edit, add, delete, copy).
 - Context menu: Paste snippet, Add as snippet, Open Snippets.
-- In-page paste palette (search, click or Enter to insert).
+- In-page paste modal (search, click or Enter to insert).
 - Export, Import (additive), Restore (wipe, then add). JSON only.
 - Keyboard commands (unbound by default).
 - Light and dark theme (system).
@@ -23,7 +23,7 @@ Chrome extension (Manifest V3). Save text snippets with name and tags. Search th
 - Tag registry and options page (configured tag dropdown). A simple tag manager (rename, delete) is done in the window view.
 - CSV export/import.
 - Most-recently-used ordering (needs `lastUsed` field).
-- Palette at click point (needs broad content script; permission warning).
+- Modal at click point (needs broad content script; permission warning).
 - Chrome Web Store submission.
 
 ## 3. Decisions
@@ -32,22 +32,22 @@ Chrome extension (Manifest V3). Save text snippets with name and tags. Search th
 |---|---|---|
 | 1 | Storage | `chrome.storage.local` with `unlimitedStorage`. Split keys: `meta` (array of id, name, tags, preview, created, modified) + one `c:<id>` key per content. Content is read only to edit, paste or search (and for Export). Behind one module `lib/store.js`. |
 | 2 | Tags | `tags: string[]`. Chips input with autocomplete (`<datalist>` or equivalent) from existing tags. Tag list derived from snippets, no registry. Case-insensitive match on save reuses the existing spelling. A tag never contains a comma (the list text and the input use it as the separator): `normalizeTags` turns commas into spaces, on typing, import, store writes and sync reads (1.2.0). |
-| 3 | Paste flyout | In-page overlay built with `scripting.executeScript` and Shadow DOM. Permission `activeTab`. Not available on restricted pages (`chrome://`, Web Store), the Chrome location bar or DevTools panels (extension menus do not appear there). In a cross-origin iframe without host permission the palette opens on the top page instead and picking copies ("Copied. Press Ctrl+V"); with the opt-in site permission it inserts directly. Failures flash a `!` badge on the toolbar icon. |
+| 3 | Paste flyout | In-page overlay built with `scripting.executeScript` and Shadow DOM. Permission `activeTab`. Not available on restricted pages (`chrome://`, Web Store), the Chrome location bar or DevTools panels (extension menus do not appear there). In a cross-origin iframe without host permission the modal opens on the top page instead and picking copies ("Copied. Press Ctrl+V"); with the opt-in site permission it inserts directly. Failures flash a `!` badge on the toolbar icon. |
 | 4 | Menu items | "Paste snippet": `contexts: ["editable"]`. "Add as snippet": `contexts: ["selection"]`. "Open Snippets": `contexts: ["all"]`. Selection inside a field shows both Add and Paste. Paste over a selection replaces it. |
 | 5 | Manager surface | `chrome.windows.create({type: "popup"})`, about 600 x 445 px, same HTML page as the toolbar popup but a different view (`?view=window`; see 5.1). Selection passed via `storage.session` (`pendingNew`). Toolbar icon uses `default_popup` (list + editor view, no Data/Tags). |
 | 6 | Name rules | Name required. Unique, case-insensitive. Inline error on duplicate, no overwrite. Content required. No max length; saving above 20 kB asks for confirmation ("Save anyway"), never blocks. |
 | 7 | Search | Case-insensitive substring on name, content, tags. 200 ms debounce. No minimum length. Tag dropdown filter in manager combines with search (AND). |
-| 8 | List | Alphabetical by name, case-insensitive. Manager row = name + tags (wrapping, max 2 lines; no tags = name only); hover shows `Full name (tag A, tag B)`. Palette rows = name + first 60 chars of content, newlines as spaces (the `preview` in `meta`). Palette rows also show the tags on the name line (right-aligned, muted, one line, at most 40% of the row; the name ellipsizes first) and have the same hover title as the manager (added 2026-12-03). Same order in both. (Manager rows changed 2026-12-03, 1.2.0.) |
+| 8 | List | Alphabetical by name, case-insensitive. Manager row = name + tags (wrapping, max 2 lines; no tags = name only); hover shows `Full name (tag A, tag B)`. Modal rows = name + first 60 chars of content, newlines as spaces (the `preview` in `meta`). Modal rows also show the tags on the name line (right-aligned, muted, one line, at most 40% of the row; the name ellipsizes first) and have the same hover title as the manager (added 2026-12-03). Same order in both. (Manager rows changed 2026-12-03, 1.2.0.) |
 | 9 | Export/import | JSON: `{ "version": 1, "snippets": [{ "name", "content", "tags", "created", "modified" }] }`. File `snippets-YYYY-MM-DD.json`. |
 | 10 | Import | Additive. Skip names that exist (case-insensitive). Status line: "N added, M skipped". |
 | 11 | Restore | Validate file first. Invalid file changes nothing. Inline confirm: "Replace X snippets with Y from file?" (Cancel, Replace). Then wipe and add. |
 | 12 | Data UI | "Data" menu button in top bar, left of Close: Export, Import, Restore. |
-| 13 | Commands | `_execute_action` and "Open paste palette". No default keys. User binds at `chrome://extensions/shortcuts`. Palette command inserts into the focused field. |
+| 13 | Commands | `_execute_action` and "Open paste modal". No default keys. User binds at `chrome://extensions/shortcuts`. Modal command inserts into the focused field. |
 | 14 | Paste failure | Insert at caret (`execCommand('insertText')`). If it returns false or the value is unchanged: copy to clipboard, toast "Copied. Press Ctrl+V". Needs `clipboardWrite`. Fallback to copy-only if inserts prove unreliable. |
-| 15 | Palette position | Centered in viewport, on a dim modal backdrop. Backdrop click or Esc closes. Focus trapped in search box. Target field focus and caret saved on open, restored before insert. No content script, no host permissions. |
-| 16 | Theme | Follow `prefers-color-scheme`. Light and dark tokens for manager and palette. |
+| 15 | Modal position | Centered in viewport, on a dim modal backdrop. Backdrop click or Esc closes. Focus trapped in search box. Target field focus and caret saved on open, restored before insert. No content script, no host permissions. |
+| 16 | Theme | Follow `prefers-color-scheme`. Light and dark tokens for manager and modal. |
 | 17 | Window handling | One manager window. "Open Snippets" focuses it. `windowId` kept in `storage.session`. "Add as snippet" reuses it. Unsaved edits: inline prompt (discard or keep editing). |
-| 18 | Live data | Manager and palette read storage on open. Manager listens to `storage.onChanged`. |
+| 18 | Live data | Manager and modal read storage on open. Manager listens to `storage.onChanged`. |
 | 19 | Icons | Placeholder icon made in the build. Sizes 16, 32, 48, 128 in `extension/icons/`. |
 | 20 | Distribution | Load unpacked. |
 | 21 | Folder sync | Removed. Was a local-folder backend (File System Access); replaced by Dropbox sync (row 22). |
@@ -80,7 +80,7 @@ Window view layout:
 - Opens the manager with an empty "New" form. Content = selection. Cursor in Name.
 - Heading "Add snippet". Cancel replaces Close.
 
-### 5.3 Paste palette (mockup `snippets_rightclick_no_selection.png`)
+### 5.3 Paste modal (mockup `snippets_rightclick_no_selection.png`)
 - Search box (focused), list of snippets (name + preview).
 - Arrow keys move, Enter or click inserts, Esc closes.
 - Opens with names, tags and 60-char previews only. Typing asks the service worker to search (name, tags, content). Picking fetches that one snippet's content.
@@ -124,7 +124,7 @@ Details: `docs/superpowers/specs/2026-11-28-i18n-design.md`; language status: `d
 - Only German is reviewed; the rest are machine-drafted (see `docs/translations.md`).
 - `lib/` returns codes, never display text; the UI layer translates with `t(key, substitutions)` (`lib/i18n.js`). Static HTML text uses `data-i18n*` attributes. Text stored in `chrome.storage` is a code, not text.
 - No counts inside sentences: numbers are shown as `label: number` or in a separate element.
-- Context menus are rebuilt on install and browser start; the paste palette receives its strings at injection (`options.strings`).
+- Context menus are rebuilt on install and browser start; the paste modal receives its strings at injection (`options.strings`).
 - `npm test` guards: keys used exist in `en`, no unused keys, strict key and placeholder parity across locales, no hard-coded English UI strings in converted files, a length report for long translated labels.
 - CSV round trip for translators: `node scripts/l10n-export.js` (writes `docs/l10n/translations.csv`) and `node scripts/l10n-import.js <file.csv>`.
 

@@ -12,7 +12,7 @@
     "message": "Ouvrir les extraits"
   },
   "cmdOpenPalette": {
-    "message": "Ouvrir la palette de collage"
+    "message": "Ouvrir la modale de collage"
   },
   "appTitle": {
     "message": "Extraits"

@@ -12,7 +12,7 @@
     "message": "Abrir fragmentos"
   },
   "cmdOpenPalette": {
-    "message": "Abrir paleta de pegado"
+    "message": "Abrir modal de pegado"
   },
   "appTitle": {
     "message": "Fragmentos"
