@@ -221,6 +221,8 @@ export function htmlListTab(selection, outdent = false) {
       at = after;
     }
   }
-  const caret = rows.slice(0, at).join(nl).length + (at > 0 ? nl.length : 0) + rows[at].length;
+  // The caret keeps its place inside the item: same distance from the item's text, shifted by the indent change.
+  const col = Math.max(0, Math.min(start - pos + (rows[at].length - lines[idx].length), rows[at].length));
+  const caret = rows.slice(0, at).join(nl).length + (at > 0 ? nl.length : 0) + col;
   return out(rows.join(nl), caret);
 }

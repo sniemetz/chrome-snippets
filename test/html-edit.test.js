@@ -201,3 +201,15 @@ test("the action lookup ignores prototype keys", () => {
   assert.deepEqual(r("constructor", "ab", 0), sel("ab", 0, 0));
   assert.deepEqual(r("toString", "ab", 1), sel("ab", 1, 1));
 });
+test("Tab and Shift+Tab keep the caret at the same place inside the item", () => {
+  const two = L(["a", "bcd"]);
+  const mid = two.indexOf("bcd") + 1; // between b and c
+  const x = htmlListTab(sel(two, mid));
+  assert.equal(x.text.slice(x.start - 1, x.start + 1), "bc");
+  assert.equal(x.start, x.text.indexOf("bcd") + 1);
+  const back = htmlListTab(sel(x.text, x.start), true);
+  assert.equal(back.text, two);
+  assert.equal(back.start, mid);
+  const home = htmlListTab(sel(two, two.indexOf("<li>bcd") + 4)); // right after "<li>"
+  assert.equal(home.start, home.text.indexOf("bcd"));
+});
