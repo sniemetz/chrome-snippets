@@ -73,7 +73,7 @@ button.cancel, .list .copybtn, .menu button, .chip button { background: var(--bg
 .contentbox { display: flex; flex-direction: column; gap: 2px; flex: 1; min-height: 0; }
 .contenthead { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); font-size: 11px; }
 .typeselect { font-size: 11px; padding: 0 2px; color: var(--fg); }
-.copypill { margin-right: auto; font-size: 10px; padding: 0 6px 1px 6px; min-width: 52px; }
+.copypill { margin-right: auto; font-size: 10px; padding: 3px 11px 4px 12px; min-width: 52px; }
 .saverow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex: none; }
 .saverow button[hidden], .promptrow[hidden] { display: none; }
 .promptrow { display: flex; align-items: center; gap: 8px; flex: 1; }
