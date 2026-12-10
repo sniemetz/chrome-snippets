@@ -14,6 +14,8 @@ export const clamp = ({ text, start, end }) => {
   const b = Math.min(Math.max(Number(end) || 0, 0), n);
   return { text, start: Math.min(a, b), end: Math.max(a, b) };
 };
+// Start of the line holding `at` (0 when at is 0: a "\n" at index 0 belongs to the first, empty line).
+export const lineStartOf = (text, at) => (at <= 0 ? 0 : text.lastIndexOf("\n", at - 1) + 1);
 export const nlOf = (text) => (text.includes("\r\n") ? "\r\n" : "\n");
 export const out = (text, start, end = start) => ({ text, start, end });
 
@@ -57,7 +59,7 @@ function wrap(s, m) {
 
 // The lines the selection touches: [from, to) in text. A selection ending right after a newline does not touch the next line.
 function lineRange({ text, start, end }) {
-  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const from = lineStartOf(text, start);
   const last = end > start && text[end - 1] === "\n" ? end - 1 : end;
   const nl = text.indexOf("\n", last);
   return [from, nl === -1 ? text.length : nl];
@@ -125,7 +127,7 @@ function codeBlock(s) {
 function rule(s) {
   const { text, end } = s;
   const nl = nlOf(text);
-  const lineStart = text.lastIndexOf("\n", end - 1) + 1;
+  const lineStart = lineStartOf(text, end);
   const nlAt = text.indexOf("\n", end);
   const lineEnd = nlAt === -1 ? text.length : text[nlAt - 1] === "\r" ? nlAt - 1 : nlAt;
   if (text.slice(lineStart, lineEnd).trim() === "") {
@@ -178,8 +180,8 @@ const ITEM_RE = /^( *)((?:[-*+]|\d{1,9}[.)]))( +)(\[[ xX]\] )?/;
 const QUOTE_RE = /^( *)((?:> ?)+)/;
 const FENCE_RE = /^ {0,3}(?:```|~~~)/;
 const itemMatch = (line) => (THEMATIC.test(line) ? null : ITEM_RE.exec(line));
-export const lineBounds = (text, at) => {
-  const from = text.lastIndexOf("\n", at - 1) + 1;
+const lineBounds = (text, at) => {
+  const from = lineStartOf(text, at);
   const nlAt = text.indexOf("\n", at);
   const to = nlAt === -1 ? text.length : nlAt;
   return [from, text[to - 1] === "\r" && to > from ? to - 1 : to, to];

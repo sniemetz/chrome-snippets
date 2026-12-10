@@ -1,5 +1,5 @@
 // Pure text edits for the HTML code toolbar: { text, start, end } in, { text, start, end } out. No DOM. Inserts tags; nothing is rendered or sanitized.
-import { clamp, out, nlOf } from "./md-edit.js";
+import { clamp, out, nlOf, lineStartOf } from "./md-edit.js";
 
 const pair = (tag) => [`<${tag}>`, `</${tag}>`];
 const INLINE = { bold: pair("strong"), italic: pair("em"), underline: pair("u"), strike: pair("del"), code: pair("code"), p: pair("p"), quote: pair("blockquote"), codeblock: ["<pre><code>", "</code></pre>"] };
@@ -19,6 +19,16 @@ function wrapPair(s, target, group = [target]) {
     if (g === target) return out(text.slice(0, from) + inner + text.slice(to), from, from + inner.length);
     return out(text.slice(0, from) + open + inner + close + text.slice(to), from + open.length, from + open.length + inner.length);
   }
+  for (const g of group) { // the caret or selection sits inside an element of the group: toggle or swap that element, never nest a second one
+    const [o, c] = g;
+    const io = start >= o.length ? text.lastIndexOf(o, start - o.length) : -1;
+    const ic = io < 0 ? -1 : text.indexOf(c, Math.max(end, io + o.length));
+    if (io < 0 || ic < 0 || text.slice(io + o.length, start).includes(c)) continue;
+    const inner = text.slice(io + o.length, ic);
+    const swapped = g === target ? inner : open + inner + close;
+    const shift = g === target ? -o.length : open.length - o.length;
+    return out(text.slice(0, io) + swapped + text.slice(ic + c.length), start + shift, end + shift);
+  }
   if (start === end) return out(text.slice(0, start) + open + close + text.slice(end), start + open.length);
   return out(text.slice(0, start) + open + sel + close + text.slice(end), start + open.length, end + open.length);
 }
@@ -29,7 +39,7 @@ const lineEndOf = (text, at) => {
 };
 function rule(s) {
   const { text, end } = s;
-  const lineStart = text.lastIndexOf("\n", end - 1) + 1;
+  const lineStart = lineStartOf(text, end);
   const lineEnd = lineEndOf(text, end);
   if (text.slice(lineStart, lineEnd).trim() === "") return out(text.slice(0, lineStart) + "<hr>" + text.slice(lineEnd), lineStart + 4);
   const ins = nlOf(text) + "<hr>";
@@ -52,8 +62,8 @@ function table(s) {
 
 export function applyHtml(action, selection) {
   const s = clamp(selection);
-  if (action in INLINE) return wrapPair(s, INLINE[action]);
-  if (action in HEADINGS) return wrapPair(s, HEADINGS[action], Object.values(HEADINGS));
+  if (Object.hasOwn(INLINE, action)) return wrapPair(s, INLINE[action]);
+  if (Object.hasOwn(HEADINGS, action)) return wrapPair(s, HEADINGS[action], Object.values(HEADINGS));
   if (action === "ul" || action === "ol" || action === "task") return listAction(s, action);
   if (action === "br") return out(s.text.slice(0, s.end) + "<br>" + s.text.slice(s.end), s.end + 4);
   if (action === "rule") return rule(s);
@@ -85,7 +95,8 @@ export function imageHtml(selection, alt, url) {
 
 // ----- Lists: one item per line (<li>…</li>), 2-space indent, as the toolbar writes them. Anything else is left alone. -----
 const CHECKBOX = '<input type="checkbox" disabled> ';
-const LI_FULL = /^<li>[\s\S]*<\/li>$/;
+const LI_FULL = /^<li\b[^>]*>[\s\S]*<\/li>$/;
+const TAG_LINE = /^\s*<\/?(ul|ol|li)\b/;
 const indentOf = (l) => /^ */.exec(l)[0].length;
 const pad = (n, s) => " ".repeat(n) + s;
 
@@ -93,7 +104,7 @@ const pad = (n, s) => " ".repeat(n) + s;
 function listAction(s, kind) {
   const { text, start, end } = s;
   const nl = nlOf(text);
-  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const from = lineStartOf(text, start);
   const last = end > start && text[end - 1] === "\n" ? end - 1 : end;
   const to = lineEndOf(text, last);
   const lines = text.slice(from, to).split(/\r?\n/);
@@ -105,16 +116,18 @@ function listAction(s, kind) {
     return out(text.slice(0, from) + block + text.slice(to), caret ?? from, caret ?? from + block.length);
   };
   const first = filled[0]?.trim() ?? "";
-  const block = /^<(ul|ol)>$/.exec(first);
+  const block = /^<(ul|ol)\b[^>]*>$/.exec(first);
   if (block && filled.length >= 2 && filled.at(-1).trim() === `</${block[1]}>`) {
+    const middle = filled.slice(1, -1);
+    if (!middle.every((l) => LI_FULL.test(l.trim()))) return out(text, start, end); // nested or irregular lists: left alone
     if (kind === "task") {
-      const items = filled.slice(1, -1);
-      const allBoxed = items.every((l) => l.includes(CHECKBOX));
-      return done(filled.map((l, i) => (i === 0 || i === filled.length - 1 || !LI_FULL.test(l.trim()) ? l : allBoxed ? l.replace(CHECKBOX, "") : l.replace("<li>", `<li>${CHECKBOX}`))));
+      const allBoxed = middle.every((l) => l.includes(CHECKBOX));
+      return done(filled.map((l, i) => (i === 0 || i === filled.length - 1 ? l : allBoxed ? l.replace(CHECKBOX, "") : l.replace(/^(\s*<li\b[^>]*>)/, `$1${CHECKBOX}`))));
     }
-    if (kind === block[1]) return done(filled.slice(1, -1).map((l) => pad(base, l.trim().replace(/^<li>([\s\S]*)<\/li>$/, "$1"))));
-    return done(filled.map((l, i) => (i === 0 ? l.replace(`<${block[1]}>`, `<${tag}>`) : i === filled.length - 1 ? l.replace(`</${block[1]}>`, `</${tag}>`) : l)));
+    if (kind === block[1]) return done(middle.map((l) => pad(base, l.trim().replace(/^<li\b[^>]*>([\s\S]*)<\/li>$/, "$1"))));
+    return done(filled.map((l, i) => (i === 0 ? l.replace(`<${block[1]}`, `<${tag}`) : i === filled.length - 1 ? l.replace(`</${block[1]}>`, `</${tag}>`) : l)));
   }
+  if (filled.some((l) => TAG_LINE.test(l) && !LI_FULL.test(l.trim()))) return out(text, start, end); // a partly selected list: nothing sensible to wrap
   const box = kind === "task" ? CHECKBOX : "";
   if (!filled.length) {
     const rows = [pad(base, `<${tag}>`), pad(base + 2, `<li>${box}</li>`), pad(base, `</${tag}>`)];
@@ -124,10 +137,24 @@ function listAction(s, kind) {
   return done([pad(base, `<${tag}>`), ...items, pad(base, `</${tag}>`)]);
 }
 
+// Tags in `s` open and close evenly, and `s` does not end inside a tag. Void elements need no closing tag.
+const VOID = new Set(["br", "hr", "img", "input", "wbr"]);
+function inlineBalanced(s) {
+  if (s.lastIndexOf("<") > s.lastIndexOf(">")) return false;
+  const stack = [];
+  for (const m of s.matchAll(/<(\/?)([a-zA-Z][\w-]*)\b[^>]*>/g)) {
+    const name = m[2].toLowerCase();
+    if (VOID.has(name)) continue;
+    if (!m[1]) stack.push(name);
+    else if (stack.pop() !== name) return false;
+  }
+  return stack.length === 0;
+}
+
 export function htmlListEnter(selection) {
   const { text, start, end } = clamp(selection);
   if (start !== end) return null;
-  const from = text.lastIndexOf("\n", start - 1) + 1;
+  const from = lineStartOf(text, start);
   const lineEnd = lineEndOf(text, start);
   const line = text.slice(from, lineEnd);
   const m = /^( *)<li>(<input[^>]*type="checkbox"[^>]*>\s*)?/.exec(line);
@@ -136,6 +163,7 @@ export function htmlListEnter(selection) {
   const contentStart = from + m[0].length;
   const contentEnd = from + closeAt;
   if (start < contentStart || start > contentEnd) return null;
+  if ((line.match(/<li\b/g) ?? []).length !== 1 || !inlineBalanced(text.slice(contentStart, start))) return null; // several items, or the caret is inside an inline tag
   if (text.slice(contentStart, contentEnd).trim() === "") return out(text.slice(0, from) + text.slice(lineEnd), from); // empty item: the list ends
   const head = text.slice(from, start) + "</li>" + nlOf(text) + m[1] + "<li>" + (m[2] ? CHECKBOX : "");
   return out(text.slice(0, from) + head + text.slice(start), from + head.length);

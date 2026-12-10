@@ -6,6 +6,7 @@
 // opts: { onInput(), doc? } — doc is injectable for tests.
 export function createSyntaxToolbar(host, textarea, spec, { onInput, doc = document }) {
   let readOnly = false;
+  let visible = true; // a hidden toolbar must not react to keys: two toolbars can share one textarea
   const el = (tag, props = {}, ...kids) => {
     const e = Object.assign(doc.createElement(tag), props);
     e.append(...kids);
@@ -106,7 +107,7 @@ export function createSyntaxToolbar(host, textarea, spec, { onInput, doc = docum
   host.replaceChildren(bar, row);
 
   textarea.addEventListener("keydown", (e) => {
-    if (readOnly || e.isComposing) return;
+    if (readOnly || !visible || e.isComposing) return;
     const key = String(e.key).toLowerCase();
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
       if (key === "b" || key === "i") { e.preventDefault(); act(key === "b" ? "bold" : "italic"); }
@@ -126,6 +127,6 @@ export function createSyntaxToolbar(host, textarea, spec, { onInput, doc = docum
       for (const c of controls) c.disabled = readOnly;
       if (readOnly) closeRow();
     },
-    setVisible(on) { host.hidden = !on; if (!on) closeRow(); },
+    setVisible(on) { visible = !!on; host.hidden = !on; if (!on) closeRow(); },
   };
 }

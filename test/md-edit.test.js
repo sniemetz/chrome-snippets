@@ -215,3 +215,8 @@ test("link text: a trailing backslash and an already escaped bracket keep their 
   assert.equal(linkMd(sel("\\*x\\*", 0, 5), "https://x.com").text, "[\\*x\\*](https://x.com)"); // other escapes untouched
   assert.equal(linkMd(sel("a\\\\", 0, 3), "https://x.com").text, "[a\\\\](https://x.com)"); // an even run is already balanced
 });
+test("a text that starts with a newline works at caret 0", () => {
+  assert.equal(r("ul", "\nabc", 0).text, "- \nabc");
+  assert.equal(r("rule", "\nabc", 0).text, "---\nabc");
+  assert.equal(r("h1", "\nabc", 0).text, "# \nabc");
+});

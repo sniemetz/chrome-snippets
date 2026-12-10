@@ -157,3 +157,47 @@ test("a nested list round trip with an ordered list keeps its tag", () => {
   assert.ok(balanced(x.text));
   assert.equal(tabAt(x.text, "<li>b</li>", true).text, ol);
 });
+
+// ----- review fixes -----
+test("a list button never wraps tag lines as items: partial or mixed selections stay unchanged", () => {
+  const ul = "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>";
+  assert.equal(r("ul", ul, 0, 0).text, ul); // caret on the <ul> line only
+  assert.equal(r("ul", ul, 5, ul.length).text, ul); // from an item through </ul>
+  const two = "<ul>\n  <li>a</li>\n</ul>\n<ul>\n  <li>b</li>\n</ul>";
+  assert.equal(r("ul", two, 0, two.length).text, two);
+  assert.equal(r("ol", two, 0, two.length).text, two);
+  assert.equal(r("ul", "text\n" + ul, 0, 5 + ul.length).text, "text\n" + ul);
+});
+test("list blocks with attributes swap and unwrap; nested blocks are left alone", () => {
+  const attr = '<ul class="x">\n  <li class="y">a</li>\n</ul>';
+  assert.equal(r("ol", attr, 0, attr.length).text, '<ol class="x">\n  <li class="y">a</li>\n</ol>');
+  assert.equal(r("ul", attr, 0, attr.length).text, "a");
+  const nested = "<ul>\n  <li>a\n    <ul>\n      <li>b</li>\n    </ul>\n  </li>\n</ul>";
+  assert.equal(r("ul", nested, 0, nested.length).text, nested);
+  assert.equal(r("task", nested, 0, nested.length).text, nested);
+  assert.equal(r("ol", nested, 0, nested.length).text, nested);
+});
+test("Enter does not split inline tags or a line holding several items", () => {
+  assert.equal(htmlListEnter(sel("<li><b>ab</b></li>", 8)), null);
+  assert.equal(htmlListEnter(sel("<li><b>ab</b></li>", 9)), null);
+  assert.equal(htmlListEnter(sel("<li>a</</li>", 7)), null);
+  assert.equal(htmlListEnter(sel("<li>a</li><li>b</li>", 5)), null);
+  assert.equal(htmlListEnter(sel("<li><b>ab</b></li>", 13)).text, "<li><b>ab</b></li>\n<li></li>"); // after the closed inline tag
+});
+test("a caret inside an element toggles or swaps it instead of nesting a second one", () => {
+  assert.deepEqual(r("h2", "<h1>abc</h1>", 6), sel("<h2>abc</h2>", 6, 6));
+  assert.deepEqual(r("h1", "<h1>abc</h1>", 6), sel("abc", 2, 2));
+  assert.deepEqual(r("bold", "<strong>abc def</strong>", 11), sel("abc def", 3, 3));
+  assert.equal(r("p", "<p>a</p>", 3).text, "a");
+  assert.equal(r("bold", "x <strong>a</strong> y <strong>b</strong>", 32).text, "x <strong>a</strong> y b"); // the nearest element
+  assert.equal(r("bold", "<strong>a</strong> text", 18).text, "<strong>a</strong><strong></strong> text"); // outside: wraps as before
+});
+test("a text that starts with a newline works at caret 0", () => {
+  assert.equal(r("ul", "\nabc", 0).text, "<ul>\n  <li></li>\n</ul>\nabc");
+  assert.equal(r("rule", "\nabc", 0).text, "<hr>\nabc");
+  assert.equal(htmlListEnter(sel("\n<li>a</li>", 0)), null);
+});
+test("the action lookup ignores prototype keys", () => {
+  assert.deepEqual(r("constructor", "ab", 0), sel("ab", 0, 0));
+  assert.deepEqual(r("toString", "ab", 1), sel("ab", 1, 1));
+});

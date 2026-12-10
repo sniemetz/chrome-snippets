@@ -165,3 +165,20 @@ test("Tab on the first list item is handled (stays in the editor, like Rich text
   const p = setup({ value: "plain", start: 2 });
   assert.equal(p.ta.fire("keydown", { key: "Tab" }).prevented, undefined);
 });
+
+import { createHtmlToolbar } from "../extension/lib/html-toolbar.js";
+test("a hidden toolbar stops reacting to keys; two toolbars on one textarea never edit twice", () => {
+  const s = setup({ value: "x", start: 0, end: 1 });
+  const other = new s.host.constructor("div");
+  const html = createHtmlToolbar(other, s.ta, { onInput: () => {}, t: (k) => k, doc: s.doc });
+  html.setVisible(false);
+  s.ta.fire("keydown", { key: "b", ctrlKey: true });
+  assert.equal(s.ta.value, "**x**"); // once, by the visible Markdown bar
+  s.tb.setVisible(false);
+  s.ta.fire("keydown", { key: "b", ctrlKey: true });
+  assert.equal(s.ta.value, "**x**"); // nobody is visible: nothing happens
+  s.tb.setVisible(true);
+  s.ta.setSelectionRange(2, 3);
+  s.ta.fire("keydown", { key: "b", ctrlKey: true });
+  assert.equal(s.ta.value, "x");
+});

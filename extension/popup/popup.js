@@ -182,7 +182,7 @@ function syncToolbars(readonly = $("content").readOnly) {
   for (const [type, host, bar] of [["md", "mdHost", mdBar], ["html", "htmlHost", htmlBar]]) {
     const show = shownType === type && !readonly;
     $(host).hidden = !show;
-    if (!show) bar?.setVisible(false); // also closes an open link row, so it cannot apply at stale offsets later
+    bar?.setVisible(show); // hiding also closes an open link row and stops the bar reacting to keys
     bar?.setReadOnly(readonly);
   }
 }
