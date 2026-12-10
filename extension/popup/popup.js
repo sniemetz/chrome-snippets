@@ -16,7 +16,7 @@ import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
-import { rowTooltip, tagsText, rowCopyTip } from "../lib/list-row.js";
+import { tagsText, rowCopyTip } from "../lib/list-row.js";
 import { mountDataMenu } from "./data-menu.js";
 import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFlash } from "./copy.js";
 import { mountTagsPanel } from "./tags-panel.js";
@@ -91,7 +91,6 @@ async function renderList() {
   for (const m of shown) {
     const li = document.createElement("li");
     li.dataset.id = m.id;
-    li.title = rowTooltip(m);
     const txt = document.createElement("div");
     txt.className = "txt";
     const n = document.createElement("div");

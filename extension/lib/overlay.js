@@ -252,7 +252,7 @@ export function openPalette(metas, options) {
     shown.forEach((m, i) => {
       const li = document.createElement("li");
       if (i === idx) li.className = "sel";
-      // Hover: "Full name (tag A, tag B)". Same format as lib/list-row.js rowTooltip (not importable here).
+      // Hover: "Full name (tag A, tag B)" (the manager and popup lists show the full name and tags on hover instead).
       const tagText = Array.isArray(m.tags) ? m.tags.join(", ") : "";
       li.title = tagText ? `${m.name} (${tagText})` : m.name;
       const nl = document.createElement("div");
