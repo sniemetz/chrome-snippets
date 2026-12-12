@@ -151,6 +151,7 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
   async function syncCodeEntry(st) {
     if (codeEntry && !codeApplies(st, codeEntry)) {
       codeEntry = null; codeValue = "";
+      closeAuthWindow(); // linked (or signed in again) already: do not wait for the worker's answer, it comes after the first sync run
       try { await send({ type: "sync-dropbox-cancel" }); } catch { /* expires by itself */ }
     }
     if (!codeEntry && !signingIn && (!st.linked || st.status === "paused")) {
