@@ -44,7 +44,7 @@ Date: 2026-11-28. Size: small change. Status: awaiting approval.
 ## Cancel, Esc and leaving (decided 2026-11-28)
 - **New snippet:** the row shows **Cancel** left of **Save**. Cancel drops the draft (no autosave) and shows the empty pane (`setEditor("none")`). It also leaves add mode (title "Snippets", queued text dropped), like the header Cancel.
 - **Esc** while editing = Cancel. Order: close tag suggestions, then disarm Delete "Really?", then cancel editing.
-- **Revised 2026-12-05, reverted 2026-12-15:** the Cancel button briefly discarded at once. Now Cancel, Esc and the other leave actions all follow the one rule below: no prompt when nothing changed (or a new snippet with no name, content or tags), otherwise the prompt.
+- **Revised 2026-12-05, reverted 2026-12-15:** the Cancel button briefly discarded at once. Now Cancel, Esc and the other leave actions all follow the one rule below: no prompt when nothing changed (or a new snippet with no name and no content, tags ignored), otherwise the prompt.
 - **One rule for Cancel, Esc, list click, New, Close, Tags, Sync, "Add selected text":**
   - clean (`!isDirty()`): proceed at once.
   - dirty: show [Keep editing] [Discard] in the Save row.
