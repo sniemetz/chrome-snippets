@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createSyncState, defaultState, INTERVALS } from "../extension/lib/sync-state.js";
+import { accountCheck, createSyncState, defaultState, INTERVALS } from "../extension/lib/sync-state.js";
 import { memArea } from "./helpers/mem-area.js";
 
 test("defaults when empty", async () => {
   assert.deepEqual(await createSyncState(memArea()).get(), defaultState());
   assert.deepEqual(defaultState(), { linked: false, intervalMin: 15, status: "ok", lastSync: null,
-    message: "", code: "", skipped: 0, summary: null, decision: null, synced: {}, backend: "dropbox", account: "", syncing: false });
+    message: "", code: "", skipped: 0, summary: null, decision: null, synced: {}, backend: "dropbox", account: "", accountId: "", syncing: false });
 });
 test("defaultState has backend dropbox and empty account", () => {
   assert.equal(defaultState().backend, "dropbox");
@@ -42,4 +42,19 @@ test("needsAttention: only a linked account that is paused or needs a decision",
   assert.equal(needsAttention(st({ linked: true, status: "ok" })), false);
   assert.equal(needsAttention(st({ linked: true, status: "error" })), false);
   assert.equal(needsAttention(st({ linked: false, status: "paused" })), false);
+});
+
+test("accountCheck: no account or no id is unverified", () => {
+  assert.equal(accountCheck({ accountId: "dbid:A", account: "Ada" }, null), "unverified");
+  assert.equal(accountCheck({ accountId: "dbid:A", account: "Ada" }, { id: "", name: "Ada" }), "unverified");
+});
+test("accountCheck: same id matches even when the name changed", () => {
+  assert.equal(accountCheck({ accountId: "dbid:A", account: "Ada" }, { id: "dbid:A", name: "Ada L." }), "match");
+});
+test("accountCheck: different id mismatches even with the same name", () => {
+  assert.equal(accountCheck({ accountId: "dbid:A", account: "Ada" }, { id: "dbid:B", name: "Ada" }), "mismatch");
+});
+test("accountCheck: legacy link (no id) adopts on the same name, else mismatches", () => {
+  assert.equal(accountCheck({ accountId: "", account: "Ada" }, { id: "dbid:A", name: "Ada" }), "adopt");
+  assert.equal(accountCheck({ accountId: "", account: "Ada" }, { id: "dbid:B", name: "Bob" }), "mismatch");
 });

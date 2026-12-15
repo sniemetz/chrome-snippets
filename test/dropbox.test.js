@@ -91,11 +91,16 @@ test("remove still throws on other errors", async () => {
   await assert.rejects(dropbox.remove(uid(1)));
 });
 
-test("accountName uses display name, else email", async () => {
+test("account returns the account_id and a display name (else email)", async () => {
   const { dbx, dropbox } = setup();
-  assert.equal(await dropbox.accountName(), "Ada");
-  dbx.account = { name: {}, email: "a@b.c" };
-  assert.equal(await dropbox.accountName(), "a@b.c");
+  assert.deepEqual(await dropbox.account(), { id: "dbid:AAA", name: "Ada" });
+  dbx.account = { account_id: "dbid:B", name: {}, email: "a@b.c" };
+  assert.deepEqual(await dropbox.account(), { id: "dbid:B", name: "a@b.c" });
+});
+test("account without account_id gives an empty id", async () => {
+  const { dbx, dropbox } = setup();
+  dbx.account = { name: { display_name: "Ada" } };
+  assert.equal((await dropbox.account()).id, "");
 });
 
 test("expired token mid-run: one forced refresh, one retry", async () => {
@@ -116,7 +121,7 @@ test("a second 401 throws and does not loop", async () => {
 });
 
 test("a 401 that survives the forced refresh is a DropboxAuthError from every operation", async () => {
-  const ops = [(d) => d.list(), (d) => d.read(uid(1)), (d) => d.write(snip(1)), (d) => d.remove(uid(1)), (d) => d.accountName()];
+  const ops = [(d) => d.list(), (d) => d.read(uid(1)), (d) => d.write(snip(1)), (d) => d.remove(uid(1)), (d) => d.account()];
   for (const op of ops) {
     const { dbx, auth, dropbox } = setup();
     dbx.put(uid(1), "{}");
@@ -172,7 +177,7 @@ test("DropboxAuthError propagates unchanged from every operation", async () => {
   const { auth, dropbox } = setup();
   const err = new DropboxAuthError("gone");
   auth.authErr = err;
-  for (const op of [() => dropbox.list(), () => dropbox.read(uid(1)), () => dropbox.write(snip(1)), () => dropbox.remove(uid(1)), () => dropbox.accountName()]) {
+  for (const op of [() => dropbox.list(), () => dropbox.read(uid(1)), () => dropbox.write(snip(1)), () => dropbox.remove(uid(1)), () => dropbox.account()]) {
     await assert.rejects(op(), (e) => e === err);
   }
 });
@@ -202,9 +207,9 @@ test("429 without Retry-After waits the 1 s default", async () => {
   assert.deepEqual(sleeps, [1000]);
 });
 
-test("accountName sends no body and no Content-Type", async () => {
+test("account sends no body and no Content-Type", async () => {
   const { dbx, dropbox } = setup();
-  await dropbox.accountName();
+  await dropbox.account();
   const c = dbx.calls.at(-1);
   assert.equal(c.body, undefined);
   assert.equal(c.contentType, undefined);

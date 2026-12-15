@@ -121,9 +121,10 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
       }
     },
 
-    async accountName() {
+    // The account id is the identity; the name is for display only (names and emails are not unique).
+    async account() {
       const a = await (await rpc("/users/get_current_account")).json();
-      return a?.name?.display_name || a?.email || "";
+      return { id: a?.account_id || "", name: a?.name?.display_name || a?.email || "" };
     },
   };
 }

@@ -6,7 +6,7 @@ export const INTERVALS = [{ min: 15 }, { min: 30 }, { min: 60 }, { min: 120 }, {
 export const defaultState = () => ({
   linked: false, intervalMin: 15, status: "ok", lastSync: null,
   message: "", code: "", skipped: 0, summary: null, decision: null, synced: {},
-  backend: "dropbox", account: "", syncing: false,
+  backend: "dropbox", account: "", accountId: "", syncing: false,
 });
 
 export function createSyncState(area = globalThis.chrome?.storage?.local) {
@@ -28,3 +28,11 @@ export function createSyncState(area = globalThis.chrome?.storage?.local) {
 
 // True when sync is stopped until the user acts (the toolbar badge shows "!").
 export const needsAttention = (st) => st.linked && (st.status === "paused" || st.status === "needs-decision");
+
+// Is the Dropbox account just signed in the one that is linked? acct = { id, name } or null.
+// Identity is account_id. A link made before ids were stored (accountId empty) falls back to the display name once ("adopt").
+export function accountCheck(st, acct) {
+  if (!acct || !acct.id) return "unverified";
+  if (st.accountId) return acct.id === st.accountId ? "match" : "mismatch";
+  return acct.name === st.account ? "adopt" : "mismatch";
+}
