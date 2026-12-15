@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "Fenstergröße wiederherstellen"
   },
+  "btnFullWidth": {
+    "message": "Volle Breite"
+  },
+  "btnBackToList": {
+    "message": "Zurück zur Liste"
+  },
   "typeMd": {
     "message": "Markdown"
   },

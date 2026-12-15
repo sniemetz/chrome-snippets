@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "Eredeti méret"
   },
+  "btnFullWidth": {
+    "message": "Teljes szélesség"
+  },
+  "btnBackToList": {
+    "message": "Vissza a listához"
+  },
   "typeMd": {
     "message": "Markdown"
   },

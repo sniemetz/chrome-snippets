@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "Ripristina dimensioni"
   },
+  "btnFullWidth": {
+    "message": "Larghezza intera"
+  },
+  "btnBackToList": {
+    "message": "Torna all'elenco"
+  },
   "typeMd": {
     "message": "Markdown"
   },

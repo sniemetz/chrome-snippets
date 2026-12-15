@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "Restabilește mărimea"
   },
+  "btnFullWidth": {
+    "message": "Lățime completă"
+  },
+  "btnBackToList": {
+    "message": "Înapoi la listă"
+  },
   "typeMd": {
     "message": "Markdown"
   },

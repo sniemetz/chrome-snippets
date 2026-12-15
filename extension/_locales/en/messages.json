@@ -825,6 +825,14 @@
     "message": "Restore window size",
     "description": "Tooltip of the same button when the window is enlarged: put it back."
   },
+  "btnFullWidth": {
+    "message": "Full width",
+    "description": "Tooltip of the button over the text area in view mode: hide the list and show the snippet full width."
+  },
+  "btnBackToList": {
+    "message": "Back to list",
+    "description": "Tooltip of the same button in full-width view: show the list again."
+  },
   "typeMd": {
     "message": "Markdown",
     "description": "Option in the snippet type dropdown: content is Markdown source."

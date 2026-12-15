@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "Palauta ikkunan koko"
   },
+  "btnFullWidth": {
+    "message": "Koko leveys"
+  },
+  "btnBackToList": {
+    "message": "Takaisin luetteloon"
+  },
   "typeMd": {
     "message": "Markdown"
   },
