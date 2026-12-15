@@ -243,6 +243,7 @@ function showMaxButton() {
   $("maxBtn").hidden = !visible;
   const label = action === "pane" ? (fullView ? t("btnBackToList") : t("btnFullWidth"))
     : maximizer?.active ? t("btnRestoreSize") : t("btnMaximize");
+  $("maxBtn").setAttribute("aria-pressed", String(action === "pane" ? fullView : !!maximizer?.active)); // styled light blue while on
   $("maxBtn").title = label;
   $("maxBtn").setAttribute("aria-label", label);
 }
@@ -562,7 +563,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const act = escapeAction({ deleteArmed, promptShown, editing: editing || mode === "new", fullView });
   if (act === "disarm-delete") setDeleteArmed(false);
-  else if (act === "leave-full-view") { fullView = false; applyEditorUi(); }
+  else if (act === "leave-full-view") { e.preventDefault(); fullView = false; applyEditorUi(); } // preventDefault: Esc must not close the toolbar popup
   else if (act === "cancel-edit") cancelEditing();
 });
 $("editor").addEventListener("input", () => setDeleteArmed(false));

@@ -172,3 +172,4 @@ body.focus-edit .status { top: 0; }
 .maxbtn { position: absolute; right: 8px; bottom: 6px; z-index: 2; padding: 0 5px; font-size: 13px; line-height: 1.4; border-radius: 4px; opacity: .7; }
 .maxbtn:hover, .maxbtn:focus-visible { opacity: 1; }
 .maxbtn[hidden] { display: none; }
+.maxbtn[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); opacity: 1; }
