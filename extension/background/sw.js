@@ -6,7 +6,7 @@ import { handleMessage } from "../lib/messages.js";
 import { originPattern, isPermissionError } from "../lib/paste-target.js";
 import { centeredPosition } from "../lib/position.js";
 import { freeName } from "../lib/name-clash.js";
-import { createSyncState, INTERVALS } from "../lib/sync-state.js";
+import { createSyncState, INTERVALS, accountCheck } from "../lib/sync-state.js";
 import { createDropbox } from "../lib/dropbox.js";
 import { createDropboxAuth, makePkce, buildAuthUrl } from "../lib/dropbox-auth.js";
 import { createPending } from "../lib/dropbox-pending.js";
@@ -168,9 +168,9 @@ async function handleSyncMessage(msg) {
         const prior = await syncState.get();
         const priorDropbox = prior.linked && prior.backend === "dropbox";
         try {
-          const account = await dropboxAdapter().accountName();
+          const acct = await dropboxAdapter().account();
           await syncState.clear();
-          await syncState.set({ linked: true, backend: "dropbox", account });
+          await syncState.set({ linked: true, backend: "dropbox", account: acct.name, accountId: acct.id });
           await ensureAlarm({ force: true });
           await doSync({ firstLink: true });
           return { ok: true };
@@ -191,17 +191,18 @@ async function handleSyncMessage(msg) {
           return { ok: false, error: String(err?.message ?? err), retry: err?.network === true };
         }
         // Refuse a different account (or an unverifiable one): syncing would delete local snippets.
-        let account = null;
-        try { account = await dropboxAdapter().accountName(); } catch { /* treated as unverified */ }
-        if (account === null || account !== st.account) {
+        let acct = null;
+        try { acct = await dropboxAdapter().account(); } catch { /* treated as unverified */ }
+        const verdict = accountCheck(st, acct); // by account_id; a link made before ids were stored adopts it once by name
+        if (verdict === "unverified" || verdict === "mismatch") {
           await dropboxAuth().clear();
           await syncState.set({ status: "paused", code: "SIGNIN_NEEDED", message: "" });
           await syncBadge();
-          return account === null
+          return verdict === "unverified"
             ? { ok: false, code: "ACCOUNT_UNVERIFIED", error: "Could not verify the Dropbox account. Try again, or unlink first." }
             : { ok: false, code: "ACCOUNT_MISMATCH", error: "Signed in as a different Dropbox account. Unlink first to switch accounts." };
         }
-        await syncState.set({ status: "ok", code: "", message: "" });
+        await syncState.set({ status: "ok", code: "", message: "", account: acct.name, accountId: acct.id });
         await syncBadge();
         enqueue();
         return { ok: true };
