@@ -199,10 +199,10 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     if (confirmUnlink) {
       root.append(
         el("p", { className: "err", textContent: unlinkText(t) }),
-        row(btn(t("btnCancel"), () => { confirmUnlink = false; render(); }, { className: "cancel" }), btn(t("btnUnlink"), async () => { confirmUnlink = false; await send({ type: "sync-unlink" }); }, { className: "cancel", disabled: unlinkDisabled(busy) })),
+        row(btn(t("btnCancel"), () => { confirmUnlink = false; render(); }, { className: "cancel" }), btn(t("btnUnlink"), async () => { confirmUnlink = false; await send({ type: "sync-unlink" }); }, { className: "cancel", disabled: unlinkDisabled(busy, codeEntry === "signin") })),
       );
     } else {
-      root.append(row(btn(t("btnUnlink"), () => { confirmUnlink = true; render(); }, { className: "cancel", disabled: unlinkDisabled(busy) })));
+      root.append(row(btn(t("btnUnlink"), () => { confirmUnlink = true; render(); }, { className: "cancel", disabled: unlinkDisabled(busy, codeEntry === "signin") })));
     }
   }
 

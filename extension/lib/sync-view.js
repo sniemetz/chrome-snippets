@@ -66,7 +66,8 @@ export const syncBusy = (st, clicked = false) => !!clicked || !!st.syncing;
 // pending = a Dropbox sign-in is needed (paused): Sync now and the interval stay greyed out until it is done.
 export const signinPending = (st) => st.status === "paused";
 export const syncButtonView = (busy, t, pending = false) => ({ label: busy ? t("btnSyncing") : t("btnSyncNow"), disabled: !!busy || !!pending, spinner: !!busy });
-export const unlinkDisabled = (busy) => !!busy;
+// codeOpen = the sign-in paste field is open: Unlink waits until it is submitted or cancelled (Cancel brings it back).
+export const unlinkDisabled = (busy, codeOpen = false) => !!busy || !!codeOpen;
 
 // Does a pending/open paste field of this mode ("link"|"signin") still make sense for the current state?
 export function codeApplies(st, mode) {

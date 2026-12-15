@@ -103,3 +103,9 @@ test("Sync now is disabled (not spinning) while a sign-in is pending", () => {
   assert.deepEqual(syncButtonView(false, t, true), { label: "Sync now", disabled: true, spinner: false });
   assert.deepEqual(syncButtonView(true, t, true), { label: "Syncing...", disabled: true, spinner: true });
 });
+
+test("Unlink is disabled while the sign-in code field is open, and while busy", () => {
+  assert.equal(unlinkDisabled(false, true), true);
+  assert.equal(unlinkDisabled(false, false), false);
+  assert.equal(unlinkDisabled(true, false), true);
+});
