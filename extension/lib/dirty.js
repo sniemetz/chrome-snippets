@@ -10,10 +10,10 @@ export function formsEqual(a, b) {
   );
 }
 
-// Whether the editor holds unsaved changes. On an empty new snippet the type radio alone is not a change
-// (nothing to save yet); everywhere else the type counts.
+// Whether the editor holds unsaved changes. On a new snippet with no name and no content, type and tags alone are not
+// a change (nothing to save yet); everywhere else they count.
 export function formDirty(form, baseline, mode) {
   if (mode === "none") return false;
-  if (mode === "new" && !form.name && !form.content && form.tags.length === 0) return false;
+  if (mode === "new" && !form.name && !form.content) return false;
   return !formsEqual(form, baseline);
 }

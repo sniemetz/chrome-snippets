@@ -658,6 +658,12 @@
   "btnRestoreSize": {
     "message": "元のサイズに戻す"
   },
+  "btnFullWidth": {
+    "message": "全幅表示"
+  },
+  "btnBackToList": {
+    "message": "リストに戻る"
+  },
   "typeMd": {
     "message": "Markdown"
   },

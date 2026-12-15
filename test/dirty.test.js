@@ -26,10 +26,12 @@ const blank = { name: "", content: "", tags: [], type: "text" };
 test("formDirty: on an empty new snippet the type alone is not a change", () => {
   assert.equal(formDirty({ ...blank, type: "html" }, blank, "new"), false);
 });
-test("formDirty: a new snippet with a name, content or tag is a change whatever the type", () => {
+test("formDirty: a new snippet with a name or content is a change whatever the type", () => {
   assert.equal(formDirty({ ...blank, name: "a" }, blank, "new"), true);
   assert.equal(formDirty({ ...blank, content: "c", type: "html" }, blank, "new"), true);
-  assert.equal(formDirty({ ...blank, tags: ["t"] }, blank, "new"), true);
+});
+test("formDirty: a new snippet with only a tag (no name, no content) is not a change", () => {
+  assert.equal(formDirty({ ...blank, tags: ["t"] }, blank, "new"), false);
 });
 test("formDirty: on an existing snippet a type change is a change; changing it back is not", () => {
   const base = { name: "n", content: "c", tags: [], type: "html" };
