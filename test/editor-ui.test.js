@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { editorUi, escapeAction, copyButtons } from "../extension/lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtons, maxButton } from "../extension/lib/editor-ui.js";
 
 test("no snippet open: read-only, no buttons, no tint", () => {
   assert.deepEqual(editorUi({ mode: "none", editing: false, dirty: false }),
@@ -72,3 +72,33 @@ test("Save stays disabled while the content is empty, even when the form is dirt
   assert.equal(editorUi({ mode: "edit", editing: true, dirty: true, contentEmpty: false }).saveDisabled, false);
   assert.equal(editorUi({ mode: "edit", editing: true, dirty: true }).saveDisabled, false);
 });
+
+test("fullView in view mode: full width but still read-only with Edit", () => {
+  const ui = editorUi({ mode: "edit", editing: false, dirty: false, fullView: true });
+  assert.equal(ui.focus, true);
+  assert.equal(ui.readonly, true);
+  assert.equal(ui.buttons, "edit");
+});
+test("fullView with nothing open gives no full width", () => {
+  assert.equal(editorUi({ mode: "none", editing: false, dirty: false, fullView: true }).focus, false);
+});
+test("editing without fullView is still full width", () => {
+  assert.equal(editorUi({ mode: "edit", editing: true, dirty: false, fullView: false }).focus, true);
+});
+test("maxButton: view mode toggles the pane, with or without a resizable window", () => {
+  assert.deepEqual(maxButton({ mode: "edit", editing: false, canResize: false }), { visible: true, action: "pane" });
+  assert.deepEqual(maxButton({ mode: "edit", editing: false, canResize: true }), { visible: true, action: "pane" });
+});
+test("maxButton: editing resizes the window, only where that is possible", () => {
+  assert.deepEqual(maxButton({ mode: "edit", editing: true, canResize: true }), { visible: true, action: "window" });
+  assert.deepEqual(maxButton({ mode: "edit", editing: true, canResize: false }), { visible: false, action: null });
+  assert.deepEqual(maxButton({ mode: "new", editing: false, canResize: true }), { visible: true, action: "window" });
+  assert.deepEqual(maxButton({ mode: "new", editing: false, canResize: false }), { visible: false, action: null });
+});
+test("maxButton: nothing open, no button", () => {
+  assert.deepEqual(maxButton({ mode: "none", editing: false, canResize: true }), { visible: false, action: null });
+});
+test("Esc leaves full-width view", () => assert.equal(escapeAction({ fullView: true }), "leave-full-view"));
+test("Esc disarms Delete before leaving full-width view", () => assert.equal(escapeAction({ fullView: true, deleteArmed: true }), "disarm-delete"));
+test("Esc cancels editing before leaving full-width view", () => assert.equal(escapeAction({ fullView: true, editing: true }), "cancel-edit"));
+test("Esc ignored in full-width view while a prompt shows", () => assert.equal(escapeAction({ fullView: true, promptShown: true }), "none"));
