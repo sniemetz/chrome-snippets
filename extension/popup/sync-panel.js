@@ -1,6 +1,6 @@
 import { besidePosition } from "../lib/position.js";
 import { INTERVALS, createSyncState, needsAttention } from "../lib/sync-state.js";
-import { signinErrorText, syncBusy, syncButtonView, unlinkDisabled, pausedView, linkedView, unlinkText, signinInGate, codeCheck, codeApplies, statusText, snippetCountText, skippedText, summaryLines, conflictView, intervalLabel } from "../lib/sync-view.js";
+import { signinErrorText, syncBusy, syncButtonView, signinPending, unlinkDisabled, pausedView, linkedView, unlinkText, signinInGate, codeCheck, codeApplies, statusText, snippetCountText, skippedText, summaryLines, conflictView, intervalLabel } from "../lib/sync-view.js";
 import { t, k } from "../lib/i18n.js";
 
 // Sync panel (manager window). Reads the persisted sync state and re-renders when it changes.
@@ -181,17 +181,18 @@ export function mountSyncPanel(root, { send, onStatus, state = createSyncState()
     const lv = linkedView(st, t);
     root.append(row(el("span", { textContent: lv.label })));
     const busy = syncBusy(st, syncClicked);
-    const sv = syncButtonView(busy, t);
+    const pending = signinPending(st); // sign-in banner is up: no stale status, counts or results, controls greyed out
+    const sv = syncButtonView(busy, t, pending);
     const syncBtn = btn(sv.label, syncNow, { disabled: sv.disabled, ariaBusy: String(busy) });
     if (sv.spinner) syncBtn.prepend(el("span", { className: "spinner", ariaHidden: "true" }));
-    root.append(row(el("span", { textContent: statusText(st, t) }), syncBtn));
+    root.append(row(...(pending ? [] : [el("span", { textContent: statusText(st, t) })]), syncBtn));
     if (st.status === "ok" || st.status === "error") root.append(el("p", { className: "muted", textContent: snippetCountText(st, t) }));
     const skipped = skippedText(st, t);
     if (skipped) root.append(el("p", { className: "muted", textContent: skipped }));
     if (st.status === "error" && st.message) root.append(el("p", { className: "muted", textContent: st.message })); // developer detail, English
     const first = summaryLines(st, t);
-    if (first.length) root.append(el("p", { className: "muted", textContent: t("syncFirstTitle") }), ...first.map((line) => el("p", { className: "muted", textContent: line })));
-    const sel = el("select", { ariaLabel: t("syncCheckEveryLabel") });
+    if (first.length && !pending) root.append(el("p", { className: "muted", textContent: t("syncFirstTitle") }), ...first.map((line) => el("p", { className: "muted", textContent: line })));
+    const sel = el("select", { ariaLabel: t("syncCheckEveryLabel"), disabled: pending });
     for (const i of INTERVALS) sel.append(new Option(intervalLabel(i.min, t), String(i.min), false, i.min === st.intervalMin));
     sel.onchange = () => send({ type: "sync-set-interval", min: Number(sel.value) });
     root.append(row(el("label", {}, t("syncCheckEvery"), " ", sel)));

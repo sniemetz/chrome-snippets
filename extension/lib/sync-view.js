@@ -63,7 +63,9 @@ export const signinInGate = (compact) => (compact ? "open-manager" : "inline");
 
 // Sync now button / Unlink guard. busy = a run is in flight (persisted `syncing` flag or a click not yet answered).
 export const syncBusy = (st, clicked = false) => !!clicked || !!st.syncing;
-export const syncButtonView = (busy, t) => ({ label: busy ? t("btnSyncing") : t("btnSyncNow"), disabled: !!busy, spinner: !!busy });
+// pending = a Dropbox sign-in is needed (paused): Sync now and the interval stay greyed out until it is done.
+export const signinPending = (st) => st.status === "paused";
+export const syncButtonView = (busy, t, pending = false) => ({ label: busy ? t("btnSyncing") : t("btnSyncNow"), disabled: !!busy || !!pending, spinner: !!busy });
 export const unlinkDisabled = (busy) => !!busy;
 
 // Does a pending/open paste field of this mode ("link"|"signin") still make sense for the current state?

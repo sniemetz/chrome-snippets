@@ -74,7 +74,7 @@ test("codeApplies: link only when unlinked, signin only when Dropbox is paused",
   assert.equal(codeApplies({ linked: false }, null), false);
 });
 
-import { syncBusy, syncButtonView, unlinkDisabled } from "../extension/lib/sync-view.js";
+import { syncBusy, syncButtonView, unlinkDisabled, signinPending } from "../extension/lib/sync-view.js";
 test("syncBusy: persisted flag or pending click", () => {
   assert.equal(syncBusy({ syncing: false }), false);
   assert.equal(syncBusy({ syncing: true }), true);
@@ -93,4 +93,13 @@ test("signinErrorText: known codes are localized, other errors keep their detail
   assert.equal(signinErrorText({ ok: false, code: "ACCOUNT_UNVERIFIED", error: "x" }, "syncSigninFailed", t), "Could not verify the Dropbox account. Try again, or unlink first.");
   assert.equal(signinErrorText({ ok: false, error: "HTTP 400" }, "syncSigninFailed", t), "Dropbox sign-in failed: HTTP 400");
   assert.equal(signinErrorText({ ok: false }, "syncSigninFailed", t), "Dropbox sign-in failed");
+});
+
+test("signinPending: only the paused status", () => {
+  assert.equal(signinPending({ status: "paused" }), true);
+  for (const status of ["ok", "error", "needs-decision"]) assert.equal(signinPending({ status }), false);
+});
+test("Sync now is disabled (not spinning) while a sign-in is pending", () => {
+  assert.deepEqual(syncButtonView(false, t, true), { label: "Sync now", disabled: true, spinner: false });
+  assert.deepEqual(syncButtonView(true, t, true), { label: "Syncing...", disabled: true, spinner: true });
 });
