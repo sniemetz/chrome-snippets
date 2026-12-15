@@ -12,7 +12,7 @@ import { flavours } from "../lib/flavours.js";
 import { createMaximizer } from "../lib/window-size.js";
 import { largeWarning } from "../lib/limits.js";
 import { classifyExternalChange } from "../lib/editor-sync.js";
-import { editorUi, escapeAction, copyButtons } from "../lib/editor-ui.js";
+import { editorUi, escapeAction, copyButtons, maxButton } from "../lib/editor-ui.js";
 import { t, applyI18n } from "../lib/i18n.js";
 import { STORE_ERROR_KEYS } from "../lib/store-errors.js";
 import { viewFromSearch } from "../lib/view.js";
@@ -35,6 +35,7 @@ let queued = null; // 'Add as snippet' text waiting for the editor to be free
 let listSeq = 0;
 let selectedId = null;
 let mode = "none"; // none | edit | new
+let fullView = false; // view-mode choice: list hidden without editing (cleared when nothing or a new snippet is open)
 let addMode = false;
 let tags = [];
 let baseline = { name: "", content: "", tags: [], type: "text" };
@@ -204,7 +205,7 @@ function isDirty() {
 }
 function applyEditorUi() {
   const form = readForm(); // once: in Rich mode every read sanitizes the editor HTML
-  const ui = editorUi({ mode, editing, dirty: formDirty(form, baseline, mode), deletedExternally, contentEmpty: !form.content });
+  const ui = editorUi({ mode, editing, dirty: formDirty(form, baseline, mode), deletedExternally, contentEmpty: !form.content, fullView });
   $("name").readOnly = ui.readonly;
   $("content").readOnly = ui.readonly;
   rich?.setReadOnly(ui.readonly);
@@ -217,8 +218,8 @@ function applyEditorUi() {
   document.querySelector(".right").classList.toggle("tinted", ui.tint);
   document.querySelector(".right").classList.toggle("editing", !ui.readonly);
   document.body.classList.toggle("focus-edit", ui.focus);
-  if (!ui.focus) maximizer?.restore(); // leaving edit mode by any route puts the window back
-  showMaxButton(ui.focus);
+  if (ui.readonly) maximizer?.restore(); // leaving edit mode by any route puts the window back
+  showMaxButton();
   const kind = copyButtons(ui, promptShown, getType());
   $("copyBtn").hidden = kind === "none";
   $("copyRawBtn").hidden = kind !== "pair";
@@ -237,14 +238,19 @@ function applyEditorUi() {
   $("saveBtn").disabled = ui.saveDisabled;
 }
 const updateSaveState = applyEditorUi;
-function showMaxButton(editingNow) {
-  $("maxBtn").hidden = !(maximizer && editingNow);
-  const label = maximizer?.active ? t("btnRestoreSize") : t("btnMaximize");
+function showMaxButton() {
+  const { visible, action } = maxButton({ mode, editing, canResize: !!maximizer });
+  $("maxBtn").hidden = !visible;
+  const label = action === "pane" ? (fullView ? t("btnBackToList") : t("btnFullWidth"))
+    : maximizer?.active ? t("btnRestoreSize") : t("btnMaximize");
   $("maxBtn").title = label;
   $("maxBtn").setAttribute("aria-label", label);
 }
 $("maxBtn").addEventListener("click", async () => {
-  await maximizer?.toggle();
+  const { action } = maxButton({ mode, editing, canResize: !!maximizer });
+  if (action === "pane") fullView = !fullView;
+  else if (action === "window") await maximizer.toggle();
+  else return;
   applyEditorUi();
 });
 function startEditing({ focus = true } = {}) {
@@ -284,6 +290,7 @@ function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {})
   deletedExternally = false;
   loadedMeta = snippet ? { modified: snippet.modified, created: snippet.created } : null;
   mode = m;
+  if (m === "none" || m === "new") fullView = false;
   selectedId = snippet?.id ?? null;
   const show = m !== "none";
   $("placeholder").hidden = show;
@@ -553,8 +560,9 @@ $("deleteBtn").onclick = async () => {
 document.addEventListener("click", (e) => { if (deleteArmed && e.target !== $("deleteBtn") && e.target !== $("newBtn")) setDeleteArmed(false); }, true);
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  const act = escapeAction({ deleteArmed, promptShown, editing: editing || mode === "new" });
+  const act = escapeAction({ deleteArmed, promptShown, editing: editing || mode === "new", fullView });
   if (act === "disarm-delete") setDeleteArmed(false);
+  else if (act === "leave-full-view") { fullView = false; applyEditorUi(); }
   else if (act === "cancel-edit") cancelEditing();
 });
 $("editor").addEventListener("input", () => setDeleteArmed(false));
