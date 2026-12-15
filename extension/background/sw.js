@@ -169,6 +169,7 @@ async function handleSyncMessage(msg) {
         const priorDropbox = prior.linked && prior.backend === "dropbox";
         try {
           const acct = await dropboxAdapter().account();
+          if (!acct.id) throw new Error("Could not verify the Dropbox account"); // no id, no link: the id is the identity
           await syncState.clear();
           await syncState.set({ linked: true, backend: "dropbox", account: acct.name, accountId: acct.id });
           await ensureAlarm({ force: true });

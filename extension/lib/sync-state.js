@@ -34,5 +34,5 @@ export const needsAttention = (st) => st.linked && (st.status === "paused" || st
 export function accountCheck(st, acct) {
   if (!acct || !acct.id) return "unverified";
   if (st.accountId) return acct.id === st.accountId ? "match" : "mismatch";
-  return acct.name === st.account ? "adopt" : "mismatch";
+  return acct.name && acct.name === st.account ? "adopt" : "mismatch";
 }

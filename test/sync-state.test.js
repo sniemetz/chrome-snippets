@@ -58,3 +58,7 @@ test("accountCheck: legacy link (no id) adopts on the same name, else mismatches
   assert.equal(accountCheck({ accountId: "", account: "Ada" }, { id: "dbid:A", name: "Ada" }), "adopt");
   assert.equal(accountCheck({ accountId: "", account: "Ada" }, { id: "dbid:B", name: "Bob" }), "mismatch");
 });
+test("accountCheck: legacy adopt needs a non-empty name on both sides", () => {
+  assert.equal(accountCheck({ accountId: "", account: "" }, { id: "dbid:A", name: "" }), "mismatch");
+  assert.equal(accountCheck({ accountId: "", account: "Ada" }, { id: "dbid:A", name: "" }), "mismatch");
+});
