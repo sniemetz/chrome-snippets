@@ -20,7 +20,7 @@ export function fakeDropbox({ pageSize = 2000 } = {}) {
 
   const d = {
     files, calls,
-    account: { name: { display_name: "Ada" }, email: "ada@example.com" },
+    account: { account_id: "dbid:AAA", name: { display_name: "Ada" }, email: "ada@example.com" },
     currentToken: () => `tok${tokenVersion}`,
     expireToken() { tokenVersion++; },
     failNext(status, headers = {}) { failures.push(status === "network" ? "network" : { status, headers }); },
