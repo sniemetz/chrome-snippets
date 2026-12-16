@@ -1,5 +1,5 @@
 // Allowlist sanitizer for "rich" snippets. DOM-free (a small scanner), so it runs in node tests and in the service worker.
-// Output only ever contains: p h1-h3 b i u ul ol li br hr a(href http/https + rel) span(font-size preset)
+// Output only ever contains: p h1-h3 b i u ul ol li br hr a(href http/https/mailto + rel) span(font-size preset)
 // table thead tbody tfoot tr th td (fixed border styles written here; colspan/rowspan 2-100). Idempotent.
 import { decodeEntities } from "./entities.js";
 
@@ -28,7 +28,7 @@ function attrsOf(s) {
 
 function cleanHref(v) {
   const h = decodeEntities(v).replace(/[\u0000- \u007f-\u009f]/g, "");
-  return /^https?:\/\/[^\s]+$/i.test(h) ? h : null;
+  return /^(https?:\/\/|mailto:)[^\s]+$/i.test(h) ? h : null;
 }
 
 function cleanSpan(v) {

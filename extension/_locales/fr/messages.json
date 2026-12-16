@@ -596,13 +596,13 @@
     "message": "Retirer le lien"
   },
   "rtLinkPrompt": {
-    "message": "Adresse du lien (http ou https)"
+    "message": "Adresse du lien (http, https ou mailto)"
   },
   "rtLinkApply": {
     "message": "Appliquer"
   },
   "rtLinkInvalid": {
-    "message": "Saisissez une adresse http ou https."
+    "message": "Saisissez une adresse http, https ou mailto."
   },
   "rtSize": {
     "message": "Taille"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "Copier : les applis riches gardent la mise en forme, les champs simples reçoivent le texte."
+  },
+  "titleAddType": {
+    "message": "Ajouter comme quel type ?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }

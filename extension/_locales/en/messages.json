@@ -742,7 +742,7 @@
     "description": "Rich editor toolbar button tooltip: remove the link."
   },
   "rtLinkPrompt": {
-    "message": "Link address (http or https)",
+    "message": "Link address (http, https or mailto)",
     "description": "Rich editor: label of the link address field."
   },
   "rtLinkApply": {
@@ -750,8 +750,8 @@
     "description": "Rich editor: button that applies the link address."
   },
   "rtLinkInvalid": {
-    "message": "Enter an http or https address.",
-    "description": "Rich editor: error when the link address is not http or https."
+    "message": "Enter an http, https or mailto address.",
+    "description": "Rich editor: error when the link address is not http, https or mailto."
   },
   "rtSize": {
     "message": "Size",
@@ -956,5 +956,9 @@
   "copyFormattedTip": {
     "message": "Copy: rich apps keep the formatting, plain boxes get the text.",
     "description": "Tooltip of the Copy pill in a list row of an HTML, rich or Markdown snippet."
+  },
+  "titleAddType": {
+    "message": "Add as which type?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }

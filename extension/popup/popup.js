@@ -6,6 +6,7 @@ import { normalizeType } from "../lib/snippet-type.js";
 import { capturePaste } from "../lib/html-capture.js";
 import { createRichEditor } from "../lib/rich-editor.js";
 import { convertContent, switchNotice } from "../lib/type-convert.js";
+import { contentForType } from "../lib/add-selection.js";
 import { createMdToolbar } from "../lib/md-toolbar.js";
 import { createHtmlToolbar } from "../lib/html-toolbar.js";
 import { flavours } from "../lib/flavours.js";
@@ -31,7 +32,7 @@ document.body.dataset.view = view;
 const store = createStore(chrome.storage.local);
 
 let metas = []; // metadata only: content is loaded on select
-let queued = null; // 'Add as snippet' text waiting for the editor to be free
+let queued = null; // 'Add as snippet' selection ({ text, html, suggested }) waiting for the editor to be free
 let listSeq = 0;
 let selectedId = null;
 let mode = "none"; // none | edit | new
@@ -276,7 +277,7 @@ function showNotice(text) {
   $("editorNotice").textContent = text;
   $("editorNotice").hidden = false;
 }
-function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {}) {
+function setEditor(m, snippet, { content = "", type = "text", editing: ed = m === "new" } = {}) {
   promptShown = false;
   $("promptRow").hidden = true;
   cancelFlash($("copyBtn")); // a running "Copied!" must not restore a label that belongs to the previous snippet
@@ -295,7 +296,7 @@ function setEditor(m, snippet, { content = "", editing: ed = m === "new" } = {})
   $("placeholder").hidden = show;
   $("editor").hidden = !show;
   $("name").value = snippet?.name ?? "";
-  setType(snippet?.type);
+  setType(snippet?.type ?? type);
   showSurface();
   setContent(snippet?.content ?? content);
   tags = [...(snippet?.tags ?? [])];
@@ -578,20 +579,43 @@ function dropQueued() {
   queued = null;
 }
 function startAdd() {
-  const content = queued ?? "";
+  const sel = queued;
   queued = null;
-  addMode = true;
-  $("title").textContent = t("titleAddSnippet"); // shown next to the icon while adding
-  $("title").hidden = false;
-  $("closeBtn").textContent = t("btnCancel");
-  setEditor("new", null, { content });
-  $("name").focus();
+  // The user picks the type; Esc / Cancel leaves everything as it was.
+  askAddType(sel, (type) => {
+    addMode = true;
+    $("title").textContent = t("titleAddSnippet"); // shown next to the icon while adding
+    $("title").hidden = false;
+    $("closeBtn").textContent = t("btnCancel");
+    setEditor("new", null, { content: contentForType(type, sel), type });
+    $("name").focus();
+  });
+}
+// Type picker for "Add snippet": four type buttons, the suggested one highlighted and focused.
+function askAddType(sel, onPick) {
+  const modal = $("typeModal");
+  const close = () => { modal.hidden = true; document.removeEventListener("keydown", onKey, true); };
+  const onKey = (e) => {
+    if (e.key !== "Escape") return;
+    e.preventDefault();
+    e.stopImmediatePropagation(); // the editor's own Esc handling must not run
+    close();
+  };
+  for (const b of modal.querySelectorAll("[data-type]")) {
+    const on = b.dataset.type === sel.suggested;
+    b.classList.toggle("suggested", on);
+    b.onclick = () => { close(); onPick(b.dataset.type); };
+    if (on) setTimeout(() => b.focus());
+  }
+  $("typeModalCancel").onclick = close;
+  document.addEventListener("keydown", onKey, true);
+  modal.hidden = false;
 }
 async function applyPendingNew() {
   const { pendingNew } = await chrome.storage.session.get("pendingNew");
   if (!pendingNew) return;
   await chrome.storage.session.remove("pendingNew");
-  queued = pendingNew.content ?? "";
+  queued = pendingNew;
   if (!isDirty()) { startAdd(); return; }
   askConfirm(t("unsavedAddSelected"), t("btnKeepEditing"), t("btnDiscard"), startAdd,
     () => showStatus(t("selectedKept")));

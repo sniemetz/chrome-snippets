@@ -29,3 +29,9 @@ test("the second copy button is labelled Copy as code", () => {
 test("the HTML toolbar host sits next to the Markdown one, above the textarea", () => {
   assert.match(html, /<div id="mdHost" class="md-host" hidden><\/div>\s*<div id="htmlHost" class="md-host" hidden><\/div>\s*<textarea id="content">/);
 });
+
+test("the Add snippet type picker offers the four types and Cancel", () => {
+  const m = html.match(/<div id="typeModal"[\s\S]*?<\/main>|<div id="typeModal"[\s\S]*$/)[0];
+  for (const ty of ["text", "html", "rich", "md"]) assert.match(m, new RegExp(`data-type="${ty}"`));
+  assert.match(m, /id="typeModalCancel"/);
+});

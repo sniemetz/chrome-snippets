@@ -66,6 +66,18 @@
     </form>
   </section>
 </main>
+<div id="typeModal" class="modalback" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="typeModalTitle">
+    <div id="typeModalTitle" data-i18n="titleAddType">Add as which type?</div>
+    <div class="modalbtns">
+      <button type="button" data-type="text" data-i18n="typeText">Plain text</button>
+      <button type="button" data-type="html" data-i18n="typeHtml">HTML code</button>
+      <button type="button" data-type="rich" data-i18n="typeRich">Rich text</button>
+      <button type="button" data-type="md" data-i18n="typeMd">Markdown</button>
+    </div>
+    <button id="typeModalCancel" class="cancel" type="button" data-i18n="btnCancel">Cancel</button>
+  </div>
+</div>
 <footer class="foot">
   <div class="row"><div id="dataMount"></div><button id="tagsBtn" type="button" data-i18n="btnTags">Tags</button><button id="syncBtn" type="button" data-i18n="btnSync">Sync</button><button id="openMgrBtn" type="button" data-i18n="btnOpenManager">Open manager</button></div>
 </footer>

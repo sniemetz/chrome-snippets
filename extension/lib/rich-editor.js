@@ -98,7 +98,7 @@ export function createRichEditor(host, { onInput, onPaste, t }) {
   const closeLink = () => { hideRow(); restore(); };
   const applyLink = () => {
     const url = linkInput.value.trim();
-    if (!/^https?:\/\/\S+$/i.test(url)) { linkErr.hidden = false; return; }
+    if (!/^(https?:\/\/|mailto:)\S+$/i.test(url)) { linkErr.hidden = false; return; }
     hideRow();
     if (editingLink?.isConnected) { selectLink(editingLink); exec("createLink", url); }
     else {

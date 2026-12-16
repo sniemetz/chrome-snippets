@@ -2,6 +2,7 @@ import { createStore } from "../lib/store.js";
 import { openPalette } from "../lib/overlay.js";
 import { t } from "../lib/i18n.js";
 import { createMenus, paletteStrings } from "../lib/menus.js";
+import { analyzeSelection } from "../lib/add-selection.js";
 import { handleMessage } from "../lib/messages.js";
 import { originPattern, isPermissionError } from "../lib/paste-target.js";
 import { centeredPosition } from "../lib/position.js";
@@ -319,6 +320,28 @@ chrome.windows.onRemoved.addListener(async (id) => {
   if (windowId === id) await chrome.storage.session.remove("windowId");
 });
 
+// The selection's HTML, read in the clicked frame (the menu click grants activeTab). "" where injection is impossible (chrome:// pages).
+async function selectionHtml(tab, frameId) {
+  if (tab?.id === undefined) return "";
+  try {
+    const [r] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id, frameIds: [frameId ?? 0] },
+      func: () => {
+        const sel = getSelection();
+        const box = document.createElement("div");
+        for (let i = 0; i < (sel?.rangeCount ?? 0); i++) box.appendChild(sel.getRangeAt(i).cloneContents());
+        // Like a clipboard copy: relative links and image paths become absolute (the Rich sanitizer drops relative links).
+        for (const a of box.querySelectorAll("a[href]")) a.setAttribute("href", a.href);
+        for (const i of box.querySelectorAll("img[src]")) i.setAttribute("src", i.src);
+        return box.innerHTML;
+      },
+    });
+    return typeof r?.result === "string" ? r.result : "";
+  } catch {
+    return "";
+  }
+}
+
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === "paste" && tab?.id !== undefined) {
     await injectPalette(tab.id, info.frameId ?? 0);
@@ -326,7 +349,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     await allowSite(info);
   } else if (info.menuItemId === "add") {
     // Set the selection first: an already-open manager picks it up via storage.onChanged.
-    await chrome.storage.session.set({ pendingNew: { content: info.selectionText ?? "" } });
+    const html = await selectionHtml(tab, info.frameId);
+    await chrome.storage.session.set({ pendingNew: analyzeSelection({ text: info.selectionText ?? "", html }) });
     await openManager();
   } else if (info.menuItemId === "open") {
     await openManager();

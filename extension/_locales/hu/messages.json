@@ -596,13 +596,13 @@
     "message": "Hivatkozás eltávolítása"
   },
   "rtLinkPrompt": {
-    "message": "Hivatkozás címe (http vagy https)"
+    "message": "Hivatkozás címe (http, https vagy mailto)"
   },
   "rtLinkApply": {
     "message": "Alkalmaz"
   },
   "rtLinkInvalid": {
-    "message": "Adj meg egy http vagy https címet."
+    "message": "Adjon meg http, https vagy mailto címet."
   },
   "rtSize": {
     "message": "Méret"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "Másolás: a formázást kezelő alkalmazások megtartják a formázást, az egyszerű mezők szöveget kapnak."
+  },
+  "titleAddType": {
+    "message": "Milyen típusként adja hozzá?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }

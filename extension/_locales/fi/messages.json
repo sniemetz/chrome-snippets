@@ -596,13 +596,13 @@
     "message": "Poista linkki"
   },
   "rtLinkPrompt": {
-    "message": "Linkin osoite (http tai https)"
+    "message": "Linkin osoite (http, https tai mailto)"
   },
   "rtLinkApply": {
     "message": "Käytä"
   },
   "rtLinkInvalid": {
-    "message": "Anna http- tai https-osoite."
+    "message": "Anna http-, https- tai mailto-osoite."
   },
   "rtSize": {
     "message": "Koko"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "Kopioi: rikkaat sovellukset säilyttävät muotoilun, tavalliset kentät saavat tekstin."
+  },
+  "titleAddType": {
+    "message": "Lisätäänkö minä tyyppinä?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }
