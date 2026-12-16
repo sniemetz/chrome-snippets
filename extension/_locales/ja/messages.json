@@ -596,13 +596,13 @@
     "message": "リンクを削除"
   },
   "rtLinkPrompt": {
-    "message": "リンク先 (http または https)"
+    "message": "リンク先アドレス(http、https、mailto)"
   },
   "rtLinkApply": {
     "message": "適用"
   },
   "rtLinkInvalid": {
-    "message": "http または https のアドレスを入力してください。"
+    "message": "http、https、mailto のいずれかのアドレスを入力してください。"
   },
   "rtSize": {
     "message": "サイズ"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "コピー: リッチ対応アプリでは書式が保持され、プレーンな入力欄にはテキストが入ります。"
+  },
+  "titleAddType": {
+    "message": "どの種類で追加しますか?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }

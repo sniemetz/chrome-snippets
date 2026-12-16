@@ -175,3 +175,9 @@ test("a rule inside a list item or cell becomes a line break", () => {
   assert.equal(same("<ul><li>one<hr>two</li></ul>"), "<ul><li>one<br>two</li></ul>");
   assert.equal(same("<table><tr><td>one<hr>two</td></tr></table>"), `${TB}<tr><td${CS}>one<br>two</td></tr></table>`);
 });
+
+test("mailto links are kept; other schemes are still dropped", () => {
+  assert.equal(sanitizeRich('<a href="mailto:a@b.com">m</a>'), '<p><a href="mailto:a@b.com" rel="noopener noreferrer">m</a></p>');
+  assert.equal(sanitizeRich('<a href="data:text/html,x">t</a>'), "<p>t</p>");
+  assert.equal(sanitizeRich('<a href="mailto:">t</a>'), "<p>t</p>");
+});

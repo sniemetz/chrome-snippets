@@ -596,13 +596,13 @@
     "message": "Elimină linkul"
   },
   "rtLinkPrompt": {
-    "message": "Adresa linkului (http sau https)"
+    "message": "Adresa linkului (http, https sau mailto)"
   },
   "rtLinkApply": {
     "message": "Aplică"
   },
   "rtLinkInvalid": {
-    "message": "Introdu o adresă http sau https."
+    "message": "Introdu o adresă http, https sau mailto."
   },
   "rtSize": {
     "message": "Mărime"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "Copiază: aplicațiile bogate păstrează formatarea, câmpurile simple primesc textul."
+  },
+  "titleAddType": {
+    "message": "Adaugi ca ce tip?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }

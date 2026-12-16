@@ -11,7 +11,7 @@ const textEsc = (s) => escapeHtml(s).replace(/&quot;/g, '"');
 const RICH_TAGS = new Set("p h1 h2 h3 b i u strong em ul ol li br hr a span table thead tbody tfoot tr th td".split(" "));
 const losesMarkup = (html) =>
   [...html.matchAll(/<\/?([a-z][a-z0-9]*)/gi)].some((m) => !RICH_TAGS.has(m[1].toLowerCase())) ||
-  [...html.matchAll(/\shref="([^"]*)"/gi)].some((m) => !/^https?:\/\//i.test(m[1]));
+  [...html.matchAll(/\shref="([^"]*)"/gi)].some((m) => !/^(https?:\/\/|mailto:)/i.test(m[1]));
 
 export function convertContent(from, to, content) {
   const c = String(content ?? "");

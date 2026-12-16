@@ -596,13 +596,13 @@
     "message": "Link verwijderen"
   },
   "rtLinkPrompt": {
-    "message": "Linkadres (http of https)"
+    "message": "Linkadres (http, https of mailto)"
   },
   "rtLinkApply": {
     "message": "Toepassen"
   },
   "rtLinkInvalid": {
-    "message": "Voer een http- of https-adres in."
+    "message": "Voer een http-, https- of mailto-adres in."
   },
   "rtSize": {
     "message": "Grootte"
@@ -756,5 +756,9 @@
   },
   "copyFormattedTip": {
     "message": "Kopieer: rich-apps behouden de opmaak, gewone velden krijgen de tekst."
+  },
+  "titleAddType": {
+    "message": "Toevoegen als welk type?",
+    "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   }
 }
