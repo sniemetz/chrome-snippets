@@ -60,3 +60,7 @@ body.detail-open #detail #detailEmpty { display: none; }
   body.detail-open #detail { position: static; z-index: auto; }
   #backBtn { display: none; }
 }
+
+.sync-line { margin: 0; padding: 4px 12px; }
+.sync-line.attention { color: var(--error); }
+#decision button { margin-right: 8px; }

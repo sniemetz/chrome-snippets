@@ -4,6 +4,7 @@ import { openDb, createArea } from "./js/idb.js";
 import { createData } from "./js/data.js";
 import { createSession } from "./js/session.js";
 import { createSyncer } from "./js/sync.js";
+import { syncStatus } from "./js/status.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
@@ -164,13 +165,34 @@ async function loadCache() {
   renderList();
 }
 
-async function refresh() {
+// Header status line, the guard dialog and the skipped-files note, from the stored sync record.
+const decisionHelp = (reason) => {
+  if (reason === "folder-empty") return t("decisionHelpFolderEmpty");
+  if (reason === "local-empty") return t("decisionHelpLocalEmpty");
+  return t("decisionHelpCount");
+};
+async function renderStatus() {
+  const st = await syncer.state();
+  const s = syncStatus({ ...st, syncing: state.syncing }, { online: navigator.onLine, now: Date.now() });
+  const line = $("syncLine");
+  line.textContent = s.detail?.skipped ? `${s.text}. ${t("syncSkipped", { n: s.detail.skipped })}` : s.text;
+  line.classList.toggle("attention", s.kind === "error" || s.kind === "reauth" || s.kind === "decision");
+  const d = s.kind === "decision" ? s.detail : null;
+  $("decision").hidden = !d;
+  if (d) {
+    $("decisionCount").textContent = t("decisionCount", { n: d.conflicts });
+    $("decisionHelp").textContent = decisionHelp(d.reason);
+  }
+}
+
+async function refresh(opts = {}) {
   if (state.syncing) return;
   state.syncing = true;
   $("refreshBtn").disabled = true;
   $("refreshBtn").textContent = t("refreshing");
+  renderStatus().catch(() => {});
   try {
-    await syncer.run();
+    await syncer.run(opts);
     banner(null);
   } catch (err) {
     if (err?.name === "DropboxAuthError") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
@@ -180,6 +202,7 @@ async function refresh() {
     $("refreshBtn").disabled = false;
     $("refreshBtn").textContent = t("refresh");
     await loadCache();
+    await renderStatus();
   }
 }
 
@@ -254,7 +277,11 @@ async function main() {
   syncer = createSyncer({ store, folder: session.folder, area });
 
   $("signinBtn").onclick = startSignIn;
-  $("refreshBtn").onclick = refresh;
+  $("refreshBtn").onclick = () => refresh();
+  $("folderWinsBtn").onclick = () => refresh({ resolve: "folder" });
+  $("localWinsBtn").onclick = () => refresh({ resolve: "local" });
+  addEventListener("online", () => { if (!$("main").hidden) refresh(); });
+  addEventListener("offline", () => { if (!$("main").hidden) renderStatus().catch(() => {}); });
   $("menuBtn").onclick = () => { const m = $("menu"); m.hidden = !m.hidden; $("menuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
   $("signOutBtn").onclick = signOut;
   $("q").oninput = (e) => { state.query = e.target.value; scheduleSearch(); };
@@ -277,6 +304,7 @@ async function main() {
   $("accountName").textContent = acct?.name ?? "";
   if (status === "reauth") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
   await loadCache();
+  await renderStatus();
   if (status === "ok" && navigator.onLine) await refresh();
 }
 
