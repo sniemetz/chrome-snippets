@@ -3,9 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000a7b">
 <title>Snippets</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Snippets</h1>
+
+<section id="signin" class="center" hidden>
+  <h1 data-s="appName"></h1>
+  <h2 data-s="signInTitle"></h2>
+  <p data-s="signInBody"></p>
+  <button id="signinBtn" type="button" class="primary" data-s="signInButton"></button>
+  <p id="signinError" class="error" role="alert"></p>
+</section>
+
+<div id="main" hidden>
+  <header>
+    <h1 data-s="appName"></h1>
+    <button id="refreshBtn" type="button" data-s="refresh"></button>
+    <button id="menuBtn" type="button" data-s-label="menu" aria-expanded="false">⋯</button>
+  </header>
+  <div id="menu" hidden>
+    <p><span data-s="signedInAs"></span> <strong id="accountName"></strong></p>
+    <button id="signOutBtn" type="button" data-s="signOut"></button>
+  </div>
+  <div id="banner" class="banner" hidden><span id="bannerText"></span> <button id="bannerBtn" type="button" hidden></button></div>
+  <div id="updateBanner" class="banner" hidden><span data-s="updateAvailable"></span> <button id="updateBtn" type="button" data-s="update"></button></div>
+
+  <div id="layout">
+    <section id="listPane">
+      <div class="filters">
+        <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" data-s-label="search" data-s-placeholder="search">
+        <select id="tagSel" data-s-label="allTags"></select>
+      </div>
+      <p id="listNote" class="note" hidden></p>
+      <ul id="list"></ul>
+    </section>
+    <section id="detail" aria-live="polite">
+      <p id="detailEmpty" class="note" data-s="selectPrompt"></p>
+      <div id="detailBody" hidden>
+        <button id="backBtn" type="button" data-s="back"></button>
+        <h2 id="detailName"></h2>
+        <p id="detailMeta" class="note"></p>
+        <div class="actions">
+          <button id="copyBtn" type="button" class="primary" data-s="copy"></button>
+          <button id="copyTextBtn" type="button" data-s="copyAsText"></button>
+        </div>
+        <pre id="detailContent"></pre>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
 </body>
 </html>
