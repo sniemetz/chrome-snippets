@@ -3,3 +3,4 @@ node_modules/
 .superpowers/
 .claude/settings.local.json
 .remember/
+dist-pwa/
