@@ -146,3 +146,12 @@ $("wipe").onclick = run(async () => {
   for (const k of Object.keys(localStorage)) if (k.startsWith("spike.")) localStorage.removeItem(k);
   log("wiped: token revoked, spike.* storage cleared");
 });
+
+// Installability: manifest + service worker.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then(
+    () => log("service worker registered"),
+    (e) => log(`service worker FAILED: ${e?.message}`),
+  );
+}
+window.addEventListener("beforeinstallprompt", () => log("installable (beforeinstallprompt fired)"));
