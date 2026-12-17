@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "fake-indexeddb": "^6.2.9",
     "micromark": "4.0.2",
     "micromark-extension-gfm": "3.0.0"
   }
