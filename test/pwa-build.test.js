@@ -120,10 +120,10 @@ test("sw: install precaches the list and does not skip waiting; SKIP_WAITING mes
   assert.equal(calls.skip, 1);
 });
 
-test("sw: activate deletes other caches and claims clients", async () => {
+test("sw: activate deletes only our own old caches (other sites on the origin keep theirs) and claims clients", async () => {
   const { fire, calls } = await loadSw({ keys: ["snippets-old", "snippets-new", "other"] });
   await fire("activate", {});
-  assert.deepEqual(calls.deleted.sort(), ["other", "snippets-old"]);
+  assert.deepEqual(calls.deleted, ["snippets-old"]);
   assert.equal(calls.claim, 1);
 });
 
