@@ -30,6 +30,12 @@ const lsArea = (prefix) => ({
 const realArea = lsArea("spike.real.");
 const realAuth = createDropboxAuth({ fetch: fetch.bind(window), area: realArea, appKey: REAL_KEY });
 const realDropbox = createDropbox({ fetch: fetch.bind(window), auth: realAuth });
+// Throwaway app (redirect flow): tokens kept so the API test can run without copying a code.
+const throwArea = lsArea("spike.throw.");
+const makeThrow = (key) => {
+  const auth = createDropboxAuth({ fetch: fetch.bind(window), area: throwArea, appKey: key });
+  return { auth, dropbox: createDropbox({ fetch: fetch.bind(window), auth }) };
+};
 const standalone = () => (matchMedia("(display-mode: standalone)").matches ? "standalone" : "browser tab");
 const pageUrl = () => location.origin + location.pathname;
 
@@ -84,19 +90,32 @@ run(async () => {
   });
   const body = await res.json().catch(() => ({}));
   log(`token exchange: ${res.status}${body.error ? " " + body.error : ""}; refresh token: ${body.refresh_token ? "yes" : "no"}`);
+  if (res.ok && body.refresh_token) {
+    await throwArea.set({ dropboxAuth: { refresh: body.refresh_token, access: body.access_token, expiresAt: Date.now() + body.expires_in * 1000, invalid: false } });
+    localStorage.setItem("spike.throw.key", saved.key);
+    const acct = await makeThrow(saved.key).dropbox.account();
+    log(`signed in (redirect, throwaway app): ${acct.name} / ${acct.id}`);
+  }
 })();
 
 // 3. API from the browser (real app)
 $("api").onclick = run(async () => {
-  const list = await realDropbox.list();
+  let dropbox = realDropbox;
+  if (!(await realAuth.hasLink())) {
+    const key = localStorage.getItem("spike.throw.key");
+    if (!key) throw new Error("not signed in (use button 1 or 2 first)");
+    dropbox = makeThrow(key).dropbox;
+    log("API test uses the THROWAWAY app");
+  }
+  const list = await dropbox.list();
   log(`list ok: ${list.length} snippet files`);
   if (list[0]) {
-    const sn = await realDropbox.read(list[0].id);
+    const sn = await dropbox.read(list[0].id);
     log(`download ok: "${sn.name}" (${sn.content.length} chars, type ${sn.type})`);
   }
-  const r = await realDropbox.write({ id: "spike-test", name: "x", content: "x", tags: [], type: "text", created: 1, modified: 1 });
+  const r = await dropbox.write({ id: "spike-test", name: "x", content: "x", tags: [], type: "text", created: 1, modified: 1 });
   log(`upload ok: server_modified ${new Date(r.fileModified).toISOString()}`);
-  await realDropbox.remove("spike-test");
+  await dropbox.remove("spike-test");
   log("delete ok");
 });
 
@@ -122,6 +141,8 @@ $("list").onclick = () => document.execCommand("insertUnorderedList");
 // Wipe: revoke the real-app token and remove everything the spike stored.
 $("wipe").onclick = run(async () => {
   await realAuth.revoke();
+  const tk = localStorage.getItem("spike.throw.key");
+  if (tk) await makeThrow(tk).auth.revoke();
   for (const k of Object.keys(localStorage)) if (k.startsWith("spike.")) localStorage.removeItem(k);
   log("wiped: token revoked, spike.* storage cleared");
 });
