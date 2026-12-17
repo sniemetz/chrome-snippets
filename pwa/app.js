@@ -57,6 +57,9 @@ function show(view) {
   $("main").hidden = view !== "main";
 }
 
+// ---- type badge + tag chips (list rows and detail)
+const metaEls = (type, tags) => [el("span", { class: "badge" }, type), ...tags.map((g) => el("span", { class: "tag" }, g))];
+
 // ---- list
 const find = (id) => state.snippets.find((s) => s.id === id);
 
@@ -75,7 +78,7 @@ function renderList() {
     el("button", { class: "row-main", type: "button", onclick: () => copyById(it.id, "copy") },
       el("span", { class: "row-name" }, it.name),
       el("span", { class: "row-preview" }, it.preview),
-      el("span", { class: "row-tags" }, el("span", { class: "badge" }, it.type), it.tags.join(", "))),
+      el("span", { class: "row-tags" }, ...metaEls(it.type, it.tags))),
     el("button", { class: "row-details", type: "button", "aria-label": t("details"), onclick: () => openDetail(it.id) }, "›"))));
   const note = $("listNote");
   note.hidden = false;
@@ -104,7 +107,7 @@ function renderDetail() {
   if (!sn) return;
   $("detailName").textContent = sn.name;
   $("copyTextBtn").hidden = !hasFormatting(sn.type);
-  $("detailMeta").textContent = [sn.type, sn.tags.join(", ")].filter(Boolean).join(" · ");
+  $("detailMeta").replaceChildren(...metaEls(sn.type, sn.tags));
   $("detailContent").textContent = detailText(sn);
 }
 function openDetail(id) {
@@ -189,7 +192,7 @@ async function signOut() {
 async function setupServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   const hadController = !!navigator.serviceWorker.controller;
-  const reg = await navigator.serviceWorker.register("sw.js");
+  const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
   const offer = (worker) => {
     $("updateBanner").hidden = false;
     $("updateBtn").onclick = () => worker.postMessage("SKIP_WAITING");

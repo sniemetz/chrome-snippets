@@ -86,11 +86,11 @@ test("manifest: standalone, relative start_url and scope, icons exist", async ()
   for (const i of m.icons) assert.ok(res.files.includes(i.src), i.src);
 });
 
-async function loadSw({ precache = ["./", "index.html"], match = async () => undefined, keys = [] } = {}) {
+async function loadSw({ precache = ["./", "index.html"], match = async () => undefined, keys = [], status = 200 } = {}) {
   const src = (await readFile(join(root, "pwa", "sw.js"), "utf8")).replace(/^const PRECACHE = .*$/m, `const PRECACHE = ${JSON.stringify(precache)};`).replace(/^const CACHE = .*$/m, 'const CACHE = "snippets-new";');
-  const handlers = {}, calls = { added: null, deleted: [], matchArgs: null, skip: 0, claim: 0, fetched: [] };
+  const handlers = {}, calls = { put: [], deleted: [], matchArgs: null, skip: 0, claim: 0, fetched: [] };
   const caches = {
-    open: async () => ({ addAll: async (l) => { calls.added = l; } }),
+    open: async () => ({ put: async (url, res) => { calls.put.push([url, res.body]); } }),
     keys: async () => keys,
     delete: async (k) => { calls.deleted.push(k); return true; },
     match: async (...a) => { calls.matchArgs = a; return match(...a); },
@@ -101,7 +101,9 @@ async function loadSw({ precache = ["./", "index.html"], match = async () => und
     skipWaiting: () => { calls.skip++; },
     clients: { claim: async () => { calls.claim++; } },
   };
-  vm.runInNewContext(src, { self, caches, URL, fetch: async (r) => { calls.fetched.push(r.url); return "network"; } });
+  class Request { constructor(url, init = {}) { this.url = url; this.cache = init.cache; } }
+  const fetch = async (r) => { calls.fetched.push({ url: r.url, cache: r.cache }); return status === 200 ? { ok: true, status, body: "network" } : { ok: false, status }; };
+  vm.runInNewContext(src, { self, caches, URL, Request, fetch });
   const waited = [];
   const fire = async (type, event) => { await handlers[type]({ ...event, waitUntil: (p) => waited.push(p), respondWith: (p) => { event.responded = p; } }); await Promise.all(waited); return event; };
   return { fire, calls };
@@ -112,12 +114,18 @@ const req = (url, method = "GET") => ({ url, method });
 test("sw: install precaches the list and does not skip waiting; SKIP_WAITING message does", async () => {
   const { fire, calls } = await loadSw({ precache: ["./", "index.html", "js/app.js"] });
   await fire("install", {});
-  assert.deepEqual(plain(calls.added), ["./", "index.html", "js/app.js"]);
+  assert.deepEqual(plain(calls.put.map((p) => p[0])), ["./", "index.html", "js/app.js"]);
+  assert.deepEqual(plain(calls.fetched.map((f) => f.cache)), ["reload", "reload", "reload"]); // never the browser's HTTP cache
   assert.equal(calls.skip, 0);
   await fire("message", { data: "other" });
   assert.equal(calls.skip, 0);
   await fire("message", { data: "SKIP_WAITING" });
   assert.equal(calls.skip, 1);
+});
+
+test("sw: a failed precache fetch fails the install, so the old version stays in charge", async () => {
+  const { fire } = await loadSw({ status: 404 });
+  await assert.rejects(fire("install", {}), /precache failed/);
 });
 
 test("sw: activate deletes only our own old caches (other sites on the origin keep theirs) and claims clients", async () => {
@@ -134,7 +142,7 @@ test("sw: same-origin GET with a query is served from cache ignoring the search 
   assert.deepEqual(plain(hit.calls.matchArgs[1]), { ignoreSearch: true });
   const miss = await loadSw();
   const e2 = await miss.fire("fetch", { request: req("https://sniemetz.github.io/chrome-snippets/other.js") });
-  assert.equal(await e2.responded, "network");
+  assert.equal((await e2.responded).body, "network");
 });
 
 test("sw: cross-origin requests (Dropbox) and non-GET requests are left alone", async () => {

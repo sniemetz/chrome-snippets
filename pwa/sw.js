@@ -3,8 +3,14 @@
 const CACHE = "snippets-dev"; // build-pwa.js replaces this line
 const PRECACHE = []; // build-pwa.js replaces this line
 
+// Fetch with cache: "reload": GitHub Pages lets the browser reuse files for 10 minutes, and a plain addAll()
+// would cache stale copies under the new version's name.
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRECACHE.map(async (url) => {
+    const res = await fetch(new Request(url, { cache: "reload" }));
+    if (!res.ok) throw new Error(`precache failed: ${url} ${res.status}`);
+    await c.put(url, res);
+  }))));
 });
 
 // Only our own caches ("snippets-*"): Cache Storage is shared by every site on this origin.
