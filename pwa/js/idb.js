@@ -46,6 +46,8 @@ export function createArea(db) {
       }
       return out;
     }),
+    // Extra to the chrome.storage shape: all keys, without reading the values.
+    keys: () => run(db, "readonly", (kv) => wrap(kv.getAllKeys())),
     set: (obj) => run(db, "readwrite", async (kv) => {
       await Promise.all(Object.entries(obj).map(([k, v]) => wrap(kv.put(v, k))));
     }),

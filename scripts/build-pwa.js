@@ -10,6 +10,9 @@ export const SHARED = [
   "dropbox.js", "dropbox-auth.js", "dropbox-pending.js", "snippet-file.js", "snippet-type.js", "tags.js",
   "filter.js", "plain-text.js", "plain.js", "sanitize.js", "entities.js", "flavours.js", "markdown.js",
   "clipboard.js", "vendor/markdown.js",
+  // milestone 2: store, sync engine, editors
+  "store.js", "sync-engine.js", "sync-plan.js", "name-clash.js", "sync-state.js", "dirty.js", "editor-ui.js", "editor-sync.js",
+  "type-convert.js", "md-edit.js", "html-edit.js", "syntax-toolbar.js", "md-toolbar.js", "html-toolbar.js",
 ];
 
 const here = dirname(fileURLToPath(import.meta.url));
