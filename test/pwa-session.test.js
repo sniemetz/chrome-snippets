@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { IDBFactory } from "fake-indexeddb";
 import { fakeDropbox } from "./helpers/fake-dropbox.js";
-import { openDb, createArea, createSnippetDb } from "../pwa/js/idb.js";
+import { openDb, createArea } from "../pwa/js/idb.js";
+import { createData } from "../pwa/js/data.js";
 import { createSession } from "../pwa/js/session.js";
 import { DropboxAuthError } from "../extension/lib/dropbox-auth.js";
 
@@ -32,13 +33,17 @@ async function setup() {
   };
   const idb = await openDb(new IDBFactory());
   const area = createArea(idb);
-  const db = createSnippetDb(idb);
-  const session = createSession({ fetch, area, db, appKey: "KEY", redirectUri: REDIRECT });
+  const data = createData(area);
+  const db = {
+    putMany: (list) => area.set({ meta: list.map((x) => ({ id: x.id, name: x.name, tags: x.tags, type: x.type, preview: "", created: x.created, modified: x.modified })), ...Object.fromEntries(list.map((x) => [`c:${x.id}`, x.content])) }),
+    all: async () => (await area.get("meta")).meta ?? [],
+  };
+  const session = createSession({ fetch, area, appKey: "KEY", redirectUri: REDIRECT, wipeCache: data.wipeCache, clearAll: data.clearAll });
   const begin = async () => {
     const url = new URL(await session.begin());
     return { url, state: url.searchParams.get("state") };
   };
-  return { session, area, db, dbx, tokenCalls, behaviour, begin, fetch, idb };
+  return { session, area, db, data, dbx, tokenCalls, behaviour, begin, fetch, idb };
 }
 
 test("begin builds a redirect authorize URL with state; complete signs in and stores the account", async () => {
@@ -98,7 +103,7 @@ test("signOut revokes and wipes tokens, cache, sync records, account and pending
   const { state } = await begin();
   await session.complete("CODE", state);
   await db.putMany([sn("a")]);
-  await area.set({ synced: { a: { modified: 2, fileModified: 3 } } });
+  await area.set({ sync: { linked: true, lastSync: 5 } });
   await session.signOut();
   assert.equal(behaviour.revoked, 1);
   assert.deepEqual(await area.get(null), {});
@@ -124,11 +129,11 @@ test("signing in again as a different account wipes the previous account's cache
   const { session, area, db, dbx, begin } = await setup();
   await session.complete("CODE", (await begin()).state);
   await db.putMany([sn("a")]);
-  await area.set({ synced: { a: { modified: 2, fileModified: 3 } } });
+  await area.set({ sync: { linked: true, lastSync: 5 } });
   dbx.account = { account_id: "dbid:BBB", name: { display_name: "Bob" }, email: "bob@example.com" };
   assert.deepEqual(await session.complete("CODE2", (await begin()).state), { id: "dbid:BBB", name: "Bob" });
   assert.deepEqual(await db.all(), []);
-  assert.equal((await area.get("synced")).synced, undefined);
+  assert.equal((await area.get("sync")).sync, undefined);
   assert.deepEqual(await session.account(), { id: "dbid:BBB", name: "Bob" });
 });
 
@@ -136,10 +141,10 @@ test("signing in again as the same account keeps the cache", async () => {
   const { session, area, db, begin } = await setup();
   await session.complete("CODE", (await begin()).state);
   await db.putMany([sn("a")]);
-  await area.set({ synced: { a: { modified: 2, fileModified: 3 } } });
+  await area.set({ sync: { linked: true, lastSync: 5 } });
   await session.complete("CODE2", (await begin()).state);
   assert.equal((await db.all()).length, 1);
-  assert.ok((await area.get("synced")).synced.a);
+  assert.ok((await area.get("sync")).sync);
 });
 
 test("when the account cannot be identified after sign-in, the cache is wiped rather than trusted", async () => {
@@ -157,7 +162,7 @@ test("if wiping the old cache fails, the new sign-in is not left linked (fail cl
   await session.complete("CODE", (await begin()).state);
   await db.putMany([sn("a")]);
   dbx.account = { account_id: "dbid:BBB", name: { display_name: "Bob" }, email: "bob@example.com" }; // a different account, so a wipe is needed
-  const broken = createSession({ fetch, area, db: { ...db, clear: async () => { throw new Error("idb failed"); } }, appKey: "KEY", redirectUri: REDIRECT });
+  const broken = createSession({ fetch, area, appKey: "KEY", redirectUri: REDIRECT, wipeCache: async () => { throw new Error("idb failed"); }, clearAll: async () => {} });
   const url = new URL(await broken.begin());
   await assert.rejects(broken.complete("CODE2", url.searchParams.get("state")), /idb failed/);
   assert.equal((await area.get("dropboxAuth")).dropboxAuth, undefined);
@@ -168,10 +173,10 @@ test("a sign-in interrupted before the account check is finished wipes the cache
   const { session, area, db, begin } = await setup();
   await session.complete("CODE", (await begin()).state);
   await db.putMany([sn("a")]);
-  await area.set({ synced: { a: { modified: 2, fileModified: 3 } }, sessionUnverified: true }); // as left by a crash after the tokens were stored
+  await area.set({ sync: { linked: true, lastSync: 5 }, sessionUnverified: true }); // as left by a crash after the tokens were stored
   assert.equal(await session.status(), "ok");
   assert.deepEqual(await db.all(), []);
-  assert.deepEqual(await area.get(["synced", "sessionUnverified"]), {});
+  assert.deepEqual(await area.get(["sync", "sessionUnverified"]), {});
 });
 
 test("a failed or rejected sign-in attempt does not leave the unverified marker behind", async () => {

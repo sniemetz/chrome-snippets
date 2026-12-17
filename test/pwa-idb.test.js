@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { IDBFactory } from "fake-indexeddb";
-import { openDb, createArea, createSnippetDb } from "../pwa/js/idb.js";
+import { openDb, createArea } from "../pwa/js/idb.js";
 import { memArea } from "./helpers/mem-area.js";
 
 const fresh = async () => openDb(new IDBFactory());
@@ -31,37 +31,33 @@ for (const [label, make] of [["memArea", async () => memArea()], ["IndexedDB are
   });
 }
 
-test("snippet db: putMany then all", async () => {
-  const db = createSnippetDb(await fresh());
-  await db.putMany([sn("a"), sn("b")]);
-  assert.deepEqual((await db.all()).map((s) => s.id).sort(), ["a", "b"]);
+test("openDb v2 upgrade: drops the milestone 1 snippets store and the synced key, keeps everything else", async () => {
+  const factory = new IDBFactory();
+  // a version 1 database as milestone 1 created it
+  await new Promise((resolve, reject) => {
+    const req = factory.open("snippets-pwa", 1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore("kv");
+      req.result.createObjectStore("snippets", { keyPath: "id" });
+    };
+    req.onsuccess = () => {
+      const db = req.result;
+      const tx = db.transaction(["kv", "snippets"], "readwrite");
+      tx.objectStore("kv").put({ refresh: "R" }, "dropboxAuth");
+      tx.objectStore("kv").put({ a: { modified: 1, fileModified: 2 } }, "synced");
+      tx.objectStore("snippets").put(sn("a"));
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => reject(tx.error);
+    };
+    req.onerror = () => reject(req.error);
+  });
+  const db = await openDb(factory);
+  assert.equal(db.version, 2);
+  assert.deepEqual([...db.objectStoreNames], ["kv"]);
+  assert.deepEqual(await createArea(db).get(null), { dropboxAuth: { refresh: "R" } });
 });
-test("snippet db: putMany overwrites by id", async () => {
-  const db = createSnippetDb(await fresh());
-  await db.putMany([sn("a")]);
-  await db.putMany([sn("a", { name: "changed" })]);
-  const all = await db.all();
-  assert.equal(all.length, 1);
-  assert.equal(all[0].name, "changed");
-});
-test("snippet db: removeMany and clear", async () => {
-  const db = createSnippetDb(await fresh());
-  await db.putMany([sn("a"), sn("b"), sn("c")]);
-  await db.removeMany(["a", "missing"]);
-  assert.deepEqual((await db.all()).map((s) => s.id).sort(), ["b", "c"]);
-  await db.clear();
-  assert.deepEqual(await db.all(), []);
-});
-test("snippet db: empty putMany / removeMany are no-ops", async () => {
-  const db = createSnippetDb(await fresh());
-  await db.putMany([]);
-  await db.removeMany([]);
-  assert.deepEqual(await db.all(), []);
-});
-test("area and snippets share one database but not data", async () => {
-  const idb = await fresh();
-  await createArea(idb).set({ synced: { a: { modified: 1, fileModified: 2 } } });
-  await createSnippetDb(idb).putMany([sn("a")]);
-  assert.deepEqual(Object.keys(await createArea(idb).get(null)), ["synced"]);
-  assert.equal((await createSnippetDb(idb).all()).length, 1);
+test("openDb on a fresh database creates version 2 with only the kv store", async () => {
+  const db = await fresh();
+  assert.equal(db.version, 2);
+  assert.deepEqual([...db.objectStoreNames], ["kv"]);
 });

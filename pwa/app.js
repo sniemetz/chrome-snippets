@@ -1,9 +1,10 @@
-// Snippets PWA, milestone 1: sign in with Dropbox, cache the snippets, search, copy.
+// Snippets PWA: sign in with Dropbox, sync the snippets with the extension's store and sync engine, search, copy.
 // Snippet text reaches the page only through textContent / append(string) (test/pwa-guards.test.js enforces this).
-import { openDb, createArea, createSnippetDb } from "./js/idb.js";
+import { openDb, createArea } from "./js/idb.js";
+import { createData } from "./js/data.js";
 import { createSession } from "./js/session.js";
-import { refreshRead } from "./js/refresh.js";
-import { listItems, detailText } from "./js/view.js";
+import { createSyncer } from "./js/sync.js";
+import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
 import { t } from "./js/strings.js";
@@ -11,6 +12,7 @@ import { t } from "./js/strings.js";
 const APP_KEY = "c3406m2riokk0lp"; // the extension's Dropbox app (public client id, PKCE, no secret)
 const REDIRECT_URI = new URL("./", location.href).href; // registered on the Dropbox app: https://sniemetz.github.io/chrome-snippets/
 const MAX_ROWS = 200;
+const SEARCH_DELAY = 150;
 const WIDE = matchMedia("(min-width: 900px)");
 
 const $ = (id) => document.getElementById(id);
@@ -25,8 +27,9 @@ const el = (tag, attrs = {}, ...kids) => {
   return n;
 };
 
-const state = { snippets: [], query: "", tag: "", selectedId: null, syncing: false };
-let session, db, area;
+// metas: every snippet's meta (for the tag list); items: the rows for the current query and tag; selected: the open snippet.
+const state = { metas: [], items: [], query: "", tag: "", selectedId: null, selected: null, syncing: false };
+let session, area, store, syncer;
 
 // ---- static texts
 function applyStrings() {
@@ -70,18 +73,16 @@ const typeChip = (type) => el("span", { class: "badge" }, typeLabel(type));
 const tagChips = (tags) => tags.map((g) => el("span", { class: "tag" }, g));
 
 // ---- list
-const find = (id) => state.snippets.find((s) => s.id === id);
-
 function renderTags() {
   const sel = $("tagSel");
-  const tags = allTags(state.snippets);
+  const tags = allTags(state.metas);
   if (state.tag && !tags.includes(state.tag)) state.tag = "";
   sel.replaceChildren(el("option", { value: "" }, t("allTags")), ...tags.map((g) => el("option", { value: g }, g)));
   sel.value = state.tag;
 }
 
 function renderList() {
-  const items = listItems(state.snippets, { query: state.query, tag: state.tag });
+  const items = state.items;
   const shown = items.slice(0, MAX_ROWS);
   $("list").replaceChildren(...shown.map((it) => el("li", { class: it.id === state.selectedId ? "row selected" : "row" },
     el("button", { class: "row-main", type: "button", onclick: () => copyById(it.id, "copy") },
@@ -91,15 +92,30 @@ function renderList() {
     el("button", { class: "row-details", type: "button", "aria-label": t("details"), onclick: () => openDetail(it.id) }, "›"))));
   const note = $("listNote");
   note.hidden = false;
-  if (!state.snippets.length) note.textContent = t("empty");
+  if (!state.metas.length) note.textContent = t("empty");
   else if (!items.length) note.textContent = t("noMatch");
   else if (items.length > MAX_ROWS) note.textContent = t("more", { n: MAX_ROWS });
   else note.hidden = true;
 }
 
+// Rows for the current query and tag. Results that arrive out of order are dropped.
+let searchSeq = 0;
+async function loadItems() {
+  const seq = ++searchSeq;
+  const found = await store.search({ query: state.query, tag: state.tag });
+  if (seq !== searchSeq) return;
+  state.items = itemsFromMeta(found);
+  renderList();
+}
+let searchTimer;
+function scheduleSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { loadItems().catch(() => {}); }, SEARCH_DELAY);
+}
+
 // ---- copy
 async function copyById(id, mode) {
-  const sn = find(id);
+  const sn = await store.get(id);
   if (!sn) return;
   const res = await copySnippet(sn, mode);
   if (res === "failed") toast(t("copyFailed"));
@@ -109,7 +125,7 @@ async function copyById(id, mode) {
 
 // ---- detail (phone: full-screen over the list, with browser Back; tablet: right-hand pane)
 function renderDetail() {
-  const sn = find(state.selectedId);
+  const sn = state.selected;
   $("detailEmpty").hidden = !!sn;
   $("detailBody").hidden = !sn;
   document.body.classList.toggle("detail-open", !!sn);
@@ -120,26 +136,32 @@ function renderDetail() {
   $("detailMeta").hidden = !sn.tags.length;
   $("detailContent").textContent = detailText(sn);
 }
-function openDetail(id) {
+async function openDetail(id) {
+  const sn = await store.get(id);
+  if (!sn) return;
   const opening = !state.selectedId;
   state.selectedId = id;
+  state.selected = sn;
   if (opening && !WIDE.matches) history.pushState({ detail: true }, "");
   renderDetail();
   renderList();
 }
 function closeDetail() {
   state.selectedId = null;
+  state.selected = null;
   renderDetail();
   renderList();
 }
 
 // ---- data
 async function loadCache() {
-  state.snippets = await db.all();
-  if (state.selectedId && !find(state.selectedId)) state.selectedId = null;
+  state.metas = await store.listMeta();
   renderTags();
-  renderList();
+  await loadItems();
+  state.selected = state.selectedId ? await store.get(state.selectedId) ?? null : null;
+  if (!state.selected) state.selectedId = null;
   renderDetail();
+  renderList();
 }
 
 async function refresh() {
@@ -148,7 +170,7 @@ async function refresh() {
   $("refreshBtn").disabled = true;
   $("refreshBtn").textContent = t("refreshing");
   try {
-    await refreshRead({ folder: session.folder, db, area });
+    await syncer.run();
     banner(null);
   } catch (err) {
     if (err?.name === "DropboxAuthError") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
@@ -181,7 +203,8 @@ async function handleRedirectReturn() {
   history.replaceState(null, "", location.pathname);
   if (p.has("error")) return t("signInDenied");
   try {
-    await session.complete(p.get("code"), p.get("state"));
+    const acct = await session.complete(p.get("code"), p.get("state"));
+    if (acct) await syncer.markLinked(acct);
     return null;
   } catch {
     return t("signInFailed");
@@ -191,8 +214,10 @@ async function handleRedirectReturn() {
 async function signOut() {
   if (!confirm(t("confirmSignOut"))) return;
   await session.signOut();
-  state.snippets = [];
+  state.metas = [];
+  state.items = [];
   state.selectedId = null;
+  state.selected = null;
   $("menu").hidden = true;
   banner(null);
   show("signin");
@@ -223,15 +248,17 @@ async function main() {
 
   const idb = await openDb();
   area = createArea(idb);
-  db = createSnippetDb(idb);
-  session = createSession({ fetch: fetch.bind(globalThis), area, db, appKey: APP_KEY, redirectUri: REDIRECT_URI });
+  const data = createData(area);
+  store = data.store;
+  session = createSession({ fetch: fetch.bind(globalThis), area, appKey: APP_KEY, redirectUri: REDIRECT_URI, wipeCache: data.wipeCache, clearAll: data.clearAll });
+  syncer = createSyncer({ store, folder: session.folder, area });
 
   $("signinBtn").onclick = startSignIn;
   $("refreshBtn").onclick = refresh;
   $("menuBtn").onclick = () => { const m = $("menu"); m.hidden = !m.hidden; $("menuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
   $("signOutBtn").onclick = signOut;
-  $("q").oninput = (e) => { state.query = e.target.value; renderList(); };
-  $("tagSel").onchange = (e) => { state.tag = e.target.value; renderList(); };
+  $("q").oninput = (e) => { state.query = e.target.value; scheduleSearch(); };
+  $("tagSel").onchange = (e) => { state.tag = e.target.value; loadItems().catch(() => {}); };
   $("backBtn").onclick = () => { if (history.state?.detail) history.back(); else closeDetail(); };
   $("copyBtn").onclick = () => copyById(state.selectedId, "copy");
   $("copyTextBtn").onclick = () => copyById(state.selectedId, "text");
@@ -246,6 +273,7 @@ async function main() {
   }
   show("main");
   const acct = await session.account();
+  if (status === "ok" && acct && !(await syncer.state()).linked) await syncer.markLinked(acct);
   $("accountName").textContent = acct?.name ?? "";
   if (status === "reauth") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
   await loadCache();

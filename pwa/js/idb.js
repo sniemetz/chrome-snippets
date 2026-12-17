@@ -1,13 +1,17 @@
-// IndexedDB layer: a chrome.storage-like key/value "area" (tokens, sync records, settings) and the snippet cache.
+// IndexedDB layer: a chrome.storage-like key/value "area" (snippets, sync state, tokens, settings).
+// Version 2 dropped milestone 1's separate snippets store: the store keeps snippets in the area now.
 const KV = "kv";
-const SNIPPETS = "snippets";
 
 export function openDb(factory = globalThis.indexedDB, name = "snippets-pwa") {
   return new Promise((resolve, reject) => {
-    const req = factory.open(name, 1);
-    req.onupgradeneeded = () => {
-      req.result.createObjectStore(KV);
-      req.result.createObjectStore(SNIPPETS, { keyPath: "id" });
+    const req = factory.open(name, 2);
+    req.onupgradeneeded = (ev) => {
+      const db = req.result;
+      if (ev.oldVersion < 1) db.createObjectStore(KV);
+      if (ev.oldVersion >= 1 && ev.oldVersion < 2) {
+        if (db.objectStoreNames.contains("snippets")) db.deleteObjectStore("snippets");
+        req.transaction.objectStore(KV).delete("synced");
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -22,9 +26,9 @@ const wrap = (r) => new Promise((resolve, reject) => {
 // One transaction; resolves with fn's result once the transaction has committed.
 function run(db, mode, fn) {
   return new Promise((resolve, reject) => {
-    const tx = db.transaction([KV, SNIPPETS], mode);
+    const tx = db.transaction([KV], mode);
     let out;
-    Promise.resolve(fn(tx.objectStore(KV), tx.objectStore(SNIPPETS))).then((v) => { out = v; }, (e) => { reject(e); try { tx.abort(); } catch { /* already finished */ } });
+    Promise.resolve(fn(tx.objectStore(KV))).then((v) => { out = v; }, (e) => { reject(e); try { tx.abort(); } catch { /* already finished */ } });
     tx.oncomplete = () => resolve(out);
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error ?? new Error("transaction aborted"));
@@ -54,18 +58,5 @@ export function createArea(db) {
     remove: (keys) => run(db, "readwrite", async (kv) => {
       await Promise.all([].concat(keys).map((k) => wrap(kv.delete(k))));
     }),
-  };
-}
-
-export function createSnippetDb(db) {
-  return {
-    all: () => run(db, "readonly", (_, sn) => wrap(sn.getAll())),
-    putMany: (snippets) => run(db, "readwrite", async (_, sn) => {
-      await Promise.all(snippets.map((s) => wrap(sn.put(s))));
-    }),
-    removeMany: (ids) => run(db, "readwrite", async (_, sn) => {
-      await Promise.all(ids.map((id) => wrap(sn.delete(id))));
-    }),
-    clear: () => run(db, "readwrite", (_, sn) => wrap(sn.clear()).then(() => undefined)),
   };
 }

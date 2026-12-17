@@ -7,12 +7,12 @@ const STATE = "pwaState"; // area key: createPending stores only verifier and mo
 const ACCOUNT = "account";
 const UNVERIFIED = "sessionUnverified"; // set while a sign-in has replaced the tokens but the cache has not been checked against the account yet
 
-export function createSession({ fetch, area, db, appKey, redirectUri }) {
+// wipeCache(): drop snippets and sync records, keep tokens/account. clearAll(): drop everything (sign-out).
+export function createSession({ fetch, area, appKey, redirectUri, wipeCache, clearAll }) {
   const auth = createDropboxAuth({ fetch, area, appKey });
   const folder = createDropbox({ fetch, auth });
   const pending = createPending({ area });
   const dropPending = () => Promise.all([pending.clear(), area.remove(STATE)]);
-  const wipeCache = async () => { await db.clear(); await area.remove("synced"); };
 
   return {
     folder,
@@ -80,8 +80,7 @@ export function createSession({ fetch, area, db, appKey, redirectUri }) {
     async signOut() {
       await auth.revoke();
       await auth.clear();
-      await db.clear();
-      await Promise.all([area.remove(["synced", ACCOUNT, UNVERIFIED]), dropPending()]);
+      await clearAll();
     },
   };
 }
