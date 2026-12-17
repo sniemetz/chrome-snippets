@@ -41,8 +41,17 @@ export function createSession({ fetch, area, db, appKey, redirectUri }) {
         throw err;
       }
       await dropPending();
-      const acct = await folder.account();
-      await area.set({ [ACCOUNT]: acct });
+      // The cache belongs to the account that filled it. Keep it only when the new sign-in is provably the same
+      // account (the "sign in again" path skips signOut); otherwise wipe it before anything is shown.
+      const prev = (await area.get(ACCOUNT))[ACCOUNT];
+      let acct = null;
+      try { acct = await folder.account(); } catch { /* identity unknown: treated as a different account */ }
+      if (!(prev && acct && prev.id && prev.id === acct.id)) {
+        await db.clear();
+        await area.remove("synced");
+      }
+      if (acct) await area.set({ [ACCOUNT]: acct });
+      else await area.remove(ACCOUNT);
       return acct;
     },
 

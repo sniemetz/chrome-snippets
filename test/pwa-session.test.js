@@ -119,3 +119,35 @@ test("a revoked refresh token gives status reauth and keeps the cache readable",
   assert.equal(await session.status(), "reauth");
   assert.equal((await db.all()).length, 1);
 });
+
+test("signing in again as a different account wipes the previous account's cache and sync records", async () => {
+  const { session, area, db, dbx, begin } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  await area.set({ synced: { a: { modified: 2, fileModified: 3 } } });
+  dbx.account = { account_id: "dbid:BBB", name: { display_name: "Bob" }, email: "bob@example.com" };
+  assert.deepEqual(await session.complete("CODE2", (await begin()).state), { id: "dbid:BBB", name: "Bob" });
+  assert.deepEqual(await db.all(), []);
+  assert.equal((await area.get("synced")).synced, undefined);
+  assert.deepEqual(await session.account(), { id: "dbid:BBB", name: "Bob" });
+});
+
+test("signing in again as the same account keeps the cache", async () => {
+  const { session, area, db, begin } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  await area.set({ synced: { a: { modified: 2, fileModified: 3 } } });
+  await session.complete("CODE2", (await begin()).state);
+  assert.equal((await db.all()).length, 1);
+  assert.ok((await area.get("synced")).synced.a);
+});
+
+test("when the account cannot be identified after sign-in, the cache is wiped rather than trusted", async () => {
+  const { session, db, dbx, begin } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  dbx.failNext(500);
+  dbx.failNext(500);
+  await session.complete("CODE2", (await begin()).state);
+  assert.deepEqual(await db.all(), []);
+});
