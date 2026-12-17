@@ -45,7 +45,11 @@ $("signinReal").onclick = run(async () => {
 $("connect").onclick = run(async () => {
   const verifier = localStorage.getItem("spike.verifier");
   if (!verifier) throw new Error("no verifier; press Open Dropbox first");
-  await realAuth.signIn($("code").value.trim(), verifier);
+  try {
+    await realAuth.signIn($("code").value.trim(), verifier);
+  } finally {
+    localStorage.removeItem("spike.verifier");
+  }
   const acct = await realDropbox.account();
   log(`signed in (code-paste): ${acct.name} / ${acct.id}`);
 });
@@ -71,6 +75,7 @@ run(async () => {
   const saved = JSON.parse(localStorage.getItem("spike.redirect") || "null");
   log(`verifier in localStorage here: ${saved ? "yes" : "NO"}`);
   history.replaceState(null, "", pageUrl());
+  localStorage.removeItem("spike.redirect");
   if (!saved) return;
   const res = await fetch(TOKEN_URL, {
     method: "POST",
@@ -113,3 +118,10 @@ $("persist").onclick = run(async () => {
 // 6. editing
 $("bold").onclick = () => document.execCommand("bold");
 $("list").onclick = () => document.execCommand("insertUnorderedList");
+
+// Wipe: revoke the real-app token and remove everything the spike stored.
+$("wipe").onclick = run(async () => {
+  await realAuth.revoke();
+  for (const k of Object.keys(localStorage)) if (k.startsWith("spike.")) localStorage.removeItem(k);
+  log("wiped: token revoked, spike.* storage cleared");
+});
