@@ -135,8 +135,10 @@ $("persist").onclick = run(async () => {
 });
 
 // 6. editing
-$("bold").onclick = () => document.execCommand("bold");
-$("list").onclick = () => document.execCommand("insertUnorderedList");
+// Keep focus and selection in the editor when a toolbar button is tapped.
+for (const id of ["bold", "list"]) for (const ev of ["pointerdown", "mousedown"]) $(id).addEventListener(ev, (e) => e.preventDefault());
+$("bold").onclick = () => { document.execCommand("bold"); log(`bold: focus in editor ${document.activeElement === $("edit")}`); };
+$("list").onclick = () => { document.execCommand("insertUnorderedList"); log(`list: focus in editor ${document.activeElement === $("edit")}`); };
 
 // Wipe: revoke the real-app token and remove everything the spike stored.
 $("wipe").onclick = run(async () => {
