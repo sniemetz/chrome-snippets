@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWA spike</title>
+<style>
+  body { font: 18px system-ui, sans-serif; margin: 12px; }
+  button { font: inherit; padding: 10px 14px; margin: 4px 4px 4px 0; }
+  input { font: inherit; padding: 8px; width: 100%; box-sizing: border-box; margin: 4px 0; }
+  h2 { font-size: 18px; margin: 18px 0 4px; }
+  #log { white-space: pre-wrap; word-break: break-all; font: 14px monospace; background: #eee; color: #111; padding: 8px; min-height: 3em; user-select: text; }
+  #edit { border: 1px solid #888; min-height: 5em; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>PWA spike (throwaway)</h1>
+<div id="env"></div>
+
+<h2>1. Sign in, real app (code-paste)</h2>
+<button id="signinReal">Open Dropbox</button>
+<input id="code" placeholder="paste code">
+<button id="connect">Connect</button>
+
+<h2>2. Sign in, redirect (throwaway app)</h2>
+<input id="rkey" placeholder="throwaway app key">
+<button id="signinRedirect">Sign in with redirect</button>
+
+<h2>3. API (real app, after 1)</h2>
+<button id="api">List / download / upload / delete</button>
+
+<h2>4. Clipboard</h2>
+<button id="copyHtml">Copy HTML + plain</button>
+<button id="copyPlain">Copy plain only</button>
+
+<h2>5. Storage</h2>
+<button id="persist">persist()</button>
+
+<h2>6. Editing</h2>
+<div>
+  <button id="bold">Bold</button>
+  <button id="list">List</button>
+</div>
+<div id="edit" contenteditable="true">Type here, select text, tap Bold.</div>
+
+<h2>Log</h2>
+<div id="log"></div>
+<script type="module" src="./spike.js"></script>
+</body>
+</html>
