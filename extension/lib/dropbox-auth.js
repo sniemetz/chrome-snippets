@@ -22,10 +22,12 @@ export async function makePkce(random = crypto) {
 
 // No redirect_uri: Dropbox shows the user an access code to paste back. The code is exchanged with our
 // stored PKCE verifier, so a foreign code fails the exchange and no `state` is needed.
-export function buildAuthUrl({ appKey, challenge }) {
+// The mobile PWA passes redirectUri (Dropbox sends the code back to that page); the extension never does.
+export function buildAuthUrl({ appKey, challenge, redirectUri }) {
   const p = new URLSearchParams({
     client_id: appKey, response_type: "code", code_challenge: challenge,
     code_challenge_method: "S256", token_access_type: "offline",
+    ...(redirectUri ? { redirect_uri: redirectUri } : {}),
   });
   return `${AUTH_URL}?${p}`;
 }
@@ -57,10 +59,10 @@ export function createDropboxAuth({ fetch, area, appKey, now = Date.now }) {
     return { res, body };
   }
 
-  async function signIn(code, verifier) {
+  async function signIn(code, verifier, redirectUri) {
     const { res, body } = await post({
       grant_type: "authorization_code", code, code_verifier: verifier,
-      client_id: appKey,
+      client_id: appKey, ...(redirectUri ? { redirect_uri: redirectUri } : {}),
     });
     if (!res.ok) throw new Error(`Dropbox sign-in failed (${res.status}${body && body.error ? " " + body.error : ""})`);
     if (!validToken(body) || typeof body.refresh_token !== "string" || !body.refresh_token) {
