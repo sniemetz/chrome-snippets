@@ -42,11 +42,24 @@ Sync uses **Dropbox** (sign-in, nothing to install). Turn it on in manager > **S
   - A wrong or expired code needs a new **Sign in to Dropbox...** (each code works once, with the verifier of the latest attempt).
   - Switching Dropbox account by signing in again is not supported: **Unlink** first.
 
+## Android web app (search and copy)
+
+Chrome on Android has no extensions, so there is a small web app (PWA) that reads the same Dropbox folder:
+
+`https://sniemetz.github.io/chrome-snippets/`
+
+- Open the link in Chrome on Android, then menu > **Install app** (it opens like an app, works offline).
+- **Sign in with Dropbox** (same account as the extension's sync). Your snippets are copied to this device; **Refresh** fetches changes.
+- Type to search (name, tags, content). **Tap a snippet to copy it.** Tap `›` for details with **Copy** (formatted where the snippet has formatting) and **Copy as text** (plain text only).
+- v1 is read, search and copy only: add and edit snippets in the extension.
+- Menu > **Sign out** removes the saved snippets and the token from that device.
+- Snippets and the token are stored unencrypted in the browser on the device (see the privacy policy).
+
 ### Developer setup (own Dropbox app only)
 
 Not needed for normal use: the extension ships with a public app key. To use your own app:
 
-1. At dropbox.com/developers/apps: **Create app** > Scoped access > **App folder**. Enable the 4 scopes above and click **Submit** BEFORE the first sign-in (changing scopes later invalidates tokens). Keep **Allow public clients (PKCE)** enabled. Add NO redirect URI.
+1. At dropbox.com/developers/apps: **Create app** > Scoped access > **App folder**. Enable the 4 scopes above and click **Submit** BEFORE the first sign-in (changing scopes later invalidates tokens). Keep **Allow public clients (PKCE)** enabled. The extension sends no redirect URI, so it needs none (the shared app also has the Android web app's page URL registered, see below; for your own copy of the web app, register its URL and change `APP_KEY` and the host in `pwa/app.js`).
 2. Put the **App key** into `DROPBOX_APP_KEY` in `extension/lib/dropbox-config.js` (public client id, no secret) and reload the extension.
 
 ### How sync behaves

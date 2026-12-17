@@ -55,6 +55,25 @@ test("buildAuthUrl contains every param", () => {
   assert.equal(p.has("state"), false);
 });
 
+test("buildAuthUrl adds redirect_uri only when given", () => {
+  const u = new URL(buildAuthUrl({ appKey: "KEY", challenge: "CH", redirectUri: "https://x.example/app/" }));
+  assert.equal(u.searchParams.get("redirect_uri"), "https://x.example/app/");
+  assert.equal(new URL(buildAuthUrl({ appKey: "KEY", challenge: "CH" })).searchParams.has("redirect_uri"), false);
+});
+
+test("buildAuthUrl adds state only when given", () => {
+  assert.equal(new URL(buildAuthUrl({ appKey: "KEY", challenge: "CH", state: "ST" })).searchParams.get("state"), "ST");
+  assert.equal(new URL(buildAuthUrl({ appKey: "KEY", challenge: "CH" })).searchParams.has("state"), false);
+});
+
+test("signIn sends redirect_uri only when given", async () => {
+  const f = fakeFetch(json(200, { access_token: "A1", refresh_token: "R1", expires_in: 14400 }));
+  const { auth } = setup(f);
+  await auth.signIn("CODE", "VER", "https://x.example/app/");
+  assert.deepEqual(f.calls[0].body, { grant_type: "authorization_code", code: "CODE", code_verifier: "VER",
+    client_id: "KEY", redirect_uri: "https://x.example/app/" });
+});
+
 test("signIn posts code exchange and stores tokens", async () => {
   const f = fakeFetch(json(200, { access_token: "A1", refresh_token: "R1", expires_in: 14400 }));
   const { area, auth } = setup(f);
