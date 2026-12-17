@@ -6,14 +6,17 @@ Page: https://sniemetz.github.io/chrome-snippets/spike/ . Device: Sven's Android
 |---|----------|--------|
 | 1 | Code-paste sign-in (real app) | **Not usable on Android**: Dropbox's code page cannot be selected or copied (long-press and Desktop site both fail). Not tested further. |
 | 2 | Redirect flow (throwaway app `g5pgtzhyv4yvdpf`), normal Chrome tab | **Works.** Redirect landed on the spike page, verifier present in localStorage, token exchange 200, refresh token received. Second run showed no approval prompt (Dropbox remembers the earlier grant; expected). |
-| 2b | Redirect flow from the installed (home-screen) app | **Not yet tested.** This decides whether the redirect lands in the app or a Chrome tab. |
+| 2b | Redirect flow from the installed app (needed manifest + service worker on the spike; Chrome had to be refreshed a few times to offer Install) | **Works.** `display-mode: standalone`; after Dropbox the redirect landed in the installed app window (not a Chrome tab), verifier present, token exchange OK. Dropbox's page showed in a desktop-style view inside the app window (cosmetic). |
 | 3 | CORS: list, download, upload, delete from the browser | **Works** (`delete ok`; run against the throwaway app folder, which is empty, so download was not exercised). |
 | 4 | Clipboard HTML + plain | `copy HTML+plain` returned `html`. Gmail offers a choice on paste and pastes correctly (bold and link). Messages pastes plain text only (expected). **Copy plain only** works. |
-| 5 | `persist()` | `false` in a normal Chrome tab (before and after). Chrome grants it more readily to installed apps; **recheck installed**. |
-| 6 | contenteditable editing | **Not reported yet.** |
+| 5 | `persist()` | `false` in a normal Chrome tab; **`true` in the installed app** (before: false). Persistence granted once installed. |
+| 6 | contenteditable editing | Tapping Bold closed the keyboard and did nothing. **Inconclusive**: the spike's buttons take focus from the editor on tap, which drops the selection (known cause; fix = keep focus on pointerdown). Retest with the fix before judging the rich editor (milestone 3). |
+
+Installed-app API test (button 3): `delete ok` again.
 
 ## Verdicts so far
 
+- Installed PWA: redirect flow lands back in the app, storage persistence granted (`persist()` true), API works. Installability needs manifest + service worker (the shell must have them; the plan's Task 8 does).
 - Sign-in: redirect flow only. Code-paste is dropped for the PWA (it also removes the "clunky" fallback).
 - Registering the redirect URI on the live Dropbox app is now required for the PWA. Needs Sven's approval and a re-test of the extension's sign-in afterwards (README says "no redirect URI"; Dropbox documents `redirect_uri` as optional for the code flow, unverified on the live app).
 - Browser-side Dropbox access (CORS) is fine.
