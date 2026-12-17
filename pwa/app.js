@@ -4,7 +4,7 @@ import { openDb, createArea, createSnippetDb } from "./js/idb.js";
 import { createSession } from "./js/session.js";
 import { refreshRead } from "./js/refresh.js";
 import { listItems } from "./js/view.js";
-import { copySnippet } from "./js/copy.js";
+import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
 import { t } from "./js/strings.js";
 
@@ -103,6 +103,7 @@ function renderDetail() {
   document.body.classList.toggle("detail-open", !!sn);
   if (!sn) return;
   $("detailName").textContent = sn.name;
+  $("copyTextBtn").hidden = !hasFormatting(sn.type);
   $("detailMeta").textContent = [sn.type, sn.tags.join(", ")].filter(Boolean).join(" · ");
   $("detailContent").textContent = sn.content;
 }

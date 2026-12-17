@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copySnippet } from "../pwa/js/copy.js";
+import { copySnippet, hasFormatting } from "../pwa/js/copy.js";
 
 function fakeClip({ failWrite = false, failText = false } = {}) {
   const log = { items: null, text: null };
@@ -72,4 +72,11 @@ test("when every clipboard write fails the result is failed", async () => {
   assert.equal(await copySnippet({ type: "md", content: "x" }, "copy", a.deps), "failed");
   assert.equal(await copySnippet({ type: "text", content: "x" }, "copy", a.deps), "failed");
   assert.equal(await copySnippet({ type: "text", content: "x" }, "text", a.deps), "failed");
+});
+
+test("hasFormatting: only html, rich and md snippets have a formatted version beside the plain one", () => {
+  assert.equal(hasFormatting("text"), false);
+  assert.equal(hasFormatting(undefined), false);
+  assert.equal(hasFormatting("unknown"), false);
+  for (const type of ["html", "rich", "md"]) assert.equal(hasFormatting(type), true, type);
 });
