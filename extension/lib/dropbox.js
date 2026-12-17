@@ -62,7 +62,9 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
     : call(`${API}${endpoint}`, { headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
   const asRead = (err, what) => {
     if (err instanceof DropboxAuthError || err instanceof FolderReadError) return err;
-    return new FolderReadError(`${what} failed: ${err?.message ?? err}`);
+    const wrapped = new FolderReadError(`${what} failed: ${err?.message ?? err}`);
+    wrapped.transport = true; // network / HTTP failure, as opposed to an invalid file (callers may retry later instead of skipping)
+    return wrapped;
   };
 
   return {

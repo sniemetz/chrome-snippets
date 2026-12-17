@@ -198,7 +198,7 @@
 - Modify/Delete: remove `pwa/spike/`; `docs/spec.md` (new row "Mobile PWA"), `README.md` (Install on Android; setup note about the redirect URI if used), `docs/privacy-policy.md` (token and snippets stored in the browser on the device; no third party besides Dropbox)
 
 - [ ] **Step 1:** remove the spike directory; run `npm test`; expected PASS.
-- [ ] **Step 2:** update the three docs (terse, same style as existing rows).
+- [ ] **Step 2:** update the three docs (terse, same style as existing rows). The README's Android section must contain the PWA link `https://sniemetz.github.io/chrome-snippets/` as a plain, stable line Sven can reuse in the Web Store description. Also change the README line "Add NO redirect URI" (it now only applies to developers registering their own app for the extension; the shared app has the PWA's redirect URI).
 - [ ] **Step 3: Commit; push; wait for the Pages deploy.**
 - [ ] **Step 4 (Sven, phone):** install from Chrome; sign in; confirm: first load fills the list, search finds text in content, tap copies and pastes with formatting into a rich target and as plain via Copy as text, airplane mode still lists and copies, refresh picks up a snippet edited in the extension.
 - [ ] **Step 5:** record result; milestone 1 done. Decide whether to release M1 alone or continue.

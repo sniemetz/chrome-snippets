@@ -214,3 +214,12 @@ test("account sends no body and no Content-Type", async () => {
   assert.equal(c.body, undefined);
   assert.equal(c.contentType, undefined);
 });
+
+test("read: transport failures are flagged, invalid files are not", async () => {
+  const { dbx, dropbox } = setup();
+  dbx.put(uid(1), "not json {");
+  await assert.rejects(dropbox.read(uid(1)), (e) => e instanceof FolderReadError && e.transport === undefined);
+  dbx.failNext("network");
+  dbx.failNext("network");
+  await assert.rejects(dropbox.read(uid(1)), (e) => e instanceof FolderReadError && e.transport === true);
+});
