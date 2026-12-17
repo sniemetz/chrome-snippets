@@ -38,7 +38,7 @@ async function setup() {
     const url = new URL(await session.begin());
     return { url, state: url.searchParams.get("state") };
   };
-  return { session, area, db, dbx, tokenCalls, behaviour, begin };
+  return { session, area, db, dbx, tokenCalls, behaviour, begin, fetch, idb };
 }
 
 test("begin builds a redirect authorize URL with state; complete signs in and stores the account", async () => {
@@ -150,4 +150,37 @@ test("when the account cannot be identified after sign-in, the cache is wiped ra
   dbx.failNext(500);
   await session.complete("CODE2", (await begin()).state);
   assert.deepEqual(await db.all(), []);
+});
+
+test("if wiping the old cache fails, the new sign-in is not left linked (fail closed)", async () => {
+  const { fetch, area, db, dbx, begin, session } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  dbx.account = { account_id: "dbid:BBB", name: { display_name: "Bob" }, email: "bob@example.com" }; // a different account, so a wipe is needed
+  const broken = createSession({ fetch, area, db: { ...db, clear: async () => { throw new Error("idb failed"); } }, appKey: "KEY", redirectUri: REDIRECT });
+  const url = new URL(await broken.begin());
+  await assert.rejects(broken.complete("CODE2", url.searchParams.get("state")), /idb failed/);
+  assert.equal((await area.get("dropboxAuth")).dropboxAuth, undefined);
+  assert.equal(await session.status(), "signed-out");
+});
+
+test("a sign-in interrupted before the account check is finished wipes the cache at the next status()", async () => {
+  const { session, area, db, begin } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  await area.set({ synced: { a: { modified: 2, fileModified: 3 } }, sessionUnverified: true }); // as left by a crash after the tokens were stored
+  assert.equal(await session.status(), "ok");
+  assert.deepEqual(await db.all(), []);
+  assert.deepEqual(await area.get(["synced", "sessionUnverified"]), {});
+});
+
+test("a failed or rejected sign-in attempt does not leave the unverified marker behind", async () => {
+  const { session, area, db, behaviour, begin } = await setup();
+  await session.complete("CODE", (await begin()).state);
+  await db.putMany([sn("a")]);
+  behaviour.exchange = "bad";
+  await assert.rejects(session.complete("CODE2", (await begin()).state));
+  assert.equal((await area.get("sessionUnverified")).sessionUnverified, undefined);
+  assert.equal(await session.status(), "ok");
+  assert.equal((await db.all()).length, 1);
 });

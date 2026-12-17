@@ -5,12 +5,14 @@ import { createPending } from "../lib/dropbox-pending.js";
 
 const STATE = "pwaState"; // area key: createPending stores only verifier and mode
 const ACCOUNT = "account";
+const UNVERIFIED = "sessionUnverified"; // set while a sign-in has replaced the tokens but the cache has not been checked against the account yet
 
 export function createSession({ fetch, area, db, appKey, redirectUri }) {
   const auth = createDropboxAuth({ fetch, area, appKey });
   const folder = createDropbox({ fetch, auth });
   const pending = createPending({ area });
   const dropPending = () => Promise.all([pending.clear(), area.remove(STATE)]);
+  const wipeCache = async () => { await db.clear(); await area.remove("synced"); };
 
   return {
     folder,
@@ -34,9 +36,11 @@ export function createSession({ fetch, area, db, appKey, redirectUri }) {
         await dropPending();
         throw new Error("Sign-in state mismatch, start again");
       }
+      await area.set({ [UNVERIFIED]: true });
       try {
         await auth.signIn(code, p.verifier, redirectUri);
       } catch (err) {
+        await area.remove(UNVERIFIED); // the tokens were not replaced
         if (!err?.network) await dropPending();
         throw err;
       }
@@ -46,16 +50,24 @@ export function createSession({ fetch, area, db, appKey, redirectUri }) {
       const prev = (await area.get(ACCOUNT))[ACCOUNT];
       let acct = null;
       try { acct = await folder.account(); } catch { /* identity unknown: treated as a different account */ }
-      if (!(prev && acct && prev.id && prev.id === acct.id)) {
-        await db.clear();
-        await area.remove("synced");
+      try {
+        if (!(prev && acct && prev.id && prev.id === acct.id)) await wipeCache();
+      } catch (err) {
+        await auth.clear(); // fail closed: never leave the new tokens linked next to another account's cache
+        throw err;
       }
       if (acct) await area.set({ [ACCOUNT]: acct });
       else await area.remove(ACCOUNT);
+      await area.remove(UNVERIFIED);
       return acct;
     },
 
     async status() {
+      // A sign-in that was interrupted before its account check: the cache cannot be trusted, wipe it first.
+      if ((await area.get(UNVERIFIED))[UNVERIFIED]) {
+        await wipeCache();
+        await area.remove(UNVERIFIED);
+      }
       if (await auth.isInvalid()) return "reauth";
       return (await auth.hasLink()) ? "ok" : "signed-out";
     },
@@ -69,7 +81,7 @@ export function createSession({ fetch, area, db, appKey, redirectUri }) {
       await auth.revoke();
       await auth.clear();
       await db.clear();
-      await Promise.all([area.remove(["synced", ACCOUNT]), dropPending()]);
+      await Promise.all([area.remove(["synced", ACCOUNT, UNVERIFIED]), dropPending()]);
     },
   };
 }
