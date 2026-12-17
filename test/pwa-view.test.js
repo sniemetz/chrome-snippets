@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { listItems } from "../pwa/js/view.js";
+import { listItems, detailText } from "../pwa/js/view.js";
 
 const mk = (id, name, content, tags = [], type = "text") => ({ id, name, content, tags, type, created: 1, modified: 1 });
 const lib = [
@@ -29,4 +29,11 @@ test("items carry id, name, preview, tags and type; a rich preview is text, not 
   assert.deepEqual(Object.keys(item).sort(), ["id", "name", "preview", "tags", "type"]);
   assert.equal(item.preview, "Rich text here more");
   assert.equal(item.type, "rich");
+});
+
+test("detailText: rich snippets show readable text, every other type shows the stored source", () => {
+  assert.equal(detailText(mk("1", "n", "<p>Hello <b>world</b></p><p>second para</p><ul><li>a</li><li>b</li></ul>", [], "rich")), "Hello world\n\nsecond para\n\n- a\n- b");
+  assert.equal(detailText(mk("2", "n", "<b>x</b>", [], "html")), "<b>x</b>");
+  assert.equal(detailText(mk("3", "n", "# T\n**b**", [], "md")), "# T\n**b**");
+  assert.equal(detailText(mk("4", "n", "plain <b>", [], "text")), "plain <b>");
 });

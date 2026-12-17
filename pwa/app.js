@@ -3,7 +3,7 @@
 import { openDb, createArea, createSnippetDb } from "./js/idb.js";
 import { createSession } from "./js/session.js";
 import { refreshRead } from "./js/refresh.js";
-import { listItems } from "./js/view.js";
+import { listItems, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
 import { t } from "./js/strings.js";
@@ -75,7 +75,7 @@ function renderList() {
     el("button", { class: "row-main", type: "button", onclick: () => copyById(it.id, "copy") },
       el("span", { class: "row-name" }, it.name),
       el("span", { class: "row-preview" }, it.preview),
-      el("span", { class: "row-tags" }, it.tags.join(", "))),
+      el("span", { class: "row-tags" }, el("span", { class: "badge" }, it.type), it.tags.join(", "))),
     el("button", { class: "row-details", type: "button", "aria-label": t("details"), onclick: () => openDetail(it.id) }, "›"))));
   const note = $("listNote");
   note.hidden = false;
@@ -105,7 +105,7 @@ function renderDetail() {
   $("detailName").textContent = sn.name;
   $("copyTextBtn").hidden = !hasFormatting(sn.type);
   $("detailMeta").textContent = [sn.type, sn.tags.join(", ")].filter(Boolean).join(" · ");
-  $("detailContent").textContent = sn.content;
+  $("detailContent").textContent = detailText(sn);
 }
 function openDetail(id) {
   const opening = !state.selectedId;
