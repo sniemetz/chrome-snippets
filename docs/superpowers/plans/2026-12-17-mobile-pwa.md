@@ -210,6 +210,12 @@
 - **M2 write path:** store adapter so `sync-engine.js` / `store.js` logic runs on IndexedDB (extract a storage interface; extension keeps `chrome.storage`); `runSync` with push, conflict flow (same UI/behaviour as the extension), delete, name clash, mass-change guard, offline edits (dirty tracking), sync state in IDB; text / md / html editors with their toolbars (`md-edit.js`, `html-edit.js` reused), type switching, tags + tag manager, delete with confirm; test the engine against `fakeDropbox` and against a copy of the real folder first. Replaces `refreshRead`.
 - **M3 rich editor:** contenteditable + toolbar on Android, sanitize on save, only if the spike's editing result is acceptable.
 
+## Cleanup reminders (spike is live on master)
+
+- Remove `pwa/spike/` and redeploy (Task 10); until then the spike page is public and can hold a real token on a device that used it (use Wipe).
+- Delete the throwaway Dropbox app and its redirect URI after the spike.
+- Stock `static.yml` was removed on 2026-12-17 (it deployed the whole repo); `pages.yml` is the only Pages workflow.
+
 ## Self-review notes
 
 - Spec coverage: M1 items (sign-in, refresh, search, copy modes, tap behaviour, tablet split, persist, SW update prompt, dark mode, account display, sign-out wipe, security rules, docs) map to Tasks 1-10; spike items 1-5 map to Tasks 2-3 (item 5, contenteditable, is button 6). Write-side items are deferred to the M2/M3 outline by design.
