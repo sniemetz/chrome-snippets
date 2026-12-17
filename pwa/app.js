@@ -57,8 +57,17 @@ function show(view) {
   $("main").hidden = view !== "main";
 }
 
-// ---- type badge + tag chips (list rows and detail)
-const metaEls = (type, tags) => [el("span", { class: "badge" }, type), ...tags.map((g) => el("span", { class: "tag" }, g))];
+// ---- type chip (in front of the name) and tag chips
+const typeLabel = (type) => {
+  switch (type) {
+    case "rich": return t("typeRich");
+    case "html": return t("typeHtml");
+    case "md": return t("typeMd");
+    default: return t("typeText");
+  }
+};
+const typeChip = (type) => el("span", { class: "badge" }, typeLabel(type));
+const tagChips = (tags) => tags.map((g) => el("span", { class: "tag" }, g));
 
 // ---- list
 const find = (id) => state.snippets.find((s) => s.id === id);
@@ -76,9 +85,9 @@ function renderList() {
   const shown = items.slice(0, MAX_ROWS);
   $("list").replaceChildren(...shown.map((it) => el("li", { class: it.id === state.selectedId ? "row selected" : "row" },
     el("button", { class: "row-main", type: "button", onclick: () => copyById(it.id, "copy") },
-      el("span", { class: "row-name" }, it.name),
+      el("span", { class: "row-name" }, typeChip(it.type), it.name),
       el("span", { class: "row-preview" }, it.preview),
-      el("span", { class: "row-tags" }, ...metaEls(it.type, it.tags))),
+      el("span", { class: "row-tags" }, ...tagChips(it.tags))),
     el("button", { class: "row-details", type: "button", "aria-label": t("details"), onclick: () => openDetail(it.id) }, "›"))));
   const note = $("listNote");
   note.hidden = false;
@@ -105,9 +114,10 @@ function renderDetail() {
   $("detailBody").hidden = !sn;
   document.body.classList.toggle("detail-open", !!sn);
   if (!sn) return;
-  $("detailName").textContent = sn.name;
+  $("detailName").replaceChildren(typeChip(sn.type), sn.name);
   $("copyTextBtn").hidden = !hasFormatting(sn.type);
-  $("detailMeta").replaceChildren(...metaEls(sn.type, sn.tags));
+  $("detailMeta").replaceChildren(...tagChips(sn.tags));
+  $("detailMeta").hidden = !sn.tags.length;
   $("detailContent").textContent = detailText(sn);
 }
 function openDetail(id) {
