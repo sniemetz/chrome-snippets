@@ -21,7 +21,7 @@ async function sources(dir = pwa) {
 }
 
 test("no HTML or code-injection sinks in the PWA (snippet content must only ever be text)", async () => {
-  const bad = /\binnerHTML\b|\bouterHTML\b|insertAdjacentHTML|document\.write\b|\beval\s*\(|new Function\b|\bsrcdoc\b|createContextualFragment|DOMParser/;
+  const bad = /\binnerHTML\b|\bouterHTML\b|insertAdjacentHTML|document\.write\b|\beval\s*\(|new Function\b|\bsrcdoc\b|createContextualFragment|DOMParser|setHTMLUnsafe|parseFromString|insertHTML/;
   const files = await sources();
   assert.ok(files.length >= 8, "expected the PWA sources to be found");
   for (const f of files) assert.doesNotMatch(f.text, bad, f.rel);
