@@ -125,3 +125,10 @@ Manage tags: `tagCounts` list; rename and delete use `store.renameTag` / `store.
 ## Docs to update at release
 
 - `docs/spec.md` row 23 (write support), README Android section (add, edit, delete; backup advice), `docs/privacy-policy.md` (the app now writes to the user's Dropbox folder).
+
+## Known limitations (accepted at the milestone 2 review)
+
+- **Equal `modified`, different content:** the engine pushes the local version (shared with the extension). Only a clock tie between devices triggers it; clock skew already affects "newer edit wins" the same way.
+- **Unknown fields:** the phone writes only the snippet fields it knows (`createDropbox.write`). If a future extension version adds a field to the snippet files, a phone push of that snippet drops it. Rich `content` round-trips byte for byte. Revisit when the file format changes: preserve unknown fields on write, or push only changed snippets.
+- **Sync snapshot race:** a run plans from the metas read at its start; a phone save landing mid-run on a file the other side just changed can be overwritten (shared engine, narrow window).
+- **Sign-in again while offline** counts as a different account and wipes the cache, including unpushed edits (fail closed).
