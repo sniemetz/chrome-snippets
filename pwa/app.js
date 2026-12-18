@@ -4,6 +4,8 @@ import { openDb, createArea } from "./js/idb.js";
 import { createData } from "./js/data.js";
 import { createSession } from "./js/session.js";
 import { createSyncer } from "./js/sync.js";
+import { createEditor } from "./js/editor-state.js";
+import { mountEditor } from "./js/editor.js";
 import { syncStatus } from "./js/status.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
@@ -29,8 +31,13 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 
 // metas: every snippet's meta (for the tag list); items: the rows for the current query and tag; selected: the open snippet.
+// The type-switch notices are looked up by the shared converter; naming them here keeps every string key visible to the guard test.
+const NOTICES = { noticeMdToHtml: t("noticeMdToHtml"), noticeToMd: t("noticeToMd") };
+const editorT = (k, v) => NOTICES[k] ?? t(k, v);
+
 const state = { metas: [], items: [], query: "", tag: "", selectedId: null, selected: null, syncing: false };
 let session, area, store, syncer;
+let editorView = null; // { handle, id } while the editor is open
 
 // ---- static texts
 function applyStrings() {
@@ -133,6 +140,8 @@ function renderDetail() {
   if (!sn) return;
   $("detailName").replaceChildren(typeChip(sn.type), sn.name);
   $("copyTextBtn").hidden = !hasFormatting(sn.type);
+  $("editBtn").disabled = sn.type === "rich";
+  $("richNote").hidden = sn.type !== "rich";
   $("detailMeta").replaceChildren(...tagChips(sn.tags));
   $("detailMeta").hidden = !sn.tags.length;
   $("detailContent").textContent = detailText(sn);
@@ -152,6 +161,55 @@ function closeDetail() {
   state.selected = null;
   renderDetail();
   renderList();
+}
+
+// ---- editor (phone: covers the screen, browser Back = Cancel; tablet: right-hand pane)
+let skipPop = false; // a popstate we caused ourselves (closing the editor) must not also close the detail view
+async function openEditor(id, { keepHistory = false } = {}) {
+  const snippet = id ? await store.get(id) : null;
+  if (id && !snippet) return;
+  if (editorView) return;
+  const editor = createEditor({ store, snippet, t: editorT });
+  if (id && !editor.canEdit) return;
+  const pane = $("editorPane");
+  pane.hidden = false;
+  document.body.classList.add("editing");
+  const handle = mountEditor(pane, {
+    editor, tags: allTags(state.metas), t,
+    onSaved: (sn) => finishEditor({ savedId: sn.id, wasNew: !editorView.id }),
+    onDeleted: () => finishEditor({ deleted: true }),
+    onClose: () => finishEditor({}),
+    onReload: () => { const cur = editorView?.id; unmountEditor("keep"); if (cur) openEditor(cur, { keepHistory: true }); },
+    doc: document,
+  });
+  editorView = { handle, id: snippet?.id ?? null, history: !WIDE.matches };
+  if (editorView.history && !keepHistory) history.pushState({ editor: true }, "");
+}
+// How the editor's history entry is dealt with on a phone: "back" (cancel, or saved from an open detail), "keep" (reopening),
+// "detail" (a new snippet was saved: its entry becomes the detail view), "list" (deleted: also leave the detail entry).
+function unmountEditor(how = "back") {
+  if (!editorView) return;
+  const { handle, history: pushed } = editorView;
+  editorView = null;
+  handle.unmount();
+  $("editorPane").hidden = true;
+  document.body.classList.remove("editing");
+  if (!pushed || how === "keep" || !history.state?.editor) return;
+  if (how === "detail") history.replaceState({ detail: true }, "");
+  else { skipPop = true; history.go(how === "list" ? -2 : -1); }
+}
+async function finishEditor({ savedId, wasNew, deleted }) {
+  unmountEditor(deleted ? "list" : savedId && wasNew ? "detail" : "back");
+  if (deleted) { state.selectedId = null; state.selected = null; }
+  else if (savedId) state.selectedId = savedId;
+  await loadCache();
+  if ((savedId || deleted) && navigator.onLine) refresh(); // push the change right away; offline, it waits for the next open or Refresh
+}
+// After a sync: the open snippet may have changed or vanished.
+async function checkEditorAfterSync() {
+  if (!editorView?.id) return;
+  const meta = (await store.listMeta()).find((m) => m.id === editorView.id);
+  editorView.handle.externalChange(meta);
 }
 
 // ---- data
@@ -203,6 +261,7 @@ async function refresh(opts = {}) {
     $("refreshBtn").textContent = t("refresh");
     await loadCache();
     await renderStatus();
+    await checkEditorAfterSync();
   }
 }
 
@@ -278,6 +337,8 @@ async function main() {
 
   $("signinBtn").onclick = startSignIn;
   $("refreshBtn").onclick = () => refresh();
+  $("newBtn").onclick = () => openEditor(null);
+  $("editBtn").onclick = () => openEditor(state.selectedId);
   $("folderWinsBtn").onclick = () => refresh({ resolve: "folder" });
   $("localWinsBtn").onclick = () => refresh({ resolve: "local" });
   addEventListener("online", () => { if (!$("main").hidden) refresh(); });
@@ -289,7 +350,16 @@ async function main() {
   $("backBtn").onclick = () => { if (history.state?.detail) history.back(); else closeDetail(); };
   $("copyBtn").onclick = () => copyById(state.selectedId, "copy");
   $("copyTextBtn").onclick = () => copyById(state.selectedId, "text");
-  addEventListener("popstate", () => { if (state.selectedId && !WIDE.matches) closeDetail(); });
+  addEventListener("popstate", () => {
+    if (skipPop) { skipPop = false; return; }
+    if (editorView) {
+      // Back while editing = Cancel. Clean: the editor closes (its entry is already gone). Unsaved changes: stay and ask.
+      editorView.history = false;
+      if (editorView.handle.requestCancel() === "needs-confirm") { editorView.history = true; history.pushState({ editor: true }, ""); }
+      return;
+    }
+    if (state.selectedId && !WIDE.matches) closeDetail();
+  });
 
   const signInError = await handleRedirectReturn();
   const status = await session.status();

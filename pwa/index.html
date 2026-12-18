@@ -23,6 +23,7 @@
 <div id="main" hidden>
   <header>
     <h1 data-s="appName"></h1>
+    <button id="newBtn" type="button" class="primary" data-s="newSnippet"></button>
     <button id="refreshBtn" type="button" data-s="refresh"></button>
     <button id="menuBtn" type="button" data-s-label="menu" aria-expanded="false">⋯</button>
   </header>
@@ -59,10 +60,13 @@
         <div class="actions">
           <button id="copyBtn" type="button" class="primary" data-s="copy"></button>
           <button id="copyTextBtn" type="button" data-s="copyAsText"></button>
+          <button id="editBtn" type="button" data-s="edit"></button>
         </div>
+        <p id="richNote" class="note" data-s="richNoEdit" hidden></p>
         <pre id="detailContent"></pre>
       </div>
     </section>
+    <section id="editorPane" hidden></section>
   </div>
 </div>
 
