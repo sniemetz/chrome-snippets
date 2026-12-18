@@ -34,3 +34,24 @@ test("attachmentRows disables actions unless linked and online", () => {
     assert.equal(r.canDelete, false);
   }
 });
+
+import { attachmentErrorKey } from "../extension/lib/attachments-model.js";
+import { loadMessages } from "./helpers/i18n.js";
+
+test("attachmentRows: unlinked or offline disables both actions but keeps the rows", () => {
+  const a = [{ name: "a.pdf", id: "id:1", size: 2048 }];
+  for (const st of [{ linked: false, online: true }, { linked: true, online: false }]) {
+    assert.deepEqual(attachmentRows(a, st), [{ name: "a.pdf", sizeText: "2.0 KB", canOpen: false, canDelete: false }]);
+  }
+});
+
+test("attachmentErrorKey maps every code to an existing en key, unknown to the generic key", () => {
+  const en = loadMessages("en");
+  for (const code of ["OFFLINE", "NOT_LINKED", "FILE_MISSING", "SNIPPET_GONE", "MANIFEST_FAILED", "NO_SPACE", "UPLOAD_FAILED", "ABORTED"]) {
+    const key = attachmentErrorKey(code);
+    assert.ok(en[key], `${code} -> ${key}`);
+    assert.notEqual(key, attachmentErrorKey("NOPE"), code);
+  }
+  assert.equal(attachmentErrorKey(undefined), "attachmentErrorGeneric");
+  assert.ok(en.attachmentErrorGeneric);
+});

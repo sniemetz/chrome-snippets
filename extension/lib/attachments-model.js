@@ -1,3 +1,5 @@
+// Marks a message key for the i18n guard scan (shared with the PWA, so no import of lib/i18n.js).
+const k = (key) => key;
 // Attachment manifest: [{ name, id, size }] in the snippet JSON. Names come from files and become
 // Dropbox paths, so every name is checked before it is trusted or used to build a path.
 const MAX_NAME = 255;
@@ -40,4 +42,14 @@ export function formatSize(bytes) {
 export function attachmentRows(attachments, { linked, online }) {
   const can = !!linked && !!online;
   return attachments.map((a) => ({ name: a.name, sizeText: formatSize(a.size), canOpen: can, canDelete: can }));
+}
+
+const ERROR_KEYS = {
+  OFFLINE: k("attachmentErrorOffline"), NOT_LINKED: k("attachmentErrorNotLinked"), FILE_MISSING: k("attachmentErrorFileMissing"),
+  SNIPPET_GONE: k("attachmentErrorSnippetGone"), MANIFEST_FAILED: k("attachmentErrorManifestFailed"), NO_SPACE: k("attachmentErrorNoSpace"),
+  UPLOAD_FAILED: k("attachmentErrorUploadFailed"), ABORTED: k("attachmentErrorAborted"),
+};
+// Message key for an AttachmentError code; unknown or missing codes get the generic message.
+export function attachmentErrorKey(code) {
+  return Object.hasOwn(ERROR_KEYS, code) ? ERROR_KEYS[code] : k("attachmentErrorGeneric");
 }

@@ -35,3 +35,13 @@ test("the Add snippet type picker offers the four types and Cancel", () => {
   for (const ty of ["text", "html", "rich", "md"]) assert.match(m, new RegExp(`data-type="${ty}"`));
   assert.match(m, /id="typeModalCancel"/);
 });
+
+test("the attachments section sits inside #editor below .contentbox, with English fallback text", () => {
+  const editor = html.match(/<form id="editor"[\s\S]*?<\/form>/)[0];
+  const sec = editor.match(/<section id="attachments"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(sec, "#attachments section missing in #editor");
+  assert.ok(editor.indexOf('id="attachments"') > editor.indexOf('class="grow contentbox"'));
+  assert.match(sec, /hidden/);
+  for (const m of sec.matchAll(/<(\w+)[^>]*data-i18n(?:-\w+)?="[^"]+"[^>]*>([^<]*)</g)) assert.ok(m[2].trim(), m[0]);
+  assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
+});

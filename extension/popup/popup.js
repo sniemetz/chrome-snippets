@@ -23,6 +23,11 @@ import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFla
 import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
+import { createAttachments } from "../lib/attachments.js";
+import { createDropbox } from "../lib/dropbox.js";
+import { createDropboxAuth } from "../lib/dropbox-auth.js";
+import { DROPBOX_APP_KEY } from "../lib/dropbox-config.js";
+import { mountAttachmentsPanel } from "./attachments-panel.js";
 
 const $ = (id) => document.getElementById(id);
 const view = viewFromSearch(location.search);
@@ -46,6 +51,18 @@ let editing = false; // existing snippets open read-only; "new" is always editin
 let promptShown = false; // an in-pane prompt replaces the editor buttons
 let selfWriting = false; // true while this page writes, so its own storage events are not "other device" changes
 let debounce;
+
+// ---------- attachments ----------
+const dropboxFolder = () => createDropbox({ fetch: (...a) => fetch(...a), auth: createDropboxAuth({ fetch: (...a) => fetch(...a), area: chrome.storage.local, appKey: DROPBOX_APP_KEY }) });
+const attachmentsApi = createAttachments({
+  folder: dropboxFolder(), store, isOnline: () => navigator.onLine,
+  isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
+});
+const attachmentsPanel = mountAttachmentsPanel({
+  host: $("attachments"), api: attachmentsApi, t, view, showStatus,
+  getState: async () => ({ linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine }),
+  getSnippet: (id) => store.get(id),
+});
 
 // ---------- status / confirm ----------
 let statusTimer;
@@ -130,6 +147,7 @@ async function reload() {
   metas = await store.listMeta();
   renderTagFilter();
   await renderList();
+  if (mode === "edit" && selectedId) attachmentsPanel.render(await store.get(selectedId));
 }
 
 // ---------- editor ----------
@@ -308,6 +326,7 @@ function setEditor(m, snippet, { content = "", type = "text", editing: ed = m ==
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
   markSelected();
+  attachmentsPanel.render(m === "edit" ? snippet : null);
 }
 function guardUnsaved(proceed) {
   if (!isDirty()) return proceed();
