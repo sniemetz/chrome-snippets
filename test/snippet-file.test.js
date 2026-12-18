@@ -12,7 +12,7 @@ test("parseSnippetFile rejects bad input", () => {
   assert.throws(() => parseSnippetFile(JSON.stringify({ version: 1, id: ID, content: "c", tags: [], created: 1, modified: 2 })), FolderReadError);
   assert.throws(() => parseSnippetFile(body({ tags: "a" })), FolderReadError);
   assert.throws(() => parseSnippetFile(body({ name: "   " })), FolderReadError);
-  assert.deepEqual(parseSnippetFile(body()), sn());
+  assert.deepEqual(parseSnippetFile(body()), { ...sn(), attachments: [] });
 });
 
 test("parseSnippetFile cleans commas out of tags (sync read path)", () => {
@@ -32,4 +32,12 @@ test("parseSnippetFile keeps type rich", () => {
 
 test("parseSnippetFile keeps type md", () => {
   assert.equal(parseSnippetFile(body({ type: "md" })).type, "md");
+});
+
+test("parseSnippetFile returns valid attachments, [] when missing, drops hostile entries", () => {
+  const a = { name: "a.pdf", id: "id:1", size: 5 };
+  assert.deepEqual(parseSnippetFile(body({ attachments: [a] })).attachments, [a]);
+  assert.deepEqual(parseSnippetFile(body()).attachments, []);
+  assert.deepEqual(parseSnippetFile(body({ attachments: [a, { name: "../x", id: "i", size: 1 }, "x"] })).attachments, [a]);
+  assert.deepEqual(parseSnippetFile(body({ attachments: "x" })).attachments, []);
 });

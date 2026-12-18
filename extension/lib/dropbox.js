@@ -109,7 +109,7 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
           "Dropbox-API-Arg": JSON.stringify({ path: path(sn.id), mode: "overwrite", mute: true }),
           "Content-Type": "application/octet-stream",
         },
-        body: JSON.stringify({ version: 1, id: sn.id, name: sn.name, content: sn.content, tags: sn.tags, type: normalizeType(sn.type), created: sn.created, modified: sn.modified }, null, 2),
+        body: JSON.stringify({ version: 1, id: sn.id, name: sn.name, content: sn.content, tags: sn.tags, type: normalizeType(sn.type), created: sn.created, modified: sn.modified, ...(sn.attachments?.length ? { attachments: sn.attachments } : {}) }, null, 2),
       });
       return { fileModified: Date.parse((await res.json()).server_modified) };
     },

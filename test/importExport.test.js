@@ -144,3 +144,15 @@ test("exportJson and parseFile round-trip type md", () => {
   assert.equal(JSON.parse(exportJson(x)).snippets[0].type, "md");
   assert.equal(parseFile(exportJson(x)).snippets[0].type, "md");
 });
+
+test("attachments survive export and import (normalized); absent key stays absent", () => {
+  const id = "aaaaaaaa-0000-4000-8000-000000000001";
+  const att = [{ name: "a.pdf", id: "id:1", size: 5 }];
+  const o = JSON.parse(exportJson([{ ...sn("a"), id, attachments: att }, { ...sn("b"), id: "bbbbbbbb-0000-4000-8000-000000000002", attachments: [] }]));
+  assert.deepEqual(o.snippets[0].attachments, att);
+  assert.equal("attachments" in o.snippets[1], false);
+  const text = JSON.stringify({ version: 1, snippets: [{ ...sn("a"), id, attachments: [...att, { name: "../x", id: "i", size: 1 }] }] });
+  assert.deepEqual(parseFile(text).snippets[0].attachments, att);
+  const [built] = restoreList(parseFile(text).snippets, opts);
+  assert.deepEqual(built.attachments, att);
+});

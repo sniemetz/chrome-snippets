@@ -14,7 +14,7 @@ export function filterSnippets(snippets, { query = "", tag = "" } = {}) {
   const out = snippets.filter((s) => {
     if (t && !s.tags.some((x) => lc(x) === t)) return false;
     if (!q) return true;
-    return lc(s.name).includes(q) || s.tags.some((x) => lc(x).includes(q)) || (q.length >= MIN_CONTENT_QUERY && lc(s.content).includes(q));
+    return lc(s.name).includes(q) || s.tags.some((x) => lc(x).includes(q)) || (s.attachments ?? []).some((a) => lc(a.name).includes(q)) || (q.length >= MIN_CONTENT_QUERY && lc(s.content).includes(q));
   });
   return sortSnippets(out);
 }

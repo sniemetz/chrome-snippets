@@ -65,7 +65,7 @@ test("write sends overwrite args, octet-stream and the folder JSON", async () =>
 test("read round-trips", async () => {
   const { dropbox } = setup();
   await dropbox.write(snip(1));
-  assert.deepEqual(await dropbox.read(uid(1)), snip(1));
+  assert.deepEqual(await dropbox.read(uid(1)), { ...snip(1), attachments: [] });
 });
 
 test("read rejects id mismatch, garbage and missing with FolderReadError", async () => {
@@ -222,4 +222,15 @@ test("read: transport failures are flagged, invalid files are not", async () => 
   dbx.failNext("network");
   dbx.failNext("network");
   await assert.rejects(dropbox.read(uid(1)), (e) => e instanceof FolderReadError && e.transport === true);
+});
+
+test("write puts attachments in the JSON only when non-empty", async () => {
+  const { dbx, dropbox } = setup();
+  const att = [{ name: "a.pdf", id: "id:1", size: 5 }];
+  await dropbox.write({ ...snip(1), attachments: att });
+  assert.deepEqual(JSON.parse(dbx.calls.at(-1).body).attachments, att);
+  await dropbox.write({ ...snip(2), attachments: [] });
+  assert.equal("attachments" in JSON.parse(dbx.calls.at(-1).body), false);
+  await dropbox.write(snip(3));
+  assert.equal("attachments" in JSON.parse(dbx.calls.at(-1).body), false);
 });

@@ -1,9 +1,10 @@
 import { normalizeTags, allTags } from "./tags.js";
 import { previewOf, sortSnippets, MIN_CONTENT_QUERY } from "./filter.js";
 import { normalizeType } from "./snippet-type.js";
+import { normalizeAttachments } from "./attachments-model.js";
 
 // Storage layout (chrome.storage.local):
-//   "meta"   -> [{ id, name, tags, type, preview, created, modified }]   (type: "text" | "html" | "rich", missing = "text")
+//   "meta"   -> [{ id, name, tags, type, preview, created, modified, attachments }]   (type: "text" | "html" | "rich", missing = "text")
 //   "c:<id>" -> content string
 // Content is read only to edit (get), paste (get) or search (search), never to list.
 const META = "meta";
@@ -21,6 +22,7 @@ export class StoreError extends Error {
 
 const toMeta = (s) => ({
   id: s.id, name: s.name, tags: s.tags, type: normalizeType(s.type), preview: previewOf(normalizeType(s.type), s.content), created: s.created, modified: s.modified,
+  attachments: normalizeAttachments(s.attachments),
 });
 
 // Every write is a read-modify-write of the whole `meta` list. The service worker (sync) and extension
@@ -32,7 +34,7 @@ const memLock = (fn) => {
   return run;
 };
 const defaultLock = (fn) => (globalThis.navigator?.locks ? navigator.locks.request("snippet-store", fn) : memLock(fn));
-const WRITES = ["add", "update", "remove", "renameTag", "deleteTag", "replaceAll", "addMany", "upsertMany", "removeMany"];
+const WRITES = ["add", "update", "remove", "renameTag", "deleteTag", "replaceAll", "addMany", "upsertMany", "removeMany", "setAttachments"];
 
 export function createStore(
   area = globalThis.chrome?.storage?.local,
@@ -66,14 +68,14 @@ export function createStore(
       const metas = await readMeta();
       const content = new Map();
       await scanContent(metas.map((m) => m.id), (id, c) => content.set(id, c));
-      return metas.map((m) => ({ id: m.id, name: m.name, content: content.get(m.id), tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified }));
+      return metas.map((m) => ({ id: m.id, name: m.name, content: content.get(m.id), tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified, attachments: normalizeAttachments(m.attachments) }));
     },
 
     async get(id) {
       const got = await area.get([META, ck(id)]);
       const m = (got[META] ?? []).find((x) => x.id === id);
       if (!m) return undefined;
-      return { id: m.id, name: m.name, content: got[ck(id)] ?? "", tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified };
+      return { id: m.id, name: m.name, content: got[ck(id)] ?? "", tags: m.tags, type: normalizeType(m.type), created: m.created, modified: m.modified, attachments: normalizeAttachments(m.attachments) };
     },
 
     async search({ query = "", tag = "" } = {}) {
@@ -85,7 +87,7 @@ export function createStore(
       const hit = new Set();
       const rest = [];
       for (const m of pool) {
-        if (lc(m.name).includes(q) || m.tags.some((x) => lc(x).includes(q))) hit.add(m.id);
+        if (lc(m.name).includes(q) || m.tags.some((x) => lc(x).includes(q)) || normalizeAttachments(m.attachments).some((a) => lc(a.name).includes(q))) hit.add(m.id);
         else rest.push(m.id);
       }
       if (q.length >= MIN_CONTENT_QUERY) await scanContent(rest, (id, c) => { if (lc(c).includes(q)) hit.add(id); });
@@ -95,7 +97,7 @@ export function createStore(
     async add(input) {
       const metas = await readMeta();
       const t = now();
-      const snippet = { id: uuid(), ...validate(metas, input), created: t, modified: t };
+      const snippet = { id: uuid(), ...validate(metas, input), attachments: normalizeAttachments(input.attachments), created: t, modified: t };
       await area.set({ [META]: [...metas, toMeta(snippet)], [ck(snippet.id)]: snippet.content });
       return snippet;
     },
@@ -104,10 +106,20 @@ export function createStore(
       const metas = await readMeta();
       const i = metas.findIndex((m) => m.id === id);
       if (i < 0) throw new StoreError("NOT_FOUND");
-      const updated = { id, created: metas[i].created, ...validate(metas, input, id), modified: now() };
+      const updated = { id, created: metas[i].created, ...validate(metas, input, id), attachments: normalizeAttachments(metas[i].attachments), modified: now() };
       metas[i] = toMeta(updated);
       await area.set({ [META]: metas, [ck(id)]: updated.content });
       return updated;
+    },
+
+    // Meta only: attachment changes never touch `modified` or content.
+    async setAttachments(id, attachments) {
+      const metas = await readMeta();
+      const i = metas.findIndex((m) => m.id === id);
+      if (i < 0) return false;
+      metas[i] = { ...metas[i], attachments: normalizeAttachments(attachments) };
+      await area.set({ [META]: metas });
+      return true;
     },
 
     async remove(id) {

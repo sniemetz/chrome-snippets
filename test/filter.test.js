@@ -50,3 +50,9 @@ test("filterSnippets: a 1-character query ignores content", () => {
   assert.deepEqual(names(filterSnippets([s], { query: "x" })), []);
   assert.deepEqual(names(filterSnippets([s], { query: "xy" })), ["n"]);
 });
+
+test("query matches attachment file name", () => {
+  const s = { ...mk("n"), attachments: [{ name: "Passport scan.pdf", id: "i", size: 1 }] };
+  assert.deepEqual(names(filterSnippets([s, mk("m")], { query: "passport" })), ["n"]);
+  assert.deepEqual(names(filterSnippets([s], { query: "p" })), ["n"]);
+});
