@@ -82,3 +82,7 @@ Paste a formatted page selection into a new Rich snippet (long-press Paste); edi
 Text to rich currently makes one `<p>` per line, and rich to text puts a blank line between paragraphs, so text, rich, text turns `a⏎b` into `a⏎⏎b`. Kept as is for now (matches the extension; pinned by `test/type-convert.test.js` and `test/plain.test.js`).
 
 Sven's preferred rule: a single line break becomes `<br>` inside one paragraph; consecutive line breaks (a blank line) start a new `<p>`. Then `a⏎b` round-trips as `a⏎b` and `a⏎⏎b` as `a⏎⏎b`. The change lives in `convertContent` (`extension/lib/type-convert.js`) and, as shared code, applies to both the extension and the PWA. It changes extension source, so it needs an extension release (1.6.2) and updated tests, plus a PWA deploy. Check `toPlain` renders `<br>` as a single newline (it does) and that Copy and preview text stay unchanged.
+
+## Parked: per-keystroke sanitize on large rich snippets
+
+Every input in the rich editor re-sanitizes the whole snippet (the extension does the same) so that Save and Cancel follow the real content, including when an edit is reverted. Measured on desktop: ~3 ms at 1 KB, 7 ms at 14 KB, 126 ms at 139 KB, 10.7 s at 693 KB (worse than linear); a phone is slower. Not a problem for note-sized snippets, so parked. If a real snippet ever lags: debounce the read, or use a "touched" flag and read the HTML only at Save. The flag would stop Save and Cancel from switching back when an edit is reverted, which Sven likes, so prefer debouncing.
