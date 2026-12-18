@@ -84,8 +84,15 @@ export function createEditor({ store, snippet = null, t, now = Date.now }) {
       }
     },
 
-    async remove() {
-      if (current) await store.remove(current.id);
+    // Attachments of the stored snippet (fresh from the store: they change outside the form).
+    async attachments() {
+      return current ? (await store.get(current.id))?.attachments ?? [] : [];
+    },
+
+    // del(id): the attachments API's deleteSnippet (removes the files too); without it the snippet alone goes.
+    async remove(del) {
+      if (!current) return;
+      if (del) await del(current.id); else await store.remove(current.id);
     },
 
     // currentMeta: the open snippet's meta now, undefined when it is gone.

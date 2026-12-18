@@ -4,13 +4,16 @@ import { createHtmlToolbar } from "../lib/html-toolbar.js";
 import { createRichEditor } from "../lib/rich-editor.js"; // the only importer: it writes sanitized HTML into a contenteditable surface
 import { suggestTags } from "../lib/tags.js";
 import { addTags, removeTag } from "./tags-input.js";
+import { deletePlan } from "../lib/attachments-model.js";
+import { attachmentText } from "./attachments-view.js";
 
 const ARM_MS = 4000;
 
 // editor: createEditor(...) result; tags: every tag in the library (for suggestions and spelling).
 // Callbacks: onSaved(snippet), onDeleted(), onClose() (cancelled), onReload() (user asked for the other version).
 // Returns { requestCancel(): "closed" | "needs-confirm", externalChange(meta | undefined), unmount() }.
-export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, onReload, t, doc = document }) {
+// attach (optional): { api: createAttachments(...), state(): { linked, online } }; with it, deleting a snippet that has attachments follows deletePlan.
+export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, onReload, t, attach = null, doc = document }) {
   const el = (tag, attrs = {}, ...kids) => {
     const n = doc.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -62,6 +65,11 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     el("button", { type: "button", onclick: () => close() }, t("discard")), " ",
     el("button", { type: "button", onclick: () => { discardBar.hidden = true; } }, t("keepEditing")));
   const deleteBtn = el("button", { type: "button", class: "danger", onclick: () => armOrDelete() }, t("delete"));
+  // Second step for a snippet with attachments: says what happens to the files and asks again.
+  const delText = el("span", {});
+  const delConfirmBtn = el("button", { type: "button", class: "danger" }, "");
+  const delBar = el("div", { class: "banner", hidden: "" }, delText, " ", delConfirmBtn, " ",
+    el("button", { type: "button", onclick: () => { delBar.hidden = true; deleteBtn.disabled = false; disarm(); } }, t("cancel")));
 
   const mdBar = createMdToolbar(mdHost, area, { onInput: () => onInput(), t: tb, doc });
   const htmlBar = createHtmlToolbar(htmlHost, area, { onInput: () => onInput(), t: tb, doc });
@@ -73,7 +81,7 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
 
   root.replaceChildren(
     el("div", { class: "editor-head" }, cancelBtn, el("span", { class: "editor-title" }), saveBtn),
-    discardBar, errorEl, noticeEl, reloadBtn,
+    discardBar, delBar, errorEl, noticeEl, reloadBtn,
     el("div", { class: "editor-body" },
       nameInput, typeSel, mdHost, htmlHost, richHost, area,
       el("label", { class: "note" }, t("labelTags")), chipsEl, tagInput, suggestEl,
@@ -159,7 +167,31 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     }
     clearTimeout(armTimer);
     deleteBtn.disabled = true;
-    try { await editor.remove(); onDeleted?.(); } catch { deleteBtn.disabled = false; disarm(); errorEl.textContent = t("errSaveFailed"); }
+    try {
+      const atts = attach ? await editor.attachments() : [];
+      const plan = deletePlan(atts, attach ? attach.state() : { linked: true, online: true });
+      if (plan === "plain") { await editor.remove(); onDeleted?.(); return; }
+      if (plan === "blocked-offline") { errorEl.textContent = t("attachmentDeleteOffline"); deleteBtn.disabled = false; disarm(); return; }
+      // The user confirms once more, with the consequences for the files spelled out.
+      const unlinked = plan === "warn-unlinked";
+      delText.textContent = unlinked ? t("attachmentDeleteKeep") : t("attachmentDeleteAll", { n: atts.length });
+      delConfirmBtn.textContent = unlinked ? t("delete") : t("attachmentDeleteAllConfirm");
+      delConfirmBtn.onclick = () => finishDelete(unlinked);
+      delBar.hidden = false;
+    } catch { deleteBtn.disabled = false; disarm(); errorEl.textContent = t("errSaveFailed"); }
+  }
+  async function finishDelete(unlinkedOk) {
+    delConfirmBtn.disabled = true;
+    try {
+      await editor.remove((id) => attach.api.deleteSnippet(id, unlinkedOk ? { unlinkedOk: true } : {}));
+      onDeleted?.();
+    } catch (err) {
+      delConfirmBtn.disabled = false;
+      delBar.hidden = true;
+      deleteBtn.disabled = false;
+      disarm();
+      errorEl.textContent = err?.name === "AttachmentError" ? attachmentText(t, err.code, err) : t("errSaveFailed");
+    }
   }
   function disarm() { deleteBtn.classList.remove("armed"); deleteBtn.textContent = t("delete"); }
 
