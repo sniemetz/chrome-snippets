@@ -200,3 +200,7 @@ body.focus-edit .status { top: 0; }
 .attsize { color: var(--muted, inherit); font-size: 11px; white-space: nowrap; margin-left: auto; }
 .attmissing { color: var(--err); font-size: 11px; white-space: nowrap; }
 .attpill { font-size: 10px; padding: 2px 10px 3px; white-space: nowrap; }
+
+/* Blocks the whole popup/manager while a Dropbox delete runs, so nothing else can be clicked. */
+.busyveil { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 8px; background: color-mix(in srgb, var(--bg) 80%, transparent); font-size: 13px; cursor: wait; }
+.busyveil[hidden] { display: none; }

@@ -795,6 +795,10 @@
     "message": "Sicuro?",
     "description": "Second-click confirmation label on an attachment's Delete button."
   },
+  "attachmentDeleting": {
+    "message": "Eliminazione…",
+    "description": "Shown over the whole window while an attachment or a snippet with attachments is being deleted from Dropbox."
+  },
   "attachmentFileMissing": {
     "message": "File non trovato",
     "description": "Shown on an attachment row when the file is no longer in Dropbox."

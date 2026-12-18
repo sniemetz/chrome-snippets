@@ -795,6 +795,10 @@
     "message": "本当に削除？",
     "description": "Second-click confirmation label on an attachment's Delete button."
   },
+  "attachmentDeleting": {
+    "message": "削除中…",
+    "description": "Shown over the whole window while an attachment or a snippet with attachments is being deleted from Dropbox."
+  },
   "attachmentFileMissing": {
     "message": "ファイルが見つかりません",
     "description": "Shown on an attachment row when the file is no longer in Dropbox."

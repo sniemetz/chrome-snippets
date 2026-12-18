@@ -10,6 +10,7 @@ import { mountTags } from "./js/tags-screen.js";
 import { syncStatus, syncBanner } from "./js/status.js";
 import { renderRich } from "./js/rich-view.js";
 import { renderAttachments } from "./js/attachments-view.js";
+import { withBusy } from "./js/busy.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
@@ -154,7 +155,7 @@ function renderDetail() {
   if (rich) renderRich($("detailRich"), sn.content);
   else $("detailContent").textContent = detailText(sn);
   // The main view is only shown while signed in, so linked is true here; offline disables the actions.
-  renderAttachments($("detailAttachments"), { snippet: sn, api: session.attachments, linked: true, online: navigator.onLine, t, toast, onChange: reloadSelected });
+  renderAttachments($("detailAttachments"), { snippet: sn, api: session.attachments, linked: true, online: navigator.onLine, t, toast, busy: (fn) => withBusy(t("attachmentDeleting"), fn), onChange: reloadSelected });
 }
 // An attachment action changed the stored snippet (its attachments only): re-read it for the open detail view.
 async function reloadSelected(id) {
@@ -193,7 +194,7 @@ async function openEditor(id, { keepHistory = false } = {}) {
   document.body.classList.add("editing");
   const handle = mountEditor(pane, {
     editor, tags: allTags(state.metas), t,
-    attach: { api: session.attachments, state: () => ({ linked: true, online: navigator.onLine }) },
+    attach: { api: session.attachments, busy: (fn) => withBusy(t("attachmentDeleting"), fn), state: () => ({ linked: true, online: navigator.onLine }) },
     onSaved: (sn) => finishEditor({ savedId: sn.id, wasNew: !editorView.id }),
     onDeleted: () => finishEditor({ deleted: true }),
     onClose: () => finishEditor({}),

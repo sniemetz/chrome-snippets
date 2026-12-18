@@ -144,6 +144,7 @@ export const STRINGS = {
   attachmentAdd: "Upload attachments",
   attachmentsNone: "No attachments yet",
   attachmentDelete: "Delete",
+  attachmentDeleting: "Deleting…",
   attachmentReally: "Really?",
   attachmentCancel: "Cancel",
   attachmentDismiss: "Dismiss",
