@@ -1,6 +1,6 @@
 # Mobile PWA milestone 3: rich text on Android (design)
 
-Builds on `2026-12-17-mobile-pwa-design.md` and `2026-12-18-mobile-pwa-write-design.md` (milestone 2, shipped). Status: draft for approval.
+Builds on `2026-12-17-mobile-pwa-design.md` and `2026-12-18-mobile-pwa-write-design.md` (milestone 2, shipped). Status: implemented on `pwa-m3`, pending phone acceptance.
 
 ## Intent
 
