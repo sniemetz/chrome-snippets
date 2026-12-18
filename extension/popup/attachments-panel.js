@@ -1,10 +1,15 @@
-// Attachment list under the editor: open (temporary Dropbox link in a tab), delete, drop a stale entry.
+// Attachment list under the editor: open (temporary Dropbox link in a tab), delete, drop a stale entry, add (manager window only).
 // File names are untrusted: DOM is built with createElement/textContent only.
-import { attachmentRows, attachmentErrorKey } from "../lib/attachments-model.js";
+import { attachmentRows, attachmentErrorKey, formatSize } from "../lib/attachments-model.js";
 
-export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, doc = document }) {
+export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document }) {
   const list = host.querySelector("#attachmentsList");
   const hint = host.querySelector("#attachmentsHint");
+  const progress = host.querySelector("#attachmentsProgress");
+  const addBtn = host.querySelector("#attachmentAdd");
+  const input = host.querySelector("#attachmentFile");
+  let up = null; // running batch: { id, ctrl, rows: [{ name, pct, state, code }] }; tied to the snippet id captured at start
+  let unsaved = false;
   let current = null; // { id, attachments }
   let armed = null; // name of the row whose Delete is armed
   let missing = new Set(); // names found missing in Dropbox this session
@@ -52,14 +57,85 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
     if (same(snap)) await render(fresh);
   }
 
-  async function render(snippet) {
+  // Progress rows only ever show for the snippet the batch was started on.
+  function renderProgress() {
+    if (!up || current?.id !== up.id) { progress.replaceChildren(); return; }
+    progress.replaceChildren(...up.rows.map((r) => {
+      const li = doc.createElement("li");
+      const name = doc.createElement("span");
+      name.className = "attname";
+      name.textContent = r.name;
+      const st = doc.createElement("span");
+      st.className = r.state === "failed" ? "attmissing" : "attsize";
+      st.textContent = r.state === "failed" ? t(attachmentErrorKey(r.code)) : t("attachmentUploading", [String(r.pct)]);
+      li.append(name, st);
+      if (r.state !== "done" && r.state !== "failed") li.append(pill(t("attachmentCancel"), false, () => up?.ctrl.abort()));
+      return li;
+    }));
+  }
+
+  const reason = (code) => t(attachmentErrorKey(code));
+  async function start(files) {
+    const snap = current;
+    if (up || !snap || !files.length) return;
+    const ctrl = new AbortController();
+    const batch = { id: snap.id, ctrl, rows: files.map((f) => ({ name: f.name, pct: 0, state: "wait" })) };
+    up = batch;
+    const onUnload = (e) => { e.preventDefault(); e.returnValue = t("attachmentLeaveWarning"); };
+    win.addEventListener("beforeunload", onUnload);
+    addBtn.disabled = true;
+    renderProgress();
+    try {
+      const res = await api.add(snap.id, files, {
+        signal: ctrl.signal,
+        onFile: (i, phase, info) => {
+          const r = batch.rows[i];
+          if (!r) return;
+          r.state = phase;
+          if (phase === "done") r.pct = 100;
+          if (phase === "failed") r.code = info?.code;
+          renderProgress();
+        },
+        onProgress: (i, sent, total) => {
+          const r = batch.rows[i];
+          if (!r) return;
+          r.pct = total > 0 ? Math.min(100, Math.floor((sent * 100) / total)) : 100;
+          renderProgress();
+        },
+      });
+      if (res.failed.length) showStatus(t("attachmentUploadFailed", [String(res.failed.length), reason(res.failed[0].code)]), true);
+      else if (res.added.length) showStatus(t("attachmentAdded", [String(res.added.length)]), false);
+    } catch (err) {
+      if (err?.code === "NO_SPACE") showStatus(t("attachmentNoSpace", [formatSize(err.needed), formatSize(err.free)]), true);
+      else fail(err);
+    } finally {
+      up = null;
+      win.removeEventListener("beforeunload", onUnload);
+      input.value = "";
+    }
+    renderProgress();
+    if (same(snap)) await settle(snap);
+  }
+
+  async function onAdd() {
+    if (view !== "window") {
+      try { await sendMessage({ type: "open-manager" }); } catch { /* the window opens anyway or not */ }
+      return;
+    }
+    input.click();
+  }
+  addBtn.onclick = onAdd;
+  input.onchange = () => start([...(input.files ?? [])]);
+
+  async function render(snippet, { unsaved: isNew = false } = {}) {
     const mine = ++token;
     if (current?.id !== snippet?.id) { armed = null; missing = new Set(); }
     current = snippet ? { id: snippet.id, attachments: snippet.attachments ?? [] } : null;
-    if (!current || !current.attachments.length) { host.hidden = true; list.replaceChildren(); return; }
+    unsaved = isNew && !snippet;
+    if (!current && !unsaved) { host.hidden = true; list.replaceChildren(); renderProgress(); return; }
     const state = await getState();
     if (mine !== token) return;
-    const rows = attachmentRows(current.attachments, state);
+    const rows = attachmentRows(current?.attachments ?? [], state);
     list.replaceChildren(...rows.map((r) => {
       const li = doc.createElement("li");
       const name = doc.createElement("button");
@@ -82,8 +158,11 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
       }
       return li;
     }));
-    hint.textContent = !state.linked ? t("attachmentsSignIn") : !state.online ? t("attachmentsOffline") : "";
+    hint.textContent = unsaved ? t("attachmentSaveFirst") : !state.linked ? t("attachmentsSignIn") : !state.online ? t("attachmentsOffline") : "";
     hint.hidden = !hint.textContent;
+    // The toolbar button only opens the manager, so it needs no Dropbox; adding needs both online and linked (D2).
+    addBtn.disabled = unsaved || !!up || (view === "window" && !(state.linked && state.online));
+    renderProgress();
     host.hidden = false;
   }
 
@@ -99,5 +178,5 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
     render(current);
   }, true);
 
-  return { render };
+  return { render, isUploading: () => !!up };
 }

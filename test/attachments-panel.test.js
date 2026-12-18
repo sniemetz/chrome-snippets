@@ -3,10 +3,13 @@ import assert from "node:assert/strict";
 import { FakeEl } from "./helpers/fake-toolbar-dom.js";
 import { mountAttachmentsPanel } from "../extension/popup/attachments-panel.js";
 
-function setup({ api = {}, snippets = {} } = {}) {
+function setup({ api = {}, snippets = {}, view = "window", state = { linked: true, online: true }, send = async () => {}, win } = {}) {
   const host = new FakeEl("section");
-  const list = new FakeEl("ul"), hint = new FakeEl("div");
-  host.querySelector = (sel) => (sel === "#attachmentsList" ? list : hint);
+  const list = new FakeEl("ul"), hint = new FakeEl("div"), prog = new FakeEl("ul"), addBtn = new FakeEl("button"), input = new FakeEl("input");
+  const byId = { "#attachmentsList": list, "#attachmentsHint": hint, "#attachmentsProgress": prog, "#attachmentAdd": addBtn, "#attachmentFile": input };
+  host.querySelector = (sel) => byId[sel];
+  const winL = {};
+  const win_ = win ?? { addEventListener: (ty, f) => { (winL[ty] ??= []).push(f); }, removeEventListener: (ty, f) => { winL[ty] = (winL[ty] ?? []).filter((x) => x !== f); } };
   const docL = {};
   const doc = {
     createElement: (t) => new FakeEl(t),
@@ -15,12 +18,13 @@ function setup({ api = {}, snippets = {} } = {}) {
   const fire = (type, ev) => { const e = { key: "", target: null, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...ev }; for (const f of docL[type] ?? []) f(e); return e; };
   const status = [];
   const p = mountAttachmentsPanel({
-    host, api, t: (k) => k, doc, showStatus: (x, err) => status.push([x, err]),
-    getState: async () => ({ linked: true, online: true }), getSnippet: async (id) => snippets[id],
+    host, api, t: (k, subs) => (subs ? `${k}:${[].concat(subs).join("|")}` : k), doc, win: win_, view, sendMessage: send,
+    showStatus: (x, err) => status.push([x, err]),
+    getState: async () => state, getSnippet: async (id) => snippets[id],
   });
   const rows = () => list.children;
   const pill = (i) => rows()[i].children.find((c) => c.className.includes("attpill"));
-  return { p, host, rows, pill, fire, status, list };
+  return { p, host, rows, pill, fire, status, list, prog, addBtn, input, winL };
 }
 const A = { id: "a", attachments: [{ name: "x.pdf", id: "1", size: 1 }] };
 const B = { id: "b", attachments: [{ name: "x.pdf", id: "2", size: 1 }] };
@@ -74,4 +78,128 @@ test("a late FILE_MISSING from the previous snippet does not mark the same-named
   fail({ code: "FILE_MISSING" });
   await tick();
   assert.equal(s.rows()[0].children.some((c) => c.className === "attmissing"), false);
+});
+
+// ---- Task 7: add flow ----
+const file = (name) => ({ name, size: 5 });
+const noAtt = { id: "a", attachments: [] };
+const pick = (s, files) => { s.input.files = files; return s.input.onchange({ target: s.input }); };
+
+test("empty list in the manager shows the panel with the Add button; toolbar too (button opens the manager)", async () => {
+  for (const view of ["window", "toolbar"]) {
+    const s = setup({ view });
+    await s.p.render(noAtt);
+    assert.equal(s.host.hidden, false, view);
+    assert.equal(s.addBtn.disabled, false, view);
+  }
+});
+
+test("window view: Add opens the picker; picked files go to api.add with progress rows", async () => {
+  let opts, done;
+  const api = { add: (id, files, o) => { opts = o; return new Promise((r) => { done = r; }); } };
+  const s = setup({ api, snippets: { a: { id: "a", attachments: [{ name: "f.pdf", id: "1", size: 5 }] } } });
+  await s.p.render(noAtt);
+  let clicked = 0; s.input.click = () => clicked++;
+  s.addBtn.onclick();
+  assert.equal(clicked, 1);
+  const files = [file("f.pdf"), file("g.pdf")];
+  const run = pick(s, files);
+  await tick();
+  assert.equal(s.p.isUploading(), true);
+  assert.equal(s.prog.children.length, 2);
+  assert.equal(s.addBtn.disabled, true);
+  assert.equal(s.winL.beforeunload.length, 1);
+  opts.onProgress(1, 50, 100);
+  assert.match(s.prog.children[1].children.map((c) => c.textContent).join(" "), /attachmentUploading:50/);
+  assert.ok(s.prog.children[0].children.some((c) => c.textContent === "g.pdf" || c.textContent === "f.pdf"));
+  done({ added: [files[0]], failed: [] });
+  await run; await tick();
+  assert.equal(s.p.isUploading(), false);
+  assert.equal(s.prog.children.length, 0);
+  assert.equal(s.addBtn.disabled, false);
+  assert.equal(s.winL.beforeunload.length, 0);
+  assert.equal(s.rows().length, 1);
+  assert.deepEqual(s.status.at(-1), ["attachmentAdded:1", false]);
+});
+
+test("beforeunload handler prevents unload while uploading and is removed after a rejection", async () => {
+  let rej;
+  const s = setup({ api: { add: () => new Promise((_, r) => { rej = r; }) } });
+  await s.p.render(noAtt);
+  const run = pick(s, [file("f")]);
+  await tick();
+  const ev = { prevented: false, preventDefault() { this.prevented = true; } };
+  s.winL.beforeunload[0](ev);
+  assert.equal(ev.prevented, true);
+  assert.equal(ev.returnValue, "attachmentLeaveWarning");
+  rej({ code: "OFFLINE" });
+  await run; await tick();
+  assert.equal(s.winL.beforeunload.length, 0);
+  assert.equal(s.p.isUploading(), false);
+  assert.deepEqual(s.status.at(-1), ["attachmentErrorOffline", true]);
+});
+
+test("NO_SPACE rejection shows needed and free sizes", async () => {
+  const s = setup({ api: { add: async () => { throw { code: "NO_SPACE", needed: 3 * 1024 * 1024, free: 1024 } ; } } });
+  await s.p.render(noAtt);
+  await pick(s, [file("big")]); await tick();
+  assert.deepEqual(s.status.at(-1), ["attachmentNoSpace:3.0 MB|1.0 KB", true]);
+});
+
+test("partial failure: summary names the count and the mapped reason of the first failure", async () => {
+  const s = setup({ api: { add: async () => ({ added: [], failed: [{ name: "a", code: "UPLOAD_FAILED" }, { name: "b", code: "ABORTED" }] }) } });
+  await s.p.render(noAtt);
+  await pick(s, [file("a"), file("b")]); await tick();
+  assert.deepEqual(s.status.at(-1), ["attachmentUploadFailed:2|attachmentErrorUploadFailed", true]);
+});
+
+test("Cancel aborts the batch signal", async () => {
+  let sig;
+  const s = setup({ api: { add: (id, f, o) => { sig = o.signal; return new Promise(() => {}); } } });
+  await s.p.render(noAtt);
+  pick(s, [file("a")]); await tick();
+  const cancel = s.prog.children[0].children.find((c) => c.className.includes("attpill"));
+  cancel.onclick();
+  assert.equal(sig.aborted, true);
+});
+
+test("toolbar view: Add sends open-manager and never calls api.add", async () => {
+  const sent = []; let called = 0;
+  const s = setup({ view: "toolbar", api: { add: () => { called++; } }, send: async (m) => { sent.push(m); } });
+  await s.p.render(noAtt);
+  await s.addBtn.onclick();
+  assert.deepEqual(sent, [{ type: "open-manager" }]);
+  assert.equal(called, 0);
+});
+
+test("Add is disabled with a hint when offline, unlinked or unsaved (window view)", async () => {
+  let s = setup({ state: { linked: true, online: false } });
+  await s.p.render(noAtt);
+  assert.equal(s.addBtn.disabled, true);
+  s = setup({ state: { linked: false, online: true } });
+  await s.p.render(noAtt);
+  assert.equal(s.addBtn.disabled, true);
+  s = setup();
+  await s.p.render(null, { unsaved: true });
+  assert.equal(s.host.hidden, false);
+  assert.equal(s.addBtn.disabled, true);
+  assert.equal(s.host.querySelector("#attachmentsHint").textContent, "attachmentSaveFirst");
+});
+
+test("a late onProgress after switching snippets renders nothing into the new snippet", async () => {
+  let opts, done;
+  const s = setup({ api: { add: (id, f, o) => { opts = o; return new Promise((r) => { done = r; }); } }, snippets: { a: A, b: B } });
+  await s.p.render(noAtt);
+  const run = pick(s, [file("f")]); await tick();
+  await s.p.render(B);
+  assert.equal(s.prog.children.length, 0);
+  opts.onProgress(0, 10, 100);
+  opts.onFile(0, "done", {});
+  assert.equal(s.prog.children.length, 0);
+  assert.equal(s.rows()[0].children[1].textContent, "1 B");
+  done({ added: [], failed: [] });
+  await run; await tick();
+  assert.equal(s.rows().length, 1);
+  assert.equal(s.rows()[0].children[0].textContent, "x.pdf");
+  assert.equal(s.winL.beforeunload.length, 0);
 });

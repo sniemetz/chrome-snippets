@@ -45,3 +45,14 @@ test("the attachments section sits inside #editor below .contentbox, with Englis
   for (const m of sec.matchAll(/<(\w+)[^>]*data-i18n(?:-\w+)?="[^"]+"[^>]*>([^<]*)</g)) assert.ok(m[2].trim(), m[0]);
   assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
 });
+
+test("the attachments section has the Add button, a hidden multi file input and a progress list, with fallback text", () => {
+  const sec = html.match(/<section id="attachments"[\s\S]*?<\/section>/)[0];
+  assert.match(sec, /<button[^>]*id="attachmentAdd"[^>]*data-i18n="attachmentAdd"[^>]*>Add attachment</);
+  const input = sec.match(/<input[^>]*id="attachmentFile"[^>]*>/)?.[0];
+  assert.ok(input, "file input missing");
+  assert.match(input, /type="file"/);
+  assert.match(input, /\bmultiple\b/);
+  assert.match(input, /\bhidden\b/);
+  assert.match(sec, /id="attachmentsProgress"/);
+});

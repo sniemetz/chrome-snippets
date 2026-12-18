@@ -59,7 +59,7 @@ const attachmentsApi = createAttachments({
   isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
 });
 const attachmentsPanel = mountAttachmentsPanel({
-  host: $("attachments"), api: attachmentsApi, t, showStatus,
+  host: $("attachments"), api: attachmentsApi, t, showStatus, view,
   getState: async () => ({ linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine }),
   getSnippet: (id) => store.get(id),
 });
@@ -326,7 +326,7 @@ function setEditor(m, snippet, { content = "", type = "text", editing: ed = m ==
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
   markSelected();
-  attachmentsPanel.render(m === "edit" ? snippet : null);
+  attachmentsPanel.render(m === "edit" ? snippet : null, { unsaved: m === "new" });
 }
 function guardUnsaved(proceed) {
   if (!isDirty()) return proceed();
