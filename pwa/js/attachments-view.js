@@ -3,7 +3,7 @@
 // owner can re-render (after the snippet reloads) without losing an armed Delete, progress rows or failures.
 import { attachmentRows, formatSize } from "../lib/attachments-model.js";
 
-const ARM_MS = 4000;
+const ARM_MS = 3000;
 const states = new WeakMap();
 
 // The literal t() calls keep the string guard able to see every key.
@@ -21,7 +21,7 @@ export function attachmentText(t, code, extra = {}) {
   }
 }
 
-// opts: { snippet, api (createAttachments), linked, online, t, toast, onChange(), doc, win }
+// opts: { snippet, api (createAttachments), linked, online, t, toast, onChange(), busy(fn) (veil around a delete), doc, win }
 export function renderAttachments(host, opts) {
   let st = states.get(host);
   if (!st) { st = { id: null, armed: null, armTimer: null, missing: new Set(), up: null, fails: null }; states.set(host, st); }
@@ -125,7 +125,8 @@ async function del(st, name, redraw) {
   }
   const { api, snippet } = st.opts;
   st.armed = null;
-  try { await api.remove(snippet.id, name); } catch (err) {
+  const busy = st.opts.busy ?? ((fn) => fn());
+  try { await busy(() => api.remove(snippet.id, name)); } catch (err) {
     if (err?.code === "FILE_MISSING") { if (st.id === snippet.id) st.missing.add(name); } else fail(st, err);
   }
   await settle(st, snippet.id, redraw);
@@ -133,7 +134,8 @@ async function del(st, name, redraw) {
 
 async function dropEntry(st, name, redraw) {
   const { api, snippet } = st.opts;
-  try { await api.dropEntry(snippet.id, name); } catch (err) { fail(st, err); }
+  const busy = st.opts.busy ?? ((fn) => fn());
+  try { await busy(() => api.dropEntry(snippet.id, name)); } catch (err) { fail(st, err); }
   await settle(st, snippet.id, redraw);
 }
 

@@ -7,12 +7,12 @@ import { addTags, removeTag } from "./tags-input.js";
 import { deletePlan } from "../lib/attachments-model.js";
 import { attachmentText } from "./attachments-view.js";
 
-const ARM_MS = 4000;
+const ARM_MS = 3000;
 
 // editor: createEditor(...) result; tags: every tag in the library (for suggestions and spelling).
 // Callbacks: onSaved(snippet), onDeleted(), onClose() (cancelled), onReload() (user asked for the other version).
 // Returns { requestCancel(): "closed" | "needs-confirm", externalChange(meta | undefined), unmount() }.
-// attach (optional): { api: createAttachments(...), state(): { linked, online } }; with it, deleting a snippet that has attachments follows deletePlan.
+// attach (optional): { api: createAttachments(...), state(): { linked, online }, busy?(fn) }; with it, deleting a snippet that has attachments follows deletePlan.
 export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, onReload, t, attach = null, doc = document }) {
   const el = (tag, attrs = {}, ...kids) => {
     const n = doc.createElement(tag);
@@ -183,7 +183,8 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
   async function finishDelete(unlinkedOk) {
     delConfirmBtn.disabled = true;
     try {
-      await editor.remove((id) => attach.api.deleteSnippet(id, unlinkedOk ? { unlinkedOk: true } : {}));
+      const busy = attach.busy ?? ((fn) => fn());
+      await busy(() => editor.remove((id) => attach.api.deleteSnippet(id, unlinkedOk ? { unlinkedOk: true } : {})));
       onDeleted?.();
     } catch (err) {
       delConfirmBtn.disabled = false;

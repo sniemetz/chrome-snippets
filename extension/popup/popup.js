@@ -62,8 +62,20 @@ const attachmentsApi = createAttachments({
   folder: dropboxFolder(), store, isOnline: () => navigator.onLine,
   isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
 });
+// Full-window veil while a Dropbox delete runs: the rest of the page is inert, so no other action can start.
+async function withBusy(text, fn) {
+  const veil = $("busyVeil");
+  const others = [...document.body.children].filter((n) => n !== veil && n.tagName !== "SCRIPT");
+  $("busyText").textContent = text;
+  veil.hidden = false;
+  for (const n of others) n.inert = true;
+  try { return await fn(); } finally {
+    for (const n of others) n.inert = false;
+    veil.hidden = true;
+  }
+}
 const attachmentsPanel = mountAttachmentsPanel({
-  host: $("attachPane"), api: attachmentsApi, t, showStatus, view,
+  host: $("attachPane"), api: attachmentsApi, t, showStatus, view, busy: (fn) => withBusy(t("attachmentDeleting"), fn),
   getState: attachmentsPanelState,
   getSnippet: (id) => store.get(id),
 });
@@ -560,8 +572,11 @@ async function doSave(confirmedLarge) {
 }
 // Delete is confirmed in place: New turns into Cancel and Delete into "Really?". Any other interaction disarms it.
 let deleteArmed = false;
+let deleteArmTimer;
 function setDeleteArmed(on) {
   deleteArmed = on;
+  clearTimeout(deleteArmTimer);
+  if (on) deleteArmTimer = setTimeout(() => setDeleteArmed(false), 3000);
   $("newBtn").textContent = on ? t("btnCancel") : t("btnNew");
   $("newBtn").classList.toggle("cancel", on);
   $("deleteBtn").textContent = on ? t("btnReallyDelete") : t("btnDelete");
@@ -569,7 +584,7 @@ function setDeleteArmed(on) {
 async function performDelete(id, opts) {
   selfWriting = true;
   try {
-    if (opts) await attachmentsApi.deleteSnippet(id, opts); else await store.remove(id);
+    if (opts) await withBusy(t("attachmentDeleting"), () => attachmentsApi.deleteSnippet(id, opts)); else await store.remove(id);
     await reload();
   } catch (e) {
     showStatus(t(attachmentErrorKey(e instanceof AttachmentError ? e.code : undefined)), true); // snippet stays; non-attachment errors get the generic text

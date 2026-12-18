@@ -132,3 +132,9 @@ button.danger.armed { background: var(--error); color: var(--bg); }
 .attrow .attname { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; background: none; border: 0; padding: 4px 0; }
 .attrow button.danger { align-self: auto; }
 .attmissing { color: var(--error); font-size: 14px; }
+
+/* Blocks the whole page while a Dropbox delete runs. */
+.busyveil { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 10px; background: color-mix(in srgb, var(--bg) 80%, transparent); cursor: wait; }
+.spinner { display: inline-block; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; opacity: .6; } }

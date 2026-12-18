@@ -795,6 +795,10 @@
     "message": "Tem certeza?",
     "description": "Second-click confirmation label on an attachment's Delete button."
   },
+  "attachmentDeleting": {
+    "message": "Excluindo…",
+    "description": "Shown over the whole window while an attachment or a snippet with attachments is being deleted from Dropbox."
+  },
   "attachmentFileMissing": {
     "message": "Arquivo não encontrado",
     "description": "Shown on an attachment row when the file is no longer in Dropbox."

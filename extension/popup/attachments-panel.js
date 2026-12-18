@@ -2,7 +2,7 @@
 // File names are untrusted: DOM is built with createElement/textContent only.
 import { attachmentRows, attachmentErrorKey, attachmentsButton, formatSize } from "../lib/attachments-model.js";
 
-export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document, button = doc.querySelector?.("#attachBtn") }) {
+export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", busy = (fn) => fn(), sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document, button = doc.querySelector?.("#attachBtn") }) {
   const list = host.querySelector("#attachmentsList");
   const hint = host.querySelector("#attachmentsHint");
   const progress = host.querySelector("#attachmentsProgress");
@@ -13,6 +13,7 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
   let unsaved = false;
   let fails = null; // failures of the last batch: { id, rows: [{ name, code }] }; kept until the next batch, a snippet switch or Dismiss
   let current = null; // { id, attachments }
+  let armTimer;
   let armed = null; // name of the row whose Delete is armed
   let missing = new Set(); // names found missing in Dropbox this session
   let token = 0;
@@ -47,17 +48,24 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
     }
   }
   async function del(name) {
-    if (armed !== name) { armed = name; await render(current); return; }
+    if (armed !== name) {
+      armed = name;
+      clearTimeout(armTimer);
+      armTimer = setTimeout(() => { if (armed === name) { armed = null; render(current); } }, 3000);
+      await render(current);
+      return;
+    }
     const snap = current;
     armed = null;
-    try { await api.remove(snap.id, name); } catch (err) {
+    clearTimeout(armTimer);
+    try { await busy(() => api.remove(snap.id, name)); } catch (err) {
       if (err?.code === "FILE_MISSING") { if (same(snap)) missing.add(name); } else fail(err);
     }
     await settle(snap);
   }
   async function dropEntry(name) {
     const snap = current;
-    try { await api.dropEntry(snap.id, name); } catch (err) { fail(err); }
+    try { await busy(() => api.dropEntry(snap.id, name)); } catch (err) { fail(err); }
     await settle(snap);
   }
   // The API mirrors the new manifest into the store; re-read the snippet from there, unless another one is open now.
