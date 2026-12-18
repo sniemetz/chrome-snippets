@@ -581,6 +581,7 @@ function setDeleteArmed(on) {
   $("newBtn").textContent = on ? t("btnCancel") : t("btnNew");
   $("newBtn").classList.toggle("cancel", on);
   $("deleteBtn").textContent = on ? t("btnReallyDelete") : t("btnDelete");
+  $("deleteBtn").classList.toggle("armed", on);
 }
 async function performDelete(id, opts) {
   selfWriting = true;

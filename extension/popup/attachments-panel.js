@@ -198,7 +198,9 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
         m.textContent = t("attachmentFileMissing");
         li.append(m, pill(t("attachmentRemoveEntry"), !r.canDelete, () => dropEntry(r.name)));
       } else {
-        li.append(pill(armed === r.name ? t("attachmentReally") : t("attachmentDelete"), !r.canDelete, () => del(r.name)));
+        const delBtn = pill(armed === r.name ? t("attachmentReally") : t("attachmentDelete"), !r.canDelete, () => del(r.name));
+        if (armed === r.name) delBtn.className += " armed"; // plain className: the test DOM has no classList
+        li.append(delBtn);
       }
       return li;
     }));
