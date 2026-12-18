@@ -46,6 +46,18 @@ Status: draft for review, 2026-12-18. Target release: 1.7.0. Source: Sven's Q&A 
 | D17 | Size warning (`limits.js`): `LARGE_SNIPPET_BYTES` 20,000 to 10,000, message mentions attachments. Still soft; no hard cap. Rough size: 10,000 bytes is about 1,650 plain English words, about 800 to 1,200 rich words, about 3,300 CJK characters. |
 | D18 | A future "duplicate snippet" feature must not copy the manifest (two snippets would share one folder). |
 
+## Amendments after first manual test (2026-12-18)
+
+User feedback after trying Tasks 1-8 in the browser: search, upload and download work; the inline section is wonky and the popup bug below. Decided with the user:
+
+| # | Decision |
+|---|---|
+| D19 | Layout (supersedes the placement in D9): the inline attachments section is removed from the editor form. The form shows one button: **Add attachments** (none) or **N attachments** (one or more; singular "1 attachment"). The button opens an attachments pane that slides in from the right and holds the list (name, size, Delete/Really? pill, File not found + Remove entry), the Add button, progress rows and failed rows (all D5-D16 behavior unchanged). The pane has a back control. |
+| D20 | The same slide-in (CSS transform transition, about 150 to 200 ms, no transition under `prefers-reduced-motion`) is used for the Tags and Sync panels, so all three right-hand panels behave alike. |
+| D21 | Toolbar popup (fixed 600x445, same two-pane layout as the manager): the button opens the pane in the popup, with list, download and delete. Add attachments (button or the pane's Add) hands off to the manager: the popup writes `chrome.storage.session` key `openAttachments: <snippetId>`, sends `open-manager`, then closes itself. Only saved snippets can carry attachments. |
+| D22 | Hand-off pickup in the manager (same pattern as `openPanel`: read at boot and on `storage.onChanged`): clear the key, run `guardUnsaved`, reset the search/tag filter if it hides the snippet, select the snippet, open its pane. An unknown id is ignored. |
+| D23 | Bug fix: the popup did not close after Add (`onAdd` sent `open-manager` without `window.close()`). Version bump to 1.7.0 in `extension/manifest.json` happens with this change. |
+
 ## Non-obvious risks
 
 - `write()` today serializes a fixed field set, so `attachments` is dropped unless added (D4). Add a round-trip test.

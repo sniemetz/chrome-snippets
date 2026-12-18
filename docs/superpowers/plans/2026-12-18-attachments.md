@@ -142,6 +142,24 @@
 - [ ] **Step 4: Run** `npm test`; Expected: PASS. Manual: load unpacked, open a snippet whose JSON has an `attachments` entry (hand-edit one in Dropbox): row shows, click downloads, Delete/Really? deletes and the entry disappears.
 - [ ] **Step 5: Commit** `git commit -m "Extension: attachment list, download, delete"`.
 
+### Task 6b: Attachments pane, hand-off, popup-close bug, version (amendment D19-D23)
+
+**Files:**
+- Modify: `extension/popup/popup.html`, `extension/popup/popup.css`, `extension/popup/popup.js`, `extension/popup/attachments-panel.js`, `extension/popup/tags-panel.js` / `sync-panel.js` only where they toggle visibility, `extension/background/sw.js` only if the hand-off needs it, `extension/manifest.json` (`"version": "1.7.0"`), 11 `_locales`
+- Test: `test/attachments-panel.test.js`, `test/popup-markup.test.js`, `test/manifest.test.js`, `test/i18n-guards.test.js`; new pure helpers in `extension/lib/attachments-model.js` with tests in `test/attachments-model.test.js`
+
+**Interfaces:**
+- Produces (`attachments-model.js`): `attachmentsButton(count: number): { key: "attachmentsButtonAdd" | "attachmentsButtonOne" | "attachmentsButtonMany", count: number }`; `parseOpenAttachments(value: unknown): string | null` (returns the id for a non-empty string, else null).
+- `mountAttachmentsPanel` keeps its Task 6/7 signature and behavior; its host becomes the sliding pane (`#attachPane`), plus `openPane(): void` / `closePane(): void` / `isOpen(): boolean` on the returned object, and the form button `#attachBtn` is updated on every `render`.
+
+- [ ] **Step 1: Failing tests.** `attachmentsButton(0)` is the Add key, `(1)` the One key, `(3)` the Many key with count 3; `parseOpenAttachments("id")` is `"id"`, `""`/`null`/`5` are null. Panel tests: `render(snippetWithTwo)` sets the button label key to Many (count 2); clicking the button opens the pane (`isOpen()`), the back control closes it; toolbar view Add calls `chrome.storage.session.set({openAttachments: id})`, then sends `open-manager`, then `window.close()` (assert the order) and never calls `api.add`; the unsaved case keeps Add disabled with "Save the snippet first". `popup-markup`: `#attachments` section is gone from `#editor`; `#attachBtn` is inside `#editor`; `#attachPane` is a sibling panel next to `#tagsPanel`/`#syncPanel`; `popup.css` contains `prefers-reduced-motion`. `manifest.test.js`: version is `1.7.0`.
+- [ ] **Step 2: Run** `node --test test/attachments-model.test.js test/attachments-panel.test.js test/popup-markup.test.js test/manifest.test.js test/i18n-guards.test.js`; Expected: FAIL.
+- [ ] **Step 3: Implement.** Move the list/progress/failed rows into `#attachPane`; add `#attachBtn` to the form; slide-in via a CSS class (`translateX(100%)` to `0`, transition under `@media (prefers-reduced-motion: no-preference)`), applied to the attachments, tags and sync panels with one shared rule; panels are `inert`/`aria-hidden` while closed; existing `hidden` behavior of tags/sync (guards, `applyOpenPanel`) keeps working. Toolbar Add: set the session key, send `open-manager`, `window.close()`. Manager pickup per D22 as `applyOpenAttachments()` called at boot and from the existing `storage.onChanged` listener (`popup.js:661`), using `parseOpenAttachments`. Escape closes the pane when open and nothing else is armed. New keys (all 11 locales, English text; Task 10 translates): `attachmentsButtonAdd`, `attachmentsButtonOne`, `attachmentsButtonMany` (count placeholder with example), `attachmentsBack`. Remove keys that become unused.
+- [ ] **Step 4: Run** `npm test`; Expected: PASS. Manual (human): toolbar popup: Add attachments closes the popup and the manager opens on that snippet with its pane open; N attachments in the popup lists, downloads, deletes; slide animation for Attachments, Tags, Sync; reduced-motion setting turns it off.
+- [ ] **Step 5: Commit** `git commit -m "Extension: attachments pane, hand-off to the manager, close popup, 1.7.0"`.
+
+---
+
 ### Task 7: Extension add flow (manager only)
 
 **Files:**
@@ -200,5 +218,7 @@
 - [ ] **Step 5: Commit** `git commit -m "Attachments: size warning, translations, docs, 1.7.0"`.
 
 ---
+
+**Order:** Tasks 1-8 are done. Run Task 6b next, then Task 9 (PWA), then Task 10. Task 6b adjusts the UI built in Tasks 6-8.
 
 **Self-review notes:** every spec decision maps to a task (D1 T6, D2 T5-T9, D3/D4 T1, D5/D5a T4-T5, D6 T4, D7 T3-T5, D8 T7, D9/D10 T5-T6, D11 T5/T8/T9, D12 T5, D13 T2, D14 T1, D15 T5-T6, D16 T6, D17 T10, D18 no code). The three clarifications above deviate from the spec text on purpose and are listed at the top for review.
