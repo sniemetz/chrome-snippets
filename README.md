@@ -42,16 +42,19 @@ Sync uses **Dropbox** (sign-in, nothing to install). Turn it on in manager > **S
   - A wrong or expired code needs a new **Sign in to Dropbox...** (each code works once, with the verifier of the latest attempt).
   - Switching Dropbox account by signing in again is not supported: **Unlink** first.
 
-## Android web app (search and copy)
+## Android web app
 
-Chrome on Android has no extensions, so there is a small web app (PWA) that reads the same Dropbox folder:
+Chrome on Android has no extensions, so there is a small web app (PWA) that syncs with the same Dropbox folder:
 
 `https://sniemetz.github.io/chrome-snippets/`
 
 - Open the link in Chrome on Android, then menu > **Install app** (it opens like an app, works offline).
-- **Sign in with Dropbox** (same account as the extension's sync). Your snippets are copied to this device; **Refresh** fetches changes.
+- **Sign in with Dropbox** (same account as the extension's sync). Your snippets are copied to this device; **Refresh** syncs both ways. The status line under the title shows the last sync, offline, or "sign in again".
 - Type to search (name, tags, content). **Tap a snippet to copy it.** Tap `›` for details with **Copy** (formatted where the snippet has formatting) and **Copy as text** (plain text only).
-- v1 is read, search and copy only: add and edit snippets in the extension.
+- **+ New** adds a snippet (Plain text, HTML or Markdown). Open a snippet with `›` and tap **Edit** to change or delete it (**Delete** asks twice). Switching type converts the content and may show a notice. Tags: type and press Enter; menu > **Manage tags** renames (merging tags that differ only by case) or deletes a tag everywhere.
+- Saves sync to Dropbox right away when online; offline edits wait for the next open or **Refresh**. If both sides changed a snippet, the newer edit wins. A sync that would change many snippets at once asks first (**Dropbox version** or **This device**).
+- Rich text snippets are view-only on the phone (create and edit them in the extension). Their content is never changed by the phone.
+- The phone now writes to your Dropbox folder: keep a backup copy of the `ChromeSnippets` folder (for example a Dropbox folder copy) before first use.
 - Menu > **Sign out** removes the saved snippets and the token from that device.
 - Snippets and the token are stored unencrypted in the browser on the device (see the privacy policy).
 

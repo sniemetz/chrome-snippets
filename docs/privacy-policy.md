@@ -1,6 +1,6 @@
 # Privacy Policy – ChromeSnippets
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
 
 ChromeSnippets is a Chrome extension that stores text snippets and pastes them into editable fields. It has no servers of its own. The developer does not receive, collect, or have access to your data.
 
@@ -32,7 +32,7 @@ Without sync, nothing is sent anywhere. The extension has no analytics, telemetr
 The project also offers a web app for Android at <https://sniemetz.github.io/chrome-snippets/>, hosted on GitHub Pages. It has no server of its own and no analytics. If you use it:
 
 - It stores a Dropbox access token and refresh token, your Dropbox account name, and a copy of your snippets in the browser's storage (IndexedDB) on that device. Nothing is encrypted; anyone with access to the unlocked device can read it.
-- It talks directly to `api.dropboxapi.com`, `content.dropboxapi.com` and Dropbox's sign-in page, to read your snippets from your own Dropbox account (it does not change them in this version).
+- It talks directly to `api.dropboxapi.com`, `content.dropboxapi.com` and Dropbox's sign-in page, to read your snippets from your own Dropbox account and to write the changes you make in the app (create, edit, delete, rename tags) back to that account.
 - GitHub serves the page and may log ordinary web requests under its own terms (<https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>). The developer receives no data.
 - **Sign out** in the app revokes the token and deletes the token and the snippet copy from that device.
 
