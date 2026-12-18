@@ -766,15 +766,15 @@
     "description": "Heading of the list of files attached to a snippet."
   },
   "attachmentsButtonAdd": {
-    "message": "Adaugă atașamente",
+    "message": "Încă niciun atașament",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
   },
   "attachmentsButtonOne": {
-    "message": "1 atașament",
+    "message": "Vezi atașamentele (1)",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
   },
   "attachmentsButtonMany": {
-    "message": "$COUNT$ atașamente",
+    "message": "Vezi atașamentele ($COUNT$)",
     "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
     "placeholders": {
       "count": {
@@ -852,7 +852,7 @@
     "description": "Error shown when an attachment action was cancelled."
   },
   "attachmentAdd": {
-    "message": "Adaugă atașament",
+    "message": "Încarcă atașamente",
     "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
   },
   "attachmentUploading": {

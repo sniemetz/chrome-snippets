@@ -149,8 +149,8 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
   async function onAdd() {
     if (view !== "window") { // hand off to the manager (D21): it opens on this snippet with its pane open
       if (!current) return;
-      try { await chrome.storage.session.set({ openAttachments: current.id }); } catch { /* the manager just opens without the pane */ }
-      try { await sendMessage({ type: "open-manager" }); } catch { /* the window opens anyway or not */ }
+      try { await chrome.storage.session.set({ openAttachments: current.id }); } catch (e) { console.error("[attachments] session.set failed", e); } // the manager just opens without the pane
+      try { await Promise.race([sendMessage({ type: "open-manager" }), new Promise((r) => setTimeout(r, 1500))]); } catch (e) { console.error("[attachments] open-manager failed", e); } // never hang the popup on the worker
       win.close();
       return;
     }

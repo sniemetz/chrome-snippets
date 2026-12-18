@@ -48,7 +48,7 @@ test("the pane has back control, Add button, hidden multi file input and progres
   assert.match(sec, /hidden/);
   assert.match(sec, /<button[^>]*id="attachBack"[^>]*data-i18n-aria-label="attachmentsBack"/);
   assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
-  assert.match(sec, /<button[^>]*id="attachmentAdd"[^>]*data-i18n="attachmentAdd"[^>]*>Add attachment</);
+  assert.match(sec, /<button[^>]*id="attachmentAdd"[^>]*data-i18n="attachmentAdd"[^>]*>Upload attachments</);
   const input = sec.match(/<input[^>]*id="attachmentFile"[^>]*>/)?.[0];
   assert.ok(input, "file input missing");
   assert.match(input, /type="file"/);

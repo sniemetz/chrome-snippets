@@ -766,15 +766,15 @@
     "description": "Heading of the list of files attached to a snippet."
   },
   "attachmentsButtonAdd": {
-    "message": "Adicionar anexos",
+    "message": "Ainda sem anexos",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
   },
   "attachmentsButtonOne": {
-    "message": "1 anexo",
+    "message": "Ver anexos (1)",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
   },
   "attachmentsButtonMany": {
-    "message": "$COUNT$ anexos",
+    "message": "Ver anexos ($COUNT$)",
     "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
     "placeholders": {
       "count": {
@@ -852,7 +852,7 @@
     "description": "Error shown when an attachment action was cancelled."
   },
   "attachmentAdd": {
-    "message": "Adicionar anexo",
+    "message": "Enviar anexos",
     "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
   },
   "attachmentUploading": {

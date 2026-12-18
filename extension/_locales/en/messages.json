@@ -966,15 +966,15 @@
     "description": "Heading of the list of files attached to a snippet."
   },
   "attachmentsButtonAdd": {
-    "message": "Add attachments",
+    "message": "No attachments yet",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
   },
   "attachmentsButtonOne": {
-    "message": "1 attachment",
+    "message": "See attachments (1)",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
   },
   "attachmentsButtonMany": {
-    "message": "$COUNT$ attachments",
+    "message": "See attachments ($COUNT$)",
     "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
     "placeholders": {
       "count": {
@@ -1052,7 +1052,7 @@
     "description": "Error shown when an attachment action was cancelled."
   },
   "attachmentAdd": {
-    "message": "Add attachment",
+    "message": "Upload attachments",
     "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
   },
   "attachmentUploading": {

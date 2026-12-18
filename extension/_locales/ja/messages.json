@@ -766,15 +766,15 @@
     "description": "Heading of the list of files attached to a snippet."
   },
   "attachmentsButtonAdd": {
-    "message": "添付ファイルを追加",
+    "message": "添付ファイルはまだありません",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
   },
   "attachmentsButtonOne": {
-    "message": "添付ファイル 1 件",
+    "message": "添付ファイルを表示 (1)",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
   },
   "attachmentsButtonMany": {
-    "message": "添付ファイル $COUNT$ 件",
+    "message": "添付ファイルを表示 ($COUNT$)",
     "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
     "placeholders": {
       "count": {
@@ -852,7 +852,7 @@
     "description": "Error shown when an attachment action was cancelled."
   },
   "attachmentAdd": {
-    "message": "添付ファイルを追加",
+    "message": "添付ファイルをアップロード",
     "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
   },
   "attachmentUploading": {

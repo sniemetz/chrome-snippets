@@ -87,6 +87,7 @@ function draw(host, st) {
 
   const list = mk("ul", "attlist");
   list.append(...rows);
+  if (!rows.length) list.append(mk("li", "note", t("attachmentsNone")));
   host.replaceChildren(mk("h3", "", t("attachmentsTitle")), list, progress, add, input);
   if (hint) host.append(mk("p", "note", hint));
 }
