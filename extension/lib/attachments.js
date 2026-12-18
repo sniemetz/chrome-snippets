@@ -1,6 +1,7 @@
 // Attachment orchestrator: all Dropbox work for snippet attachments.
 // Shared by extension UI and PWA. No DOM, no chrome.* APIs.
 import { normalizeAttachments } from "./attachments-model.js";
+import { withSnippetLock } from "./snippet-lock.js";
 
 export class AttachmentError extends Error {
   constructor(code, extra = {}) {
@@ -29,21 +30,24 @@ export function createAttachments({ folder, store, isOnline = () => navigator.on
 
   // Read fresh remote JSON (pushing the local snippet first if the remote has none),
   // change only `attachments`, write, mirror into the store. `modified` is never touched.
-  async function updateManifest(id, change) {
-    let remote;
-    try {
-      remote = await folder.read(id);
-    } catch (err) {
-      if (!err?.notFound) throw err;
-      const local = await store.get(id);
-      if (!local) throw new AttachmentError("SNIPPET_GONE");
-      await folder.write(local);
-      remote = local;
-    }
-    const attachments = normalizeAttachments(change(normalizeAttachments(remote.attachments)));
-    await folder.write({ ...remote, attachments });
-    await store.setAttachments(id, attachments);
-    return attachments;
+  // Holds the per-snippet lock (shared with sync) for read -> write -> setAttachments; never held during uploads.
+  function updateManifest(id, change) {
+    return withSnippetLock(id, async () => {
+      let remote;
+      try {
+        remote = await folder.read(id);
+      } catch (err) {
+        if (!err?.notFound) throw err;
+        const local = await store.get(id);
+        if (!local) throw new AttachmentError("SNIPPET_GONE");
+        await folder.write(local);
+        remote = local;
+      }
+      const attachments = normalizeAttachments(change(normalizeAttachments(remote.attachments)));
+      await folder.write({ ...remote, attachments });
+      await store.setAttachments(id, attachments);
+      return attachments;
+    });
   }
 
   const lc = (s) => String(s).toLowerCase();

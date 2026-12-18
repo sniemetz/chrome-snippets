@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 // Import closure of the PWA modules (extension/lib file names). test/pwa-build.test.js checks it is closed.
 export const SHARED = [
-  "dropbox.js", "dropbox-auth.js", "dropbox-pending.js", "snippet-file.js", "attachments.js", "attachments-model.js", "snippet-type.js", "tags.js",
+  "dropbox.js", "dropbox-auth.js", "dropbox-pending.js", "snippet-file.js", "attachments.js", "attachments-model.js", "snippet-lock.js", "snippet-type.js", "tags.js",
   "filter.js", "plain-text.js", "plain.js", "sanitize.js", "entities.js", "flavours.js", "markdown.js",
   "clipboard.js", "vendor/markdown.js",
   // milestone 2: store, sync engine, editors

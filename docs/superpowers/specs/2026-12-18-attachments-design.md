@@ -57,6 +57,7 @@ User feedback after trying Tasks 1-8 in the browser: search, upload and download
 | D21 | Toolbar popup (fixed 600x445, same two-pane layout as the manager): the button opens the pane in the popup, with list, download and delete. Add attachments (button or the pane's Add) hands off to the manager: the popup writes `chrome.storage.session` key `openAttachments: <snippetId>`, sends `open-manager`, then closes itself. Only saved snippets can carry attachments. |
 | D22 | Hand-off pickup in the manager (same pattern as `openPanel`: read at boot and on `storage.onChanged`): clear the key, run `guardUnsaved`, reset the search/tag filter if it hides the snippet, select the snippet, open its pane. An unknown id is ignored. |
 | D23 | Bug fix: the popup did not close after Add (`onAdd` sent `open-manager` without `window.close()`). Version bump to 1.7.0 in `extension/manifest.json` happens with this change. |
+| D24 | Narrow per-snippet lock (`extension/lib/snippet-lock.js`, `withSnippetLock(id, fn)`): serializes each sync action for a snippet id (push, pull, conflict, delete) against the attachment manifest write (read, write, `setAttachments`); never held during uploads. |
 
 ## Non-obvious risks
 
@@ -65,10 +66,6 @@ User feedback after trying Tasks 1-8 in the browser: search, upload and download
 - PWA memory on large uploads: chunking bounds it (D6).
 - `docs/privacy-policy.md` says only snippet JSON goes to Dropbox. It must be updated to mention files, the temporary links, and the new folder, before release.
 - Web Store: no new permissions expected (D1). Verify the listing text and privacy answers.
-
-## Accepted risks
-
-- A sync push of the same snippet that lands between an attachment manifest read and write (or just after) can overwrite the new manifest with stale JSON. The next sync then adopts the remote list (remote-authoritative), which orphans the uploaded file. The window is narrow and there is no cross-module lock; accepted.
 
 ## Open items (spike before plan)
 

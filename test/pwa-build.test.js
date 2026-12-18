@@ -60,7 +60,7 @@ test("built sw.js has a hashed cache name and precaches the shell, not itself or
   const src = await readFile(join(outDir, "sw.js"), "utf8");
   assert.match(cacheNameOf(src), /^snippets-[0-9a-f]{10}$/);
   const list = precacheOf(src);
-  for (const want of ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "lib/dropbox.js", "lib/attachments.js", "lib/attachments-model.js", "js/attachments-view.js", "js/idb.js", "js/data.js", "js/sync.js"]) {
+  for (const want of ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "lib/dropbox.js", "lib/attachments.js", "lib/attachments-model.js", "lib/snippet-lock.js", "js/attachments-view.js", "js/idb.js", "js/data.js", "js/sync.js"]) {
     assert.ok(list.includes(want), want);
   }
   assert.ok(!list.includes("sw.js"));
