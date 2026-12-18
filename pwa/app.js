@@ -167,13 +167,12 @@ function closeDetail() {
 // ---- editor (phone: covers the screen, browser Back = Cancel; tablet: right-hand pane)
 let skipPop = false; // a popstate we caused ourselves (closing the editor) must not also close the detail view
 async function openEditor(id, { keepHistory = false } = {}) {
-  // A reload keeps the editor's history entry; when there is nothing to reopen (the snippet is gone or turned rich), drop it.
+  // A reload keeps the editor's history entry; when there is nothing to reopen (the snippet is gone), drop it.
   const giveUp = () => { if (keepHistory && !WIDE.matches && history.state?.editor) { skipPop = true; history.back(); } };
   const snippet = id ? await store.get(id) : null;
   if (id && !snippet) return giveUp();
   if (editorView) return;
   const editor = createEditor({ store, snippet, t: editorT });
-  if (id && !editor.canEdit) return giveUp();
   const pane = $("editorPane");
   pane.hidden = false;
   document.body.classList.add("editing");

@@ -13,7 +13,7 @@ test("new snippet: mode new, save stores it and switches to view", async () => {
   const store = mkStore();
   const ed = createEditor({ store, t });
   assert.equal(ed.mode, "new");
-  assert.deepEqual(ed.types, ["text", "html", "md"]);
+  assert.deepEqual(ed.types, ["text", "html", "md", "rich"]);
   assert.equal(ed.saveDisabled(), true);
   ed.setName("  Hello ");
   ed.setContent("body");
@@ -93,17 +93,65 @@ test("type switch: text to md keeps content, no notice; md to html renders once 
 test("a type outside the picker is ignored", () => {
   const ed = createEditor({ store: mkStore(), t });
   ed.setContent("x");
-  assert.deepEqual(ed.setType("rich"), { notice: null });
+  assert.deepEqual(ed.setType("bogus"), { notice: null });
   assert.equal(ed.form.type, "text");
 });
 
-test("rich snippets cannot be edited", async () => {
+test("rich snippets can be edited", async () => {
   const store = mkStore();
   const sn = await store.add({ name: "R", content: "<p>hi</p>", tags: [], type: "rich" });
   const ed = createEditor({ store, t, snippet: await store.get(sn.id) });
-  assert.equal(ed.canEdit, false);
-  assert.equal(ed.startEdit(), false);
-  assert.equal(ed.mode, "view");
+  assert.equal(ed.canEdit, true);
+  assert.equal(ed.startEdit(), true);
+  assert.equal(ed.mode, "edit");
+});
+
+test("the type picker offers text, html, md and rich", () => {
+  assert.deepEqual(createEditor({ store: mkStore(), t }).types, ["text", "html", "md", "rich"]);
+});
+
+test("type switches to and from rich use the extension's conversion and notices", () => {
+  const ed = createEditor({ store: mkStore(), t });
+  ed.setContent("line one\nline two");
+  assert.equal(ed.setType("rich").notice, "noticeToRich");
+  assert.equal(ed.form.content, "<p>line one</p><p>line two</p>");
+  assert.equal(ed.setType("html").notice, "noticeRichToHtml");
+  assert.equal(ed.form.content, "<p>line one</p><p>line two</p>");
+  ed.setType("rich");
+  assert.equal(ed.setType("text").notice, "noticeFromRich");
+  assert.equal(ed.form.content, "line one\n\nline two"); // blocks are separated by a blank line (see the design's follow-up note)
+});
+
+test("markdown with markup rich cannot hold gives the lossy notice", () => {
+  const ed = createEditor({ store: mkStore(), t });
+  ed.setContent('<div class="x">hi</div>');
+  ed.setType("md");
+  assert.equal(ed.setType("rich").notice, "noticeToRichLossy");
+  assert.equal(ed.form.content, "<p>hi</p>");
+});
+
+test("an untouched rich snippet is not dirty and a rename keeps its stored bytes exactly", async () => {
+  const store = mkStore();
+  const sn = await store.add({ name: "R", content: "<P>a</P>", tags: [], type: "rich" }); // not sanitizer output on purpose
+  const ed = createEditor({ store, t, snippet: await store.get(sn.id) });
+  ed.startEdit();
+  assert.equal(ed.dirty(), false);
+  assert.equal(ed.saveDisabled(), true);
+  ed.setName("R2");
+  assert.equal((await ed.save()).ok, true);
+  assert.equal((await store.get(sn.id)).content, "<P>a</P>");
+  ed.startEdit();
+  ed.setContent("<p>b</p>");
+  assert.equal(ed.dirty(), true);
+});
+
+test("a rich snippet with emptied content cannot be saved", async () => {
+  const store = mkStore();
+  const sn = await store.add({ name: "R", content: "<p>a</p>", tags: [], type: "rich" });
+  const ed = createEditor({ store, t, snippet: await store.get(sn.id) });
+  ed.startEdit();
+  ed.setContent("");
+  assert.deepEqual(await ed.save(), { ok: false, code: "CONTENT_REQUIRED" });
 });
 
 test("cancel: closed when clean, needs-confirm when dirty; view mode closes", async () => {

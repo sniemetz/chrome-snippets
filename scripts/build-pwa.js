@@ -13,6 +13,8 @@ export const SHARED = [
   // milestone 2: store, sync engine, editors
   "store.js", "sync-engine.js", "sync-plan.js", "name-clash.js", "sync-state.js", "dirty.js", "editor-ui.js", "editor-sync.js",
   "type-convert.js", "md-edit.js", "html-edit.js", "syntax-toolbar.js", "md-toolbar.js", "html-toolbar.js",
+  // milestone 3: rich editor
+  "rich-editor.js", "html-capture.js",
 ];
 
 const here = dirname(fileURLToPath(import.meta.url));

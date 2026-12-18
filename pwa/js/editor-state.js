@@ -7,7 +7,7 @@ import { classifyExternalChange } from "../lib/editor-sync.js";
 import { normalizeTags, allTags } from "../lib/tags.js";
 import { normalizeType } from "../lib/snippet-type.js";
 
-const TYPES = ["text", "html", "md"]; // rich snippets are view-only in this milestone
+const TYPES = ["text", "html", "md", "rich"];
 const CODES = new Set(["NAME_REQUIRED", "CONTENT_REQUIRED", "DUPLICATE_NAME", "NOT_FOUND"]);
 const lc = (s) => s.toLowerCase();
 
@@ -44,7 +44,7 @@ export function createEditor({ store, snippet = null, t, now = Date.now }) {
 
   return {
     get mode() { return mode; },
-    get canEdit() { return mode === "new" || normalizeType(current?.type) !== "rich"; },
+    get canEdit() { return true; },
     types: TYPES,
     form,
 
