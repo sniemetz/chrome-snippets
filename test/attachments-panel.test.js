@@ -203,3 +203,37 @@ test("a late onProgress after switching snippets renders nothing into the new sn
   assert.equal(s.rows()[0].children[0].textContent, "x.pdf");
   assert.equal(s.winL.beforeunload.length, 0);
 });
+
+// ---- fix round 1 ----
+test("Add is re-enabled for the shown snippet when a batch ends after switching snippets", async () => {
+  let done;
+  const s = setup({ api: { add: () => new Promise((r) => { done = r; }) }, snippets: { a: noAtt, b: B } });
+  await s.p.render(noAtt);
+  const run = pick(s, [file("f")]); await tick();
+  await s.p.render(B);
+  assert.equal(s.addBtn.disabled, true);
+  done({ added: [], failed: [] });
+  await run; await tick();
+  assert.equal(s.addBtn.disabled, false);
+});
+
+test("failed files stay visible after the batch with their reasons until snippet switch or Dismiss", async () => {
+  const res = { added: [{ name: "ok.pdf" }], failed: [{ name: "u.pdf", code: "UPLOAD_FAILED" }, { name: "m.pdf", code: "MANIFEST_FAILED" }] };
+  const after = { id: "a", attachments: [{ name: "ok.pdf", id: "9", size: 1 }] };
+  const s = setup({ api: { add: async () => res }, snippets: { a: after, b: B } });
+  const text = () => s.prog.children.map((li) => li.children.map((c) => c.textContent).join("|"));
+  await s.p.render(noAtt);
+  await pick(s, [file("ok.pdf"), file("u.pdf"), file("m.pdf")]); await tick();
+  assert.deepEqual(text(), ["u.pdf|attachmentErrorUploadFailed|attachmentDismiss", "m.pdf|attachmentManifestFailed|attachmentDismiss"]);
+  assert.equal(s.rows().length, 1);
+  assert.equal(s.rows()[0].children[0].textContent, "ok.pdf");
+  s.prog.children[0].children.at(-1).onclick();
+  assert.equal(s.prog.children.length, 0);
+  // switching clears
+  await pick(s, [file("u.pdf")]); await tick();
+  assert.equal(s.prog.children.length, 2);
+  await s.p.render(B);
+  assert.equal(s.prog.children.length, 0);
+  await s.p.render(after);
+  assert.equal(s.prog.children.length, 0);
+});

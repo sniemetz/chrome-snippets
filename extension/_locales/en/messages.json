@@ -1092,5 +1092,13 @@
   "attachmentLeaveWarning": {
     "message": "An upload is still running. Leave anyway?",
     "description": "Text for the browser's leave-page prompt while files are uploading."
+  },
+  "attachmentManifestFailed": {
+    "message": "The file list could not be updated. The file may still be in Dropbox.",
+    "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
+  },
+  "attachmentDismiss": {
+    "message": "Dismiss",
+    "description": "Link that hides the list of files that failed to upload."
   }
 }
