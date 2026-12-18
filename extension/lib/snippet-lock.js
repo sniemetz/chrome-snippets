@@ -1,8 +1,9 @@
-// Per-snippet-id mutex: promise chain per id, FIFO. Not re-entrant (never nest the same id).
-// Used by sync (per-snippet actions) and the attachment manifest write, so they never interleave.
+// Per-snippet-id mutex, not re-entrant (never nest the same id). Used by sync (service worker) and the
+// attachment manifest write (popup/manager/PWA pages), so they never interleave.
+// Across extension contexts: Web Locks ("snippet:<id>"). Fallback (no navigator.locks): in-context promise chain.
 const tails = new Map();
 
-export function withSnippetLock(id, fn) {
+function chainLock(id, fn) {
   const prev = tails.get(id) ?? Promise.resolve();
   const run = prev.then(fn); // prev never rejects (tail swallows), so fn always runs after the previous holder
   const tail = run.then(() => {}, () => {});
@@ -11,4 +12,9 @@ export function withSnippetLock(id, fn) {
   return run;
 }
 
-export function _lockCount() { return tails.size; } // tests only
+export function withSnippetLock(id, fn) {
+  const locks = globalThis.navigator?.locks;
+  return locks ? locks.request("snippet:" + id, fn) : chainLock(id, fn);
+}
+
+export function _lockCount() { return tails.size; } // tests only (fallback map)
