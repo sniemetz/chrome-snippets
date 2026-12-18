@@ -95,3 +95,13 @@ button.danger.armed { background: var(--error); color: var(--bg); }
 .tag-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .tag-row input { flex: 1; min-width: 0; }
 .tag-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.rich-view { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; }
+.rich-view p, .rich-view h1, .rich-view h2, .rich-view h3, .rich-view ul, .rich-view ol { margin: 0 0 .6em; }
+.rich-view > :last-child { margin-bottom: 0; }
+.rich-view h1 { font-size: 1.5em; } .rich-view h2 { font-size: 1.25em; } .rich-view h3 { font-size: 1.1em; }
+.rich-view ul, .rich-view ol { padding-left: 1.4em; }
+.rich-view li > ul, .rich-view li > ol { margin: 0; }
+.rich-view a { color: var(--accent); }
+.rich-view hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
+.rich-view table { margin: 0 0 .6em; max-width: 100%; display: block; overflow-x: auto; }

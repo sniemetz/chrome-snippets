@@ -8,6 +8,7 @@ import { createEditor } from "./js/editor-state.js";
 import { mountEditor } from "./js/editor.js";
 import { mountTags } from "./js/tags-screen.js";
 import { syncStatus, syncBanner } from "./js/status.js";
+import { renderRich } from "./js/rich-view.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
@@ -145,7 +146,11 @@ function renderDetail() {
   $("richNote").hidden = sn.type !== "rich";
   $("detailMeta").replaceChildren(...tagChips(sn.tags));
   $("detailMeta").hidden = !sn.tags.length;
-  $("detailContent").textContent = detailText(sn);
+  const rich = sn.type === "rich";
+  $("detailContent").hidden = rich;
+  $("detailRich").hidden = !rich;
+  if (rich) renderRich($("detailRich"), sn.content);
+  else $("detailContent").textContent = detailText(sn);
 }
 async function openDetail(id) {
   const sn = await store.get(id);
