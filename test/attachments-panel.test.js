@@ -269,3 +269,25 @@ test("failed files stay visible after the batch with their reasons until snippet
   await s.p.render(after);
   assert.equal(s.prog.children.length, 0);
 });
+
+test("mounts without an explicit button (popup.js passes none) and finds #attachBtn in the document", async () => {
+  const btn = new FakeEl("button");
+  const host = new FakeEl("section");
+  const els = { "#attachBack": new FakeEl("button"), "#attachmentsList": new FakeEl("ul"), "#attachmentsHint": new FakeEl("div"), "#attachmentsProgress": new FakeEl("ul"), "#attachmentAdd": new FakeEl("button"), "#attachmentFile": new FakeEl("input") };
+  host.querySelector = (sel) => els[sel];
+  const doc = { createElement: (t) => new FakeEl(t), addEventListener() {}, querySelector: (sel) => (sel === "#attachBtn" ? btn : null) };
+  const p = mountAttachmentsPanel({ host, api: {}, t: (k) => k, doc, win: {}, showStatus() {}, getState: async () => ({ linked: true, online: true }), getSnippet: async () => null });
+  await p.render({ id: "a", attachments: [] });
+  assert.equal(btn.hidden, false);
+  btn.onclick();
+  assert.equal(p.isOpen(), true);
+});
+
+test("opening Tags or Sync (setEditor none -> render(null)) closes an open pane", async () => {
+  const s = setup();
+  await s.p.render(A);
+  s.p.openPane();
+  await s.p.render(null);
+  assert.equal(s.p.isOpen(), false);
+  assert.equal(s.host.hidden, true);
+});

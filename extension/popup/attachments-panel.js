@@ -2,7 +2,7 @@
 // File names are untrusted: DOM is built with createElement/textContent only.
 import { attachmentRows, attachmentErrorKey, attachmentsButton, formatSize } from "../lib/attachments-model.js";
 
-export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", button = doc.querySelector?.("#attachBtn"), sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document }) {
+export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document, button = doc.querySelector?.("#attachBtn") }) {
   const list = host.querySelector("#attachmentsList");
   const hint = host.querySelector("#attachmentsHint");
   const progress = host.querySelector("#attachmentsProgress");
@@ -217,7 +217,7 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
       e.stopPropagation();
       armed = null;
       render(current);
-    } else if (open_ && !doc.querySelector?.(".modalback:not([hidden])")) { // a modal (type picker, confirm) takes its own Esc first
+    } else if (open_ && !doc.querySelector?.(".modalback:not([hidden]), .promptrow:not([hidden])")) { // a modal or the inline confirm prompt takes its own Esc first
       e.preventDefault();
       e.stopPropagation();
       closePane();
