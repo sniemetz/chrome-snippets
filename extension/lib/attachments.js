@@ -75,14 +75,12 @@ export function createAttachments({ folder, store, isOnline = () => navigator.on
             continue;
           }
           try {
-            await updateManifest(snippetId, (list) => [...list.filter((a) => lc(a.name) !== lc(entry.name)), entry]);
+            await updateManifest(snippetId, (list) => [...list, entry]);
           } catch (err) {
-            if (err instanceof AttachmentError && err.code === "SNIPPET_GONE") {
-              try { await folder.removeAttachment(snippetId, entry.name); } catch { /* best effort */ }
-              throw err;
-            }
-            failed.push({ name: f.name, code: "UPLOAD_FAILED" });
-            onFile?.(i, "failed", { code: "UPLOAD_FAILED" });
+            try { await folder.removeAttachment(snippetId, entry.name); } catch { /* best effort */ }
+            if (err instanceof AttachmentError && err.code === "SNIPPET_GONE") throw err;
+            failed.push({ name: f.name, code: "MANIFEST_FAILED" });
+            onFile?.(i, "failed", { code: "MANIFEST_FAILED" });
             continue;
           }
           added.push(entry);
@@ -96,14 +94,14 @@ export function createAttachments({ folder, store, isOnline = () => navigator.on
       return serialize(snippetId, async () => {
         await requireRemote();
         await folder.removeAttachment(snippetId, name);
-        await updateManifest(snippetId, (list) => list.filter((a) => a.name !== name));
+        await updateManifest(snippetId, (list) => list.filter((a) => lc(a.name) !== lc(name)));
       });
     },
 
     dropEntry(snippetId, name) {
       return serialize(snippetId, async () => {
         await requireRemote();
-        await updateManifest(snippetId, (list) => list.filter((a) => a.name !== name));
+        await updateManifest(snippetId, (list) => list.filter((a) => lc(a.name) !== lc(name)));
       });
     },
 
@@ -117,7 +115,8 @@ export function createAttachments({ folder, store, isOnline = () => navigator.on
       }
     },
 
-    async deleteSnippet(snippetId, { unlinkedOk = false } = {}) {
+    deleteSnippet(snippetId, { unlinkedOk = false } = {}) {
+      return serialize(snippetId, async () => {
       const sn = await store.get(snippetId);
       if (sn?.attachments?.length) {
         const linked = await isLinked();
@@ -129,6 +128,7 @@ export function createAttachments({ folder, store, isOnline = () => navigator.on
         }
       }
       await store.remove(snippetId);
+      });
     },
   };
 }

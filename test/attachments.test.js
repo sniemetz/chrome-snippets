@@ -20,6 +20,7 @@ function setup({ remote = {}, space = { used: 0, allocated: Infinity }, online =
     async write(sn) {
       calls.push(["write", sn.id]);
       if (fail.write) throw new Error("write failed");
+      if (fail.writeOnce) { fail.writeOnce = false; throw new Error("write failed once"); }
       writes.push(structuredClone(sn));
       folder.remote[sn.id] = structuredClone(sn);
     },
@@ -34,7 +35,7 @@ function setup({ remote = {}, space = { used: 0, allocated: Infinity }, online =
       if (fail.link) throw Object.assign(new Error("nf"), { notFound: true });
       return "https://x/" + name;
     },
-    async removeAttachment(id, name) { calls.push(["removeAttachment", id, name]); },
+    async removeAttachment(id, name) { calls.push(["removeAttachment", id, name]); if (fail.removeAtt) throw new Error("rm failed"); },
     async removeAttachments(id) { calls.push(["removeAttachments", id]); },
     async spaceUsage() { calls.push(["space"]); return space; },
   };
@@ -220,5 +221,54 @@ test("deleteSnippet without attachments skips Dropbox, even offline", async () =
   const id = await mk(store);
   await att.deleteSnippet(id);
   assert.deepEqual(calls.map((c) => c[0]), ["store.remove"]);
+  assert.equal(await store.get(id), undefined);
+});
+
+test("manifest write fails once: MANIFEST_FAILED, file cleaned up, next file proceeds", async () => {
+  const { att, store, calls, fail, folder } = setup();
+  const id = await mk(store);
+  folder.remote[id] = await store.get(id);
+  fail.writeOnce = true;
+  const r = await att.add(id, [file("a"), file("b")]);
+  assert.deepEqual(r.failed, [{ name: "a", code: "MANIFEST_FAILED" }]);
+  assert.deepEqual(names(r.added), ["b"]);
+  assert.ok(calls.some((c) => c[0] === "removeAttachment" && c[2] === "a"));
+  assert.deepEqual(names((await store.get(id)).attachments), ["b"]);
+});
+
+test("manifest write fails and cleanup fails too: no throw, store unchanged", async () => {
+  const { att, store, fail, folder } = setup();
+  const id = await mk(store);
+  folder.remote[id] = await store.get(id);
+  fail.write = true;
+  fail.removeAtt = true;
+  const r = await att.add(id, [file("a")]);
+  assert.deepEqual(r.failed, [{ name: "a", code: "MANIFEST_FAILED" }]);
+  assert.deepEqual((await store.get(id)).attachments, []);
+});
+
+test("remove is case-insensitive on the entry name", async () => {
+  const { att, store } = setup();
+  const id = await mk(store);
+  await att.add(id, [file("A.pdf")]);
+  await att.remove(id, "a.PDF");
+  assert.deepEqual((await store.get(id)).attachments, []);
+});
+
+test("deleteSnippet waits for an in-flight add", async () => {
+  const { att, store, folder, calls } = setup();
+  const id = await mk(store);
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const up = folder.uploadAttachment;
+  folder.uploadAttachment = async (...a) => { await gate; return up(...a); };
+  const addP = att.add(id, [file("a")]);
+  const delP = att.deleteSnippet(id);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(calls.some((c) => c[0] === "removeAttachments"), false);
+  release();
+  await Promise.all([addP, delP]);
+  const order = calls.map((c) => c[0]);
+  assert.ok(order.indexOf("upload") < order.indexOf("removeAttachments"));
   assert.equal(await store.get(id), undefined);
 });
