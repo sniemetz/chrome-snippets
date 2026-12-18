@@ -126,7 +126,12 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
           if (resolve === "folder" && (type === "deleteFile" || type === "conflict")) type = "pull";
           else if (resolve === "local" && (type === "deleteLocal" || type === "conflict")) type = "push";
         }
-        if (type === "push") await push(a.id);
+        if (type === "push" && a.type === "conflict") {
+          // D13 also holds when the user answers "keep local": attachments come from the folder copy.
+          const file = await folder.read(a.id);
+          if (await store.get(a.id)) await store.setAttachments(a.id, file.attachments ?? []);
+          await push(a.id);
+        } else if (type === "push") await push(a.id);
         else if (type === "pull") await pull(await folder.read(a.id), fileMod.get(a.id));
         else if (type === "conflict") await conflict(a.id);
         else if (type === "deleteLocal") { await store.removeMany([a.id]); byId.delete(a.id); delete synced[a.id]; counts.deletedLocal++; }

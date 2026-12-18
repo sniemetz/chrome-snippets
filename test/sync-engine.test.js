@@ -396,3 +396,20 @@ test("non-conflict push writes local attachments unchanged", async () => {
   await run(c);
   assert.deepEqual(c.folder.files.get("a").snippet.attachments, [att("l.pdf")]);
 });
+
+test('resolve "local" on guard-tripped conflicts keeps the folder attachments (D13)', async () => {
+  const c = await linked(names(10).map((i) => sn(i)));
+  for (const i of names(6)) {
+    await c.store.update(i, { name: `L-${i}`, content: "local edit", tags: ["t"] });
+    c.folder.put(sn(i, { content: "folder edit", modified: 9000, attachments: [{ name: "f.pdf", id: "id-f", size: 1 }] }));
+  }
+  assert.equal((await run(c)).status, "needs-decision");
+  assert.equal((await run(c, { resolve: "local" })).status, "ok");
+  for (const i of names(6)) {
+    const p = c.folder.files.get(i).snippet;
+    assert.equal(p.content, "local edit");
+    assert.equal(p.name, `L-${i}`);
+    assert.deepEqual(p.tags, ["t"]);
+    assert.deepEqual(p.attachments, [{ name: "f.pdf", id: "id-f", size: 1 }]);
+  }
+});
