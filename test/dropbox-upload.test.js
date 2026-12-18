@@ -156,3 +156,25 @@ test("resync to the offset just attempted: one retry, then rejects", async () =>
   await assert.rejects(d2.uploadAttachment(SID, file(20 * MiB)));
   assert.equal(n, 2);
 });
+
+test("alternating success / rewound incorrect_offset is capped by MAX_RESYNCS", async () => {
+  const { fake } = setup();
+  let appends = 0, total = 0;
+  const f = async (url, init) => {
+    total++;
+    if (total > 100) throw new Error("runaway: resync loop is unbounded");
+    if (url.endsWith("append_v2")) {
+      appends++;
+      if (appends % 2 === 0) {
+        const off = JSON.parse(init.headers["Dropbox-API-Arg"]).cursor.offset;
+        return { ok: false, status: 409, headers: { get: () => null }, text: async () => JSON.stringify({ error: { ".tag": "incorrect_offset", correct_offset: off - ATTACHMENT_CHUNK } }) };
+      }
+      return { ok: true, status: 200, headers: { get: () => null }, json: async () => null, text: async () => "" };
+    }
+    return fake.fetch(url, init);
+  };
+  const d2 = createDropbox({ fetch: f, auth: { accessToken: async () => fake.currentToken(), hasLink: async () => true }, sleep: async () => {} });
+  await assert.rejects(d2.uploadAttachment(SID, file(200 * MiB)), (e) => e.status === 409 && String(e.body).includes("incorrect_offset"));
+  const MAX_RESYNCS = 5;
+  assert.ok(total <= 2 * (MAX_RESYNCS + 1) + 2, `requests: ${total}`);
+});
