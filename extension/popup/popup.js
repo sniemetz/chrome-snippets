@@ -779,7 +779,11 @@ if (view === "window") {
     send: (msg) => chrome.runtime.sendMessage(msg),
     onStatus: (t, isErr) => showStatus(t, isErr),
   });
+  // Search gets the caret only when the manager opens without context; a hand-off (sync panel, attachments, selected text) has its own target.
+  const handoff = await chrome.storage.session.get(["openPanel", "openAttachments", "pendingNew"]);
+  const hasContext = Object.values(handoff).some((v) => v !== undefined && v !== null);
   await applyOpenPanel();
   await applyOpenAttachments();
   await applyPendingNew(); // only the window consumes "Add as snippet" text
+  if (!hasContext) $("search").focus();
 }
