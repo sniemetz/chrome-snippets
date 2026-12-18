@@ -104,6 +104,7 @@ async function open(st, name, redraw) {
   if (!w) { toast(t("attachmentOpenFailed")); return; }
   try {
     const url = await api.link(snippet.id, name);
+    w.opener = null;
     w.location = url;
   } catch (err) {
     giveUp();

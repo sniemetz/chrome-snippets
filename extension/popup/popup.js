@@ -572,8 +572,8 @@ async function performDelete(id, opts) {
     if (opts) await attachmentsApi.deleteSnippet(id, opts); else await store.remove(id);
     await reload();
   } catch (e) {
-    if (e instanceof AttachmentError) { showStatus(t(attachmentErrorKey(e.code)), true); return; } // snippet stays
-    throw e;
+    showStatus(t(attachmentErrorKey(e instanceof AttachmentError ? e.code : undefined)), true); // snippet stays; non-attachment errors get the generic text
+    return;
   } finally {
     selfWriting = false;
   }

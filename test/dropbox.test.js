@@ -288,3 +288,25 @@ test("fake upload accepts /attachments paths, rejects other non-root-uuid paths"
   assert.equal((await up(AP("a.pdf"))).status, 200);
   assert.equal((await up("/notes.json")).status, 409);
 });
+
+test("attachmentLink rejects a non-https link", async () => {
+  for (const link of ["http://x.example/a", "javascript:alert(1)", 5, ""]) {
+    const { dbx, dropbox } = setup();
+    dbx.files.set(AP("a.pdf"), { text: "d", server_modified: "2026-01-01T00:00:00Z", link });
+    await assert.rejects(dropbox.attachmentLink(uid(1), "a.pdf"), (e) => !e.notFound && /link/i.test(e.message));
+  }
+});
+test("removeAttachment / removeAttachments propagate a non-not_found failure (deleteSnippet relies on it)", async () => {
+  const a = setup();
+  a.dbx.failNext(409);
+  await assert.rejects(a.dropbox.removeAttachment(uid(1), "a.pdf"), (e) => e.status === 409);
+  const b = setup();
+  b.dbx.failNext(500); b.dbx.failNext(500);
+  await assert.rejects(b.dropbox.removeAttachments(uid(1)), (e) => e.status === 500);
+});
+test("write normalizes attachments like parse", async () => {
+  const { dbx, dropbox } = setup();
+  const good = { name: "a.pdf", id: "id:1", size: 3 };
+  await dropbox.write(snip(1, { attachments: [good, { name: "A.PDF", id: "id:2", size: 1 }, { name: "../x", id: "i", size: 1 }, null] }));
+  assert.deepEqual(JSON.parse(dbx.calls.at(-1).body).attachments, [good]);
+});

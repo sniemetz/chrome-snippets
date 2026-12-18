@@ -28,7 +28,7 @@ const setup = (over = {}) => {
   };
   const host = { children: [], replaceChildren(...k) { this.children = k; }, append(...k) { this.children.push(...k); } };
   const opened = [], toasts = [];
-  const opts = { snippet: snippet(), api, linked: true, online: true, t, toast: (m) => toasts.push(m), doc: fakeDoc(), win: { open: (u) => { const w = { closed: false, location: "", close() { this.closed = true; } }; opened.push(w); return over.noWindow ? null : w; }, addEventListener() {}, removeEventListener() {} }, onChange: async () => {}, ...over.opts };
+  const opts = { snippet: snippet(), api, linked: true, online: true, t, toast: (m) => toasts.push(m), doc: fakeDoc(), win: { open: (u) => { const w = { closed: false, location: "", opener: "set", close() { this.closed = true; } }; opened.push(w); return over.noWindow ? null : w; }, addEventListener() {}, removeEventListener() {} }, onChange: async () => {}, ...over.opts };
   return { host, api, calls, opened, toasts, opts, render: (o = {}) => renderAttachments(host, { ...opts, ...o }) };
 };
 
@@ -69,6 +69,7 @@ test("opening: a blank window is opened in the tap, then sent to the temporary l
   await p;
   assert.deepEqual(s.calls, [["link", "s1", "a.pdf"]]);
   assert.equal(s.opened[0].location, "https://dl.example/x");
+  assert.equal(s.opened[0].opener, null, "the opened tab cannot reach back");
   assert.equal(s.opened[0].closed, false);
 });
 

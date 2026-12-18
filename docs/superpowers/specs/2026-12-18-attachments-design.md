@@ -66,6 +66,10 @@ User feedback after trying Tasks 1-8 in the browser: search, upload and download
 - `docs/privacy-policy.md` says only snippet JSON goes to Dropbox. It must be updated to mention files, the temporary links, and the new folder, before release.
 - Web Store: no new permissions expected (D1). Verify the listing text and privacy answers.
 
+## Accepted risks
+
+- A sync push of the same snippet that lands between an attachment manifest read and write (or just after) can overwrite the new manifest with stale JSON. The next sync then adopts the remote list (remote-authoritative), which orphans the uploaded file. The window is narrow and there is no cross-module lock; accepted.
+
 ## Open items (spike before plan)
 
 - ~~How Dropbox serves temporary links per type~~ Done: forced download for all types (see `2026-12-18-attachments-spike-results.md`).

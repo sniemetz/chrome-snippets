@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createDropbox, ATTACHMENT_CHUNK } from "../extension/lib/dropbox.js";
+import { createDropbox, ATTACHMENT_CHUNK, MAX_RESYNCS } from "../extension/lib/dropbox.js";
 import { fakeDropbox } from "./helpers/fake-dropbox.js";
 
 const MiB = 1024 * 1024;
@@ -174,7 +174,21 @@ test("alternating success / rewound incorrect_offset is capped by MAX_RESYNCS", 
     return fake.fetch(url, init);
   };
   const d2 = createDropbox({ fetch: f, auth: { accessToken: async () => fake.currentToken(), hasLink: async () => true }, sleep: async () => {} });
-  await assert.rejects(d2.uploadAttachment(SID, file(200 * MiB)), (e) => e.status === 409 && String(e.body).includes("incorrect_offset"));
-  const MAX_RESYNCS = 5;
+  await assert.rejects(d2.uploadAttachment(SID, file(56 * MiB)), (e) => e.status === 409 && String(e.body).includes("incorrect_offset"));
   assert.ok(total <= 2 * (MAX_RESYNCS + 1) + 2, `requests: ${total}`);
 });
+
+for (const name of ["日本語.pdf", "résumé.pdf"]) {
+  test(`non-ASCII name ${name}: every Dropbox-API-Arg header is pure ASCII and parses back`, async () => {
+    const { fake } = setup();
+    const headers = [];
+    const f = async (url, init) => { headers.push(init.headers["Dropbox-API-Arg"]); return fake.fetch(url, init); };
+    const dbx = createDropbox({ fetch: f, auth: { accessToken: async () => fake.currentToken(), hasLink: async () => true }, sleep: async () => {} });
+    await dbx.uploadAttachment(SID, file(100, name));
+    await dbx.uploadAttachment(SID, file(20 * MiB, name));
+    assert.equal(headers.length, 4); // upload, start, append, finish
+    for (const h of headers) assert.match(h, /^[\x00-\x7f]*$/);
+    assert.equal(JSON.parse(headers[0]).path, `/attachments/${SID}/${name}`);
+    assert.equal(JSON.parse(headers[3]).commit.path, `/attachments/${SID}/${name}`);
+  });
+}

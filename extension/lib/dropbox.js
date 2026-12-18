@@ -2,7 +2,7 @@
 import { normalizeType } from "./snippet-type.js";
 import { parseSnippetFile, FolderReadError } from "./snippet-file.js";
 import { DropboxAuthError } from "./dropbox-auth.js";
-import { attachmentPath } from "./attachments-model.js";
+import { attachmentPath, normalizeAttachments } from "./attachments-model.js";
 
 const API = "https://api.dropboxapi.com/2";
 const CONTENT = "https://content.dropboxapi.com/2";
@@ -10,7 +10,10 @@ const NAME_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.
 
 export const ATTACHMENT_CHUNK = 8 * 1024 * 1024;
 
-const MAX_RESYNCS = 5;
+export const MAX_RESYNCS = 5;
+
+// Dropbox-API-Arg must be ASCII: characters above 0x7e travel as \uXXXX escapes (still valid JSON).
+const apiArg = (o) => JSON.stringify(o).replace(/[\u007f-\uffff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
 
 const abortError = () => new DOMException("Upload aborted", "AbortError");
 
@@ -110,7 +113,7 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
     async read(id) {
       let text;
       try {
-        const res = await call(`${CONTENT}/files/download`, { headers: { "Dropbox-API-Arg": JSON.stringify({ path: path(id) }) } });
+        const res = await call(`${CONTENT}/files/download`, { headers: { "Dropbox-API-Arg": apiArg({ path: path(id) }) } });
         text = await res.text();
       } catch (err) {
         throw asRead(err, "read");
@@ -121,12 +124,13 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
     },
 
     async write(sn) {
+      const attachments = normalizeAttachments(sn.attachments);
       const res = await call(`${CONTENT}/files/upload`, {
         headers: {
-          "Dropbox-API-Arg": JSON.stringify({ path: path(sn.id), mode: "overwrite", mute: true }),
+          "Dropbox-API-Arg": apiArg({ path: path(sn.id), mode: "overwrite", mute: true }),
           "Content-Type": "application/octet-stream",
         },
-        body: JSON.stringify({ version: 1, id: sn.id, name: sn.name, content: sn.content, tags: sn.tags, type: normalizeType(sn.type), created: sn.created, modified: sn.modified, ...(sn.attachments?.length ? { attachments: sn.attachments } : {}) }, null, 2),
+        body: JSON.stringify({ version: 1, id: sn.id, name: sn.name, content: sn.content, tags: sn.tags, type: normalizeType(sn.type), created: sn.created, modified: sn.modified, ...(attachments.length ? { attachments } : {}) }, null, 2),
       });
       return { fileModified: Date.parse((await res.json()).server_modified) };
     },
@@ -138,7 +142,9 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
     async attachmentLink(snippetId, name) {
       try {
         const res = await rpc("/files/get_temporary_link", { path: attachmentPath(snippetId, name) });
-        return (await res.json()).link;
+        const link = (await res.json()).link;
+        if (typeof link !== "string" || !link.startsWith("https://")) throw new Error("Dropbox returned no https link");
+        return link;
       } catch (err) {
         if (isNotFound(err)) err.notFound = true;
         throw err;
@@ -167,7 +173,7 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
       const target = attachmentPath(snippetId, file.name);
       const total = file.size;
       const octet = "application/octet-stream";
-      const arg = (o) => ({ "Dropbox-API-Arg": JSON.stringify(o), "Content-Type": octet });
+      const arg = (o) => ({ "Dropbox-API-Arg": apiArg(o), "Content-Type": octet });
       const checkAbort = () => { if (signal?.aborted) throw abortError(); };
       const send = async (endpoint, o, body) => {
         try {
