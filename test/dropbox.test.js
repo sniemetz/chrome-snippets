@@ -234,3 +234,57 @@ test("write puts attachments in the JSON only when non-empty", async () => {
   await dropbox.write(snip(3));
   assert.equal("attachments" in JSON.parse(dbx.calls.at(-1).body), false);
 });
+
+const AP = (n) => `/attachments/${uid(1)}/${n}`;
+const putFile = (dbx, path, text = "data") => dbx.files.set(path, { text, server_modified: "2026-01-01T00:00:00Z" });
+
+test("attachmentLink returns the link and sends the attachment path", async () => {
+  const { dbx, dropbox } = setup();
+  putFile(dbx, AP("a b.pdf"));
+  const link = await dropbox.attachmentLink(uid(1), "a b.pdf");
+  assert.match(link, /^https:\/\//);
+  const c = dbx.calls.find((x) => x.url.endsWith("/files/get_temporary_link"));
+  assert.deepEqual(JSON.parse(c.body), { path: AP("a b.pdf") });
+});
+test("attachmentLink of a missing file rejects with notFound", async () => {
+  const { dropbox } = setup();
+  await assert.rejects(dropbox.attachmentLink(uid(1), "x.pdf"), (e) => e.notFound === true);
+});
+test("attachment methods reject unsafe names and ids", async () => {
+  const { dropbox } = setup();
+  await assert.rejects(dropbox.attachmentLink(uid(1), "../x"));
+  await assert.rejects(dropbox.removeAttachment(uid(1), "a/b"));
+  await assert.rejects(dropbox.removeAttachments("../x"));
+});
+test("removeAttachment deletes the file; a missing file resolves", async () => {
+  const { dbx, dropbox } = setup();
+  putFile(dbx, AP("a.pdf"));
+  await dropbox.removeAttachment(uid(1), "a.pdf");
+  assert.equal(dbx.files.has(AP("a.pdf")), false);
+  await dropbox.removeAttachment(uid(1), "a.pdf");
+});
+test("removeAttachments deletes the whole folder and resolves when empty", async () => {
+  const { dbx, dropbox } = setup();
+  putFile(dbx, AP("a.pdf")); putFile(dbx, AP("b.pdf"));
+  putFile(dbx, `/attachments/${uid(2)}/c.pdf`);
+  await dropbox.removeAttachments(uid(1));
+  assert.deepEqual([...dbx.files.keys()], [`/attachments/${uid(2)}/c.pdf`]);
+  await dropbox.removeAttachments(uid(1));
+});
+test("spaceUsage parses individual and team shapes", async () => {
+  const { dbx, dropbox } = setup();
+  dbx.space = { used: 40, allocated: 100 };
+  assert.deepEqual(await dropbox.spaceUsage(), { used: 40, allocated: 100 });
+  dbx.space = { used: 40 };
+  assert.deepEqual(await dropbox.spaceUsage(), { used: 40, allocated: Infinity });
+});
+test("read of a missing id rejects with notFound", async () => {
+  const { dropbox } = setup();
+  await assert.rejects(dropbox.read(uid(7)), (e) => e.notFound === true);
+});
+test("fake upload accepts /attachments paths, rejects other non-root-uuid paths", async () => {
+  const { dbx } = setup();
+  const up = (path) => dbx.fetch("https://content.dropboxapi.com/2/files/upload", { method: "POST", headers: { Authorization: `Bearer ${dbx.currentToken()}`, "Dropbox-API-Arg": JSON.stringify({ path }), "Content-Type": "application/octet-stream" }, body: "x" });
+  assert.equal((await up(AP("a.pdf"))).status, 200);
+  assert.equal((await up("/notes.json")).status, 409);
+});

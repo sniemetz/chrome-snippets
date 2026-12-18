@@ -45,7 +45,7 @@ export function fakeDropbox({ pageSize = 2000 } = {}) {
         return res(200, { entries, cursor: String(end), has_more: end < all.length });
       }
       if (path === "/2/files/upload") {
-        const m = NAME_RE.exec(call.arg.path);
+        const m = NAME_RE.exec(call.arg.path) || call.arg.path.startsWith("/attachments/");
         if (!m) return res(409, { error_summary: "path/malformed_path/" });
         const rec = { text: call.body, server_modified: stamp() };
         files.set(call.arg.path, rec);
@@ -56,8 +56,21 @@ export function fakeDropbox({ pageSize = 2000 } = {}) {
         return rec ? res(200, rec.text) : res(409, { error_summary: "path/not_found/" });
       }
       if (path === "/2/files/delete_v2") {
-        if (!files.delete(body.path)) return res(409, { error_summary: "path_lookup/not_found/.." });
+        const prefix = body.path + "/";
+        const hit = [...files.keys()].filter((p) => p === body.path || p.startsWith(prefix));
+        if (!hit.length) return res(409, { error_summary: "path_lookup/not_found/.." });
+        for (const p of hit) files.delete(p);
         return res(200, { metadata: {} });
+      }
+      if (path === "/2/files/get_temporary_link") {
+        const rec = files.get(body.path);
+        if (!rec) return res(409, { error_summary: "path/not_found/.." });
+        return res(200, { link: rec.link ?? `https://dl.example.com/tmp${encodeURI(body.path)}`, metadata: meta(body.path, rec) });
+      }
+      if (path === "/2/users/get_space_usage") {
+        if (init.body != null || h["Content-Type"]) return res(400, { error_summary: "no-arg endpoint must have no body or Content-Type" });
+        const sp = d.space ?? { used: 0, allocated: 1e12 };
+        return res(200, { used: sp.used, allocation: sp.allocated == null ? { ".tag": "team", used: sp.used } : { ".tag": "individual", allocated: sp.allocated } });
       }
       if (path === "/2/users/get_current_account") {
         if (init.body != null || h["Content-Type"]) return res(400, { error_summary: "no-arg endpoint must have no body or Content-Type" });

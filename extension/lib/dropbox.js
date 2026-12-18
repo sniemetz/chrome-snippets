@@ -2,6 +2,7 @@
 import { normalizeType } from "./snippet-type.js";
 import { parseSnippetFile, FolderReadError } from "./snippet-file.js";
 import { DropboxAuthError } from "./dropbox-auth.js";
+import { attachmentPath } from "./attachments-model.js";
 
 const API = "https://api.dropboxapi.com/2";
 const CONTENT = "https://content.dropboxapi.com/2";
@@ -60,9 +61,19 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
   const rpc = (endpoint, payload) => payload === undefined
     ? call(`${API}${endpoint}`)
     : call(`${API}${endpoint}`, { headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  const isNotFound = (err) => err instanceof DropboxHttpError && err.status === 409 && String(err.body).includes("not_found");
+  const removePath = async (p) => {
+    try {
+      await rpc("/files/delete_v2", { path: p });
+    } catch (err) {
+      if (isNotFound(err)) return;
+      throw err;
+    }
+  };
   const asRead = (err, what) => {
     if (err instanceof DropboxAuthError || err instanceof FolderReadError) return err;
     const wrapped = new FolderReadError(`${what} failed: ${err?.message ?? err}`);
+    if (isNotFound(err)) wrapped.notFound = true;
     wrapped.transport = true; // network / HTTP failure, as opposed to an invalid file (callers may retry later instead of skipping)
     return wrapped;
   };
@@ -115,12 +126,33 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
     },
 
     async remove(id) {
+      await removePath(path(id));
+    },
+
+    async attachmentLink(snippetId, name) {
       try {
-        await rpc("/files/delete_v2", { path: path(id) });
+        const res = await rpc("/files/get_temporary_link", { path: attachmentPath(snippetId, name) });
+        return (await res.json()).link;
       } catch (err) {
-        if (err instanceof DropboxHttpError && err.status === 409 && err.body.includes("not_found")) return;
+        if (isNotFound(err)) err.notFound = true;
         throw err;
       }
+    },
+
+    async removeAttachment(snippetId, name) {
+      await removePath(attachmentPath(snippetId, name));
+    },
+
+    // Whole folder; the id is validated through attachmentPath.
+    async removeAttachments(snippetId) {
+      await removePath(attachmentPath(snippetId, "x").slice(0, -2));
+    },
+
+    // allocated is Infinity when there is no top-level number (team accounts): callers skip the pre-check.
+    async spaceUsage() {
+      const u = await (await rpc("/users/get_space_usage")).json();
+      const a = u?.allocation?.allocated;
+      return { used: Number(u?.used) || 0, allocated: Number.isFinite(a) ? a : Infinity };
     },
 
     // The account id is the identity; the name is for display only (names and emails are not unique).

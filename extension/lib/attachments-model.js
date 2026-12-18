@@ -26,6 +26,7 @@ export function normalizeAttachments(raw) {
 }
 
 export function attachmentPath(snippetId, name) {
+  if (!isSafeName(snippetId)) throw new Error("unsafe snippet id");
   if (!isSafeName(name)) throw new Error("unsafe attachment name");
   return `/attachments/${snippetId}/${name}`;
 }

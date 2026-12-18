@@ -18,6 +18,7 @@ test("isSafeName", () => {
 test("attachmentPath", () => {
   assert.equal(attachmentPath("s1", "a b.pdf"), "/attachments/s1/a b.pdf");
   assert.throws(() => attachmentPath("s1", "a/b"));
+  for (const bad of ["", "..", "a/b", "../x", "a\\b", "a\nb", null, 5]) assert.throws(() => attachmentPath(bad, "a.pdf"), /unsafe/, String(bad));
 });
 test("formatSize", () => {
   assert.equal(formatSize(0), "0 B");
