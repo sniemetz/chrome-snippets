@@ -1100,5 +1100,27 @@
   "attachmentDismiss": {
     "message": "Dismiss",
     "description": "Link that hides the list of files that failed to upload."
+  },
+  "attachmentDeleteAll": {
+    "message": "This snippet has $COUNT$ attached file(s). They will be deleted from Dropbox too. This cannot be undone.",
+    "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentDeleteAllConfirm": {
+    "message": "Delete snippet and files",
+    "description": "Button that deletes a snippet together with its attached files."
+  },
+  "attachmentDeleteKeep": {
+    "message": "This snippet has attached files. You are not signed in to Dropbox, so the files in Dropbox will remain.",
+    "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
+  },
+  "attachmentDeleteOffline": {
+    "message": "You are offline. A snippet with attached files cannot be deleted until you are back online.",
+    "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

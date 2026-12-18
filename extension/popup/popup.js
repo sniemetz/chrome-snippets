@@ -23,7 +23,8 @@ import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFla
 import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
-import { createAttachments } from "../lib/attachments.js";
+import { createAttachments, AttachmentError } from "../lib/attachments.js";
+import { deletePlan, attachmentErrorKey } from "../lib/attachments-model.js";
 import { createDropbox } from "../lib/dropbox.js";
 import { createDropboxAuth } from "../lib/dropbox-auth.js";
 import { DROPBOX_APP_KEY } from "../lib/dropbox-config.js";
@@ -54,13 +55,16 @@ let debounce;
 
 // ---------- attachments ----------
 const dropboxFolder = () => createDropbox({ fetch: (...a) => fetch(...a), auth: createDropboxAuth({ fetch: (...a) => fetch(...a), area: chrome.storage.local, appKey: DROPBOX_APP_KEY }) });
+async function attachmentsPanelState() {
+  return { linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine };
+}
 const attachmentsApi = createAttachments({
   folder: dropboxFolder(), store, isOnline: () => navigator.onLine,
   isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
 });
 const attachmentsPanel = mountAttachmentsPanel({
   host: $("attachments"), api: attachmentsApi, t, showStatus, view,
-  getState: async () => ({ linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine }),
+  getState: attachmentsPanelState,
   getSnippet: (id) => store.get(id),
 });
 
@@ -562,19 +566,31 @@ function setDeleteArmed(on) {
   $("newBtn").classList.toggle("cancel", on);
   $("deleteBtn").textContent = on ? t("btnReallyDelete") : t("btnDelete");
 }
-$("deleteBtn").onclick = async () => {
-  if (!deleteArmed) { setDeleteArmed(true); return; }
-  setDeleteArmed(false);
+async function performDelete(id, opts) {
   selfWriting = true;
   try {
-    await store.remove(selectedId);
+    if (opts) await attachmentsApi.deleteSnippet(id, opts); else await store.remove(id);
     await reload();
+  } catch (e) {
+    if (e instanceof AttachmentError) { showStatus(t(attachmentErrorKey(e.code)), true); return; } // snippet stays
+    throw e;
   } finally {
     selfWriting = false;
   }
   if (queued !== null) { startAdd(); return; }
   endAddMode();
   setEditor("none", null);
+}
+$("deleteBtn").onclick = async () => {
+  if (!deleteArmed) { setDeleteArmed(true); return; }
+  setDeleteArmed(false);
+  const id = selectedId;
+  const attachments = (await store.get(id))?.attachments ?? [];
+  const plan = deletePlan(attachments, await attachmentsPanelState());
+  if (plan === "plain") { await performDelete(id, null); return; }
+  if (plan === "blocked-offline") { showStatus(t("attachmentDeleteOffline"), true); return; }
+  if (plan === "prompt") askConfirm(t("attachmentDeleteAll", [String(attachments.length)]), t("btnCancel"), t("attachmentDeleteAllConfirm"), () => performDelete(id, {}));
+  else askConfirm(t("attachmentDeleteKeep"), t("btnCancel"), t("btnDelete"), () => performDelete(id, { unlinkedOk: true }));
 };
 document.addEventListener("click", (e) => { if (deleteArmed && e.target !== $("deleteBtn") && e.target !== $("newBtn")) setDeleteArmed(false); }, true);
 document.addEventListener("keydown", (e) => {

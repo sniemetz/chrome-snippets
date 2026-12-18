@@ -53,3 +53,11 @@ const ERROR_KEYS = {
 export function attachmentErrorKey(code) {
   return Object.hasOwn(ERROR_KEYS, code) ? ERROR_KEYS[code] : k("attachmentErrorGeneric");
 }
+
+// What deleting a snippet needs: plain remove, a confirm that also deletes the files, a warning that files remain
+// in Dropbox (not linked), or a block (linked but offline: the folder cannot be deleted).
+export function deletePlan(attachments, { linked, online }) {
+  if (!attachments || attachments.length === 0) return "plain";
+  if (!linked) return "warn-unlinked";
+  return online ? "prompt" : "blocked-offline";
+}

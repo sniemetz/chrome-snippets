@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeAttachments, isSafeName, attachmentPath, attachmentRows, formatSize } from "../extension/lib/attachments-model.js";
+import { normalizeAttachments, isSafeName, attachmentPath, attachmentRows, formatSize, deletePlan } from "../extension/lib/attachments-model.js";
 
 test("normalizeAttachments drops hostile entries and duplicate names", () => {
   const raw = [{ name: "../x", id: "a", size: 1 }, { name: "a.pdf", id: "id:1", size: 5 }, { name: "A.PDF", id: "id:2", size: 6 }, null, "x"];
@@ -54,4 +54,13 @@ test("attachmentErrorKey maps every code to an existing en key, unknown to the g
   }
   assert.equal(attachmentErrorKey(undefined), "attachmentErrorGeneric");
   assert.ok(en.attachmentErrorGeneric);
+});
+
+test("deletePlan", () => {
+  const one = [{ name: "a", id: "i", size: 1 }];
+  for (const s of [{ linked: true, online: true }, { linked: false, online: false }]) assert.equal(deletePlan([], s), "plain");
+  assert.equal(deletePlan(one, { linked: true, online: true }), "prompt");
+  assert.equal(deletePlan(one, { linked: true, online: false }), "blocked-offline");
+  assert.equal(deletePlan(one, { linked: false, online: true }), "warn-unlinked");
+  assert.equal(deletePlan(one, { linked: false, online: false }), "warn-unlinked");
 });
