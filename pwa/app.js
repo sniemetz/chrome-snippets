@@ -6,6 +6,7 @@ import { createSession } from "./js/session.js";
 import { createSyncer } from "./js/sync.js";
 import { createEditor } from "./js/editor-state.js";
 import { mountEditor } from "./js/editor.js";
+import { mountTags } from "./js/tags-screen.js";
 import { syncStatus } from "./js/status.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
@@ -212,6 +213,27 @@ async function checkEditorAfterSync() {
   editorView.handle.externalChange(meta);
 }
 
+// ---- tag manager (covers the screen; Done closes it)
+let tagsView = null;
+function openTags() {
+  if (tagsView || editorView) return;
+  $("menu").hidden = true;
+  $("tagsPane").hidden = false;
+  document.body.classList.add("tags-open");
+  tagsView = mountTags($("tagsPane"), {
+    store, t,
+    onChanged: async () => { await loadCache(); if (navigator.onLine) refresh(); },
+    onClose: closeTags,
+  });
+}
+function closeTags() {
+  if (!tagsView) return;
+  tagsView.unmount();
+  tagsView = null;
+  $("tagsPane").hidden = true;
+  document.body.classList.remove("tags-open");
+}
+
 // ---- data
 async function loadCache() {
   state.metas = await store.listMeta();
@@ -296,6 +318,7 @@ async function handleRedirectReturn() {
 async function signOut() {
   if (!confirm(t("confirmSignOut"))) return;
   await session.signOut();
+  closeTags();
   state.metas = [];
   state.items = [];
   state.selectedId = null;
@@ -337,6 +360,7 @@ async function main() {
 
   $("signinBtn").onclick = startSignIn;
   $("refreshBtn").onclick = () => refresh();
+  $("tagsBtn").onclick = openTags;
   $("newBtn").onclick = () => openEditor(null);
   $("editBtn").onclick = () => openEditor(state.selectedId);
   $("folderWinsBtn").onclick = () => refresh({ resolve: "folder" });
