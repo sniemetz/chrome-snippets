@@ -1,3 +1,4 @@
+import { syncBusy, syncButtonView, signinPending } from "../lib/sync-view.js";
 import { createStore, StoreError } from "../lib/store.js";
 import { allTags, normalizeTags, suggestTags } from "../lib/tags.js";
 import { freeName } from "../lib/name-clash.js";
@@ -748,6 +749,30 @@ $("openMgrBtn").onclick = async () => {
   window.close();
 };
 
+// ---------- toolbar popup: Sync now (only while Dropbox is linked) ----------
+let syncNowClicked = false;
+async function renderSyncNow() {
+  const btn = $("syncNowBtn");
+  const st = await createSyncState(chrome.storage.local).get();
+  btn.hidden = !st.linked;
+  if (!st.linked) return;
+  const busy = syncBusy(st, syncNowClicked);
+  const sv = syncButtonView(busy, t, signinPending(st));
+  btn.textContent = sv.label;
+  btn.disabled = sv.disabled;
+  btn.setAttribute("aria-busy", String(busy));
+}
+function mountSyncNow() {
+  $("syncNowBtn").onclick = async () => {
+    if (syncNowClicked) return;
+    syncNowClicked = true;
+    renderSyncNow();
+    try { await chrome.runtime.sendMessage({ type: "sync-now" }); } catch { /* state shows the outcome */ } finally { syncNowClicked = false; renderSyncNow(); }
+  };
+  chrome.storage.onChanged.addListener((changes, area) => { if (area === "local" && changes.sync) renderSyncNow(); });
+  return renderSyncNow();
+}
+
 // ---------- toolbar popup: sync gate ----------
 // When the badge "!" shows (Dropbox sign-in lost or a decision pending), the popup first shows what the
 // user must do; the normal list appears as soon as sync is OK again.
@@ -770,7 +795,7 @@ applyI18n(document, t); // static text from data-i18n attributes
 await reload();
 await showAutosaveNotice();
 setEditor("none", null); // both views edit; the list holds metadata only, content loads per snippet
-if (view === "toolbar") await mountSyncGate();
+if (view === "toolbar") { await mountSyncGate(); await mountSyncNow(); }
 if (view === "toolbar") $("search").focus(); // ready to type as soon as the popup opens
 if (view === "window") {
   mountDataMenu($("dataMount"), store, { onStatus: (t, isErr) => showStatus(t, isErr) });
