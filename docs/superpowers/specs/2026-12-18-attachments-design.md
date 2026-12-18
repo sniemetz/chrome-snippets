@@ -26,7 +26,7 @@ Status: draft for review, 2026-12-18. Target release: 1.7.0. Source: Sven's Q&A 
 
 | # | Decision |
 |---|---|
-| D1 | Download on demand only. Click gets a Dropbox temporary link (`files/get_temporary_link`) and opens it in a new tab; the browser decides inline view or download. No `downloads` permission, no new host permission. |
+| D1 | Download on demand only. Click gets a Dropbox temporary link (`files/get_temporary_link`) and opens it; Dropbox serves every type with `Content-Disposition: attachment`, so the browser always downloads (spike 2026-12-18). Saving location is the browser's setting (it can be set to ask). No inline viewer, no `downloads` permission, no new host permission. Follow-up if Downloads clutter matters: whitelisted inline view via a `viewer.html` page (PDF/images/text only, never HTML/SVG, size cap). |
 | D2 | Add, view/download and delete of attachments all require being online and linked to Dropbox. |
 | D3 | Storage: `<app folder>/attachments/<snippetId>/<file>`. Dropbox's flat snippet listing (`<id>.json` in the app-folder root) ignores the subfolder. |
 | D4 | Manifest: new optional key `attachments: [{name, id, size}]` in the snippet JSON (`id` = Dropbox file id). `write()` and `parseSnippetFile` must carry the key. Missing key = no attachments. Path is derived from snippet id plus name. |
@@ -55,7 +55,7 @@ Status: draft for review, 2026-12-18. Target release: 1.7.0. Source: Sven's Q&A 
 
 ## Open items (spike before plan)
 
-- How Dropbox serves temporary links per type (inline or forced download).
+- ~~How Dropbox serves temporary links per type~~ Done: forced download for all types (see `2026-12-18-attachments-spike-results.md`).
 - Android file picker in the PWA, including camera capture.
 - Mock Dropbox with upload-session state for the tests.
 - Where exactly the manager shows the list (below content vs. extra pane), and 11-locale strings (new keys).
