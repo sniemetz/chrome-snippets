@@ -76,3 +76,9 @@ Paste a formatted page selection into a new Rich snippet (long-press Paste); edi
 - Android contenteditable quirks (IME composition, selection handles) may need fixes found only on the device; the toolbar fallback above limits the damage.
 - A snippet whose content is edited is written as `getHtml()` (sanitized); the builder adds an idempotence test (`sanitizeRich(sanitizeRich(x)) === sanitizeRich(x)`) over fixtures to show extension-written files are fixed points.
 - Rich to text conversion puts a blank line between paragraphs (the extension's existing rule); text to rich and back is therefore not an exact round trip.
+
+## Follow-up (not in milestone 3): text to rich line breaks
+
+Text to rich currently makes one `<p>` per line, and rich to text puts a blank line between paragraphs, so text, rich, text turns `a⏎b` into `a⏎⏎b`. Kept as is for now (matches the extension; pinned by `test/type-convert.test.js` and `test/plain.test.js`).
+
+Sven's preferred rule: a single line break becomes `<br>` inside one paragraph; consecutive line breaks (a blank line) start a new `<p>`. Then `a⏎b` round-trips as `a⏎b` and `a⏎⏎b` as `a⏎⏎b`. The change lives in `convertContent` (`extension/lib/type-convert.js`) and, as shared code, applies to both the extension and the PWA. It changes extension source, so it needs an extension release (1.6.2) and updated tests, plus a PWA deploy. Check `toPlain` renders `<br>` as a single newline (it does) and that Copy and preview text stay unchanged.
