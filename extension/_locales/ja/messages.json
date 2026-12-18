@@ -389,7 +389,7 @@
     "message": "そのまま保存"
   },
   "largeWarning": {
-    "message": "このスニペットは大きいため、検索・同期・貼り付けが遅くなる可能性があります。サイズ: $KB$ kB",
+    "message": "このスニペットは大きい（$KB$ kB）ため、検索・同期・貼り付けが遅くなる可能性があります。ファイルとして添付することを検討してください。",
     "placeholders": {
       "kb": {
         "content": "$1",
@@ -762,19 +762,19 @@
     "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
   },
   "attachmentsTitle": {
-    "message": "Attachments",
+    "message": "添付ファイル",
     "description": "Heading of the list of files attached to a snippet."
   },
   "attachmentsButtonAdd": {
-    "message": "Add attachments",
+    "message": "添付ファイルを追加",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
   },
   "attachmentsButtonOne": {
-    "message": "1 attachment",
+    "message": "添付ファイル 1 件",
     "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
   },
   "attachmentsButtonMany": {
-    "message": "$COUNT$ attachments",
+    "message": "添付ファイル $COUNT$ 件",
     "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
     "placeholders": {
       "count": {
@@ -784,79 +784,79 @@
     }
   },
   "attachmentsBack": {
-    "message": "Back",
+    "message": "戻る",
     "description": "Accessible label of the back arrow that closes the attachments pane."
   },
   "attachmentDelete": {
-    "message": "Delete",
+    "message": "削除",
     "description": "Button next to an attached file that deletes the file."
   },
   "attachmentReally": {
-    "message": "Really?",
+    "message": "本当に削除？",
     "description": "Second-click confirmation label on an attachment's Delete button."
   },
   "attachmentFileMissing": {
-    "message": "File not found",
+    "message": "ファイルが見つかりません",
     "description": "Shown on an attachment row when the file is no longer in Dropbox."
   },
   "attachmentRemoveEntry": {
-    "message": "Remove entry",
+    "message": "エントリを削除",
     "description": "Button on a missing attachment row that removes the stale list entry."
   },
   "attachmentsSignIn": {
-    "message": "Sign in to Dropbox",
+    "message": "Dropbox にサインイン",
     "description": "Hint under the attachment list when Dropbox is not linked; attachment actions are disabled."
   },
   "attachmentsOffline": {
-    "message": "Offline",
+    "message": "オフライン",
     "description": "Hint under the attachment list when the device is offline; attachment actions are disabled."
   },
   "attachmentOpenFailed": {
-    "message": "Could not open the file.",
+    "message": "ファイルを開けませんでした。",
     "description": "Error shown when opening an attachment in a browser tab failed."
   },
   "attachmentErrorGeneric": {
-    "message": "Attachment action failed.",
+    "message": "添付ファイルの操作に失敗しました。",
     "description": "Generic error shown when an attachment action fails for an unknown reason."
   },
   "attachmentErrorOffline": {
-    "message": "You are offline.",
+    "message": "オフラインです。",
     "description": "Error shown when an attachment action needs a connection."
   },
   "attachmentErrorNotLinked": {
-    "message": "Sign in to Dropbox first.",
+    "message": "先に Dropbox にサインインしてください。",
     "description": "Error shown when an attachment action needs a linked Dropbox account."
   },
   "attachmentErrorFileMissing": {
-    "message": "File not found in Dropbox.",
+    "message": "Dropbox にファイルが見つかりません。",
     "description": "Error shown when an attached file no longer exists in Dropbox."
   },
   "attachmentErrorSnippetGone": {
-    "message": "The snippet no longer exists in Dropbox.",
+    "message": "スニペットは Dropbox に存在しません。",
     "description": "Error shown when the snippet was deleted remotely during an attachment action."
   },
   "attachmentErrorManifestFailed": {
-    "message": "The file list could not be updated.",
+    "message": "ファイル一覧を更新できませんでした。",
     "description": "Error shown when the snippet's attachment list could not be saved to Dropbox."
   },
   "attachmentErrorNoSpace": {
-    "message": "Not enough Dropbox space.",
+    "message": "Dropbox の空き容量が足りません。",
     "description": "Error shown when Dropbox storage is full."
   },
   "attachmentErrorUploadFailed": {
-    "message": "Upload failed.",
+    "message": "アップロードに失敗しました。",
     "description": "Error shown when uploading an attachment to Dropbox failed."
   },
   "attachmentErrorAborted": {
-    "message": "Cancelled.",
+    "message": "キャンセルしました。",
     "description": "Error shown when an attachment action was cancelled."
   },
   "attachmentAdd": {
-    "message": "Add attachment",
+    "message": "添付ファイルを追加",
     "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
   },
   "attachmentUploading": {
-    "message": "Uploading… $PERCENT$%",
+    "message": "アップロード中… $PERCENT$%",
     "description": "Progress text next to a file being uploaded; PERCENT is a number from 0 to 100.",
     "placeholders": {
       "percent": {
@@ -866,11 +866,11 @@
     }
   },
   "attachmentCancel": {
-    "message": "Cancel",
+    "message": "キャンセル",
     "description": "Link that cancels the running upload."
   },
   "attachmentNoSpace": {
-    "message": "Not enough Dropbox space: $NEEDED$ needed, $FREE$ free.",
+    "message": "Dropbox の空き容量が足りません。必要: $NEEDED$、空き: $FREE$。",
     "description": "Error when the files do not fit into the Dropbox account; both values are sizes.",
     "placeholders": {
       "needed": {
@@ -884,7 +884,7 @@
     }
   },
   "attachmentUploadFailed": {
-    "message": "$COUNT$ file(s) failed: $REASON$",
+    "message": "$COUNT$ 件のファイルが失敗しました: $REASON$",
     "description": "Summary after an upload when some files failed; REASON is an error sentence.",
     "placeholders": {
       "count": {
@@ -898,7 +898,7 @@
     }
   },
   "attachmentAdded": {
-    "message": "Added $COUNT$ file(s).",
+    "message": "$COUNT$ 件のファイルを追加しました。",
     "description": "Summary after an upload when files were attached.",
     "placeholders": {
       "count": {
@@ -908,23 +908,23 @@
     }
   },
   "attachmentSaveFirst": {
-    "message": "Save the snippet first.",
+    "message": "先にスニペットを保存してください。",
     "description": "Hint next to the disabled Add attachment button while the snippet is not saved yet."
   },
   "attachmentLeaveWarning": {
-    "message": "An upload is still running. Leave anyway?",
+    "message": "アップロードがまだ実行中です。このまま離れますか？",
     "description": "Text for the browser's leave-page prompt while files are uploading."
   },
   "attachmentManifestFailed": {
-    "message": "The file list could not be updated. The file may still be in Dropbox.",
+    "message": "ファイル一覧を更新できませんでした。ファイルは Dropbox に残っている可能性があります。",
     "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
   },
   "attachmentDismiss": {
-    "message": "Dismiss",
+    "message": "閉じる",
     "description": "Link that hides the list of files that failed to upload."
   },
   "attachmentDeleteAll": {
-    "message": "This snippet has $COUNT$ attached file(s). They will be deleted from Dropbox too. This cannot be undone.",
+    "message": "このスニペットには $COUNT$ 件の添付ファイルがあります。Dropbox からも削除され、元に戻せません。",
     "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
     "placeholders": {
       "count": {
@@ -934,15 +934,15 @@
     }
   },
   "attachmentDeleteAllConfirm": {
-    "message": "Delete snippet and files",
+    "message": "スニペットとファイルを削除",
     "description": "Button that deletes a snippet together with its attached files."
   },
   "attachmentDeleteKeep": {
-    "message": "This snippet has attached files. You are not signed in to Dropbox, so the files in Dropbox will remain.",
+    "message": "このスニペットには添付ファイルがあります。Dropbox にサインインしていないため、Dropbox 上のファイルは残ります。",
     "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
   },
   "attachmentDeleteOffline": {
-    "message": "You are offline. A snippet with attached files cannot be deleted until you are back online.",
+    "message": "オフラインです。添付ファイルのあるスニペットは、オンラインに戻るまで削除できません。",
     "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

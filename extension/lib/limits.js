@@ -1,5 +1,5 @@
 // Soft size limit: warn, never block.
-export const LARGE_SNIPPET_BYTES = 20000;
+export const LARGE_SNIPPET_BYTES = 10000;
 
 export function contentBytes(text) {
   return new TextEncoder().encode(text).length;

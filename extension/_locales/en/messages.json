@@ -476,7 +476,7 @@
     "description": "Prompt button: save a large snippet despite the warning."
   },
   "largeWarning": {
-    "message": "This snippet is large. Large snippets slow search, sync and pasting. Size: $KB$ kB",
+    "message": "This snippet is large ($KB$ kB). Large snippets slow search, sync and pasting. Consider attaching a file instead.",
     "description": "Warning before saving a large snippet. KB is the size in kilobytes.",
     "placeholders": {
       "kb": {
