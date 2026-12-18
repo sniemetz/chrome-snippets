@@ -59,7 +59,7 @@ const attachmentsApi = createAttachments({
   isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
 });
 const attachmentsPanel = mountAttachmentsPanel({
-  host: $("attachments"), api: attachmentsApi, t, view, showStatus,
+  host: $("attachments"), api: attachmentsApi, t, showStatus,
   getState: async () => ({ linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine }),
   getSnippet: (id) => store.get(id),
 });

@@ -2,7 +2,7 @@
 // File names are untrusted: DOM is built with createElement/textContent only.
 import { attachmentRows, attachmentErrorKey } from "../lib/attachments-model.js";
 
-export function mountAttachmentsPanel({ host, api, t, view, getState, showStatus, getSnippet = null }) {
+export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, doc = document }) {
   const list = host.querySelector("#attachmentsList");
   const hint = host.querySelector("#attachmentsHint");
   let current = null; // { id, attachments }
@@ -12,7 +12,7 @@ export function mountAttachmentsPanel({ host, api, t, view, getState, showStatus
 
   const fail = (err) => showStatus(t(attachmentErrorKey(err?.code)), true);
   const pill = (text, disabled, onclick) => {
-    const b = document.createElement("button");
+    const b = doc.createElement("button");
     b.type = "button";
     b.className = "cancel attpill";
     b.textContent = text;
@@ -20,27 +20,37 @@ export function mountAttachmentsPanel({ host, api, t, view, getState, showStatus
     b.onclick = onclick;
     return b;
   };
+  const same = (snap) => !!current && current.id === snap.id; // the user may have switched snippets during an await
   async function open(name) {
+    const snap = current;
     try {
-      const url = await api.link(current.id, name);
+      const url = await api.link(snap.id, name);
       try { await chrome.tabs.create({ url }); } catch { showStatus(t("attachmentOpenFailed"), true); }
     } catch (err) {
-      if (err?.code === "FILE_MISSING") { missing.add(name); await render(current); return; }
+      if (err?.code === "FILE_MISSING") { if (same(snap)) { missing.add(name); await render(current); } return; }
       fail(err);
     }
   }
   async function del(name) {
     if (armed !== name) { armed = name; await render(current); return; }
+    const snap = current;
     armed = null;
-    try { await api.remove(current.id, name); } catch (err) { if (err?.code === "FILE_MISSING") missing.add(name); else fail(err); }
-    await settle();
+    try { await api.remove(snap.id, name); } catch (err) {
+      if (err?.code === "FILE_MISSING") { if (same(snap)) missing.add(name); } else fail(err);
+    }
+    await settle(snap);
   }
   async function dropEntry(name) {
-    try { await api.dropEntry(current.id, name); } catch (err) { fail(err); }
-    await settle();
+    const snap = current;
+    try { await api.dropEntry(snap.id, name); } catch (err) { fail(err); }
+    await settle(snap);
   }
-  // The API mirrors the new manifest into the store; re-read the snippet from there when the caller gave getSnippet.
-  async function settle() { await render(getSnippet ? await getSnippet(current.id) : current); }
+  // The API mirrors the new manifest into the store; re-read the snippet from there, unless another one is open now.
+  async function settle(snap) {
+    if (!same(snap)) return;
+    const fresh = await getSnippet(snap.id);
+    if (same(snap)) await render(fresh);
+  }
 
   async function render(snippet) {
     const mine = ++token;
@@ -51,19 +61,19 @@ export function mountAttachmentsPanel({ host, api, t, view, getState, showStatus
     if (mine !== token) return;
     const rows = attachmentRows(current.attachments, state);
     list.replaceChildren(...rows.map((r) => {
-      const li = document.createElement("li");
-      const name = document.createElement("button");
+      const li = doc.createElement("li");
+      const name = doc.createElement("button");
       name.type = "button";
       name.className = "attname";
       name.textContent = r.name;
       name.disabled = !r.canOpen;
       name.onclick = () => open(r.name);
-      const size = document.createElement("span");
+      const size = doc.createElement("span");
       size.className = "attsize";
       size.textContent = r.sizeText;
       li.append(name, size);
       if (missing.has(r.name)) {
-        const m = document.createElement("span");
+        const m = doc.createElement("span");
         m.className = "attmissing";
         m.textContent = t("attachmentFileMissing");
         li.append(m, pill(t("attachmentRemoveEntry"), !r.canDelete, () => dropEntry(r.name)));
@@ -77,11 +87,17 @@ export function mountAttachmentsPanel({ host, api, t, view, getState, showStatus
     host.hidden = false;
   }
 
-  // Any click outside the armed Delete disarms it; so does Escape.
-  document.addEventListener("click", (e) => {
-    if (armed && !(e.target instanceof Element && e.target.closest(".attpill"))) { armed = null; render(current); }
+  // Any click outside the armed Delete disarms it; so does Escape (which then goes no further).
+  doc.addEventListener("click", (e) => {
+    if (armed && !e.target?.closest?.(".attpill")) { armed = null; render(current); }
   }, true);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && armed) { armed = null; render(current); } });
+  doc.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !armed) return;
+    e.preventDefault();
+    e.stopPropagation();
+    armed = null;
+    render(current);
+  }, true);
 
   return { render };
 }
