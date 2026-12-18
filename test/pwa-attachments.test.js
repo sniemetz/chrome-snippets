@@ -28,7 +28,7 @@ const setup = (over = {}) => {
   };
   const host = { children: [], replaceChildren(...k) { this.children = k; }, append(...k) { this.children.push(...k); } };
   const opened = [], toasts = [];
-  const opts = { snippet: snippet(), api, linked: true, online: true, t, toast: (m) => toasts.push(m), doc: fakeDoc(), win: { open: (u) => { opened.push(u); return {}; }, addEventListener() {}, removeEventListener() {} }, onChange: async () => {}, ...over.opts };
+  const opts = { snippet: snippet(), api, linked: true, online: true, t, toast: (m) => toasts.push(m), doc: fakeDoc(), win: { open: (u) => { const w = { closed: false, location: "", close() { this.closed = true; } }; opened.push(w); return over.noWindow ? null : w; }, addEventListener() {}, removeEventListener() {} }, onChange: async () => {}, ...over.opts };
   return { host, api, calls, opened, toasts, opts, render: (o = {}) => renderAttachments(host, { ...opts, ...o }) };
 };
 
@@ -61,12 +61,53 @@ test("Delete is disabled and a hint shows when offline or not linked", () => {
   assert.ok(texts(out.host).includes(t("attachmentsSignIn")));
 });
 
-test("opening gets a temporary link and window.open()s it", async () => {
+test("opening: a blank window is opened in the tap, then sent to the temporary link", async () => {
   const s = setup();
   s.render();
-  await btn(s.host, "a.pdf").onclick();
+  const p = btn(s.host, "a.pdf").onclick();
+  assert.equal(s.opened.length, 1, "window.open ran before the await");
+  await p;
   assert.deepEqual(s.calls, [["link", "s1", "a.pdf"]]);
-  assert.deepEqual(s.opened, ["https://dl.example/x"]);
+  assert.equal(s.opened[0].location, "https://dl.example/x");
+  assert.equal(s.opened[0].closed, false);
+});
+
+test("opening: a blocked window toasts and asks for no link", async () => {
+  const s = setup({ noWindow: true });
+  s.render();
+  await btn(s.host, "a.pdf").onclick();
+  assert.deepEqual(s.toasts, [t("attachmentOpenFailed")]);
+  assert.deepEqual(s.calls, []);
+});
+
+test("opening: a failed link closes the blank window and toasts", async () => {
+  const s = setup({ api: { link: async () => { throw Object.assign(new Error("x"), { code: "OFFLINE" }); } } });
+  s.render();
+  await btn(s.host, "a.pdf").onclick();
+  assert.equal(s.opened[0].closed, true);
+  assert.deepEqual(s.toasts, [t("attachmentErrorOffline")]);
+});
+
+test("switching snippets mid-upload: progress and failures show only under their own snippet", async () => {
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const s = setup({ api: { add: async (id, files, hooks) => {
+    hooks.onFile(0, "start");
+    await gate;
+    hooks.onFile(0, "failed", { code: "UPLOAD_FAILED" });
+    return { added: [], failed: [{ name: files[0].name, code: "UPLOAD_FAILED" }] };
+  } } });
+  s.render();
+  const input = walk(s.host).find((n) => n.tag === "input");
+  input.files = [{ name: "p.jpg", size: 10 }];
+  const done = input.onchange();
+  assert.ok(texts(s.host).includes("p.jpg"));
+  s.render({ snippet: { id: "s2", attachments: [] } });
+  assert.ok(!texts(s.host).includes("p.jpg"), "no progress under the other snippet");
+  release();
+  await done;
+  assert.ok(!texts(s.host).includes("p.jpg"), "no failure rows under the other snippet");
+  assert.ok(!texts(s.host).includes(t("attachmentErrorUploadFailed")));
 });
 
 test("a missing file shows a notice and Remove entry drops the stale entry", async () => {

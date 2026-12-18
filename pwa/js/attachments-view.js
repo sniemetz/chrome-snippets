@@ -47,7 +47,6 @@ function draw(host, st) {
     return b;
   };
   const redraw = () => draw(host, st);
-  const mine = () => st.opts.snippet.id === snippet.id; // the host may show another snippet after an await
 
   const rows = attachmentRows(snippet.attachments ?? [], { linked, online }).map((r) => {
     const li = mk("li", "attrow");
@@ -61,7 +60,7 @@ function draw(host, st) {
   });
 
   const progress = mk("ul", "attlist");
-  if (st.up && mine()) {
+  if (st.up && st.up.id === snippet.id) { // a running batch only shows under the snippet it was started on
     for (const r of st.up.rows) {
       const li = mk("li", "attrow");
       li.append(mk("span", "attname", r.name),
@@ -69,7 +68,7 @@ function draw(host, st) {
       if (r.state !== "done" && r.state !== "failed") li.append(button(t("attachmentCancel"), false, () => st.up?.ctrl.abort()));
       progress.append(li);
     }
-  } else if (st.fails && mine()) {
+  } else if (st.fails && st.fails.id === snippet.id) {
     for (const r of st.fails.rows) {
       const li = mk("li", "attrow");
       li.append(mk("span", "attname", r.name), mk("span", "attmissing", failText(t, r.code)),
@@ -98,12 +97,16 @@ function fail(st, err) { st.opts.toast(attachmentText(st.opts.t, err?.code, err)
 
 async function open(st, name, redraw) {
   const { api, snippet, win = window, t, toast } = st.opts;
+  // The blank window is opened synchronously inside the tap (browsers block window.open after an await) and sent to the link later.
+  let w = null;
+  try { w = win.open("", "_blank"); } catch { /* blocked */ }
+  const giveUp = () => { try { w?.close(); } catch { /* already gone */ } };
+  if (!w) { toast(t("attachmentOpenFailed")); return; }
   try {
     const url = await api.link(snippet.id, name);
-    let w = null;
-    try { w = win.open(url, "_blank"); } catch { /* blocked */ }
-    if (!w) toast(t("attachmentOpenFailed"));
+    w.location = url;
   } catch (err) {
+    giveUp();
     if (err?.code === "FILE_MISSING") { if (st.id === snippet.id) { st.missing.add(name); redraw(); } return; }
     fail(st, err);
   }
