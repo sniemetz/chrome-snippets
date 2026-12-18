@@ -6,10 +6,11 @@ import { mountAttachmentsPanel } from "../extension/popup/attachments-panel.js";
 function setup({ api = {}, snippets = {}, view = "window", state = { linked: true, online: true }, send = async () => {}, win } = {}) {
   const host = new FakeEl("section");
   const list = new FakeEl("ul"), hint = new FakeEl("div"), prog = new FakeEl("ul"), addBtn = new FakeEl("button"), input = new FakeEl("input");
-  const byId = { "#attachmentsList": list, "#attachmentsHint": hint, "#attachmentsProgress": prog, "#attachmentAdd": addBtn, "#attachmentFile": input };
+  const back = new FakeEl("button"), button = new FakeEl("button");
+  const byId = { "#attachBack": back, "#attachmentsList": list, "#attachmentsHint": hint, "#attachmentsProgress": prog, "#attachmentAdd": addBtn, "#attachmentFile": input };
   host.querySelector = (sel) => byId[sel];
-  const winL = {};
-  const win_ = win ?? { addEventListener: (ty, f) => { (winL[ty] ??= []).push(f); }, removeEventListener: (ty, f) => { winL[ty] = (winL[ty] ?? []).filter((x) => x !== f); } };
+  const winL = {}, order = [];
+  const win_ = win ?? { close: () => order.push("close"), addEventListener: (ty, f) => { (winL[ty] ??= []).push(f); }, removeEventListener: (ty, f) => { winL[ty] = (winL[ty] ?? []).filter((x) => x !== f); } };
   const docL = {};
   const doc = {
     createElement: (t) => new FakeEl(t),
@@ -18,13 +19,13 @@ function setup({ api = {}, snippets = {}, view = "window", state = { linked: tru
   const fire = (type, ev) => { const e = { key: "", target: null, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...ev }; for (const f of docL[type] ?? []) f(e); return e; };
   const status = [];
   const p = mountAttachmentsPanel({
-    host, api, t: (k, subs) => (subs ? `${k}:${[].concat(subs).join("|")}` : k), doc, win: win_, view, sendMessage: send,
+    host, api, t: (k, subs) => (subs ? `${k}:${[].concat(subs).join("|")}` : k), doc, win: win_, view, sendMessage: async (m) => { order.push(m.type); return send(m); }, button,
     showStatus: (x, err) => status.push([x, err]),
     getState: async () => state, getSnippet: async (id) => snippets[id],
   });
   const rows = () => list.children;
   const pill = (i) => rows()[i].children.find((c) => c.className.includes("attpill"));
-  return { p, host, rows, pill, fire, status, list, prog, addBtn, input, winL };
+  return { p, host, back, button, order, rows, pill, fire, status, list, prog, addBtn, input, winL };
 }
 const A = { id: "a", attachments: [{ name: "x.pdf", id: "1", size: 1 }] };
 const B = { id: "b", attachments: [{ name: "x.pdf", id: "2", size: 1 }] };
@@ -89,7 +90,7 @@ test("empty list in the manager shows the panel with the Add button; toolbar too
   for (const view of ["window", "toolbar"]) {
     const s = setup({ view });
     await s.p.render(noAtt);
-    assert.equal(s.host.hidden, false, view);
+    assert.equal(s.button.hidden, false, view);
     assert.equal(s.addBtn.disabled, false, view);
   }
 });
@@ -163,13 +164,44 @@ test("Cancel aborts the batch signal", async () => {
   assert.equal(sig.aborted, true);
 });
 
-test("toolbar view: Add sends open-manager and never calls api.add", async () => {
-  const sent = []; let called = 0;
-  const s = setup({ view: "toolbar", api: { add: () => { called++; } }, send: async (m) => { sent.push(m); } });
+test("toolbar view: Add stores the hand-off id, opens the manager, then closes; never calls api.add", async () => {
+  let called = 0;
+  const set = [];
+  globalThis.chrome = { storage: { session: { set: async (o) => { set.push(o); s.order.push("set"); } } } };
+  const s = setup({ view: "toolbar", api: { add: () => { called++; } } });
   await s.p.render(noAtt);
   await s.addBtn.onclick();
-  assert.deepEqual(sent, [{ type: "open-manager" }]);
+  assert.deepEqual(set, [{ openAttachments: "a" }]);
+  assert.deepEqual(s.order, ["set", "open-manager", "close"]);
   assert.equal(called, 0);
+  delete globalThis.chrome;
+});
+
+test("the form button shows Add, One or Many and opens and closes the pane", async () => {
+  const s = setup();
+  await s.p.render(noAtt);
+  assert.equal(s.button.textContent, "attachmentsButtonAdd");
+  await s.p.render({ id: "a", attachments: [{ name: "x", id: "1", size: 1 }, { name: "y", id: "2", size: 1 }] });
+  assert.equal(s.button.textContent, "attachmentsButtonMany:2");
+  assert.equal(s.p.isOpen(), false);
+  s.button.onclick();
+  assert.equal(s.p.isOpen(), true);
+  assert.equal(s.host.hidden, false);
+  s.back.onclick();
+  assert.equal(s.p.isOpen(), false);
+  assert.equal(s.host.hidden, true);
+});
+
+test("Esc closes an open pane when nothing is armed; switching snippets closes it", async () => {
+  const s = setup();
+  await s.p.render(A);
+  s.p.openPane();
+  const e = s.fire("keydown", { key: "Escape" });
+  assert.ok(e.stopped && e.prevented);
+  assert.equal(s.p.isOpen(), false);
+  s.p.openPane();
+  await s.p.render(B);
+  assert.equal(s.p.isOpen(), false);
 });
 
 test("Add is disabled with a hint when offline, unlinked or unsaved (window view)", async () => {
@@ -181,7 +213,7 @@ test("Add is disabled with a hint when offline, unlinked or unsaved (window view
   assert.equal(s.addBtn.disabled, true);
   s = setup();
   await s.p.render(null, { unsaved: true });
-  assert.equal(s.host.hidden, false);
+  assert.equal(s.button.hidden, false);
   assert.equal(s.addBtn.disabled, true);
   assert.equal(s.host.querySelector("#attachmentsHint").textContent, "attachmentSaveFirst");
 });

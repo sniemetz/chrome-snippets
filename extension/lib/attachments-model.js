@@ -61,3 +61,14 @@ export function deletePlan(attachments, { linked, online }) {
   if (!linked) return "warn-unlinked";
   return online ? "prompt" : "blocked-offline";
 }
+
+// Label of the form button that opens the attachments pane: Add (none), "1 attachment", "N attachments".
+export function attachmentsButton(count) {
+  if (count <= 0) return { key: k("attachmentsButtonAdd"), count: 0 };
+  return { key: count === 1 ? k("attachmentsButtonOne") : k("attachmentsButtonMany"), count };
+}
+
+// Hand-off from the toolbar popup: the snippet id in session storage, or null for anything else.
+export function parseOpenAttachments(value) {
+  return typeof value === "string" && value.length > 0 ? value : null;
+}

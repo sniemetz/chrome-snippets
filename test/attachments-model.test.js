@@ -64,3 +64,16 @@ test("deletePlan", () => {
   assert.equal(deletePlan(one, { linked: false, online: true }), "warn-unlinked");
   assert.equal(deletePlan(one, { linked: false, online: false }), "warn-unlinked");
 });
+
+import { attachmentsButton, parseOpenAttachments } from "../extension/lib/attachments-model.js";
+
+test("attachmentsButton picks the Add, One or Many label", () => {
+  assert.deepEqual(attachmentsButton(0), { key: "attachmentsButtonAdd", count: 0 });
+  assert.deepEqual(attachmentsButton(1), { key: "attachmentsButtonOne", count: 1 });
+  assert.deepEqual(attachmentsButton(3), { key: "attachmentsButtonMany", count: 3 });
+});
+
+test("parseOpenAttachments accepts only a non-empty string", () => {
+  assert.equal(parseOpenAttachments("id"), "id");
+  for (const v of ["", null, undefined, 5, {}]) assert.equal(parseOpenAttachments(v), null);
+});

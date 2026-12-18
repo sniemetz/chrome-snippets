@@ -1,13 +1,14 @@
-// Attachment list under the editor: open (temporary Dropbox link in a tab), delete, drop a stale entry, add (manager window only).
+// Attachments pane (slides in over the editor, opened by the form button): open (temporary Dropbox link in a tab), delete, drop a stale entry, add (manager window only).
 // File names are untrusted: DOM is built with createElement/textContent only.
-import { attachmentRows, attachmentErrorKey, formatSize } from "../lib/attachments-model.js";
+import { attachmentRows, attachmentErrorKey, attachmentsButton, formatSize } from "../lib/attachments-model.js";
 
-export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document }) {
+export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getSnippet, view = "window", button = doc.querySelector?.("#attachBtn"), sendMessage = (m) => chrome.runtime.sendMessage(m), win = window, doc = document }) {
   const list = host.querySelector("#attachmentsList");
   const hint = host.querySelector("#attachmentsHint");
   const progress = host.querySelector("#attachmentsProgress");
   const addBtn = host.querySelector("#attachmentAdd");
   const input = host.querySelector("#attachmentFile");
+  const back = host.querySelector("#attachBack");
   let up = null; // running batch: { id, ctrl, rows: [{ name, pct, state, code }] }; tied to the snippet id captured at start
   let unsaved = false;
   let fails = null; // failures of the last batch: { id, rows: [{ name, code }] }; kept until the next batch, a snippet switch or Dismiss
@@ -15,6 +16,14 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
   let armed = null; // name of the row whose Delete is armed
   let missing = new Set(); // names found missing in Dropbox this session
   let token = 0;
+
+  let open_ = false;
+  const setOpen = (on) => { open_ = on; host.hidden = !on; host.inert = !on; host.setAttribute?.("aria-hidden", String(!on)); };
+  const openPane = () => { if (current || unsaved) setOpen(true); };
+  const closePane = () => setOpen(false);
+  setOpen(false);
+  if (button) button.onclick = openPane;
+  if (back) back.onclick = () => { closePane(); button?.focus?.(); };
 
   const fail = (err) => showStatus(t(attachmentErrorKey(err?.code)), true);
   const pill = (text, disabled, onclick) => {
@@ -138,8 +147,11 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
   }
 
   async function onAdd() {
-    if (view !== "window") {
+    if (view !== "window") { // hand off to the manager (D21): it opens on this snippet with its pane open
+      if (!current) return;
+      try { await chrome.storage.session.set({ openAttachments: current.id }); } catch { /* the manager just opens without the pane */ }
       try { await sendMessage({ type: "open-manager" }); } catch { /* the window opens anyway or not */ }
+      win.close();
       return;
     }
     input.click();
@@ -149,10 +161,14 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
 
   async function render(snippet, { unsaved: isNew = false } = {}) {
     const mine = ++token;
-    if (current?.id !== snippet?.id) { armed = null; missing = new Set(); fails = null; }
+    if (current?.id !== snippet?.id) { armed = null; missing = new Set(); fails = null; closePane(); }
     current = snippet ? { id: snippet.id, attachments: snippet.attachments ?? [] } : null;
     unsaved = isNew && !snippet;
-    if (!current && !unsaved) { host.hidden = true; list.replaceChildren(); renderProgress(); return; }
+    if (!current && !unsaved) {
+      closePane(); list.replaceChildren(); renderProgress();
+      if (button) button.hidden = true;
+      return;
+    }
     const state = await getState();
     if (mine !== token) return;
     const rows = attachmentRows(current?.attachments ?? [], state);
@@ -183,20 +199,31 @@ export function mountAttachmentsPanel({ host, api, t, getState, showStatus, getS
     // The toolbar button only opens the manager, so it needs no Dropbox; adding needs both online and linked (D2).
     addBtn.disabled = unsaved || !!up || (view === "window" && !(state.linked && state.online));
     renderProgress();
-    host.hidden = false;
+    if (button) {
+      const b = attachmentsButton(current?.attachments.length ?? 0);
+      button.textContent = b.key === "attachmentsButtonMany" ? t(b.key, [String(b.count)]) : t(b.key);
+      button.hidden = false;
+    }
   }
 
-  // Any click outside the armed Delete disarms it; so does Escape (which then goes no further).
+  // Any click outside the armed Delete disarms it; so does Escape (which then goes no further); with nothing armed, Escape closes the pane.
   doc.addEventListener("click", (e) => {
     if (armed && !e.target?.closest?.(".attpill")) { armed = null; render(current); }
   }, true);
   doc.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !armed) return;
-    e.preventDefault();
-    e.stopPropagation();
-    armed = null;
-    render(current);
+    if (e.key !== "Escape") return;
+    if (armed) {
+      e.preventDefault();
+      e.stopPropagation();
+      armed = null;
+      render(current);
+    } else if (open_ && !doc.querySelector?.(".modalback:not([hidden])")) { // a modal (type picker, confirm) takes its own Esc first
+      e.preventDefault();
+      e.stopPropagation();
+      closePane();
+      button?.focus?.();
+    }
   }, true);
 
-  return { render, isUploading: () => !!up };
+  return { render, isUploading: () => !!up, openPane, closePane, isOpen: () => open_ };
 }

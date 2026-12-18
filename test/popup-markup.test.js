@@ -36,18 +36,18 @@ test("the Add snippet type picker offers the four types and Cancel", () => {
   assert.match(m, /id="typeModalCancel"/);
 });
 
-test("the attachments section sits inside #editor below .contentbox, with English fallback text", () => {
+test("the attachments pane is a sibling panel next to the tags and sync panels; the form has only the button", () => {
   const editor = html.match(/<form id="editor"[\s\S]*?<\/form>/)[0];
-  const sec = editor.match(/<section id="attachments"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(sec, "#attachments section missing in #editor");
-  assert.ok(editor.indexOf('id="attachments"') > editor.indexOf('class="grow contentbox"'));
-  assert.match(sec, /hidden/);
-  for (const m of sec.matchAll(/<(\w+)[^>]*data-i18n(?:-\w+)?="[^"]+"[^>]*>([^<]*)</g)) assert.ok(m[2].trim(), m[0]);
-  assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
+  assert.ok(!editor.includes('id="attachments"'), "#attachments section must be gone");
+  assert.match(editor, /<button[^>]*id="attachBtn"/);
+  assert.match(html, /<div id="tagsPanel"[^>]*><\/div>\s*<div id="syncPanel"[^>]*><\/div>\s*<section id="attachPane"/);
 });
 
-test("the attachments section has the Add button, a hidden multi file input and a progress list, with fallback text", () => {
-  const sec = html.match(/<section id="attachments"[\s\S]*?<\/section>/)[0];
+test("the pane has back control, Add button, hidden multi file input and progress list, with fallback text", () => {
+  const sec = html.match(/<section id="attachPane"[\s\S]*?<\/section>/)[0];
+  assert.match(sec, /hidden/);
+  assert.match(sec, /<button[^>]*id="attachBack"[^>]*data-i18n-aria-label="attachmentsBack"/);
+  assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
   assert.match(sec, /<button[^>]*id="attachmentAdd"[^>]*data-i18n="attachmentAdd"[^>]*>Add attachment</);
   const input = sec.match(/<input[^>]*id="attachmentFile"[^>]*>/)?.[0];
   assert.ok(input, "file input missing");
@@ -55,4 +55,10 @@ test("the attachments section has the Add button, a hidden multi file input and 
   assert.match(input, /\bmultiple\b/);
   assert.match(input, /\bhidden\b/);
   assert.match(sec, /id="attachmentsProgress"/);
+  assert.match(sec, /id="attachmentsList"/);
+});
+
+test("the slide-in respects prefers-reduced-motion", () => {
+  const css = readFileSync(new URL("../extension/popup/popup.css", import.meta.url), "utf8");
+  assert.match(css, /prefers-reduced-motion/);
 });

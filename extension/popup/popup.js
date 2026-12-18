@@ -24,7 +24,7 @@ import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
 import { createAttachments, AttachmentError } from "../lib/attachments.js";
-import { deletePlan, attachmentErrorKey } from "../lib/attachments-model.js";
+import { deletePlan, attachmentErrorKey, parseOpenAttachments } from "../lib/attachments-model.js";
 import { createDropbox } from "../lib/dropbox.js";
 import { createDropboxAuth } from "../lib/dropbox-auth.js";
 import { DROPBOX_APP_KEY } from "../lib/dropbox-config.js";
@@ -63,7 +63,7 @@ const attachmentsApi = createAttachments({
   isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
 });
 const attachmentsPanel = mountAttachmentsPanel({
-  host: $("attachments"), api: attachmentsApi, t, showStatus, view,
+  host: $("attachPane"), api: attachmentsApi, t, showStatus, view,
   getState: attachmentsPanelState,
   getSnippet: (id) => store.get(id),
 });
@@ -659,6 +659,7 @@ if (view === "window") {
   chrome.storage.session.onChanged.addListener((c) => {
     if (c.pendingNew?.newValue) applyPendingNew();
     if (c.openPanel?.newValue) applyOpenPanel();
+    if (c.openAttachments?.newValue) applyOpenAttachments();
   });
 }
 // The toolbar gate asks the manager to open on the Sync panel (a hint in session storage, like pendingNew).
@@ -667,6 +668,27 @@ async function applyOpenPanel() {
   if (!openPanel) return;
   await chrome.storage.session.remove("openPanel");
   if (openPanel === "sync" && syncPanel) guardUnsaved(showSyncPanel);
+}
+// The toolbar popup hands a snippet over (D21/D22): open it in the manager with its attachments pane showing.
+async function applyOpenAttachments() {
+  const { openAttachments } = await chrome.storage.session.get("openAttachments");
+  if (openAttachments === undefined) return;
+  await chrome.storage.session.remove("openAttachments");
+  const id = parseOpenAttachments(openAttachments);
+  if (!id) return;
+  guardUnsaved(async () => {
+    const s = await store.get(id);
+    if (!s) return; // unknown id: ignored
+    dropQueued();
+    endAddMode();
+    if (![...$("list").children].some((li) => li.dataset.id === id)) { // the filter hides it: reset search and tag
+      $("search").value = "";
+      $("tagFilter").value = "";
+      await renderList();
+    }
+    setEditor("edit", s);
+    attachmentsPanel.openPane();
+  });
 }
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== "local") return;
@@ -742,5 +764,6 @@ if (view === "window") {
     onStatus: (t, isErr) => showStatus(t, isErr),
   });
   await applyOpenPanel();
+  await applyOpenAttachments();
   await applyPendingNew(); // only the window consumes "Add as snippet" text
 }
