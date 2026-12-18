@@ -34,7 +34,10 @@ const el = (tag, attrs = {}, ...kids) => {
 
 // metas: every snippet's meta (for the tag list); items: the rows for the current query and tag; selected: the open snippet.
 // The type-switch notices are looked up by the shared converter; naming them here keeps every string key visible to the guard test.
-const NOTICES = { noticeMdToHtml: t("noticeMdToHtml"), noticeToMd: t("noticeToMd") };
+const NOTICES = {
+  noticeMdToHtml: t("noticeMdToHtml"), noticeToMd: t("noticeToMd"),
+  noticeToRich: t("noticeToRich"), noticeToRichLossy: t("noticeToRichLossy"), noticeFromRich: t("noticeFromRich"), noticeRichToHtml: t("noticeRichToHtml"),
+};
 const editorT = (k, v) => NOTICES[k] ?? t(k, v);
 
 const state = { metas: [], items: [], query: "", tag: "", selectedId: null, selected: null, syncing: false };
@@ -142,8 +145,6 @@ function renderDetail() {
   if (!sn) return;
   $("detailName").replaceChildren(typeChip(sn.type), sn.name);
   $("copyTextBtn").hidden = !hasFormatting(sn.type);
-  $("editBtn").disabled = sn.type === "rich";
-  $("richNote").hidden = sn.type !== "rich";
   $("detailMeta").replaceChildren(...tagChips(sn.tags));
   $("detailMeta").hidden = !sn.tags.length;
   const rich = sn.type === "rich";

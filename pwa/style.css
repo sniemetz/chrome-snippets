@@ -105,3 +105,21 @@ button.danger.armed { background: var(--error); color: var(--bg); }
 .rich-view a { color: var(--accent); }
 .rich-view hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
 .rich-view table { margin: 0 0 .6em; max-width: 100%; display: block; overflow-x: auto; }
+
+/* Rich editor (shared module builds the bar, link row and surface; these rules are the PWA's touch-sized copy) */
+.rt-host { display: flex; flex-direction: column; gap: 6px; }
+.rt-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rt-btn { min-width: 40px; min-height: 40px; padding: 4px 8px; }
+.rt-select { min-height: 40px; padding: 4px 6px; max-width: 8.5rem; }
+.rt-linkrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rt-linkrow input { flex: 1; min-width: 8rem; }
+.rt-linkrow .err { color: var(--error); width: 100%; }
+.rt-surface { min-height: 40vh; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; overflow-wrap: anywhere; }
+.rt-surface:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.rt-surface p, .rt-surface h1, .rt-surface h2, .rt-surface h3, .rt-surface ul, .rt-surface ol { margin: 0 0 .6em; }
+.rt-surface h1 { font-size: 1.5em; } .rt-surface h2 { font-size: 1.25em; } .rt-surface h3 { font-size: 1.1em; }
+.rt-surface ul, .rt-surface ol { padding-left: 1.4em; }
+.rt-surface li > ul, .rt-surface li > ol { margin: 0; }
+.rt-surface a { color: var(--accent); }
+.rt-surface hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
+.rt-surface table { margin: 0 0 .6em; }

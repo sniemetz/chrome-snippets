@@ -38,3 +38,8 @@ test("every string key used in the UI exists, and every key is used", async () =
   for (const k of used) assert.ok(k in STRINGS, `missing string ${k}`);
   for (const k of Object.keys(STRINGS)) assert.ok(used.has(k), `unused string ${k}`);
 });
+
+test("the rich editor (an HTML sink inside shared code) is imported by exactly one PWA file: js/editor.js", async () => {
+  const importers = (await sources()).filter((f) => /rich-editor/.test(f.text)).map((f) => f.rel);
+  assert.deepEqual(importers, [join("js", "editor.js")]);
+});

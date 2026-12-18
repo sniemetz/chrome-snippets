@@ -1,6 +1,7 @@
 // Editor screen (DOM) around the editor model. Snippet text reaches the page only through value / textContent.
 import { createMdToolbar } from "../lib/md-toolbar.js";
 import { createHtmlToolbar } from "../lib/html-toolbar.js";
+import { createRichEditor } from "../lib/rich-editor.js"; // the only importer: it writes sanitized HTML into a contenteditable surface
 import { suggestTags } from "../lib/tags.js";
 import { addTags, removeTag } from "./tags-input.js";
 
@@ -20,7 +21,7 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     n.append(...kids);
     return n;
   };
-  const TYPE_LABEL = { text: t("typeText"), html: t("typeHtml"), md: t("typeMd") };
+  const TYPE_LABEL = { text: t("typeText"), html: t("typeHtml"), md: t("typeMd"), rich: t("typeRich") };
   // The shared toolbars ask for their labels by key; the literal t() calls keep the string guard able to see every key.
   const TB = {
     mdBold: t("mdBold"), mdItalic: t("mdItalic"), mdStrike: t("mdStrike"), mdHeading: t("mdHeading"), mdH1: t("mdH1"), mdH2: t("mdH2"), mdH3: t("mdH3"),
@@ -28,7 +29,11 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     mdLink: t("mdLink"), mdImage: t("mdImage"), mdRule: t("mdRule"), mdTable: t("mdTable"), mdAltLabel: t("mdAltLabel"), mdUrlLabel: t("mdUrlLabel"),
     mdApply: t("mdApply"), mdUrlInvalid: t("mdUrlInvalid"), htmlUnderline: t("htmlUnderline"), htmlLineBreak: t("htmlLineBreak"), htmlParagraph: t("htmlParagraph"),
   };
+  const RT = {
+    rtBold: t("rtBold"), rtBulletList: t("rtBulletList"), rtClear: t("rtClear"), rtFormat: t("rtFormat"), rtH1: t("rtH1"), rtH2: t("rtH2"), rtH3: t("rtH3"), rtIndent: t("rtIndent"), rtItalic: t("rtItalic"), rtLink: t("rtLink"), rtLinkApply: t("rtLinkApply"), rtLinkInvalid: t("rtLinkInvalid"), rtLinkPrompt: t("rtLinkPrompt"), rtNumberList: t("rtNumberList"), rtOutdent: t("rtOutdent"), rtParagraph: t("rtParagraph"), rtRule: t("rtRule"), rtSize: t("rtSize"), rtSizeHuge: t("rtSizeHuge"), rtSizeLarge: t("rtSizeLarge"), rtSizeLarger: t("rtSizeLarger"), rtSizeNormal: t("rtSizeNormal"), rtSizeSmall: t("rtSizeSmall"), rtUnderline: t("rtUnderline"), rtUnlink: t("rtUnlink"),
+  };
   const tb = (k) => TB[k];
+  const rtb = (k) => RT[k];
   const ERRORS = { NAME_REQUIRED: t("errNameRequired"), CONTENT_REQUIRED: t("errContentRequired"), DUPLICATE_NAME: t("errDuplicateName"), NOT_FOUND: t("errNotFound") };
 
   if (editor.mode === "view") editor.startEdit();
@@ -42,9 +47,10 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
   const area = el("textarea", { id: "edContent", rows: "12", spellcheck: "false", "aria-label": t("labelContent") });
   const mdHost = el("div", { class: "toolbar-host", hidden: "" });
   const htmlHost = el("div", { class: "toolbar-host", hidden: "" });
+  const richHost = el("div", { class: "rt-host", hidden: "" });
   // Android: a tap on a toolbar button must not take focus (and the keyboard) from the text field. The shared toolbar
   // prevents mousedown; pointerdown is added here so touch input behaves the same.
-  for (const h of [mdHost, htmlHost]) h.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) e.preventDefault(); });
+  for (const h of [mdHost, htmlHost, richHost]) h.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) e.preventDefault(); });
   const errorEl = el("p", { class: "error", role: "alert" });
   const noticeEl = el("p", { class: "note edit-notice", role: "status", hidden: "" });
   const reloadBtn = el("button", { type: "button", hidden: "", onclick: () => onReload?.() }, t("reload"));
@@ -59,12 +65,17 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
 
   const mdBar = createMdToolbar(mdHost, area, { onInput: () => onInput(), t: tb, doc });
   const htmlBar = createHtmlToolbar(htmlHost, area, { onInput: () => onInput(), t: tb, doc });
+  const rich = createRichEditor(richHost, { onInput: () => richInput(), t: rtb });
+  // Rich content: the stored string stays in the form until the surface is touched (it fired input, or content was converted
+  // into it), so opening and saving a rename never rewrites it. Once touched, the surface's sanitized HTML is the content.
+  let richTouched = false;
+  const readContent = () => (editor.form.type !== "rich" ? area.value : richTouched ? rich.getHtml() : editor.form.content);
 
   root.replaceChildren(
     el("div", { class: "editor-head" }, cancelBtn, el("span", { class: "editor-title" }), saveBtn),
     discardBar, errorEl, noticeEl, reloadBtn,
     el("div", { class: "editor-body" },
-      nameInput, typeSel, mdHost, htmlHost, area,
+      nameInput, typeSel, mdHost, htmlHost, richHost, area,
       el("label", { class: "note" }, t("labelTags")), chipsEl, tagInput, suggestEl,
       ...(existing ? [deleteBtn] : [])));
 
@@ -73,6 +84,8 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     typeSel.value = editor.form.type;
     mdHost.hidden = editor.form.type !== "md";
     htmlHost.hidden = editor.form.type !== "html";
+    richHost.hidden = editor.form.type !== "rich";
+    area.hidden = editor.form.type === "rich";
     mdBar.setVisible(editor.form.type === "md");
     htmlBar.setVisible(editor.form.type === "html");
   }
@@ -93,6 +106,12 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     renderSuggest();
     updateSave();
   }
+  function richInput() {
+    richTouched = true;
+    editor.setContent(rich.getHtml());
+    errorEl.textContent = "";
+    updateSave();
+  }
   function onInput() {
     editor.setContent(area.value);
     errorEl.textContent = "";
@@ -105,7 +124,7 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     if (saving) return;
     if (tagInput.value.trim()) addTag(tagInput.value); // a tag typed but not confirmed is not lost
     editor.setName(nameInput.value);
-    editor.setContent(area.value);
+    editor.setContent(readContent());
     saving = true;
     saveBtn.disabled = true;
     saveBtn.textContent = t("saving");
@@ -124,7 +143,7 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
   }
   function cancel() {
     editor.setName(nameInput.value);
-    editor.setContent(area.value);
+    editor.setContent(readContent());
     if (editor.cancel() === "needs-confirm") { discardBar.hidden = false; return "needs-confirm"; }
     close();
     return "closed";
@@ -148,9 +167,9 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
   area.addEventListener("input", onInput);
   typeSel.addEventListener("change", () => {
     editor.setName(nameInput.value);
-    editor.setContent(area.value);
+    editor.setContent(readContent());
     const { notice } = editor.setType(typeSel.value);
-    area.value = editor.form.content;
+    fillContent(true);
     syncType();
     noticeEl.hidden = !notice;
     noticeEl.textContent = notice ?? "";
@@ -165,8 +184,14 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
     else if (e.key === "Backspace" && !tagInput.value && editor.form.tags.length) { editor.setTags(editor.form.tags.slice(0, -1)); renderChips(); updateSave(); }
   });
 
+  // Put the form's content into whichever field the current type uses.
+  function fillContent(converted) {
+    if (editor.form.type === "rich") { rich.setHtml(editor.form.content); richTouched = converted; }
+    else area.value = editor.form.content;
+  }
+
   nameInput.value = editor.form.name;
-  area.value = editor.form.content;
+  fillContent(false);
   syncType();
   renderChips();
   updateSave();
@@ -185,6 +210,6 @@ export function mountEditor(root, { editor, tags, onSaved, onDeleted, onClose, o
       updateSave();
       return r;
     },
-    unmount() { clearTimeout(armTimer); root.replaceChildren(); },
+    unmount() { clearTimeout(armTimer); rich.destroy(); root.replaceChildren(); },
   };
 }
