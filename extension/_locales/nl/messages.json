@@ -389,7 +389,7 @@
     "message": "Toch opslaan"
   },
   "largeWarning": {
-    "message": "Deze snippet is groot. Grote snippets vertragen zoeken, synchroniseren en plakken. Grootte: $KB$ kB",
+    "message": "Deze snippet is groot ($KB$ kB). Grote snippets vertragen zoeken, synchroniseren en plakken. Voeg liever een bijlage toe.",
     "placeholders": {
       "kb": {
         "content": "$1",
@@ -760,5 +760,189 @@
   "titleAddType": {
     "message": "Toevoegen als welk type?",
     "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
+  },
+  "attachmentsTitle": {
+    "message": "Bijlagen",
+    "description": "Heading of the list of files attached to a snippet."
+  },
+  "attachmentsButtonAdd": {
+    "message": "Nog geen bijlagen",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
+  },
+  "attachmentsButtonOne": {
+    "message": "Bijlagen bekijken (1)",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
+  },
+  "attachmentsButtonMany": {
+    "message": "Bijlagen bekijken ($COUNT$)",
+    "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentsBack": {
+    "message": "Terug",
+    "description": "Accessible label of the back arrow that closes the attachments pane."
+  },
+  "attachmentDelete": {
+    "message": "Verwijderen",
+    "description": "Button next to an attached file that deletes the file."
+  },
+  "attachmentReally": {
+    "message": "Zeker?",
+    "description": "Second-click confirmation label on an attachment's Delete button."
+  },
+  "attachmentFileMissing": {
+    "message": "Bestand niet gevonden",
+    "description": "Shown on an attachment row when the file is no longer in Dropbox."
+  },
+  "attachmentRemoveEntry": {
+    "message": "Item verwijderen",
+    "description": "Button on a missing attachment row that removes the stale list entry."
+  },
+  "attachmentsSignIn": {
+    "message": "Meld u aan bij Dropbox",
+    "description": "Hint under the attachment list when Dropbox is not linked; attachment actions are disabled."
+  },
+  "attachmentsOffline": {
+    "message": "Offline",
+    "description": "Hint under the attachment list when the device is offline; attachment actions are disabled."
+  },
+  "attachmentOpenFailed": {
+    "message": "Het bestand kon niet worden geopend.",
+    "description": "Error shown when opening an attachment in a browser tab failed."
+  },
+  "attachmentErrorGeneric": {
+    "message": "De actie voor de bijlage is mislukt.",
+    "description": "Generic error shown when an attachment action fails for an unknown reason."
+  },
+  "attachmentErrorOffline": {
+    "message": "U bent offline.",
+    "description": "Error shown when an attachment action needs a connection."
+  },
+  "attachmentErrorNotLinked": {
+    "message": "Meld u eerst aan bij Dropbox.",
+    "description": "Error shown when an attachment action needs a linked Dropbox account."
+  },
+  "attachmentErrorFileMissing": {
+    "message": "Bestand niet gevonden in Dropbox.",
+    "description": "Error shown when an attached file no longer exists in Dropbox."
+  },
+  "attachmentErrorSnippetGone": {
+    "message": "De snippet bestaat niet meer in Dropbox.",
+    "description": "Error shown when the snippet was deleted remotely during an attachment action."
+  },
+  "attachmentErrorManifestFailed": {
+    "message": "De bestandslijst kon niet worden bijgewerkt.",
+    "description": "Error shown when the snippet's attachment list could not be saved to Dropbox."
+  },
+  "attachmentErrorNoSpace": {
+    "message": "Niet genoeg Dropbox-ruimte.",
+    "description": "Error shown when Dropbox storage is full."
+  },
+  "attachmentErrorUploadFailed": {
+    "message": "Uploaden mislukt.",
+    "description": "Error shown when uploading an attachment to Dropbox failed."
+  },
+  "attachmentErrorAborted": {
+    "message": "Geannuleerd.",
+    "description": "Error shown when an attachment action was cancelled."
+  },
+  "attachmentAdd": {
+    "message": "Bijlagen uploaden",
+    "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
+  },
+  "attachmentUploading": {
+    "message": "Uploaden… $PERCENT$%",
+    "description": "Progress text next to a file being uploaded; PERCENT is a number from 0 to 100.",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "attachmentCancel": {
+    "message": "Annuleren",
+    "description": "Link that cancels the running upload."
+  },
+  "attachmentNoSpace": {
+    "message": "Niet genoeg Dropbox-ruimte: $NEEDED$ nodig, $FREE$ vrij.",
+    "description": "Error when the files do not fit into the Dropbox account; both values are sizes.",
+    "placeholders": {
+      "needed": {
+        "content": "$1",
+        "example": "12.5 MB"
+      },
+      "free": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "attachmentUploadFailed": {
+    "message": "$COUNT$ bestand(en) mislukt: $REASON$",
+    "description": "Summary after an upload when some files failed; REASON is an error sentence.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "Upload failed."
+      }
+    }
+  },
+  "attachmentAdded": {
+    "message": "$COUNT$ bestand(en) toegevoegd.",
+    "description": "Summary after an upload when files were attached.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentSaveFirst": {
+    "message": "Sla eerst de snippet op.",
+    "description": "Hint next to the disabled Add attachment button while the snippet is not saved yet."
+  },
+  "attachmentLeaveWarning": {
+    "message": "Er loopt nog een upload. Toch verlaten?",
+    "description": "Text for the browser's leave-page prompt while files are uploading."
+  },
+  "attachmentManifestFailed": {
+    "message": "De bestandslijst kon niet worden bijgewerkt. Het bestand staat mogelijk toch in Dropbox.",
+    "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
+  },
+  "attachmentDismiss": {
+    "message": "Verbergen",
+    "description": "Link that hides the list of files that failed to upload."
+  },
+  "attachmentDeleteAll": {
+    "message": "Deze snippet heeft $COUNT$ bijgevoegde bestand(en). Ze worden ook uit Dropbox verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentDeleteAllConfirm": {
+    "message": "Snippet en bestanden verwijderen",
+    "description": "Button that deletes a snippet together with its attached files."
+  },
+  "attachmentDeleteKeep": {
+    "message": "Deze snippet heeft bijgevoegde bestanden. U bent niet aangemeld bij Dropbox, dus de bestanden blijven in Dropbox staan.",
+    "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
+  },
+  "attachmentDeleteOffline": {
+    "message": "U bent offline. Een snippet met bijgevoegde bestanden kan pas worden verwijderd als u weer online bent.",
+    "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

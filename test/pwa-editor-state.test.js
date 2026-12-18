@@ -240,3 +240,16 @@ test("remove deletes the open snippet", async () => {
   await ed.remove();
   assert.equal(await store.get(sn.id), undefined);
 });
+
+test("remove(del) hands deleting to the attachments API instead of the store, and attachments() reads the store", async () => {
+  const store = mkStore();
+  const sn = await store.add({ name: "a", content: "x", type: "text", tags: [] });
+  const ed = createEditor({ store, t, snippet: await store.get(sn.id) });
+  assert.deepEqual(await ed.attachments(), []);
+  const seen = [];
+  await ed.remove(async (id) => { seen.push(id); });
+  assert.deepEqual(seen, [sn.id]);
+  assert.ok(await store.get(sn.id), "the store was left to the API");
+  await ed.remove();
+  assert.ok(!(await store.get(sn.id)));
+});

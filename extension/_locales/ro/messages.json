@@ -389,7 +389,7 @@
     "message": "Salvează oricum"
   },
   "largeWarning": {
-    "message": "Acest fragment este mare. Fragmentele mari încetinesc căutarea, sincronizarea și lipirea. Dimensiune: $KB$ kB",
+    "message": "Acest fragment este mare ($KB$ kB). Fragmentele mari încetinesc căutarea, sincronizarea și lipirea. Atașați mai bine un fișier.",
     "placeholders": {
       "kb": {
         "content": "$1",
@@ -760,5 +760,189 @@
   "titleAddType": {
     "message": "Adaugi ca ce tip?",
     "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
+  },
+  "attachmentsTitle": {
+    "message": "Atașamente",
+    "description": "Heading of the list of files attached to a snippet."
+  },
+  "attachmentsButtonAdd": {
+    "message": "Încă niciun atașament",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
+  },
+  "attachmentsButtonOne": {
+    "message": "Vezi atașamentele (1)",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
+  },
+  "attachmentsButtonMany": {
+    "message": "Vezi atașamentele ($COUNT$)",
+    "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentsBack": {
+    "message": "Înapoi",
+    "description": "Accessible label of the back arrow that closes the attachments pane."
+  },
+  "attachmentDelete": {
+    "message": "Șterge",
+    "description": "Button next to an attached file that deletes the file."
+  },
+  "attachmentReally": {
+    "message": "Sigur?",
+    "description": "Second-click confirmation label on an attachment's Delete button."
+  },
+  "attachmentFileMissing": {
+    "message": "Fișierul nu a fost găsit",
+    "description": "Shown on an attachment row when the file is no longer in Dropbox."
+  },
+  "attachmentRemoveEntry": {
+    "message": "Elimină intrarea",
+    "description": "Button on a missing attachment row that removes the stale list entry."
+  },
+  "attachmentsSignIn": {
+    "message": "Autentificați-vă în Dropbox",
+    "description": "Hint under the attachment list when Dropbox is not linked; attachment actions are disabled."
+  },
+  "attachmentsOffline": {
+    "message": "Offline",
+    "description": "Hint under the attachment list when the device is offline; attachment actions are disabled."
+  },
+  "attachmentOpenFailed": {
+    "message": "Fișierul nu a putut fi deschis.",
+    "description": "Error shown when opening an attachment in a browser tab failed."
+  },
+  "attachmentErrorGeneric": {
+    "message": "Acțiunea asupra atașamentului a eșuat.",
+    "description": "Generic error shown when an attachment action fails for an unknown reason."
+  },
+  "attachmentErrorOffline": {
+    "message": "Sunteți offline.",
+    "description": "Error shown when an attachment action needs a connection."
+  },
+  "attachmentErrorNotLinked": {
+    "message": "Autentificați-vă mai întâi în Dropbox.",
+    "description": "Error shown when an attachment action needs a linked Dropbox account."
+  },
+  "attachmentErrorFileMissing": {
+    "message": "Fișierul nu a fost găsit în Dropbox.",
+    "description": "Error shown when an attached file no longer exists in Dropbox."
+  },
+  "attachmentErrorSnippetGone": {
+    "message": "Fragmentul nu mai există în Dropbox.",
+    "description": "Error shown when the snippet was deleted remotely during an attachment action."
+  },
+  "attachmentErrorManifestFailed": {
+    "message": "Lista de fișiere nu a putut fi actualizată.",
+    "description": "Error shown when the snippet's attachment list could not be saved to Dropbox."
+  },
+  "attachmentErrorNoSpace": {
+    "message": "Spațiu insuficient în Dropbox.",
+    "description": "Error shown when Dropbox storage is full."
+  },
+  "attachmentErrorUploadFailed": {
+    "message": "Încărcarea a eșuat.",
+    "description": "Error shown when uploading an attachment to Dropbox failed."
+  },
+  "attachmentErrorAborted": {
+    "message": "Anulat.",
+    "description": "Error shown when an attachment action was cancelled."
+  },
+  "attachmentAdd": {
+    "message": "Încarcă atașamente",
+    "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
+  },
+  "attachmentUploading": {
+    "message": "Se încarcă… $PERCENT$%",
+    "description": "Progress text next to a file being uploaded; PERCENT is a number from 0 to 100.",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "attachmentCancel": {
+    "message": "Anulează",
+    "description": "Link that cancels the running upload."
+  },
+  "attachmentNoSpace": {
+    "message": "Spațiu insuficient în Dropbox: sunt necesari $NEEDED$, sunt liberi $FREE$.",
+    "description": "Error when the files do not fit into the Dropbox account; both values are sizes.",
+    "placeholders": {
+      "needed": {
+        "content": "$1",
+        "example": "12.5 MB"
+      },
+      "free": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "attachmentUploadFailed": {
+    "message": "$COUNT$ fișier(e) au eșuat: $REASON$",
+    "description": "Summary after an upload when some files failed; REASON is an error sentence.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "Upload failed."
+      }
+    }
+  },
+  "attachmentAdded": {
+    "message": "Au fost adăugate $COUNT$ fișier(e).",
+    "description": "Summary after an upload when files were attached.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentSaveFirst": {
+    "message": "Salvați mai întâi fragmentul.",
+    "description": "Hint next to the disabled Add attachment button while the snippet is not saved yet."
+  },
+  "attachmentLeaveWarning": {
+    "message": "O încărcare este încă în curs. Părăsiți oricum?",
+    "description": "Text for the browser's leave-page prompt while files are uploading."
+  },
+  "attachmentManifestFailed": {
+    "message": "Lista de fișiere nu a putut fi actualizată. Fișierul poate fi totuși în Dropbox.",
+    "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
+  },
+  "attachmentDismiss": {
+    "message": "Ascunde",
+    "description": "Link that hides the list of files that failed to upload."
+  },
+  "attachmentDeleteAll": {
+    "message": "Acest fragment are $COUNT$ fișier(e) atașat(e). Vor fi șterse și din Dropbox. Acțiunea nu poate fi anulată.",
+    "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentDeleteAllConfirm": {
+    "message": "Șterge fragmentul și fișierele",
+    "description": "Button that deletes a snippet together with its attached files."
+  },
+  "attachmentDeleteKeep": {
+    "message": "Acest fragment are fișiere atașate. Nu sunteți autentificat în Dropbox, deci fișierele din Dropbox vor rămâne.",
+    "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
+  },
+  "attachmentDeleteOffline": {
+    "message": "Sunteți offline. Un fragment cu fișiere atașate nu poate fi șters până când reveniți online.",
+    "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

@@ -24,8 +24,21 @@
   </aside>
   <section class="right wrap">
     <p id="placeholder" class="placeholder" data-i18n="selectPrompt">Select a snippet or click New</p>
-    <div id="tagsPanel" class="tagspanel" hidden></div>
-    <div id="syncPanel" class="tagspanel" hidden></div>
+    <div id="tagsPanel" class="tagspanel slidepanel" hidden></div>
+    <div id="syncPanel" class="tagspanel slidepanel" hidden></div>
+    <section id="attachPane" class="tagspanel slidepanel" hidden>
+      <div class="attachhead">
+        <button type="button" id="attachBack" class="cancel" aria-label="Back" data-i18n-aria-label="attachmentsBack">&larr;</button>
+        <h2 data-i18n="attachmentsTitle">Attachments</h2>
+      </div>
+      <ul id="attachmentsList" class="attlist"></ul>
+      <ul id="attachmentsProgress" class="attlist"></ul>
+      <div class="attadd">
+        <button type="button" id="attachmentAdd" class="cancel" data-i18n="attachmentAdd">Upload attachments</button>
+        <input type="file" id="attachmentFile" multiple hidden>
+      </div>
+      <div id="attachmentsHint" class="notice" hidden></div>
+    </section>
     <form id="editor" hidden autocomplete="off">
       <label><span data-i18n="labelName">Name</span> <input id="name" type="text"></label>
       <div id="nameErr" class="err" hidden></div>
@@ -49,6 +62,7 @@
         <div id="richHost" class="rt-host" hidden></div>
         <button id="maxBtn" class="cancel maxbtn" type="button" hidden>&#x2922;</button>
       </div>
+      <button type="button" id="attachBtn" class="attachbtn" hidden data-i18n="attachmentsButtonAdd">No attachments yet</button>
       <div id="contentErr" class="err" hidden></div>
       <div id="editorNotice" class="notice" role="status" hidden></div>
       <div class="saverow">

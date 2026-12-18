@@ -389,7 +389,7 @@
     "message": "Trotzdem speichern"
   },
   "largeWarning": {
-    "message": "Dieses Snippet ist groß. Große Snippets verlangsamen Suche, Synchronisierung und Einfügen. Größe: $KB$ kB",
+    "message": "Dieses Snippet ist groß ($KB$ kB). Große Snippets verlangsamen Suche, Synchronisierung und Einfügen. Besser als Anhang speichern.",
     "placeholders": {
       "kb": {
         "content": "$1",
@@ -760,5 +760,189 @@
   "titleAddType": {
     "message": "Als welchen Typ hinzufügen?",
     "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
+  },
+  "attachmentsTitle": {
+    "message": "Anhänge",
+    "description": "Heading of the list of files attached to a snippet."
+  },
+  "attachmentsButtonAdd": {
+    "message": "Noch keine Anhänge",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
+  },
+  "attachmentsButtonOne": {
+    "message": "Anhänge ansehen (1)",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
+  },
+  "attachmentsButtonMany": {
+    "message": "Anhänge ansehen ($COUNT$)",
+    "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentsBack": {
+    "message": "Zurück",
+    "description": "Accessible label of the back arrow that closes the attachments pane."
+  },
+  "attachmentDelete": {
+    "message": "Löschen",
+    "description": "Button next to an attached file that deletes the file."
+  },
+  "attachmentReally": {
+    "message": "Wirklich?",
+    "description": "Second-click confirmation label on an attachment's Delete button."
+  },
+  "attachmentFileMissing": {
+    "message": "Datei nicht gefunden",
+    "description": "Shown on an attachment row when the file is no longer in Dropbox."
+  },
+  "attachmentRemoveEntry": {
+    "message": "Eintrag entfernen",
+    "description": "Button on a missing attachment row that removes the stale list entry."
+  },
+  "attachmentsSignIn": {
+    "message": "Bei Dropbox anmelden",
+    "description": "Hint under the attachment list when Dropbox is not linked; attachment actions are disabled."
+  },
+  "attachmentsOffline": {
+    "message": "Offline",
+    "description": "Hint under the attachment list when the device is offline; attachment actions are disabled."
+  },
+  "attachmentOpenFailed": {
+    "message": "Die Datei konnte nicht geöffnet werden.",
+    "description": "Error shown when opening an attachment in a browser tab failed."
+  },
+  "attachmentErrorGeneric": {
+    "message": "Die Anhang-Aktion ist fehlgeschlagen.",
+    "description": "Generic error shown when an attachment action fails for an unknown reason."
+  },
+  "attachmentErrorOffline": {
+    "message": "Sie sind offline.",
+    "description": "Error shown when an attachment action needs a connection."
+  },
+  "attachmentErrorNotLinked": {
+    "message": "Melden Sie sich zuerst bei Dropbox an.",
+    "description": "Error shown when an attachment action needs a linked Dropbox account."
+  },
+  "attachmentErrorFileMissing": {
+    "message": "Datei in Dropbox nicht gefunden.",
+    "description": "Error shown when an attached file no longer exists in Dropbox."
+  },
+  "attachmentErrorSnippetGone": {
+    "message": "Das Snippet existiert in Dropbox nicht mehr.",
+    "description": "Error shown when the snippet was deleted remotely during an attachment action."
+  },
+  "attachmentErrorManifestFailed": {
+    "message": "Die Dateiliste konnte nicht aktualisiert werden.",
+    "description": "Error shown when the snippet's attachment list could not be saved to Dropbox."
+  },
+  "attachmentErrorNoSpace": {
+    "message": "Nicht genug Dropbox-Speicherplatz.",
+    "description": "Error shown when Dropbox storage is full."
+  },
+  "attachmentErrorUploadFailed": {
+    "message": "Hochladen fehlgeschlagen.",
+    "description": "Error shown when uploading an attachment to Dropbox failed."
+  },
+  "attachmentErrorAborted": {
+    "message": "Abgebrochen.",
+    "description": "Error shown when an attachment action was cancelled."
+  },
+  "attachmentAdd": {
+    "message": "Anhänge hochladen",
+    "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
+  },
+  "attachmentUploading": {
+    "message": "Wird hochgeladen… $PERCENT$ %",
+    "description": "Progress text next to a file being uploaded; PERCENT is a number from 0 to 100.",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "attachmentCancel": {
+    "message": "Abbrechen",
+    "description": "Link that cancels the running upload."
+  },
+  "attachmentNoSpace": {
+    "message": "Nicht genug Dropbox-Speicherplatz: $NEEDED$ nötig, $FREE$ frei.",
+    "description": "Error when the files do not fit into the Dropbox account; both values are sizes.",
+    "placeholders": {
+      "needed": {
+        "content": "$1",
+        "example": "12.5 MB"
+      },
+      "free": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "attachmentUploadFailed": {
+    "message": "$COUNT$ Datei(en) fehlgeschlagen: $REASON$",
+    "description": "Summary after an upload when some files failed; REASON is an error sentence.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "Upload failed."
+      }
+    }
+  },
+  "attachmentAdded": {
+    "message": "$COUNT$ Datei(en) hinzugefügt.",
+    "description": "Summary after an upload when files were attached.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentSaveFirst": {
+    "message": "Speichern Sie zuerst das Snippet.",
+    "description": "Hint next to the disabled Add attachment button while the snippet is not saved yet."
+  },
+  "attachmentLeaveWarning": {
+    "message": "Ein Upload läuft noch. Trotzdem verlassen?",
+    "description": "Text for the browser's leave-page prompt while files are uploading."
+  },
+  "attachmentManifestFailed": {
+    "message": "Die Dateiliste konnte nicht aktualisiert werden. Die Datei ist möglicherweise trotzdem in Dropbox.",
+    "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
+  },
+  "attachmentDismiss": {
+    "message": "Ausblenden",
+    "description": "Link that hides the list of files that failed to upload."
+  },
+  "attachmentDeleteAll": {
+    "message": "Dieses Snippet hat $COUNT$ angehängte Datei(en). Sie werden auch aus Dropbox gelöscht. Das lässt sich nicht rückgängig machen.",
+    "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentDeleteAllConfirm": {
+    "message": "Snippet und Dateien löschen",
+    "description": "Button that deletes a snippet together with its attached files."
+  },
+  "attachmentDeleteKeep": {
+    "message": "Dieses Snippet hat angehängte Dateien. Sie sind nicht bei Dropbox angemeldet, daher bleiben die Dateien in Dropbox erhalten.",
+    "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
+  },
+  "attachmentDeleteOffline": {
+    "message": "Sie sind offline. Ein Snippet mit angehängten Dateien kann erst gelöscht werden, wenn Sie wieder online sind.",
+    "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

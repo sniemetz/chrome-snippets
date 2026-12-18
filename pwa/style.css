@@ -123,3 +123,12 @@ button.danger.armed { background: var(--error); color: var(--bg); }
 .rt-surface a { color: var(--accent); }
 .rt-surface hr { border: 0; border-top: 1px solid var(--muted); margin: .6em 0; }
 .rt-surface table { margin: 0 0 .6em; }
+
+/* Attachments (detail view) */
+.attachments { margin-top: 16px; }
+.attachments h3 { margin: 0 0 8px; font-size: 16px; }
+.attlist { list-style: none; margin: 0 0 8px; padding: 0; }
+.attrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.attrow .attname { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; background: none; border: 0; padding: 4px 0; }
+.attrow button.danger { align-self: auto; }
+.attmissing { color: var(--error); font-size: 14px; }

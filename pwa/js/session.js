@@ -2,20 +2,25 @@
 import { createDropboxAuth, makePkce, buildAuthUrl } from "../lib/dropbox-auth.js";
 import { createDropbox } from "../lib/dropbox.js";
 import { createPending } from "../lib/dropbox-pending.js";
+import { createAttachments } from "../lib/attachments.js";
 
 const STATE = "pwaState"; // area key: createPending stores only verifier and mode
 const ACCOUNT = "account";
 const UNVERIFIED = "sessionUnverified"; // set while a sign-in has replaced the tokens but the cache has not been checked against the account yet
 
 // wipeCache(): drop snippets and sync records, keep tokens/account. clearAll(): drop everything (sign-out).
-export function createSession({ fetch, area, appKey, redirectUri, wipeCache, clearAll }) {
+export function createSession({ fetch, area, appKey, redirectUri, wipeCache, clearAll, store }) {
   const auth = createDropboxAuth({ fetch, area, appKey });
   const folder = createDropbox({ fetch, auth });
   const pending = createPending({ area });
   const dropPending = () => Promise.all([pending.clear(), area.remove(STATE)]);
 
+  // Attachment operations (needs the app's store); linked = signed in with Dropbox.
+  const attachments = store ? createAttachments({ folder, store, isLinked: () => auth.hasLink() }) : null;
+
   return {
     folder,
+    attachments,
 
     // Returns the Dropbox authorize URL to navigate to.
     async begin() {

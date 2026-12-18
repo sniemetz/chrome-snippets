@@ -35,3 +35,30 @@ test("the Add snippet type picker offers the four types and Cancel", () => {
   for (const ty of ["text", "html", "rich", "md"]) assert.match(m, new RegExp(`data-type="${ty}"`));
   assert.match(m, /id="typeModalCancel"/);
 });
+
+test("the attachments pane is a sibling panel next to the tags and sync panels; the form has only the button", () => {
+  const editor = html.match(/<form id="editor"[\s\S]*?<\/form>/)[0];
+  assert.ok(!editor.includes('id="attachments"'), "#attachments section must be gone");
+  assert.match(editor, /<button[^>]*id="attachBtn"/);
+  assert.match(html, /<div id="tagsPanel"[^>]*><\/div>\s*<div id="syncPanel"[^>]*><\/div>\s*<section id="attachPane"/);
+});
+
+test("the pane has back control, Add button, hidden multi file input and progress list, with fallback text", () => {
+  const sec = html.match(/<section id="attachPane"[\s\S]*?<\/section>/)[0];
+  assert.match(sec, /hidden/);
+  assert.match(sec, /<button[^>]*id="attachBack"[^>]*data-i18n-aria-label="attachmentsBack"/);
+  assert.match(sec, /data-i18n="attachmentsTitle">Attachments</);
+  assert.match(sec, /<button[^>]*id="attachmentAdd"[^>]*data-i18n="attachmentAdd"[^>]*>Upload attachments</);
+  const input = sec.match(/<input[^>]*id="attachmentFile"[^>]*>/)?.[0];
+  assert.ok(input, "file input missing");
+  assert.match(input, /type="file"/);
+  assert.match(input, /\bmultiple\b/);
+  assert.match(input, /\bhidden\b/);
+  assert.match(sec, /id="attachmentsProgress"/);
+  assert.match(sec, /id="attachmentsList"/);
+});
+
+test("the slide-in respects prefers-reduced-motion", () => {
+  const css = readFileSync(new URL("../extension/popup/popup.css", import.meta.url), "utf8");
+  assert.match(css, /prefers-reduced-motion/);
+});

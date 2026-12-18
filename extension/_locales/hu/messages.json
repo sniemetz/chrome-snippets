@@ -389,7 +389,7 @@
     "message": "Mentés így is"
   },
   "largeWarning": {
-    "message": "Ez a részlet nagy. A nagy részletek lassítják a keresést, a szinkronizálást és a beillesztést. Méret: $KB$ kB",
+    "message": "Ez a részlet nagy ($KB$ kB). A nagy részletek lassítják a keresést, a szinkronizálást és a beillesztést. Inkább csatoljon fájlt.",
     "placeholders": {
       "kb": {
         "content": "$1",
@@ -760,5 +760,189 @@
   "titleAddType": {
     "message": "Milyen típusként adja hozzá?",
     "description": "Question in the picker shown when adding selected page text as a snippet; the buttons are the four snippet types."
+  },
+  "attachmentsTitle": {
+    "message": "Mellékletek",
+    "description": "Heading of the list of files attached to a snippet."
+  },
+  "attachmentsButtonAdd": {
+    "message": "Még nincs melléklet",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has no attachments."
+  },
+  "attachmentsButtonOne": {
+    "message": "Mellékletek megtekintése (1)",
+    "description": "Button in the snippet form that opens the attachments pane, shown when the snippet has exactly one attachment."
+  },
+  "attachmentsButtonMany": {
+    "message": "Mellékletek megtekintése ($COUNT$)",
+    "description": "Button in the snippet form that opens the attachments pane; COUNT is the number of attached files (2 or more).",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentsBack": {
+    "message": "Vissza",
+    "description": "Accessible label of the back arrow that closes the attachments pane."
+  },
+  "attachmentDelete": {
+    "message": "Törlés",
+    "description": "Button next to an attached file that deletes the file."
+  },
+  "attachmentReally": {
+    "message": "Biztosan?",
+    "description": "Second-click confirmation label on an attachment's Delete button."
+  },
+  "attachmentFileMissing": {
+    "message": "A fájl nem található",
+    "description": "Shown on an attachment row when the file is no longer in Dropbox."
+  },
+  "attachmentRemoveEntry": {
+    "message": "Bejegyzés eltávolítása",
+    "description": "Button on a missing attachment row that removes the stale list entry."
+  },
+  "attachmentsSignIn": {
+    "message": "Jelentkezzen be a Dropboxba",
+    "description": "Hint under the attachment list when Dropbox is not linked; attachment actions are disabled."
+  },
+  "attachmentsOffline": {
+    "message": "Offline",
+    "description": "Hint under the attachment list when the device is offline; attachment actions are disabled."
+  },
+  "attachmentOpenFailed": {
+    "message": "A fájlt nem sikerült megnyitni.",
+    "description": "Error shown when opening an attachment in a browser tab failed."
+  },
+  "attachmentErrorGeneric": {
+    "message": "A melléklettel végzett művelet sikertelen volt.",
+    "description": "Generic error shown when an attachment action fails for an unknown reason."
+  },
+  "attachmentErrorOffline": {
+    "message": "Nincs internetkapcsolat.",
+    "description": "Error shown when an attachment action needs a connection."
+  },
+  "attachmentErrorNotLinked": {
+    "message": "Először jelentkezzen be a Dropboxba.",
+    "description": "Error shown when an attachment action needs a linked Dropbox account."
+  },
+  "attachmentErrorFileMissing": {
+    "message": "A fájl nem található a Dropboxban.",
+    "description": "Error shown when an attached file no longer exists in Dropbox."
+  },
+  "attachmentErrorSnippetGone": {
+    "message": "A részlet már nem létezik a Dropboxban.",
+    "description": "Error shown when the snippet was deleted remotely during an attachment action."
+  },
+  "attachmentErrorManifestFailed": {
+    "message": "A fájllistát nem sikerült frissíteni.",
+    "description": "Error shown when the snippet's attachment list could not be saved to Dropbox."
+  },
+  "attachmentErrorNoSpace": {
+    "message": "Nincs elég hely a Dropboxban.",
+    "description": "Error shown when Dropbox storage is full."
+  },
+  "attachmentErrorUploadFailed": {
+    "message": "A feltöltés sikertelen volt.",
+    "description": "Error shown when uploading an attachment to Dropbox failed."
+  },
+  "attachmentErrorAborted": {
+    "message": "Megszakítva.",
+    "description": "Error shown when an attachment action was cancelled."
+  },
+  "attachmentAdd": {
+    "message": "Mellékletek feltöltése",
+    "description": "Button that opens a file picker to attach files to the snippet (in the toolbar popup it opens the manager window)."
+  },
+  "attachmentUploading": {
+    "message": "Feltöltés… $PERCENT$%",
+    "description": "Progress text next to a file being uploaded; PERCENT is a number from 0 to 100.",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "attachmentCancel": {
+    "message": "Mégse",
+    "description": "Link that cancels the running upload."
+  },
+  "attachmentNoSpace": {
+    "message": "Nincs elég hely a Dropboxban: $NEEDED$ szükséges, $FREE$ szabad.",
+    "description": "Error when the files do not fit into the Dropbox account; both values are sizes.",
+    "placeholders": {
+      "needed": {
+        "content": "$1",
+        "example": "12.5 MB"
+      },
+      "free": {
+        "content": "$2",
+        "example": "3.0 MB"
+      }
+    }
+  },
+  "attachmentUploadFailed": {
+    "message": "$COUNT$ fájl sikertelen: $REASON$",
+    "description": "Summary after an upload when some files failed; REASON is an error sentence.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "Upload failed."
+      }
+    }
+  },
+  "attachmentAdded": {
+    "message": "$COUNT$ fájl hozzáadva.",
+    "description": "Summary after an upload when files were attached.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentSaveFirst": {
+    "message": "Először mentse a részletet.",
+    "description": "Hint next to the disabled Add attachment button while the snippet is not saved yet."
+  },
+  "attachmentLeaveWarning": {
+    "message": "Még fut egy feltöltés. Mégis elhagyja az oldalt?",
+    "description": "Text for the browser's leave-page prompt while files are uploading."
+  },
+  "attachmentManifestFailed": {
+    "message": "A fájllistát nem sikerült frissíteni. A fájl lehet, hogy mégis a Dropboxban van.",
+    "description": "Shown under a file whose upload finished but whose entry could not be saved to the snippet's attachment list."
+  },
+  "attachmentDismiss": {
+    "message": "Elrejtés",
+    "description": "Link that hides the list of files that failed to upload."
+  },
+  "attachmentDeleteAll": {
+    "message": "Ennek a részletnek $COUNT$ csatolt fájlja van. Ezek a Dropboxból is törlődnek. Ez nem vonható vissza.",
+    "description": "Confirmation before deleting a snippet that has attachments. COUNT is the number of attached files.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "attachmentDeleteAllConfirm": {
+    "message": "Részlet és fájlok törlése",
+    "description": "Button that deletes a snippet together with its attached files."
+  },
+  "attachmentDeleteKeep": {
+    "message": "Ennek a részletnek csatolt fájljai vannak. Nincs bejelentkezve a Dropboxba, ezért a fájlok a Dropboxban maradnak.",
+    "description": "Warning before deleting a snippet with attachments while not signed in to Dropbox."
+  },
+  "attachmentDeleteOffline": {
+    "message": "Nincs internetkapcsolat. A csatolt fájlokkal rendelkező részlet csak akkor törölhető, ha újra online van.",
+    "description": "Error shown when deleting a snippet with attachments is blocked because the device is offline."
   }
 }

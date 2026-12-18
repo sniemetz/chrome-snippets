@@ -352,3 +352,64 @@ test("equal modified, name, content and tags but different type (rich) is not th
   await run(c);
   assert.equal(c.folder.files.get("a").snippet.type, "rich");
 });
+
+// D13: attachments are remote-authoritative in conflicts.
+const att = (name) => ({ name, id: `id-${name}`, size: 1 });
+async function attLinked(localAtt) {
+  const c = await setup({ local: [sn("a", { attachments: localAtt })] });
+  await run(c, { firstLink: true });
+  return c;
+}
+test("conflict, local wins: pushed record keeps the folder's attachments, local content", async () => {
+  const c = await attLinked([]);
+  await c.store.update("a", { name: "a", content: "local edit", tags: [] });
+  c.folder.put(sn("a", { content: "folder edit", modified: 50, attachments: [att("f.pdf")] }));
+  await run(c);
+  const pushed = c.folder.files.get("a").snippet;
+  assert.equal(pushed.content, "local edit");
+  assert.deepEqual(pushed.attachments, [att("f.pdf")]);
+  assert.deepEqual((await c.store.get("a")).attachments, [att("f.pdf")]);
+});
+test("conflict, folder wins: pulled record carries the folder's attachments", async () => {
+  const c = await attLinked([att("l.pdf")]);
+  await c.store.update("a", { name: "a", content: "local edit", tags: [] });
+  c.folder.put(sn("a", { content: "folder edit", modified: 9000, attachments: [att("f.pdf")] }));
+  await run(c);
+  const got = await c.store.get("a");
+  assert.equal(got.content, "folder edit");
+  assert.deepEqual(got.attachments, [att("f.pdf")]);
+});
+test("conflict identical except attachments: pulled, nothing pushed", async () => {
+  const c = await attLinked([]);
+  await c.store.update("a", { name: "a", content: "same edit", tags: [] });
+  await c.store.setAttachments("a", [att("l.pdf")]);
+  const local = await c.store.get("a");
+  c.folder.put({ ...local, attachments: [att("f.pdf")] });
+  c.folder.calls.write.length = 0;
+  await run(c);
+  assert.deepEqual((await c.store.get("a")).attachments, [att("f.pdf")]);
+  assert.deepEqual(c.folder.calls.write, []);
+});
+test("non-conflict push writes local attachments unchanged", async () => {
+  const c = await attLinked([att("l.pdf")]);
+  await c.store.update("a", { name: "a", content: "local edit", tags: [] });
+  await run(c);
+  assert.deepEqual(c.folder.files.get("a").snippet.attachments, [att("l.pdf")]);
+});
+
+test('resolve "local" on guard-tripped conflicts keeps the folder attachments (D13)', async () => {
+  const c = await linked(names(10).map((i) => sn(i)));
+  for (const i of names(6)) {
+    await c.store.update(i, { name: `L-${i}`, content: "local edit", tags: ["t"] });
+    c.folder.put(sn(i, { content: "folder edit", modified: 9000, attachments: [{ name: "f.pdf", id: "id-f", size: 1 }] }));
+  }
+  assert.equal((await run(c)).status, "needs-decision");
+  assert.equal((await run(c, { resolve: "local" })).status, "ok");
+  for (const i of names(6)) {
+    const p = c.folder.files.get(i).snippet;
+    assert.equal(p.content, "local edit");
+    assert.equal(p.name, `L-${i}`);
+    assert.deepEqual(p.tags, ["t"]);
+    assert.deepEqual(p.attachments, [{ name: "f.pdf", id: "id-f", size: 1 }]);
+  }
+});

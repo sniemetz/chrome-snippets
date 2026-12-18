@@ -23,6 +23,12 @@ import { copyWithFeedback, copyTextWithFeedback, copyHtmlWithFeedback, cancelFla
 import { mountTagsPanel } from "./tags-panel.js";
 import { mountSyncPanel } from "./sync-panel.js";
 import { createSyncState, needsAttention } from "../lib/sync-state.js";
+import { createAttachments, AttachmentError } from "../lib/attachments.js";
+import { deletePlan, attachmentErrorKey, parseOpenAttachments } from "../lib/attachments-model.js";
+import { createDropbox } from "../lib/dropbox.js";
+import { createDropboxAuth } from "../lib/dropbox-auth.js";
+import { DROPBOX_APP_KEY } from "../lib/dropbox-config.js";
+import { mountAttachmentsPanel } from "./attachments-panel.js";
 
 const $ = (id) => document.getElementById(id);
 const view = viewFromSearch(location.search);
@@ -46,6 +52,21 @@ let editing = false; // existing snippets open read-only; "new" is always editin
 let promptShown = false; // an in-pane prompt replaces the editor buttons
 let selfWriting = false; // true while this page writes, so its own storage events are not "other device" changes
 let debounce;
+
+// ---------- attachments ----------
+const dropboxFolder = () => createDropbox({ fetch: (...a) => fetch(...a), auth: createDropboxAuth({ fetch: (...a) => fetch(...a), area: chrome.storage.local, appKey: DROPBOX_APP_KEY }) });
+async function attachmentsPanelState() {
+  return { linked: !!(await createSyncState(chrome.storage.local).get()).linked, online: navigator.onLine };
+}
+const attachmentsApi = createAttachments({
+  folder: dropboxFolder(), store, isOnline: () => navigator.onLine,
+  isLinked: async () => !!(await createSyncState(chrome.storage.local).get()).linked,
+});
+const attachmentsPanel = mountAttachmentsPanel({
+  host: $("attachPane"), api: attachmentsApi, t, showStatus, view,
+  getState: attachmentsPanelState,
+  getSnippet: (id) => store.get(id),
+});
 
 // ---------- status / confirm ----------
 let statusTimer;
@@ -130,6 +151,7 @@ async function reload() {
   metas = await store.listMeta();
   renderTagFilter();
   await renderList();
+  if (mode === "edit" && selectedId) attachmentsPanel.render(await store.get(selectedId));
 }
 
 // ---------- editor ----------
@@ -308,6 +330,7 @@ function setEditor(m, snippet, { content = "", type = "text", editing: ed = m ==
   $("deleteBtn").disabled = m !== "edit";
   updateSaveState();
   markSelected();
+  attachmentsPanel.render(m === "edit" ? snippet : null, { unsaved: m === "new" });
 }
 function guardUnsaved(proceed) {
   if (!isDirty()) return proceed();
@@ -543,19 +566,31 @@ function setDeleteArmed(on) {
   $("newBtn").classList.toggle("cancel", on);
   $("deleteBtn").textContent = on ? t("btnReallyDelete") : t("btnDelete");
 }
-$("deleteBtn").onclick = async () => {
-  if (!deleteArmed) { setDeleteArmed(true); return; }
-  setDeleteArmed(false);
+async function performDelete(id, opts) {
   selfWriting = true;
   try {
-    await store.remove(selectedId);
+    if (opts) await attachmentsApi.deleteSnippet(id, opts); else await store.remove(id);
     await reload();
+  } catch (e) {
+    showStatus(t(attachmentErrorKey(e instanceof AttachmentError ? e.code : undefined)), true); // snippet stays; non-attachment errors get the generic text
+    return;
   } finally {
     selfWriting = false;
   }
   if (queued !== null) { startAdd(); return; }
   endAddMode();
   setEditor("none", null);
+}
+$("deleteBtn").onclick = async () => {
+  if (!deleteArmed) { setDeleteArmed(true); return; }
+  setDeleteArmed(false);
+  const id = selectedId;
+  const attachments = (await store.get(id))?.attachments ?? [];
+  const plan = deletePlan(attachments, await attachmentsPanelState());
+  if (plan === "plain") { await performDelete(id, null); return; }
+  if (plan === "blocked-offline") { showStatus(t("attachmentDeleteOffline"), true); return; }
+  if (plan === "prompt") askConfirm(t("attachmentDeleteAll", [String(attachments.length)]), t("btnCancel"), t("attachmentDeleteAllConfirm"), () => performDelete(id, {}));
+  else askConfirm(t("attachmentDeleteKeep"), t("btnCancel"), t("btnDelete"), () => performDelete(id, { unlinkedOk: true }));
 };
 document.addEventListener("click", (e) => { if (deleteArmed && e.target !== $("deleteBtn") && e.target !== $("newBtn")) setDeleteArmed(false); }, true);
 document.addEventListener("keydown", (e) => {
@@ -624,6 +659,7 @@ if (view === "window") {
   chrome.storage.session.onChanged.addListener((c) => {
     if (c.pendingNew?.newValue) applyPendingNew();
     if (c.openPanel?.newValue) applyOpenPanel();
+    if (c.openAttachments?.newValue) applyOpenAttachments();
   });
 }
 // The toolbar gate asks the manager to open on the Sync panel (a hint in session storage, like pendingNew).
@@ -632,6 +668,27 @@ async function applyOpenPanel() {
   if (!openPanel) return;
   await chrome.storage.session.remove("openPanel");
   if (openPanel === "sync" && syncPanel) guardUnsaved(showSyncPanel);
+}
+// The toolbar popup hands a snippet over (D21/D22): open it in the manager with its attachments pane showing.
+async function applyOpenAttachments() {
+  const { openAttachments } = await chrome.storage.session.get("openAttachments");
+  if (openAttachments === undefined) return;
+  await chrome.storage.session.remove("openAttachments");
+  const id = parseOpenAttachments(openAttachments);
+  if (!id) return;
+  guardUnsaved(async () => {
+    const s = await store.get(id);
+    if (!s) return; // unknown id: ignored
+    dropQueued();
+    endAddMode();
+    if (![...$("list").children].some((li) => li.dataset.id === id)) { // the filter hides it: reset search and tag
+      $("search").value = "";
+      $("tagFilter").value = "";
+      await renderList();
+    }
+    setEditor("edit", s);
+    attachmentsPanel.openPane();
+  });
 }
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== "local") return;
@@ -707,5 +764,6 @@ if (view === "window") {
     onStatus: (t, isErr) => showStatus(t, isErr),
   });
   await applyOpenPanel();
+  await applyOpenAttachments();
   await applyPendingNew(); // only the window consumes "Add as snippet" text
 }

@@ -9,6 +9,7 @@ import { mountEditor } from "./js/editor.js";
 import { mountTags } from "./js/tags-screen.js";
 import { syncStatus, syncBanner } from "./js/status.js";
 import { renderRich } from "./js/rich-view.js";
+import { renderAttachments } from "./js/attachments-view.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
@@ -152,6 +153,14 @@ function renderDetail() {
   $("detailRich").hidden = !rich;
   if (rich) renderRich($("detailRich"), sn.content);
   else $("detailContent").textContent = detailText(sn);
+  // The main view is only shown while signed in, so linked is true here; offline disables the actions.
+  renderAttachments($("detailAttachments"), { snippet: sn, api: session.attachments, linked: true, online: navigator.onLine, t, toast, onChange: reloadSelected });
+}
+// An attachment action changed the stored snippet (its attachments only): re-read it for the open detail view.
+async function reloadSelected(id) {
+  if (state.selectedId !== id) return;
+  state.selected = (await store.get(id)) ?? state.selected;
+  renderDetail();
 }
 async function openDetail(id) {
   const sn = await store.get(id);
@@ -184,6 +193,7 @@ async function openEditor(id, { keepHistory = false } = {}) {
   document.body.classList.add("editing");
   const handle = mountEditor(pane, {
     editor, tags: allTags(state.metas), t,
+    attach: { api: session.attachments, state: () => ({ linked: true, online: navigator.onLine }) },
     onSaved: (sn) => finishEditor({ savedId: sn.id, wasNew: !editorView.id }),
     onDeleted: () => finishEditor({ deleted: true }),
     onClose: () => finishEditor({}),
@@ -370,7 +380,7 @@ async function main() {
   area = createArea(idb);
   const data = createData(area);
   store = data.store;
-  session = createSession({ fetch: fetch.bind(globalThis), area, appKey: APP_KEY, redirectUri: REDIRECT_URI, wipeCache: data.wipeCache, clearAll: data.clearAll });
+  session = createSession({ fetch: fetch.bind(globalThis), area, appKey: APP_KEY, redirectUri: REDIRECT_URI, wipeCache: data.wipeCache, clearAll: data.clearAll, store });
   syncer = createSyncer({ store, folder: session.folder, area });
 
   $("signinBtn").onclick = startSignIn;
@@ -380,8 +390,8 @@ async function main() {
   $("editBtn").onclick = () => openEditor(state.selectedId);
   $("folderWinsBtn").onclick = () => refresh({ resolve: "folder" });
   $("localWinsBtn").onclick = () => refresh({ resolve: "local" });
-  addEventListener("online", () => { if (!$("main").hidden) refresh(); });
-  addEventListener("offline", () => { if (!$("main").hidden) renderStatus().catch(() => {}); });
+  addEventListener("online", () => { if (!$("main").hidden) { renderDetail(); refresh(); } });
+  addEventListener("offline", () => { if (!$("main").hidden) { renderDetail(); renderStatus().catch(() => {}); } });
   $("menuBtn").onclick = () => { const m = $("menu"); m.hidden = !m.hidden; $("menuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
   $("signOutBtn").onclick = signOut;
   $("q").oninput = (e) => { state.query = e.target.value; scheduleSearch(); };

@@ -14,6 +14,7 @@ ChromeSnippets is a Chrome extension that stores text snippets and pastes them i
 Only if you turn on Dropbox sync:
 
 - Your snippets are uploaded to, and downloaded from, **your own Dropbox account**, in the app folder `Apps/<app name>/` (one JSON file per snippet). The extension talks directly to `api.dropboxapi.com` and `content.dropboxapi.com`.
+- If you attach files to a snippet, the files are uploaded to the `attachments/` folder inside the same app folder. To view a file, the extension asks Dropbox for a temporary link and opens it in a browser tab. This uses the same Dropbox hosts; no other server is involved.
 - When you sign in or the access token is renewed, the extension talks to Dropbox's OAuth endpoint with the extension's public app key. No developer-operated server is involved.
 - Dropbox processes this data under its own terms and privacy policy: <https://www.dropbox.com/privacy>.
 
@@ -32,7 +33,7 @@ Without sync, nothing is sent anywhere. The extension has no analytics, telemetr
 The project also offers a web app for Android at <https://sniemetz.github.io/chrome-snippets/>, hosted on GitHub Pages. It has no server of its own and no analytics. If you use it:
 
 - It stores a Dropbox access token and refresh token, your Dropbox account name, and a copy of your snippets in the browser's storage (IndexedDB) on that device. Nothing is encrypted; anyone with access to the unlocked device can read it.
-- It talks directly to `api.dropboxapi.com`, `content.dropboxapi.com` and Dropbox's sign-in page, to read your snippets from your own Dropbox account and to write the changes you make in the app (create, edit, delete, rename tags) back to that account.
+- It talks directly to `api.dropboxapi.com`, `content.dropboxapi.com` and Dropbox's sign-in page, to read your snippets from your own Dropbox account and to write the changes you make in the app (create, edit, delete, rename tags, attach and remove files) back to that account. Attached files are uploaded to `attachments/` in the app folder and opened from a temporary Dropbox link in a browser tab.
 - GitHub serves the page and may log ordinary web requests under its own terms (<https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>). The developer receives no data.
 - **Sign out** in the app revokes the token and deletes the token and the snippet copy from that device.
 

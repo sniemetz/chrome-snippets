@@ -1,6 +1,7 @@
 import { planSync } from "./sync-plan.js";
 import { decideClash } from "./name-clash.js";
 import { FolderReadError } from "./snippet-file.js";
+import { withSnippetLock } from "./snippet-lock.js";
 
 const lc = (s) => s.toLowerCase();
 const SAVE_EVERY = 25; // persist `synced` this often, so a stopped run does not look like mass conflicts
@@ -107,24 +108,39 @@ export async function runSync({ store, folder, state, now = Date.now, resolve = 
       if (file.modified > local.modified) return pull(file, fileMod.get(id));
       const same = file.modified === local.modified && file.name === local.name && file.content === local.content
         && file.tags.join("\u0000") === local.tags.join("\u0000") && file.type === local.type;
-      if (same) { record(local, fileMod.get(id)); return; }
+      // D13: attachments are remote-authoritative; the "same" check ignores them.
+      const remoteAtt = file.attachments ?? [];
+      if (same) {
+        if (JSON.stringify(local.attachments ?? []) !== JSON.stringify(remoteAtt)) return pull(file, fileMod.get(id));
+        record(local, fileMod.get(id));
+        return;
+      }
+      if (JSON.stringify(local.attachments ?? []) !== JSON.stringify(remoteAtt)) await store.setAttachments(id, remoteAtt);
       return push(id);
     }
 
     for (const a of plan.actions) {
       if ((await folder.permission()) !== "granted") { status = "paused"; code = "SIGNIN_NEEDED"; break; }
       try {
-        let type = a.type;
-        if (plan.guard.tripped) {
-          if (resolve === "folder" && (type === "deleteFile" || type === "conflict")) type = "pull";
-          else if (resolve === "local" && (type === "deleteLocal" || type === "conflict")) type = "push";
-        }
-        if (type === "push") await push(a.id);
-        else if (type === "pull") await pull(await folder.read(a.id), fileMod.get(a.id));
-        else if (type === "conflict") await conflict(a.id);
-        else if (type === "deleteLocal") { await store.removeMany([a.id]); byId.delete(a.id); delete synced[a.id]; counts.deletedLocal++; }
-        else if (type === "deleteFile") { await folder.remove(a.id); delete synced[a.id]; counts.deletedFiles++; }
-        else if (type === "forget") delete synced[a.id];
+        // One lock per snippet id for the whole action (push/pull/conflict/delete call each other, so lock here only).
+        await withSnippetLock(a.id, async () => {
+          let type = a.type;
+          if (plan.guard.tripped) {
+            if (resolve === "folder" && (type === "deleteFile" || type === "conflict")) type = "pull";
+            else if (resolve === "local" && (type === "deleteLocal" || type === "conflict")) type = "push";
+          }
+          if (type === "push" && a.type === "conflict") {
+            // D13 also holds when the user answers "keep local": attachments come from the folder copy.
+            const file = await folder.read(a.id);
+            if (await store.get(a.id)) await store.setAttachments(a.id, file.attachments ?? []);
+            await push(a.id);
+          } else if (type === "push") await push(a.id);
+          else if (type === "pull") await pull(await folder.read(a.id), fileMod.get(a.id));
+          else if (type === "conflict") await conflict(a.id);
+          else if (type === "deleteLocal") { await store.removeMany([a.id]); byId.delete(a.id); delete synced[a.id]; counts.deletedLocal++; }
+          else if (type === "deleteFile") { await folder.remove(a.id); delete synced[a.id]; counts.deletedFiles++; }
+          else if (type === "forget") delete synced[a.id];
+        });
         done++;
       } catch (err) {
         // One bad file never stops the run, but a lost permission does (it also explains a failed write).
