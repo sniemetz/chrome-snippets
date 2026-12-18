@@ -44,3 +44,11 @@ test("skipped files add a count to a synced status", () => {
   assert.deepEqual(r.detail, { skipped: 2 });
   assert.equal(syncStatus(st(), on).detail, undefined);
 });
+
+import { syncBanner } from "../pwa/js/status.js";
+test("syncBanner: a paused run asks to sign in again, an error says offline, ok and a pending decision show no banner", () => {
+  assert.equal(syncBanner({ status: "paused" }), "reauth");
+  assert.equal(syncBanner({ status: "error" }), "offline");
+  assert.equal(syncBanner({ status: "ok" }), null);
+  assert.equal(syncBanner({ status: "needs-decision" }), null);
+});

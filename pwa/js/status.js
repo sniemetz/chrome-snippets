@@ -24,3 +24,10 @@ export function syncStatus(state, { online, now }) {
   if (state.code === "FILES_SKIPPED" && state.skipped) out.detail = { skipped: state.skipped };
   return out;
 }
+
+// Banner after a sync run (runSync returns its status instead of throwing): "reauth" | "offline" | null.
+export function syncBanner(result) {
+  if (result.status === "paused") return "reauth";
+  if (result.status === "error") return "offline";
+  return null;
+}

@@ -7,7 +7,7 @@ import { createSyncer } from "./js/sync.js";
 import { createEditor } from "./js/editor-state.js";
 import { mountEditor } from "./js/editor.js";
 import { mountTags } from "./js/tags-screen.js";
-import { syncStatus } from "./js/status.js";
+import { syncStatus, syncBanner } from "./js/status.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
@@ -265,22 +265,29 @@ async function renderStatus() {
   }
 }
 
+// Runs may overlap (a save during a running sync): the syncer queues the later one after the earlier, so the edit is pushed.
+let running = 0;
 async function refresh(opts = {}) {
-  if (state.syncing) return;
+  running++;
   state.syncing = true;
   $("refreshBtn").disabled = true;
   $("refreshBtn").textContent = t("refreshing");
   renderStatus().catch(() => {});
   try {
-    await syncer.run(opts);
-    banner(null);
+    const kind = syncBanner(await syncer.run(opts));
+    if (kind === "reauth") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
+    else if (kind === "offline") banner(t("offline"));
+    else banner(null);
   } catch (err) {
     if (err?.name === "DropboxAuthError") banner(t("reauth"), { label: t("signInButton"), run: startSignIn });
     else banner(t("offline"));
   } finally {
-    state.syncing = false;
-    $("refreshBtn").disabled = false;
-    $("refreshBtn").textContent = t("refresh");
+    running--;
+    if (!running) {
+      state.syncing = false;
+      $("refreshBtn").disabled = false;
+      $("refreshBtn").textContent = t("refresh");
+    }
     await loadCache();
     await renderStatus();
     await checkEditorAfterSync();

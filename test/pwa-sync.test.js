@@ -145,3 +145,14 @@ test("markLinked records the account in the sync state", async () => {
   const st = await phone.syncer.state();
   assert.deepEqual([st.linked, st.account, st.accountId], [true, "Ada", "dbid:AAA"]);
 });
+
+test("a run requested while another is running still happens afterwards, so an edit saved mid-sync is pushed", async () => {
+  const { dbx, ext, phone } = await world();
+  await sync(phone); // link
+  const first = phone.syncer.run();
+  await phone.store.add(input("Saved mid-sync", "m"));
+  const second = phone.syncer.run();
+  await Promise.all([first, second]);
+  await sync(ext);
+  assert.deepEqual((await ext.store.listMeta()).map((m) => m.name), ["Saved mid-sync"]);
+});

@@ -29,7 +29,7 @@ export const STRINGS = {
   menu: "Menu",
   signedInAs: "Signed in as",
   signOut: "Sign out",
-  confirmSignOut: "Sign out and remove the saved snippets from this device?",
+  confirmSignOut: "Sign out and remove the saved snippets from this device? Changes not yet synced to Dropbox are lost.",
   offline: "Dropbox could not be reached. Showing saved snippets.",
   reauth: "Dropbox access has ended. Sign in again to refresh.",
   syncing: "Syncing…",
