@@ -8,6 +8,10 @@ const API = "https://api.dropboxapi.com/2";
 const CONTENT = "https://content.dropboxapi.com/2";
 const NAME_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.json$/;
 
+export const ATTACHMENT_CHUNK = 8 * 1024 * 1024;
+
+const abortError = () => new DOMException("Upload aborted", "AbortError");
+
 class DropboxHttpError extends Error {
   constructor(status, body) {
     super(`Dropbox request failed (${status})`);
@@ -153,6 +157,64 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
       const u = await (await rpc("/users/get_space_usage")).json();
       const a = u?.allocation?.allocated;
       return { used: Number(u?.used) || 0, allocated: Number.isFinite(a) ? a : Infinity };
+    },
+
+    // Single call up to ATTACHMENT_CHUNK, else an upload session (first chunk goes in start).
+    // Resolves with the server's name (after autorename). Rejects NO_SPACE / AbortError.
+    async uploadAttachment(snippetId, file, { onProgress, signal } = {}) {
+      const target = attachmentPath(snippetId, file.name);
+      const total = file.size;
+      const octet = "application/octet-stream";
+      const arg = (o) => ({ "Dropbox-API-Arg": JSON.stringify(o), "Content-Type": octet });
+      const checkAbort = () => { if (signal?.aborted) throw abortError(); };
+      const send = async (endpoint, o, body) => {
+        try {
+          return await call(`${CONTENT}/files/${endpoint}`, { headers: arg(o), body });
+        } catch (err) {
+          if (err instanceof DropboxHttpError && err.status === 409 && String(err.body).includes("insufficient_space")) err.code = "NO_SPACE";
+          throw err;
+        }
+      };
+      const commit = { path: target, mode: "add", autorename: true, mute: true };
+      let reported = 0;
+      const progress = (n) => { reported = Math.max(reported, n); onProgress?.(reported, total); };
+      let meta;
+      checkAbort();
+      if (total <= ATTACHMENT_CHUNK) {
+        meta = await (await send("upload", commit, file)).json();
+        progress(total);
+      } else {
+        const sessionId = (await (await send("upload_session/start", { close: false }, file.slice(0, ATTACHMENT_CHUNK))).json()).session_id;
+        let sent = ATTACHMENT_CHUNK;
+        let resynced = false;
+        progress(sent);
+        for (;;) {
+          checkAbort();
+          const last = total - sent <= ATTACHMENT_CHUNK;
+          const chunk = file.slice(sent, last ? total : sent + ATTACHMENT_CHUNK);
+          const cursor = { session_id: sessionId, offset: sent };
+          try {
+            if (last) {
+              meta = await (await send("upload_session/finish", { cursor, commit }, chunk)).json();
+              progress(total);
+              break;
+            }
+            await send("upload_session/append_v2", { cursor, close: false }, chunk);
+            sent += chunk.size;
+            resynced = false;
+            progress(sent);
+          } catch (err) {
+            let correct;
+            if (!resynced && err instanceof DropboxHttpError && err.status === 409) {
+              try { correct = JSON.parse(err.body)?.error?.correct_offset; } catch { /* not JSON */ }
+            }
+            if (!Number.isInteger(correct) || correct < 0 || correct > total) throw err;
+            resynced = true;
+            sent = correct;
+          }
+        }
+      }
+      return { name: meta.name, id: meta.id, size: meta.size };
     },
 
     // The account id is the identity; the name is for display only (names and emails are not unique).
