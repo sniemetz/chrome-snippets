@@ -1,4 +1,15 @@
-// All UI text in one place, so locales can be added later. Keys are checked against app.js and index.html by test/pwa-guards.test.js.
+// All UI text in one place (English here, other languages in js/locales/). The language follows the browser (navigator.languages), English as fallback. Keys are checked against app.js and index.html by test/pwa-guards.test.js.
+import de from "./locales/de.js";
+import es from "./locales/es.js";
+import fi from "./locales/fi.js";
+import fr from "./locales/fr.js";
+import hu from "./locales/hu.js";
+import it from "./locales/it.js";
+import ja from "./locales/ja.js";
+import nl from "./locales/nl.js";
+import pt_BR from "./locales/pt_BR.js";
+import ro from "./locales/ro.js";
+
 export const STRINGS = {
   appName: "Snippets",
   signInTitle: "Sign in to see your snippets",
@@ -173,8 +184,25 @@ export const STRINGS = {
   attachmentDeleteOffline: "You are offline. A snippet with attached files cannot be deleted until you are back online.",
 };
 
+export const LOCALES = { de, es, fi, fr, hu, it, ja, nl, "pt-BR": pt_BR, ro };
+
+// First browser language we have a table for ("pt-PT" and "pt" fall back to pt-BR); null means English.
+export function pickLocale(languages) {
+  for (const tag of languages ?? []) {
+    const lower = String(tag).toLowerCase();
+    if (lower === "pt" || lower.startsWith("pt-")) return "pt-BR";
+    const base = lower.split("-")[0];
+    if (base === "en") return null; // English first: stay English
+    if (base in LOCALES) return base;
+  }
+  return null;
+}
+
+export const LOCALE = pickLocale(typeof navigator === "undefined" ? [] : navigator.languages?.length ? navigator.languages : [navigator.language]);
+const TABLE = LOCALE ? LOCALES[LOCALE] : STRINGS;
+
 export const t = (key, vars = {}) => {
-  const s = STRINGS[key];
+  const s = TABLE[key] ?? STRINGS[key];
   if (s === undefined) throw new Error(`Unknown string: ${key}`);
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 };

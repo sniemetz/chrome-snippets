@@ -14,7 +14,7 @@ import { withBusy } from "./js/busy.js";
 import { itemsFromMeta, detailText } from "./js/view.js";
 import { copySnippet, hasFormatting } from "./js/copy.js";
 import { allTags } from "./lib/tags.js";
-import { t } from "./js/strings.js";
+import { t, LOCALE } from "./js/strings.js";
 
 const APP_KEY = "c3406m2riokk0lp"; // the extension's Dropbox app (public client id, PKCE, no secret)
 const REDIRECT_URI = new URL("./", location.href).href; // registered on the Dropbox app: https://sniemetz.github.io/chrome-snippets/
@@ -48,6 +48,7 @@ let editorView = null; // { handle, id } while the editor is open
 
 // ---- static texts
 function applyStrings() {
+  if (LOCALE) document.documentElement.lang = LOCALE;
   for (const n of document.querySelectorAll("[data-s]")) n.textContent = t(n.dataset.s);
   for (const n of document.querySelectorAll("[data-s-label]")) n.setAttribute("aria-label", t(n.dataset.sLabel));
   for (const n of document.querySelectorAll("[data-s-placeholder]")) n.setAttribute("placeholder", t(n.dataset.sPlaceholder));
