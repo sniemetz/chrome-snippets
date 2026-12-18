@@ -40,7 +40,7 @@ export function createStore(
   area = globalThis.chrome?.storage?.local,
   { now = Date.now, uuid = () => crypto.randomUUID(), lock = defaultLock } = {},
 ) {
-  const readMeta = async () => ((await area.get(META))[META] ?? []).map((m) => ({ ...m, type: normalizeType(m.type) }));
+  const readMeta = async () => ((await area.get(META))[META] ?? []).map((m) => ({ ...m, type: normalizeType(m.type), attachments: normalizeAttachments(m.attachments) }));
 
   function validate(metas, { name, content, tags, type }, selfId) {
     const n = String(name ?? "").trim();

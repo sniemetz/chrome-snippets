@@ -372,3 +372,28 @@ test("search matches attachment file name without reading content", async () => 
   assert.deepEqual((await store.search({ query: "passport" })).map((s) => s.name), ["A"]);
   assert.deepEqual(contentKeysRead(area), []);
 });
+
+test("legacy meta without attachments reads back as [] everywhere", async () => {
+  const { store, area } = setup();
+  await area.set({ meta: [{ id: "L1", name: "Legacy", tags: ["t"], type: "text", preview: "x", created: 1, modified: 2 }], "c:L1": "legacy body" });
+  assert.deepEqual((await store.listMeta())[0].attachments, []);
+  assert.deepEqual((await store.search({ query: "leg" }))[0].attachments, []);
+  assert.deepEqual((await store.search({ query: "" }))[0].attachments, []);
+  assert.deepEqual((await store.get("L1")).attachments, []);
+  assert.deepEqual((await store.list())[0].attachments, []);
+});
+test("renameTag, deleteTag, addMany, replaceAll and upsertMany keep attachments", async () => {
+  const { store } = setup();
+  const a = await store.add({ name: "A", content: "x", tags: ["t"], attachments: ATT });
+  await store.renameTag("t", "u");
+  assert.deepEqual((await store.get(a.id)).attachments, ATT);
+  await store.deleteTag("u");
+  assert.deepEqual((await store.get(a.id)).attachments, ATT);
+  await store.addMany([{ id: "m1", name: "M", content: "c", tags: [], type: "text", created: 1, modified: 2, attachments: ATT }]);
+  assert.deepEqual((await store.get("m1")).attachments, ATT);
+  await store.upsertMany([{ id: "m1", name: "M", content: "c2", tags: [], type: "text", created: 1, modified: 2, attachments: ATT }]);
+  assert.deepEqual((await store.get("m1")).attachments, ATT);
+  await store.replaceAll(await store.list());
+  assert.deepEqual((await store.get("m1")).attachments, ATT);
+  assert.deepEqual((await store.get(a.id)).attachments, ATT);
+});
