@@ -10,6 +10,8 @@ const NAME_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.
 
 export const ATTACHMENT_CHUNK = 8 * 1024 * 1024;
 
+const MAX_RESYNCS = 5;
+
 const abortError = () => new DOMException("Upload aborted", "AbortError");
 
 class DropboxHttpError extends Error {
@@ -186,7 +188,7 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
       } else {
         const sessionId = (await (await send("upload_session/start", { close: false }, file.slice(0, ATTACHMENT_CHUNK))).json()).session_id;
         let sent = ATTACHMENT_CHUNK;
-        let resynced = false;
+        let resynced = false, resyncs = 0;
         progress(sent);
         for (;;) {
           checkAbort();
@@ -208,8 +210,9 @@ export function createDropbox({ fetch, auth, sleep = (ms) => new Promise((r) => 
             if (!resynced && err instanceof DropboxHttpError && err.status === 409) {
               try { correct = JSON.parse(err.body)?.error?.correct_offset; } catch { /* not JSON */ }
             }
-            if (!Number.isInteger(correct) || correct < 0 || correct > total) throw err;
+            if (!Number.isInteger(correct) || correct < 0 || correct > total || resyncs >= MAX_RESYNCS) throw err;
             resynced = true;
+            resyncs++;
             sent = correct;
           }
         }

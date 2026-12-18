@@ -126,3 +126,33 @@ test("unsafe snippet id or name rejected", async () => {
   await assert.rejects(dbx.uploadAttachment("../x", file(1)));
   await assert.rejects(dbx.uploadAttachment(SID, file(1, "a/b")));
 });
+
+test("server that always answers incorrect_offset: bounded, rejects with that error", async () => {
+  const { fake } = setup();
+  let n = 0;
+  const f = async (url, init) => {
+    if (url.endsWith("append_v2") || url.endsWith("finish")) {
+      n++;
+      return { ok: false, status: 409, headers: { get: () => null }, text: async () => JSON.stringify({ error: { ".tag": "incorrect_offset", correct_offset: 0 } }) };
+    }
+    return fake.fetch(url, init);
+  };
+  const d2 = createDropbox({ fetch: f, auth: { accessToken: async () => fake.currentToken(), hasLink: async () => true }, sleep: async () => {} });
+  await assert.rejects(d2.uploadAttachment(SID, file(20 * MiB)), (e) => e.status === 409 && String(e.body).includes("incorrect_offset"));
+  assert.ok(n <= 5 + 3, `requests: ${n}`);
+});
+
+test("resync to the offset just attempted: one retry, then rejects", async () => {
+  const { fake } = setup();
+  let n = 0;
+  const f = async (url, init) => {
+    if (url.endsWith("append_v2")) {
+      n++;
+      return { ok: false, status: 409, headers: { get: () => null }, text: async () => JSON.stringify({ error: { ".tag": "incorrect_offset", correct_offset: 8 * MiB } }) };
+    }
+    return fake.fetch(url, init);
+  };
+  const d2 = createDropbox({ fetch: f, auth: { accessToken: async () => fake.currentToken(), hasLink: async () => true }, sleep: async () => {} });
+  await assert.rejects(d2.uploadAttachment(SID, file(20 * MiB)));
+  assert.equal(n, 2);
+});
