@@ -96,7 +96,9 @@ body[data-view="toolbar"] #closeBtn,
 body[data-view="toolbar"] #dataMount,
 body[data-view="toolbar"] #tagsBtn,
 body[data-view="toolbar"] #syncBtn { display: none; }
-body[data-view="window"] #openMgrBtn { display: none; }
+body[data-view="window"] #openMgrBtn,
+body[data-view="window"] #syncNowBtn,
+#syncNowBtn[hidden] { display: none; }
 /* Manager fills its window and grows with it; below 600 x 445 it scrolls (no API sets a window minimum). overflow:auto overrides the base hidden. */
 body[data-view="window"] { width: auto; min-width: 600px; height: 100vh; min-height: 445px; overflow: auto; }
 body[data-view="window"] .foot { height: 52px; padding-top: 16px; } /* gap between the panels and the footer buttons */
