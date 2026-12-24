@@ -24,7 +24,6 @@ export default {
   typeRich: "Text îmbogățit",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Detalii",
   back: "Înapoi",
   menu: "Meniu",
   signedInAs: "Autentificat ca",

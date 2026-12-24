@@ -24,7 +24,6 @@ export default {
   typeRich: "リッチテキスト",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "詳細",
   back: "戻る",
   menu: "メニュー",
   signedInAs: "サインイン中:",

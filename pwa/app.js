@@ -101,11 +101,11 @@ function renderList() {
   const items = state.items;
   const shown = items.slice(0, MAX_ROWS);
   $("list").replaceChildren(...shown.map((it) => el("li", { class: it.id === state.selectedId ? "row selected" : "row" },
-    el("button", { class: "row-main", type: "button", onclick: () => copyById(it.id, "copy") },
+    el("button", { class: "row-main", type: "button", onclick: () => openDetail(it.id) },
       el("span", { class: "row-name" }, typeChip(it.type), it.name),
       el("span", { class: "row-preview" }, it.preview),
       el("span", { class: "row-tags" }, ...tagChips(it.tags))),
-    el("button", { class: "row-details", type: "button", "aria-label": t("details"), onclick: () => openDetail(it.id) }, "›"))));
+    el("button", { class: "row-details", type: "button", "aria-label": t("copy"), onclick: () => copyById(it.id, "copy") }, "⧉"))));
   const note = $("listNote");
   note.hidden = false;
   if (!state.metas.length) note.textContent = t("empty");

@@ -20,7 +20,7 @@
 - Snippet content reaches the DOM only via `textContent` / `value`. No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write` anywhere in `pwa/` (a test enforces it).
 - Skip files that fail `parseSnippetFile`, silently.
 - Copy: **Copy** = `flavours(type, content)` html + plain via `copyHtml` (plain only via `copyRaw` when `html` is null); **Copy as text** = `flavours(...).plain` via `copyRaw`.
-- Tap on a list row copies (Copy mode) and shows a "Copied" toast; a separate details control opens the detail view.
+- Tap on a list row opens the detail view; a separate accent-coloured `⧉` button at the right of the row copies (Copy mode) and shows a "Copied" toast. (Swapped 2026-12-24; originally row = copy, `›` = details.)
 - Request `navigator.storage.persist()`. Dark mode via `prefers-color-scheme`. No i18n; all UI strings in one object (`pwa/js/strings.js`).
 - No Claude attribution lines in commits (user memory rule). Add files by name, never `git add -A`.
 

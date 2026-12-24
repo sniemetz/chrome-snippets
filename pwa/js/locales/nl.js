@@ -24,7 +24,6 @@ export default {
   typeRich: "Opgemaakte tekst",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Details",
   back: "Terug",
   menu: "Menu",
   signedInAs: "Aangemeld als",

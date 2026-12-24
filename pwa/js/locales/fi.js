@@ -24,7 +24,6 @@ export default {
   typeRich: "Rikas teksti",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Tiedot",
   back: "Takaisin",
   menu: "Valikko",
   signedInAs: "Kirjautuneena:",

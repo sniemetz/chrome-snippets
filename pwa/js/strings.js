@@ -35,7 +35,6 @@ export const STRINGS = {
   typeRich: "Rich text",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Details",
   back: "Back",
   menu: "Menu",
   signedInAs: "Signed in as",

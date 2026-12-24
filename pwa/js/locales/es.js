@@ -24,7 +24,6 @@ export default {
   typeRich: "Texto enriquecido",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Detalles",
   back: "Atrás",
   menu: "Menú",
   signedInAs: "Sesión iniciada como",

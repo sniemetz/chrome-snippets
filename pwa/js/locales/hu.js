@@ -24,7 +24,6 @@ export default {
   typeRich: "Formázott szöveg",
   typeHtml: "HTML",
   typeMd: "Markdown",
-  details: "Részletek",
   back: "Vissza",
   menu: "Menü",
   signedInAs: "Bejelentkezve mint",
