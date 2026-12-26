@@ -3,7 +3,7 @@
 Chrome extension (Manifest V3). Save, search, and paste text snippets. Sync across devices via dropbox connection.
 
 - [On Chrome Web Store](https://chromewebstore.google.com/detail/chromesnippets/djnmbdagifoojbpaojnlchcfbdbclakn)
-- [Latest release (1.7.1)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
+- [Latest release (1.7.2)](https://github.com/sniemetz/chrome-snippets/releases/latest): zip with the extension, for loading unpacked
 - License: MIT (`LICENSE`)
 - Privacy policy: [`docs/privacy-policy.md`](docs/privacy-policy.md) (no tracking; data stays on your device unless you turn on sync)
 
@@ -88,6 +88,7 @@ No default keys. Bind them at `chrome://extensions/shortcuts`:
 - "Open paste modal" (inserts into the focused field)
 
 ## Notes
+- 1.7.2: the toolbar popup search box has its clear (✕) button at the far right of the field.
 
 - 1.7.1: the toolbar popup opens with the caret in the search box; the manager does too, unless it opens on something specific (a snippet's attachments, the Sync panel, selected text to add).
 - 1.7.0: **attachments**. Attach files to a snippet (button in the form that opens a side pane; popup, manager and Android web app). Files are uploaded to your Dropbox (`attachments/` in the app folder) and opened from a temporary link in a new tab; Dropbox sign-in is required. Deleting a snippet asks whether to delete its files too. **Update all your devices to 1.7.0:** older versions drop the attachment list from a snippet on their next save. The large-snippet warning now starts at 10 kB.

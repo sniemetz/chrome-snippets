@@ -54,6 +54,6 @@ test("optional host permissions for http(s) only; required hosts are Dropbox onl
   assert.deepEqual(m.optional_host_permissions, ["https://*/*", "http://*/*"]);
 });
 
-test("version is 1.7.1", () => {
-  assert.equal(manifest().version, "1.7.1");
+test("version is 1.7.2", () => {
+  assert.equal(manifest().version, "1.7.2");
 });
